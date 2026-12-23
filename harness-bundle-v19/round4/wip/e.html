@@ -23932,7 +23932,7 @@ try{const p=byId.ferry;if(p&&p.obj){const W=[],G=[],bx=(L,w,h,d,c,x,y,z)=>L.push
     const gm=PBM.win.clone();gm.userData=Object.assign({},PBM.win.userData);gm.emissive.set('#FF9C42');winMats.push(gm);mk(W,PBM.vc);mk(G,gm);const c=Math.cos(p.ry),s=Math.sin(p.ry);glowPt(p.x+13.35*s,3.35,p.z+13.35*c,'#FFC27A',3.2,.5,1,'px')}}catch(e){PXL.err='ferry:'+e.message}
 // ==== LOOK-4 END ====
 // W3-END
-// ==== WX (v20 job E): two new surprises, found and never announced. Prefix wx. Hooks wrap b41Frame, drawFilm, tvDraw and startMovie; no edits elsewhere ====
+// ==== WX (v20 job E): two new surprises, found and never announced. Prefix wx. Hooks wrap b41Frame, drawFilm, startMovie and addLearned, add one ACTS entry and set TV.film / CB.film on Sundays; no edits elsewhere ====
 // ---- (1) the snow tells on everyone. After a snowfall (snowing now, or snow in the almanac within 30 h) every walker leaves marks in it: Mocha a soft drag line from his hem,
 //  boots, paws, split hooves, a crow's three toes, a raccoon's little hands, the ghost friends a ring where they hovered, a thin line where a bike went. Live marks come from
 //  the real walkers near the view; the hours before the page opened are rebuilt from the same sources the town runs on (his diary, everybody's day plan, Jot's mail round,
@@ -23945,8 +23945,12 @@ const wxT={on:0,ok:1,err:null,mesh:null,mat:null,geo:null,MAXQ:2400,nq:0,base:0,
   A:null,aH:0,aN:0,aC0:0,aR0:0,cl:0,rl:0,                                             // almanac table (cumulative snow / rain minutes per hour from aH), live minutes since boot
   fx:0,fz:0,bx:1e9,bz:1e9,bt:0,dirty:0,t4:0,t8:0,tc:9,s0:0,job:null,ji:0,W:null,n8:0,stat:{built:0,ms:0,jobs:0}};
 // print kinds: [half width, half length, strength, atlas cell, stride (0 = one stamp)]; ribbon kinds 8 hem, 9 bike: [half width, strength, cell, tile length]
-const wxKP=[[.1,.19,.8,0,.66],[.09,.1,.78,1,.44],[.085,.1,.8,2,.5],[.1,.1,.72,3,.24],[.66,.66,.55,4,0],[.1,.12,.78,5,.4]],wxKR={8:[.29,.62,8,1.7],9:[.05,.75,9,.9]};
+const wxKP=[[.1,.19,.8,0,.66],[.09,.1,.78,1,.44],[.085,.1,.8,2,.5],[.1,.1,.72,3,.24],[.66,.66,.55,4,0],[.1,.12,.78,5,.4]],wxKR={8:[.34,.56,8,1.7],9:[.05,.75,9,.9]};
 const wxV=new THREE.Vector3(),WXT_AT=[['position',3],['uv',2],['aW',3],['aS',3]];
+// feet follow the body that walks: figure height (the kit's u.top, else the bounding box) sets print size and stride, the kit's hip width sets the spacing
+//  (nothing hard-coded to today's bodies; bird, paw and bike marks keep their own sizes). sc = height / 2.15 m, clamped
+const wxBB=new THREE.Box3();
+function wxFig(g){let h=0,ox=0;try{const u=g&&g.userData;h=(+(u&&u.top)||0)*(g&&g.scale?g.scale.y:1);const B=u&&u.wk&&u.wk.B;if(B&&B.hip)ox=Math.abs(B.hip[0])*(g.scale?g.scale.x:1);if(!h&&g){wxBB.setFromObject(g);h=wxBB.max.y-wxBB.min.y}}catch(e){}const sc=Math.max(.35,Math.min(1.5,(h||2.15)/2.15));return[sc,ox>.02?Math.min(.3,ox*.8):.1*sc]}
 function wxSpecies(c){const s=String(c&&c.species||'');if(c&&(c.kind==='ghost'||/ghost/.test(s)))return 4;if(/crow|heron|goose|owl|duck|gull/.test(s))return 3;if(/goat|sheep|moose|deer|elk/.test(s))return 2;if(/cat|beagle|dog|fox/.test(s)&&c.kind==='pet')return 1;if(/moth|bat/.test(s))return -1;return 0}
 // ---- the atlas: 4 x 4 cells of 128 px, alpha = how deep the mark is (drawn once, at the first snow)
 function wxAtlas(){const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d'),E=(cx,cy,rx,ry,a,r)=>{g.save();g.translate(cx,cy);g.rotate(r||0);g.scale(rx,ry);const q=g.createRadialGradient(0,0,0,0,0,1);q.addColorStop(0,`rgba(255,255,255,${a})`);q.addColorStop(.62,`rgba(255,255,255,${a*.82})`);q.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=q;g.beginPath();g.arc(0,0,1,0,7);g.fill();g.restore()},C=(i,f)=>{g.save();g.translate((i%4)*128,Math.floor(i/4)*128);f();g.restore()};
@@ -23962,8 +23966,8 @@ function wxAtlas(){const c=document.createElement('canvas');c.width=c.height=512
 // ---- the one material: multiply (dst x src), fog and bend like the ground, the snow cover of PATCH 'g' recomputed per fragment so a mark never sits on bare paving
 function wxMat(){if(wxT.mat)return wxT.mat;const U=THREE.UniformsUtils.merge([THREE.UniformsLib.fog,{map:{value:null},wxU:{value:new THREE.Vector4()},wxC:{value:new THREE.Vector4(0,0,0,0)}}]);U.map.value=wxAtlas();U.bendP=BEND;
   const m=new THREE.ShaderMaterial({uniforms:U,fog:true,transparent:true,depthWrite:false,depthTest:true,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4,blending:THREE.CustomBlending,blendEquation:THREE.AddEquation,blendSrc:THREE.ZeroFactor,blendDst:THREE.SrcColorFactor,blendSrcAlpha:THREE.ZeroFactor,blendDstAlpha:THREE.OneFactor,
-   vertexShader:'uniform vec4 bendP;uniform vec4 wxU;attribute vec3 aW;attribute vec3 aS;varying vec2 vUv;varying vec3 vS;varying vec2 vXZ;\n#include <fog_pars_vertex>\nvoid main(){vUv=uv;vXZ=position.xz;float age=max(0.,wxU.x-aW.x);float k=aS.y*exp(-max(0.,wxU.y-aW.y)/18.)*exp(-max(0.,wxU.z-aW.z)/40.)*(1.-smoothstep(32400.,64800.,age));vS=vec3(aS.x,k,aS.z);vec4 mvPosition=modelViewMatrix*vec4(position,1.);'+BEND_GLSL+'gl_Position=projectionMatrix*mvPosition;if(k<.004)gl_Position=vec4(2.,2.,2.,1.);\n#include <fog_vertex>\n}',
-   fragmentShader:'uniform sampler2D map;uniform vec4 wxC;varying vec2 vUv;varying vec3 vS;varying vec2 vXZ;\n#include <fog_pars_fragment>\nfloat wxH(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float wxN(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(wxH(i),wxH(i+vec2(1.,0.)),f.x),mix(wxH(i+vec2(0.,1.)),wxH(i+vec2(1.,1.)),f.x),f.y);}\nvoid main(){float cl=mod(vS.z,4.),rw=floor(vS.z/4.);vec2 q=(vec2(cl,3.-rw)+.03+.94*vec2(fract(vUv.x),clamp(vUv.y,0.,1.)))*.25;float a=texture2D(map,q).a;float n=wxN(vXZ*.42)*.55+wxN(vXZ*1.6)*.3+wxN(vXZ*5.3)*.15;float cov=vS.x>.95?max(wxC.x,wxC.y):wxC.x*mix(smoothstep(.2,.45,n),1.,vS.x);a*=vS.y*cov;if(a<.004)discard;vec3 c=mix(vec3(1.),vec3(.6,.59,.79)-wxC.z*vec3(.07,.07,.02),a);\n#ifdef USE_FOG\n#ifdef FOG_EXP2\nfloat ff=1.-exp(-fogDensity*fogDensity*fogDepth*fogDepth);\n#else\nfloat ff=smoothstep(fogNear,fogFar,fogDepth);\n#endif\nc=mix(c,vec3(1.),ff);\n#endif\ngl_FragColor=vec4(c,1.);}'});
+   vertexShader:'uniform vec4 bendP;uniform vec4 wxU;attribute vec3 aW;attribute vec3 aS;varying vec2 vUv;varying vec3 vS;varying vec2 vXZ;\n#include <fog_pars_vertex>\nvoid main(){vUv=uv;vXZ=position.xz;float age=max(0.,wxU.x-aW.x);float k=aS.y*exp(-max(0.,wxU.y-aW.y)/18.)*exp(-max(0.,wxU.z-aW.z)/40.)*(1.-smoothstep(32400.,64800.,age))*(.5+.5*exp(-age/10800.));vS=vec3(aS.x,k,aS.z);vec4 mvPosition=modelViewMatrix*vec4(position,1.);'+BEND_GLSL+'gl_Position=projectionMatrix*mvPosition;if(k<.004)gl_Position=vec4(2.,2.,2.,1.);\n#include <fog_vertex>\n}',
+   fragmentShader:'uniform sampler2D map;uniform vec4 wxC;varying vec2 vUv;varying vec3 vS;varying vec2 vXZ;\n#include <fog_pars_fragment>\nfloat wxH(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float wxN(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(wxH(i),wxH(i+vec2(1.,0.)),f.x),mix(wxH(i+vec2(0.,1.)),wxH(i+vec2(1.,1.)),f.x),f.y);}\nvoid main(){float cl=mod(vS.z,4.),rw=floor(vS.z/4.);vec2 q=(vec2(cl,3.-rw)+.03+.94*vec2(fract(vUv.x),clamp(vUv.y,0.,1.)))*.25;float a=texture2D(map,q).a;float n=wxN(vXZ*.42)*.55+wxN(vXZ*1.6)*.3+wxN(vXZ*5.3)*.15;float cov=vS.x>.95?max(wxC.x,wxC.y):wxC.x*smoothstep(.26,.45,n);a*=vS.y*cov;if(a<.004)discard;vec3 c=mix(vec3(1.),vec3(.52,.6,.75)-wxC.z*vec3(.08,.07,.03),a);\n#ifdef USE_FOG\n#ifdef FOG_EXP2\nfloat ff=1.-exp(-fogDensity*fogDensity*fogDepth*fogDepth);\n#else\nfloat ff=smoothstep(fogNear,fogFar,fogDepth);\n#endif\nc=mix(c,vec3(1.),ff);\n#endif\ngl_FragColor=vec4(c,1.);}'});
   m.side=THREE.DoubleSide;m.name="wxTracks";m.userData.noBend=1;return wxT.mat=m}
 function wxGeo(nq){const g=new THREE.BufferGeometry(),nv=nq*4,I=new Uint16Array(nq*6);for(let q=0;q<nq;q++){const v=q*4,i=q*6;I[i]=v;I[i+1]=v+1;I[i+2]=v+2;I[i+3]=v;I[i+4]=v+2;I[i+5]=v+3}
   const A=(n,k)=>{const a=new THREE.BufferAttribute(new Float32Array(nv*k),k);a.setUsage(THREE.DynamicDrawUsage);g.setAttribute(n,a);return a};A('position',3);A('uv',2);A('aW',3);A('aS',3);g.setIndex(new THREE.BufferAttribute(I,1));g.setDrawRange(0,0);return g}
@@ -23979,7 +23983,9 @@ function wxAlm(t){const A=wxT.A,f=t/36e5-wxT.aH;if(!A||f<=0){wxAO[0]=wxAO[1]=0;r
 // the snow spell the marks belong to: start of the latest snow within 30 h (0 = no fresh snow)
 function wxSpell(now){let last=-1;for(let k=0;k<=30;k++){let w='';try{w=WX.at(now-k*36e5)}catch(e){}if(w==='snow'){last=k;break}}if(last<0)return WEATHER.kind==='snow'?now-6e5:0;let s=last;for(let k=last+1;k<=48;k++){let w='';try{w=WX.at(now-k*36e5)}catch(e){}if(w!=='snow')break;s=k}return Math.floor((now-s*36e5)/36e5)*36e5}
 // ---- stamping. y = the walking floor + 1 cm; ga = how the ground shader covers that surface (lawn 1, pavement .3, road and square 0, like PATCH 'g')
-function wxOut(x,z){if(Math.abs(x)>230||Math.abs(z)>230)return false;try{if(inHome(x,z))return false;const L=wxT.IP||(wxT.IP=PLACES.filter(q=>q.interior&&q.kind!=='home'&&q.w));for(let i=0;i<L.length;i++)if(inBuilding(L[i],x,z))return false}catch(e){return false}return true}
+function wxOut(x,z){if(Math.abs(x)>230||Math.abs(z)>230)return false;try{if(inHome(x,z))return false;const L=wxT.IP||(wxT.IP=PLACES.filter(q=>q.interior&&q.kind!=='home'&&q.w));for(let i=0;i<L.length;i++)if(inBuilding(L[i],x,z))return false;
+   // only on the ground: nothing on fountains, steps, ramps or statues, and no print hanging over a kerb (a kerb is .14 high: a short gap there, as when you step up)
+   const f=navFloor(x,z);if(f>.62||Math.abs(navFloor(x+.25,z)-f)>.1||Math.abs(navFloor(x-.25,z)-f)>.1||Math.abs(navFloor(x,z+.25)-f)>.1||Math.abs(navFloor(x,z-.25)-f)>.1)return false}catch(e){return false}return true}
 function wxGa(y){return y<.03?1:Math.abs(y-.14)<.012?.3:Math.abs(y-.12)<.01?.1:y>.45&&y<.55?.3:Math.abs(y-.058)<.01||Math.abs(y-ROADTOP)<.012||Math.abs(y-.155)<.01?0:1}
 // the snow surface: lawns in the town's batched ground sit a few cm above 0 here and there, so the flat low faces of every snow-covered ground mesh are rasterized once
 //  into a half-metre grid of heights (max, in cm; built in slices before the rebuilt hours); paving and hills come from navFloor
@@ -23996,11 +24002,11 @@ function wxPut(A,i,x,z,yaw,t,C,R,kind,side){const f=navFloor(x,z),gy=wxGY(x,z),y
 function wxSyn(x,z,yaw,t,kind,side){if(wxT.sn>=7000||!wxOut(x,z))return;const c=wxAlm(t);wxPut(wxT.sp,wxT.sn++,x,z,yaw,t,c[0],c[1],kind,side)}
 function wxSynR(x,z,t,kind,brk){if(wxT.srn>=5000)return;if(!wxOut(x,z)){wxT.rb=1;return}const c=wxAlm(t),A=wxT.sr,o=wxT.srn*10;wxPut(A,wxT.srn,x,z,0,t,c[0],c[1],kind,0);const y=A[o+1],ga=A[o+9];A[o+3]=(t-wxT.base)/1e3;A[o+4]=c[0];A[o+5]=c[1];A[o+6]=kind;A[o+7]=brk||wxT.rb?1:0;A[o+8]=ga;A[o+9]=0;A[o+1]=y;wxT.rb=0;wxT.srn++}
 // a walk along a polyline (x,z pairs) from t0 to t1: prints every stride, left and right, or ribbon points every .45 m
-function wxWalk(P,n,t0,t1,kind){let L=0;for(let i=1;i<n;i++)L+=Math.hypot(P[i*2]-P[i*2-2],P[i*2+1]-P[i*2-1]);if(L<.5)return;const rib=kind>=8,st=rib?.45:wxKP[kind][4]||.5;let s=0,side=1,nx=0;wxT.rb=1;
+function wxWalk(P,n,t0,t1,kind,sc,fo){sc=sc||1;fo=fo||.1;const sz=kind===0||kind===2||kind===5;let L=0;for(let i=1;i<n;i++)L+=Math.hypot(P[i*2]-P[i*2-2],P[i*2+1]-P[i*2-1]);if(L<.5)return;const rib=kind>=8,st=rib?.45:(wxKP[kind][4]||.5)*(sz?sc:1);let s=0,side=1,nx=0;wxT.rb=1;
   for(let i=1;i<n;i++){const ax=P[i*2-2],az=P[i*2-1],bx=P[i*2],bz=P[i*2+1],d=Math.hypot(bx-ax,bz-az);if(d<1e-3)continue;const yaw=Math.atan2(bx-ax,bz-az),ux=(bx-ax)/d,uz=(bz-az)/d;
-    while(nx<=s+d){const f=(nx-s)/d,x=ax+(bx-ax)*f,z=az+(bz-az)*f,t=t0+(t1-t0)*(nx/L);if(rib)wxSynR(x,z,t,kind,0);else if(kind===3){wxSyn(x-uz*.07,z+ux*.07,yaw,t,kind,1);wxSyn(x+uz*.07,z-ux*.07,yaw,t+1,kind,-1)}else{const o=(kind===0?.1:.08)*side;wxSyn(x+uz*o,z-ux*o,yaw,t,kind,side);side=-side}nx+=st}s+=d}}
-function wxRoute(ax,az,bx,bz,ag,t0,t1,kind){if(Math.hypot(bx-ax,bz-az)<1)return;let r=null;try{r=navRoute(ax,az,bx,bz,ag||null)}catch(e){}const P=r&&r.ok&&r.n>1?r.P:new Float32Array([ax,az,bx,bz]),n=r&&r.ok&&r.n>1?r.n:2;
-  let L=0;for(let i=1;i<n;i++)L+=Math.hypot(P[i*2]-P[i*2-2],P[i*2+1]-P[i*2-1]);if(t1==null)t1=t0+L/2.4*1e3;else if(t0==null)t0=t1-L/2.4*1e3;wxWalk(P,n,t0,t1,kind)}
+    while(nx<=s+d){const f=(nx-s)/d,x=ax+(bx-ax)*f,z=az+(bz-az)*f,t=t0+(t1-t0)*(nx/L);if(rib)wxSynR(x,z,t,kind,0);else if(kind===3){wxSyn(x-uz*.07,z+ux*.07,yaw,t,kind,1);wxSyn(x+uz*.07,z-ux*.07,yaw,t+1,kind,-1)}else{const o=(sz?fo:.08)*side;wxSyn(x+uz*o,z-ux*o,yaw,t,kind,side*(sz?sc:1));side=-side}nx+=st}s+=d}}
+function wxRoute(ax,az,bx,bz,ag,t0,t1,kind,sc,fo){if(Math.hypot(bx-ax,bz-az)<1)return;let r=null;try{r=navRoute(ax,az,bx,bz,ag||null)}catch(e){}const P=r&&r.ok&&r.n>1?r.P:new Float32Array([ax,az,bx,bz]),n=r&&r.ok&&r.n>1?r.n:2;
+  let L=0;for(let i=1;i<n;i++)L+=Math.hypot(P[i*2]-P[i*2-2],P[i*2+1]-P[i*2-1]);if(t1==null)t1=t0+L/2.4*1e3;else if(t0==null)t0=t1-L/2.4*1e3;wxWalk(P,n,t0,t1,kind,sc,fo)}
 // ---- the hours before the page opened, rebuilt in small slices (about 3 ms a frame)
 function wxPlanPt(T,b,t){const c=T.c;if(b&&b[3]==='mail'){const m=MAILR[Math.floor(hourAt(t)*60/6)%MAILR.length];return[m[0]+.8,m[1]+.8]}const f={c,n:{w:{x:0,z:0,ry:0,inP:null,hide:false}}};let o=null;try{o=tWhere(f,b)}catch(e){}return o?[o.x,o.z]:null}
 function wxJobs(t0,t1){const J=[];
@@ -24010,7 +24016,7 @@ function wxJobs(t0,t1){const J=[];
     if(pv&&Math.hypot(pv.x-G.x,pv.z-G.z)>2)wxRoute(pv.x,pv.z,G.x,G.z,null,null,t1,8)});
   // everybody in town: their day plan sampled every 15 min; each change of place is a walk
   for(const T of TOWN.set)J.push(()=>{const c=T.c,k=wxSpecies(c);if(k<0)return;const plan=d=>tPlan(c.id,d);let pb=null,pp=null;
-    for(let t=t0;t<=t1;t+=9e5){const b=blockAt(plan(t),hourAt(t)),key=b?b.join('|'):'';if(pb!==null&&key!==pb){const q=wxPlanPt(T,b,t);if(k===4){if(q&&b&&b[3]==='spot')wxSyn(q[0],q[1],0,t,4,1)}else if(q&&pp)wxRoute(pp[0],pp[1],q[0],q[1],T.a,null,t,k);if(q)pp=q}else if(pb===null)pp=wxPlanPt(T,b,t);pb=key;
+    for(let t=t0;t<=t1;t+=9e5){const b=blockAt(plan(t),hourAt(t)),key=b?b.join('|'):'';if(pb!==null&&key!==pb){const q=wxPlanPt(T,b,t);if(k===4){if(q&&b&&b[3]==='spot')wxSyn(q[0],q[1],0,t,4,1)}else if(q&&pp){const f=wxFig(c.obj);wxRoute(pp[0],pp[1],q[0],q[1],T.a,null,t,k,f[0],f[1])}if(q)pp=q}else if(pb===null)pp=wxPlanPt(T,b,t);pb=key;
       if(c.id==='jot'&&b&&b[3]==='mail'){const m=MAILR[Math.floor(hourAt(t)*60/6)%MAILR.length];for(let j=0;j<5;j++){const a=j*1.3+t%7;wxSyn(m[0]+.8+Math.cos(a)*.5,m[1]+.8+Math.sin(a)*.5,a,t+j*2e4,3,j%2?1:-1)}}}});
   // Wendell: his own plan; on a snack night (1 night in 3) a little round to the bins by his side yard at 1 am, on his hands
   J.push(()=>{const nb=byId.neighbor;if(!nb)return;const dr=[nb.dx,nb.dz],pt=b=>{if(!b)return dr;if(b[2]==='go'&&byId[b[3]])return[byId[b[3]].dx,byId[b[3]].dz];if(b[3]==='porch')return[dr[0]+.6,dr[1]+.9];return dr};let pb=null,pp=dr;
@@ -24025,14 +24031,14 @@ function wxStart(s0,keep){wxT.s0=s0;wxT.sn=wxT.srn=0;if(!keep){wxT.lpn=wxT.lpi=w
   let t0=Math.max(s0,wxT.boot-18*36e5);{const cB=wxT.aC0;for(let t=wxT.boot;t>t0;t-=9e5)if(cB-wxAlm(t)[0]>75){t0=t;break}}wxT.job=t0<wxT.boot-6e4?wxJobs(t0,wxT.boot):null;wxT.ji=0;wxT.dirty=1}
 // ---- live: walkers near the view, sampled 8 times a second (numbers only)
 function wxLive(i,x,z,kind,yaw0){const W=wxT.W,o=i*4;let lx=W[o],lz=W[o+1];const d=Math.hypot(x-lx,z-lz);if(d>3.5||lx>1e8){W[o]=x;W[o+1]=z;W[o+2]=0;if(kind>=8)wxT.lbrk=1;return}if(d<.02)return;
-  const st=kind>=8?.45:wxKP[kind][4]||.5,yaw=Math.atan2(x-lx,z-lz),ux=(x-lx)/d,uz=(z-lz)/d;let a=W[o+2]+d;const now=Date.now(),C=wxT.aC0+wxT.cl,R=wxT.aR0+wxT.rl;
+  const F=wxT.FS,sz=kind===0||kind===2||kind===5,sc=sz&&F[i*2]?F[i*2]:1,st=kind>=8?.45:(wxKP[kind][4]||.5)*sc,yaw=Math.atan2(x-lx,z-lz),ux=(x-lx)/d,uz=(z-lz)/d;let a=W[o+2]+d;const now=Date.now(),C=wxT.aC0+wxT.cl,R=wxT.aR0+wxT.rl;
   while(a>=st){a-=st;const f=1-a/d,px=lx+(x-lx)*Math.max(0,Math.min(1,f)),pz=lz+(z-lz)*Math.max(0,Math.min(1,f));if(!wxOut(px,pz)){if(kind>=8)wxT.lbrk=1;continue}
     if(kind>=8){const A=wxT.lr,k=wxT.lri,q=k*10;wxPut(A,k,px,pz,0,now,C,R,kind,0);const y=A[q+1],ga=A[q+9];A[q+3]=(now-wxT.base)/1e3;A[q+4]=C;A[q+5]=R;A[q+6]=kind;A[q+7]=wxT.lbrk||wxT.lk!==i?1:0;A[q+8]=ga;A[q+9]=0;A[q+1]=y;wxT.lbrk=0;wxT.lk=i;wxT.lri=(k+1)%1800;wxT.lrn=Math.min(1800,wxT.lrn+1)}
-    else{const s=W[o+3]>0?1:-1;W[o+3]=-s;const ox=kind===3?.07:kind===0?.1:.08;wxPut(wxT.lp,wxT.lpi,px+uz*ox*s,pz-ux*ox*s,yaw,now,C,R,kind,s);wxT.lpi=(wxT.lpi+1)%2600;wxT.lpn=Math.min(2600,wxT.lpn+1);
+    else{const s=W[o+3]>0?1:-1;W[o+3]=-s;const ox=kind===3?.07:sz?(F[i*2+1]||.1):.08;wxPut(wxT.lp,wxT.lpi,px+uz*ox*s,pz-ux*ox*s,yaw,now,C,R,kind,s*sc);wxT.lpi=(wxT.lpi+1)%2600;wxT.lpn=Math.min(2600,wxT.lpn+1);
       if(kind===3){wxPut(wxT.lp,wxT.lpi,px-uz*ox*s,pz+ux*ox*s,yaw,now+1,C,R,kind,-s);wxT.lpi=(wxT.lpi+1)%2600;wxT.lpn=Math.min(2600,wxT.lpn+1)}}wxT.dirty=1}
   W[o]=x;W[o+1]=z;W[o+2]=a}
-function wxSample(){const fx=wxT.fx,fz=wxT.fz,R2=46*46;
-  for(let i=0;i<CAST.length;i++){const c=CAST[i],g=c.obj;if(!g||!g.visible||!g.parent)continue;const x=g.position.x,z=g.position.z;if((x-fx)*(x-fx)+(z-fz)*(z-fz)>R2){wxT.W[i*4]=1e9;continue}const k=wxT.K[i];if(k<0||k===4)continue;wxLive(i,x,z,k===1&&c.kind!=='pet'?0:k)}
+function wxSample(){const fx=wxT.fx,fz=wxT.fz,R2=46*46;if(!wxT.FS||(wxT.n8=(wxT.n8+1)%480)===1){const F=wxT.FS||(wxT.FS=new Float32Array((CAST.length+3)*2));for(let i=0;i<CAST.length;i++)if(CAST[i].obj){const f=wxFig(CAST[i].obj);F[i*2]=f[0];F[i*2+1]=f[1]}try{const f=wxFig(visitor);F[CAST.length*2]=f[0];F[CAST.length*2+1]=f[1]}catch(e){}}
+  for(let i=0;i<CAST.length;i++){const c=CAST[i],g=c.obj;if(!g||!g.visible||!g.parent)continue;const x=g.position.x,z=g.position.z;if((x-fx)*(x-fx)+(z-fz)*(z-fz)>R2||g.position.y-navFloor(x,z)>.4){wxT.W[i*4]=1e9;continue}const k=wxT.K[i];if(k<0||k===4)continue;wxLive(i,x,z,k===1&&c.kind!=='pet'?0:k)}
   const n=CAST.length;if(visitor&&visitor.visible){let bk=0;try{bk=WKIT.you.helm?1:0}catch(e){}wxLive(n,YOU.x,YOU.z,bk?9:0)}else wxT.W[n*4]=1e9;
   if(mocha.visible&&G.mode!=='trip'&&!G.lift&&mocha.position.y-navFloor(G.x,G.z)<1.3)wxLive(n+1,G.x,G.z,G.biking?9:8);else wxT.W[(n+1)*4]=1e9}
 // ---- build the mesh around the view: newest marks win when there are too many
@@ -24041,7 +24047,7 @@ function wxQuad(q,ax,ay,az,bx,by,bz,cx,cy,cz,dx,dy,dz,u0,v0,u1,v1,tt,C,R,ga,k,ce
   U[v*2]=u0;U[v*2+1]=v0;U[v*2+2]=u1;U[v*2+3]=v0;U[v*2+4]=u1;U[v*2+5]=v1;U[v*2+6]=u0;U[v*2+7]=v1;
   for(let j=0;j<4;j++){W[(v+j)*3]=tt;W[(v+j)*3+1]=C;W[(v+j)*3+2]=R;S_[(v+j)*3]=ga;S_[(v+j)*3+1]=k;S_[(v+j)*3+2]=cell}}
 function wxAlive(t,C,R){const age=wxT.now-t;return age<64800&&Math.exp(-Math.max(0,wxT.uC-C)/18)*Math.exp(-Math.max(0,wxT.uR-R)/40)>.02}
-function wxPrints(A,n,q,r0,r1){const fx=wxT.fx,fz=wxT.fz,a2=r0*r0,b2=r1*r1;for(let i=n-1;i>=0&&q<wxT.MAXQ;i--){const o=i*10,x=A[o],z=A[o+2],d2=(x-fx)*(x-fx)+(z-fz)*(z-fz);if(d2>b2||d2<=a2||!wxAlive(A[o+4],A[o+5],A[o+6]))continue;const K=wxKP[A[o+7]],y=A[o+1],s=Math.sin(A[o+3]),c=Math.cos(A[o+3]),hw=K[0],hl=K[1],rx=c*hw,rz=-s*hw,fx_=s*hl,fz_=c*hl,m=A[o+8]<0;
+function wxPrints(A,n,q,r0,r1){const fx=wxT.fx,fz=wxT.fz,a2=r0*r0,b2=r1*r1;for(let i=n-1;i>=0&&q<wxT.MAXQ;i--){const o=i*10,x=A[o],z=A[o+2],d2=(x-fx)*(x-fx)+(z-fz)*(z-fz);if(d2>b2||d2<=a2||!wxAlive(A[o+4],A[o+5],A[o+6]))continue;const K=wxKP[A[o+7]],y=A[o+1],s=Math.sin(A[o+3]),c=Math.cos(A[o+3]),f=Math.abs(A[o+8])||1,hw=K[0]*f,hl=K[1]*f,rx=c*hw,rz=-s*hw,fx_=s*hl,fz_=c*hl,m=A[o+8]<0;
     wxQuad(q++,x-rx-fx_,y,z-rz-fz_,x+rx-fx_,y,z+rz-fz_,x+rx+fx_,y,z+rz+fz_,x-rx+fx_,y,z-rz+fz_,m?.999:0,0,m?0:.999,1,A[o+4],A[o+5],A[o+6],A[o+9],K[2],K[3])}return q}
 function wxRibs(A,n,ring,q){const fx=wxT.fx,fz=wxT.fz,R2=wxT.R*wxT.R;let u=0,pl=null;const start=ring?(ring.i-ring.n+ring.cap)%ring.cap:0,cap=ring?ring.cap:n,cnt=ring?ring.n:n;let px=0,pz=0,py=0,pk=-1,lx0=0,lz0=0,rx0=0,rz0=0,have=0,fr=1;
   for(let j=0;j<cnt&&q<wxT.MAXQ;j++){const o=((start+j)%cap)*10,x=A[o],y=A[o+1],z=A[o+2],k=A[o+6],brk=j===0||A[o+7]>0||k!==pk;const K=wxKR[k]||wxKR[8];
@@ -24059,7 +24065,7 @@ function wxBuild(){const t=performance.now();wxT.now=(Date.now()-wxT.base)/1e3;l
   for(let r=0;r<3;r++){const r0=r?wxT.RR[r-1]:-1,r1=wxT.RR[r];q=wxPrints(wxT.lp,wxT.lpn,q,r0,r1);q=wxPrints(wxT.sp,wxT.sn,q,r0,r1)}wxT.nq=q;const g=wxT.geo;g.setDrawRange(0,q*6);
   for(const [n,k] of WXT_AT){const a=g.attributes[n];a.updateRange.offset=0;a.updateRange.count=Math.max(1,q*4*k);a.needsUpdate=true}
   wxT.bx=wxT.fx;wxT.bz=wxT.fz;wxT.bt=performance.now();wxT.dirty=0;wxT.stat.built++;wxT.stat.ms=+(performance.now()-t).toFixed(2);wxT.mesh.visible=q>0}
-// ---- the frame hook (wraps b41Frame): 8 Hz sampling, 4 Hz uniforms, rebuild when the view moved or something new was laid
+// ---- the tick (GOV.every, 8 Hz): sampling, 4 Hz uniforms, rebuild when the view moved or something new was laid
 function wxFocus(){camera.getWorldDirection(wxV);const cp=camera.position;let d=wxV.y<-.05?Math.min(48,(cp.y-.1)/-wxV.y):30;wxT.fx=cp.x+wxV.x*d;wxT.fz=cp.z+wxV.z*d}
 function wxTrackFrame(dt){if(!wxT.ok)return;if((wxT.tc+=dt)>=10){wxT.tc=0;const off=SET.saver||TIER.n===0,now=Date.now(),s0=off?0:wxSpell(now);if(!s0){if(wxT.on){wxT.on=0;if(wxT.mesh)wxT.mesh.visible=false;wxT.job=null}}else{wxMesh();if(!wxT.on||s0!==wxT.s0)wxStart(s0,wxT.on);wxT.on=1}}
   if(!wxT.on)return;if(IN.on||(typeof RSV==='object'&&RSV.on)){wxT.mesh.visible=false;return}
@@ -24067,7 +24073,8 @@ function wxTrackFrame(dt){if(!wxT.ok)return;if((wxT.tc+=dt)>=10){wxT.tc=0;const 
   wxJobTick();if((wxT.t8+=dt)>=.125){wxT.t8=0;wxFocus();wxSample()}
   if((wxT.t4+=dt)>=.25){wxT.t4=0;wxT.uC=wxT.aC0+wxT.cl;wxT.uR=wxT.aR0+wxT.rl;const U=wxT.mat.uniforms;U.wxU.value.set((Date.now()-wxT.base)/1e3,wxT.uC,wxT.uR,0);U.wxC.value.set(SNOWG.value,SEASON.snowy?1:0,nightAmt||0,0);
     const mv=Math.hypot(wxT.fx-wxT.bx,wxT.fz-wxT.bz),el=performance.now()-wxT.bt;if(mv>9&&el>400||wxT.dirty&&el>1500||el>20000)wxBuild();else if(wxT.nq)wxT.mesh.visible=true}}
-{const f0=b41Frame;b41Frame=function(dt){const r=f0.apply(this,arguments);try{wxTrackFrame(dt||0)}catch(e){wxT.err='frame:'+e.message;wxT.ok=0;try{if(wxT.mesh)wxT.mesh.visible=false}catch(_){}}return r}}
+// driven by the house ticker (GOV.every: 8 Hz, every frame while the rebuilt hours are being laid down)
+GOV.every('wxTracks',8,dt=>{try{wxTrackFrame(Math.min(1,dt||0))}catch(e){wxT.err='frame:'+e.message;wxT.ok=0;try{if(wxT.mesh)wxT.mesh.visible=false}catch(_){}}},()=>wxT.on&&wxT.ok&&(!!wxT.job||!WXG.done));
 // ---- (2) Mocha in the pictures. Each Saturday the Rain City Newsreel is cut from his real week (the diary, Sunday to Saturday): a title card, five scenes, The End.
 //  Every scene: a comic intertitle ("OUR HERO MEETS A SANDWICH."), then a black cut-out town with the prop of that place, his co-star and a small white ghost, and the
 //  diary's own line in the third person underneath. The people are the WKIT bodies, Mocha is a copy of his own body (face, sheet, size), each drawn once by the game's
@@ -24078,16 +24085,25 @@ const wxF={reel:null,wk:'',fig:{},q:[],rt:null,px:null,cam:null,err:null,t1:0,au
 const WXF_LINE={food:['OUR HERO MEETS A SANDWICH.','OUR HERO AND THE GREAT SOUP.','A HUNGRY GHOST. A BRAVE SPOON.'],read:['OUR HERO READS. THE BOOK WINS.','A GHOST, A BOOK, A RAINY DAY.'],bike:['OUR HERO VERSUS THE HILL.','TWO WHEELS. NO LEGS. NO PROBLEM.'],
  sea:['OUR HERO GAZES AT THE SEA.','THE BOATS WAVE BACK.'],wend:['OUR HERO AND THE MASKED NEIGHBOUR.','TEA WITH A RACCOON. AGAIN.'],you:['OUR HERO HAS A VISITOR!','A FRIEND COMES BY. HE PRETENDS HE WAS NOT WAITING.'],work:['OUR HERO EARNS AN HONEST COIN.','A DAY OF HARD WORK (MOSTLY).'],
  hobby:['OUR HERO PRACTISES. AND PRACTISES.','PRACTICE MAKES ALMOST PERFECT.'],movie:['OUR HERO GOES TO THE PICTURES.'],plant:['OUR HERO AND THE STUBBORN FERN.','A GHOST WITH A GREEN THUMB.'],find:['OUR HERO DISCOVERS A NEW PLACE!','WHERE NO GHOST HAS FLOATED BEFORE.'],
- train:['OUR HERO CATCHES THE TRAIN.','ALL ABOARD!'],rain:['IT RAINED. OUR HERO DID NOT MIND.'],view:['OUR HERO, VERY HIGH UP.','THE WHOLE TOWN, VERY SMALL.'],home:['OUR HERO AT HOME.','A GHOST AND HIS HOUSE.'],music:['OUR HERO HEARS A TUNE.'],shop:['OUR HERO GOES SHOPPING.'],day:['OUR HERO HAS A DAY.']};
+ train:['OUR HERO CATCHES THE TRAIN.','ALL ABOARD!'],rain:['IT RAINED. OUR HERO DID NOT MIND.'],view:['OUR HERO, VERY HIGH UP.','THE WHOLE TOWN, VERY SMALL.'],home:['OUR HERO AT HOME.','A GHOST AND HIS HOUSE.'],music:['OUR HERO HEARS A TUNE.'],shop:['OUR HERO GOES SHOPPING.'],day:['OUR HERO HAS A DAY.'],
+ call:['OUR HERO PAYS A CALL.','KNOCK KNOCK. NOBODY HOME.'],dark:['THE NIGHT THE LIGHTS WENT OUT.','OUR HERO GLOWS IN THE DARK.'],mail:['A PARCEL FROM HOME!','MAIL FOR OUR HERO!'],xmas:['A VERY MERRY GHOST.','OUR HERO AND THE BOX FROM HOME.'],
+ wish:['OUR HERO HAS A BIG IDEA.','OUR HERO MAKES A PLAN.'],dream:['A DREAM COMES TRUE!'],learn:['OUR HERO LEARNS A THING.','DID YOU KNOW? HE DOES NOW.'],pal:['OUR HERO MAKES A FRIEND.','FRIENDS, OFFICIALLY.'],trip:['OUR HERO GOES AWAY. AND COMES BACK.']};
 const WXF_TITLE=["OUR HERO'S WEEK",'THE GHOST OF MAPLE ROW','A SMALL GHOST IN A RAINY TOWN','SEVEN DAYS OF OUR HERO','THE FLOATING ONE'];
 // place, tag and words -> [prop, line key]
-function wxfKind(pid,tag,txt){const p=String(pid||''),t=String(tag||''),x=String(txt||'');if(/Wendell/.test(x)&&/^(neighbor|home|wendell)?$/.test(p))return['tea','wend'];if(/^(station|train)/.test(p)||/\btrain\b/i.test(x))return['train','train'];
+function wxfKind(pid,tag,txt){const p=String(pid||''),t=String(tag||''),x=String(txt||'');if(/power went out|blackout|lights went out/i.test(x))return['','dark'];if(/Christmas|Holidays/.test(t))return['gift','xmas'];if(/^(Mail|Letters)$/.test(t)||/package from|parcel|box from Mom/i.test(x))return['gift','mail'];
+  if(/dream came true|came true/i.test(x))return['star','dream'];if(/^(Dream|Wishes)$/.test(t))return['star','wish'];if(/\bnew hobby\b/i.test(x))return['star','hobby'];if(/^I (think I )?want\b/.test(x))return['star','wish'];if(/^Trip$/.test(t)&&!/\btrain\b/i.test(x))return['bag','trip'];if(/^(Learned|Asked)$/.test(t))return['books','learn'];if(/^Friends$/.test(t)&&/\b(regulars|friends) now\b/.test(x))return['tea','pal'];
+  if(/Wendell/.test(x)&&/^(neighbor|home|wendell)?$/.test(p))return['tea','wend'];if(/^(station|train)/.test(p)||/\btrain\b/i.test(x))return['train','train'];
   if(/^(cafe|bakery|market|grocery|diner|deli)/.test(p)||/Food|Cooking/.test(t))return[p==='market'?'fish':'pot','food'];if(/^(library|bookstore)/.test(p)||/Reading/.test(t))return['books','read'];if(/^bikes/.test(p)||/Bikes/.test(t)||/\bbike\b/i.test(x))return['bike','bike'];
-  if(/^(promenade|pier|ferry|dock|beach|lake)/.test(p)||/Outside/.test(t))return['boat','sea'];if(/^(needle|hill|wheel|lighthouse)/.test(p)||/Views/.test(t))return['needle','view'];if(/^(nursery|park|conservatory|garden)/.test(p)||/Plants|Growing/.test(t))return['fern','plant'];
-  if(/^records/.test(p)||/Music/.test(t))return['disc','music'];if(/^cinema/.test(p)||/Movies/.test(t))return['reel','movie'];if(/Work|Job/.test(t))return['coin','work'];if(/Hobby/.test(t))return['star','hobby'];if(/Discovery/.test(t))return['flag','find'];
+  if(/^(promenade|pier|ferry|dock|beach|lake)/.test(p)||/Outside/.test(t))return['boat','sea'];if(/^(needle|hill|wheel|lighthouse)/.test(p)||/Views/.test(t))return['needle','view'];if(/^(nursery|park|conservatory|garden)/.test(p)||/Plants|Garden/.test(t))return['fern','plant'];
+  if(/^records/.test(p)||/Music/.test(t))return['disc','music'];if(/^cinema/.test(p)||/Movies/.test(t))return['reel','movie'];if(/Work|Job/.test(t))return['coin','work'];if(/Hobby|Growing/.test(t))return['star','hobby'];if(/Discovery/.test(t))return['flag','find'];
   if(/^home/.test(p))return['house','home'];if(/Bought|Shop/.test(t))return['bag','shop'];return['lamp','day']}
-const WXF_V={think:'thinks',want:'wants',have:'has',love:'loves',like:'likes',feel:'feels',need:'needs',hope:'hopes',guess:'guesses',wish:'wishes',know:'knows',mean:'means',miss:'misses',keep:'keeps',forget:'forgets',remember:'remembers',wonder:'wonders',do:'does',go:'goes',try:'tries',am:'is',get:'gets',say:'says',find:'finds',make:'makes',see:'sees',hear:'hears',take:'takes',spend:'spends',sit:'sits',read:'reads',wear:'wears',live:'lives',own:'owns',float:'floats'};
-const wxfCap=s=>{let a=String(s||'').trim();try{a=tkPara(a)}catch(e){}a=a.replace(/\b(he|she) (\w+)\b/g,(m,p,v)=>WXF_V[v]?p+' '+WXF_V[v]:m).replace(/\bhe don't\b/g,"he doesn't").replace(/\bhe isn't\b/g,"he isn't").replace(/[.!?…]+$/,'');return a?(/^He\b/.test(a)?'h'+a.slice(1):a)+'.':''};
+const WXF_V={think:'thinks',want:'wants',have:'has',love:'loves',like:'likes',feel:'feels',need:'needs',hope:'hopes',guess:'guesses',wish:'wishes',know:'knows',mean:'means',miss:'misses',keep:'keeps',forget:'forgets',remember:'remembers',wonder:'wonders',do:'does',go:'goes',try:'tries',am:'is',get:'gets',say:'says',find:'finds',make:'makes',see:'sees',hear:'hears',take:'takes',spend:'spends',sit:'sits',read:'reads',wear:'wears',live:'lives',own:'owns',float:'floats',glow:'glows',walk:'walks',play:'plays',hum:'hums',count:'counts',believe:'believes',look:'looks',write:'writes',drink:'drinks',eat:'eats',watch:'watches',smell:'smells'};
+const wxfCap=s=>{let a=String(s||'').replace(/\s*\([^)]*\)/g,'').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu,'').replace(/\s+/g,' ').trim();
+  a=a.replace(/\bI'm\b/g,"he's").replace(/\bI've\b/g,"he's").replace(/\bI'd\b/g,"he'd").replace(/\bI'll\b/g,"he'll").replace(/\bI\b/g,'he').replace(/\bmy\b/g,'his').replace(/\bMy\b/g,'His').replace(/\bme\b/g,'him').replace(/\bmyself\b/g,'himself').replace(/\bmine\b/g,'his')
+   .replace(/\b(he) (\w+)\b/g,(m,p,v)=>WXF_V[v]?p+' '+WXF_V[v]:m).replace(/\bhe don't\b/g,"he doesn't").replace(/\bhe haven't\b/g,"he hasn't");
+  // whole sentences while they fit two lines (a quote is never cut in the middle)
+  const P=a.split(/(?<=[.!?…])\s+/),out=[];let q=0;for(const x of P){if(out.length){const even=((out.join(' ').match(/["“”]/g)||[]).length%2)===0;if(even&&q>=46)break;if(q+x.length>92){if(q<30||!even)out.push(x);break}}out.push(x);q+=x.length+1}
+  a=out.join(' ');if(a.length>96){a=a.slice(0,94);a=a.slice(0,Math.max(40,a.lastIndexOf(' ')))+'…'}a=a.replace(/[:;,]$/,'');if(!/[.!?…"”]$/.test(a))a+='.';a=a.replace(/([.!?…]\s+)(he|his)\b/g,(m,p,w)=>p+w.charAt(0).toUpperCase()+w.slice(1));return a.charAt(0).toUpperCase()+a.slice(1)};
 // the week that ends on the Saturday on or before t (Sunday shows the Saturday before)
 function wxfSat(t){const d=new Date(t),w=d.getDay();return new Date(d.getFullYear(),d.getMonth(),d.getDate()-(w===6?0:w+1))}
 function wxfReel(t){const sat=wxfSat(t),key=String(dkey(+sat));if(wxF.wk===key)return wxF.reel;wxF.wk=key;wxF.reel=null;
@@ -24096,17 +24112,17 @@ function wxfReel(t){const sat=wxfSat(t),key=String(dkey(+sat));if(wxF.wk===key)r
     // one scene a day at most; big days, the day you came by and a mix of places first
     const by={};for(const e of E){const d=dkey(e.t),pid=String(e.k||'').split('.')[0]||(PLACES.find(p=>p.name===e.place)||{}).id||'',k=wxfKind(pid,e.tag,e.text),you=!!(nm&&e.text.includes(nm)),sc=(e.big?3:0)+(you?4:0)+(k[1]!=='day'?1:0)+R()*.5;if(!by[d]||by[d].sc<sc)by[d]={e,pid,k,you,sc}}
     const L=Object.values(by).sort((a,b)=>b.sc-a.sc).slice(0,5).sort((a,b)=>a.e.t-b.e.t);if(L.length<3)return null;
-    const used=new Set(),cast=new Set(['mocha']),wx=L.map(o=>{const B=WXF_LINE[o.you?'you':o.k[1]]||WXF_LINE.day;let big=B[Math.floor(R()*B.length)];if(used.has(big))big=B.find(b=>!used.has(b))||WXF_LINE.day[0];used.add(big);
-      let co=null;for(const c of CAST){const f=c.name.split(' ')[0];if(f.length>2&&new RegExp('\\b'+f+'\\b').test(o.e.text)&&WKIT.FOLKB[c.id]){co=c.id;break}}if(!co&&o.you)co='guy';if(!co){const k=KEEPERS.find(k=>k.shop===o.pid);if(k&&WKIT.FOLKB[k.id])co=k.id}if(!co&&o.k[1]==='wend')co='wendell';
-      if(co)cast.add(co);const h=hourAt(o.e.t);let snow=false;try{snow=WX.at(o.e.t)==='snow'}catch(e){}return{big,cap:wxfCap(o.e.text),prop:o.k[0],co,you:o.you,night:h<7||h>=18,snow,seed:Math.floor(R()*1e6)}});
-    wxF.reel={title:WXF_TITLE[Math.floor(R()*WXF_TITLE.length)],year:sat.getFullYear(),by:'the Rain City Newsreel',theme:'mocha',me:1,wk:key,wx,cast:[...cast],scenes:wx.map(s=>s.big.toLowerCase().replace(/[.!]$/,'')),facts:['the ghost in it looks a lot like me','I look taller on the big screen','somebody in the back row clapped at my part','the sandwich was not acting']}}catch(e){wxF.err='reel:'+e.message;wxF.reel=null}
+    const used=new Set(),cast=new Set(['mocha']),wx=L.map(o=>{if(o.you&&/\b(went|floated|go|went over) (over )?to [^.]{0,24}cabin|knocked|nobody home/i.test(o.e.text))o.k=['house','call'];const B=WXF_LINE[o.you&&o.k[1]!=='call'?'you':o.k[1]]||WXF_LINE.day;let big=B[Math.floor(R()*B.length)];if(used.has(big))big=B.find(b=>!used.has(b))||WXF_LINE.day[0];used.add(big);
+      let co=null;for(const c of CAST){const f=c.name.split(' ')[0];if(f.length>2&&new RegExp('\\b'+f+'\\b').test(o.e.text)&&WKIT.FOLKB[c.id]){co=c.id;break}}if(!co&&o.you&&o.k[1]!=='call')co='guy';if(!co){const k=KEEPERS.find(k=>k.shop===o.pid);if(k&&WKIT.FOLKB[k.id])co=k.id}if(!co&&o.k[1]==='wend')co='wendell';
+      if(co)cast.add(co);const h=hourAt(o.e.t);let snow=false;try{snow=WX.at(o.e.t)==='snow'}catch(e){}return{big,cap:wxfCap(o.e.text),prop:o.k[0],co,you:o.you,night:h<7||h>=18||o.k[1]==='dark',dk:o.k[1]==='dark',snow,seed:Math.floor(R()*1e6)}});
+    wxF.reel={title:WXF_TITLE[Math.floor(R()*WXF_TITLE.length)],year:sat.getFullYear(),by:'the Rain City Newsreel',theme:'mocha',me:1,wk:key,wx,cast:[...cast],scenes:wx.map(s=>s.big.toLowerCase().replace(/[.!?]+$/,'').replace(/[.!?] /g,', ')),facts:['the ghost in it looks a lot like me','I look taller on the big screen','somebody in the back row clapped at my part','the sandwich was not acting']}}catch(e){wxF.err='reel:'+e.message;wxF.reel=null}
   return wxF.reel}
 // reel windows: the cinema on Saturday from 19:30, the TVs all Sunday
 function wxfOn(t,where){const d=new Date(t),w=d.getDay(),h=d.getHours()+d.getMinutes()/60;if(where==='cinema')return w===6&&h>=19.5;return w===0}
 // ---- the cut-outs: one figure per call, drawn by the game's renderer on layer 6 (the lights see layer 6 only while drawing), read back once
 const wxfBox=new THREE.Box3();
 function wxfDraw(g,yaw){const W=96,H=128,F=wxF;if(!F.rt){F.rt=new THREE.WebGLRenderTarget(W,H);F.px=new Uint8Array(W*H*4);F.cam=new THREE.PerspectiveCamera(16,W/H,.5,80);F.cam.layers.set(6)}
-  g.traverse(o=>o.layers.set(6));g.position.set(0,.3,0);g.rotation.y=yaw;scene.add(g);g.updateMatrixWorld(true);const u=g.userData;let top=u&&u.wk&&u.top;if(!top){wxfBox.setFromObject(g);top=wxfBox.max.y-.3}
+  g.traverse(o=>o.layers.set(6));g.position.set(0,.3,0);g.rotation.y=yaw;scene.add(g);g.updateMatrixWorld(true);const u=g.userData;let top=u&&u.wk&&u.top*(g.scale?g.scale.y:1);if(!top){wxfBox.setFromObject(g);top=wxfBox.max.y-.3}
   const c=F.cam,sp=Math.max(1.2,top+.25),d=sp/2/Math.tan(8*Math.PI/180),cy=.3+top*.5;c.aspect=W/H;c.position.set(0,cy+d*.05,d);c.lookAt(0,cy,0);c.updateProjectionMatrix();c.updateMatrixWorld();
   const Ls=[];scene.traverse(o=>{if(o.isLight)Ls.push(o)});const K=Ls.map(l=>[l,l.intensity,l.color.clone(),l.groundColor&&l.groundColor.clone(),l.position.clone(),l.layers.mask]);let sn=0;
   for(const l of Ls){l.layers.enable(6);if(l.isHemisphereLight){l.intensity=.7;l.color.set('#dfe3f0');l.groundColor.set('#9a958a')}else if(l.isDirectionalLight&&!sn){sn=1;l.intensity=.5;l.color.set('#fff4e6');l.position.set(l.target.position.x-19,l.target.position.y+77,l.target.position.z+34)}else l.intensity=0}
@@ -24116,7 +24132,9 @@ function wxfDraw(g,yaw){const W=96,H=128,F=wxF;if(!F.rt){F.rt=new THREE.WebGLRen
   F.ms=+(performance.now()-t0).toFixed(1);
   // a silent-film grey: people darker (cut-outs with a little inner detail), the ghost stays pearl white with his dark eyes; y0..y1 = the rows the figure fills
   const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d'),id=x.createImageData(W,H),P=F.px,me=!!(u&&u.wxMe);let y0=H,y1=0;
-  for(let q=0;q<H;q++)for(let p=0;p<W;p++){const i=((H-1-q)*W+p)*4,o=(q*W+p)*4,a=P[i+3];if(!a)continue;const l=(.2126*P[i]+.7152*P[i+1]+.0722*P[i+2])/255,v=me?Math.min(1,.16+1.02*l):.1+.5*l;id.data[o]=id.data[o+1]=id.data[o+2]=Math.round(v*255);id.data[o+3]=a;if(q<y0)y0=q;if(q>y1)y1=q}
+  for(let q=0;q<H;q++)for(let p=0;p<W;p++){const i=((H-1-q)*W+p)*4,o=(q*W+p)*4,a=P[i+3];if(!a)continue;const l=(.2126*P[i]+.7152*P[i+1]+.0722*P[i+2])/255,v=me?Math.min(1,.16+1.02*l):Math.min(1,.17+.78*l);id.data[o]=id.data[o+1]=id.data[o+2]=Math.round(v*255);id.data[o+3]=a;if(q<y0)y0=q;if(q>y1)y1=q}
+  // a thin dark edge round every cut-out, so a grey figure still reads against the grey town and the white ghost against a pale sky
+  const D=id.data,ol=me?52:18,A=(q,p)=>P[((H-1-q)*W+p)*4+3];for(let q=1;q<H-1;q++)for(let p=1;p<W-1;p++){const o=(q*W+p)*4;if(A(q,p)>=128)continue;if(A(q,p+1)>=128||A(q,p-1)>=128||A(q+1,p)>=128||A(q-1,p)>=128){D[o]=D[o+1]=D[o+2]=ol;D[o+3]=Math.max(D[o+3],me?170:230)}}
   x.putImageData(id,0,0);return{cv,top,y0,y1,ppm:H/sp}}
 // Mocha: a copy of his own body (sheet, face, cheeks, hat or scarf if he wears them; awake eyes, his smile); the others: the WKIT body of the cast, or your guy
 function wxfMake(id){if(id==='mocha'){const g=body.clone(true),B=body.children;for(let i=0;i<B.length&&i<g.children.length;i++){const o=B[i],c=g.children[i];if(sleepEyes.includes(o)||o===mouthO)c.visible=false;else if(eyes.includes(o)||o===smile||moCk.includes(o)||arms.includes(o)||o===shell)c.visible=true}
@@ -24130,7 +24148,7 @@ function wxfPrep(id){if(wxF.fig[id])return wxF.fig[id];let g=null;try{const m=wx
 function wxfQueue(){const r=wxF.reel;if(!r)return;for(const id of r.cast)if(!wxF.fig[id]&&!wxF.q.includes(id))wxF.q.push(id)}
 // ---- drawing: 320 x 180 like the old films (the TVs scale it)
 function wxfGrad(g,k,f){let m=wxF.G.get(g);if(!m){m={};wxF.G.set(g,m)}return m[k]||(m[k]=f())}
-function wxfProp(g,k,x,y,t){g.fillStyle='#141414';g.strokeStyle='#141414';const R=(a,b,w,h)=>g.fillRect(x+a,y+b,w,h),C=(a,b,r)=>{g.beginPath();g.arc(x+a,y+b,r,0,7);g.fill()};
+function wxfProp(g,k,x,y,t){if(!k)return;g.fillStyle='#141414';g.strokeStyle='#141414';const R=(a,b,w,h)=>g.fillRect(x+a,y+b,w,h),C=(a,b,r)=>{g.beginPath();g.arc(x+a,y+b,r,0,7);g.fill()};
   if(k==='train'){R(-40,-34,62,30);R(10,-50,14,18);R(-40,-6,62,4);for(const a of [-30,-10,12])C(a,0,6);g.fillStyle='rgba(60,60,60,.5)';for(let i=0;i<4;i++){g.beginPath();g.arc(x+18-i*12,y-60-i*7+Math.sin(t*2+i)*2,6+i*2,0,7);g.fill()}}
   else if(k==='pot'){R(-22,-26,44,26);R(-28,-28,56,5);R(-30,-20,6,4);R(24,-20,6,4);g.fillStyle='rgba(90,90,90,.55)';for(let i=0;i<3;i++){g.beginPath();g.arc(x-10+i*10,y-40-((t*12+i*9)%22),4+i,0,7);g.fill()}}
   else if(k==='fish'){g.beginPath();g.ellipse(x,y-14,26,10,0,0,7);g.fill();g.beginPath();g.moveTo(x+22,y-14);g.lineTo(x+36,y-24);g.lineTo(x+36,y-4);g.fill();R(-34,-4,68,4)}
@@ -24143,42 +24161,49 @@ function wxfProp(g,k,x,y,t){g.fillStyle='#141414';g.strokeStyle='#141414';const 
   else if(k==='coin'){C(0,-20,16);g.fillStyle='#9a9a9a';C(0,-20,9)}else if(k==='star'){g.beginPath();for(let i=0;i<10;i++){const r=i%2?8:18,a=i*Math.PI/5+t*.4;g.lineTo(x+Math.sin(a)*r,y-26-Math.cos(a)*r)}g.fill()}
   else if(k==='flag'){R(-1,-50,3,50);g.beginPath();g.moveTo(x+2,y-50);g.lineTo(x+28+Math.sin(t*3)*2,y-43);g.lineTo(x+2,y-36);g.fill()}
   else if(k==='house'){R(-26,-30,52,30);g.beginPath();g.moveTo(x-32,y-30);g.lineTo(x,y-52);g.lineTo(x+32,y-30);g.fill();g.fillStyle='#bdbdbd';R(-6,-16,12,16);R(12,-24,8,8)}
+  else if(k==='gift'){R(-18,-26,36,26);R(-21,-30,42,6);g.fillStyle='#9a9a9a';R(-3,-30,6,30);g.beginPath();g.ellipse(x-7,y-33,7,4,.4,0,7);g.ellipse(x+7,y-33,7,4,-.4,0,7);g.fill()}
   else if(k==='tea'){R(-16,-20,32,18);R(16,-16,6,8);R(-30,-2,60,3)}else if(k==='bag'){R(-16,-30,32,30);g.lineWidth=3;g.beginPath();g.arc(x,y-30,9,Math.PI,0);g.stroke()}
   else{R(-2,-70,4,70);R(-8,-76,16,8);g.fillStyle='rgba(230,230,230,.35)';C(0,-70,12)}}
+// the picture waits on its intertitle until its own cut-outs are drawn (they jump the queue), so no stand-in shapes are ever shown
+function wxfReady(s){let ok=true;for(const id of ['mocha',s.co]){if(!id||wxF.fig[id])continue;ok=false;const i=wxF.q.indexOf(id);if(i>0)wxF.q.splice(i,1);if(i!==0)wxF.q.unshift(id)}return ok}
 // a cut-out at its true size (34 px a metre), feet at y; until it is drawn, a plain silhouette of the right size
 function wxfFig(g,id,x,y,flip){const f=wxF.fig[id];if(!f||!f.cv){if(!f&&!wxF.q.includes(id))wxF.q.push(id);const me=id==='mocha',h=me?40:70;g.fillStyle=me?'#ededed':'#1c1c1c';g.beginPath();g.ellipse(x,y-h*.62,h*.3,h*.4,0,0,7);g.fill();g.fillRect(x-h*.3,y-h*.62,h*.6,h*.62);if(me){g.fillStyle='#222';g.fillRect(x-6,y-h*.72,3,5);g.fillRect(x+3,y-h*.72,3,5)}return}
   const s=34/f.ppm,w=f.cv.width*s,h=f.cv.height*s,base=(f.y1+1)*s;g.save();g.translate(x,y);if(flip)g.scale(-1,1);g.drawImage(f.cv,-w/2,-base,w,h);g.restore()}
 function wxfPic(g,sc,p,dur,t,W,H){const k=p/dur,R=seeded(sc.seed),dark=sc.night;
   g.fillStyle=wxfGrad(g,dark?'sn':'sd',()=>{const q=g.createLinearGradient(0,0,0,H);q.addColorStop(0,dark?'#2a2a2a':'#dadada');q.addColorStop(1,dark?'#555':'#8a8a8a');return q});g.fillRect(0,0,W,H);
-  if(dark){g.fillStyle='#ddd';g.beginPath();g.arc(250,34,12,0,7);g.fill()}
+  const blk=sc.dk;if(dark&&!blk){g.fillStyle='#ddd';g.beginPath();g.arc(250,34,12,0,7);g.fill()}
   // the black cut-out town (seeded per scene), a lit window or two at night
-  g.fillStyle='#2b2b2b';let x=0;while(x<W){const w=18+Math.floor(R()*26),h=36+Math.floor(R()*54);g.fillRect(x,H-40-h,w,h+2);if(R()<.4){g.beginPath();g.moveTo(x-2,H-40-h);g.lineTo(x+w/2,H-52-h);g.lineTo(x+w+2,H-40-h);g.fill()}if(dark&&R()<.6){g.fillStyle='#bbb';g.fillRect(x+5,H-30-h,5,6);g.fillStyle='#2b2b2b'}x+=w+2}
-  g.fillStyle=sc.snow?'#f2f2f2':'#3a3a3a';g.fillRect(0,H-42,W,42);g.fillStyle=sc.snow?'#cfcfcf':'#4a4a4a';g.fillRect(0,H-42,W,2);
-  const gy=H-34;wxfProp(g,sc.prop,92,gy,t);
+  g.fillStyle='#2b2b2b';let x=0;while(x<W){const w=18+Math.floor(R()*26),h=36+Math.floor(R()*54);g.fillRect(x,H-50-h,w,h+2);if(R()<.4){g.beginPath();g.moveTo(x-2,H-50-h);g.lineTo(x+w/2,H-62-h);g.lineTo(x+w+2,H-50-h);g.fill()}if(dark&&!blk&&R()<.6){g.fillStyle='#bbb';g.fillRect(x+5,H-40-h,5,6);g.fillStyle='#2b2b2b'}x+=w+2}
+  g.fillStyle=sc.snow?'#f2f2f2':'#3a3a3a';g.fillRect(0,H-52,W,52);g.fillStyle=sc.snow?'#cfcfcf':'#4a4a4a';g.fillRect(0,H-52,W,2);
+  const gy=H-44;wxfProp(g,sc.prop,92,gy,t);
   // the ghost floats in, meets the scene, hops once, floats on; the co-star stands and bobs
   const e=Math.min(1,k/.4),mx=-30+190*(e*e*(3-2*e))+(k>.82?(k-.82)/.18*170:0),hop=k>.5&&k<.6?Math.sin((k-.5)/.1*Math.PI)*10:0,my=gy-2-Math.sin(t*3.2)*2.5-hop-6;
+  if(blk){g.fillStyle=wxfGrad(g,'gl',()=>{const q=g.createRadialGradient(0,0,4,0,0,70);q.addColorStop(0,'rgba(255,255,255,.42)');q.addColorStop(1,'rgba(255,255,255,0)');return q});g.save();g.translate(mx,my-40);g.fillRect(-70,-70,140,140);g.restore()}
   if(sc.co)wxfFig(g,sc.co,236,gy+2-Math.abs(Math.sin(t*1.4))*1.2,false);wxfFig(g,'mocha',mx,my,mx>236);
-  if(sc.snow){g.fillStyle='rgba(255,255,255,.8)';for(let i=0;i<40;i++)g.fillRect((i*53+t*18)%W,(i*29+t*36)%(H-40),2,2)}}
+  if(sc.snow){g.fillStyle='rgba(255,255,255,.8)';for(let i=0;i<40;i++)g.fillRect((i*53+t*18)%W,(i*29+t*36)%(H-50),2,2)}}
 // the drawFilm branch for theme 'mocha' (the old films are drawn as before)
 function wxfFilm(o){const c=byId.cinema,sc=o?o.sc:c&&c.screen,M=o||MOVIE;if(!sc||!M)return;const g=sc.c.getContext('2d'),f=M.film,el=o?o.el:T-MOVIE.start,L=M.len,W=320,H=180;g.save();if(o)g.scale(sc.c.width/W,sc.c.height/H);
   const card=(lines,big)=>{g.fillStyle='#111';g.fillRect(0,0,W,H);g.strokeStyle='#ddd';g.lineWidth=2;g.strokeRect(14,12,W-28,H-24);g.strokeRect(20,18,W-40,H-36);g.fillStyle='#eee';g.textAlign='center';lines.forEach((t,i)=>{g.font=(i===0&&big?'700 21px Georgia,serif':'italic 14px Georgia,serif');g.fillText(t,W/2,H/2-((lines.length-1)*14)+i*28)})};
   if(el<7){card(['',String(f.year),'by '+f.by],true);let fs=21;g.font='700 21px Georgia,serif';while(g.measureText(f.title).width>W-56&&fs>12){fs--;g.font=`700 ${fs}px Georgia,serif`}g.fillText(f.title,W/2,H/2-28)}else if(el>L-6)card(['The End'],true);
   else{const n=f.wx.length,seg=(L-13)/n,si=Math.min(n-1,Math.floor((el-7)/seg)),le=el-7-si*seg,s=f.wx[si],it=seg*.28;
-    if(le<it){const w=s.big.split(' '),L2=[];let l='';for(const x of w){if((l+' '+x).trim().length>22&&l){L2.push(l);l=x}else l=(l+' '+x).trim()}if(l)L2.push(l);g.fillStyle='#111';g.fillRect(0,0,W,H);g.strokeStyle='#ddd';g.lineWidth=2;g.strokeRect(14,12,W-28,H-24);g.fillStyle='#eee';g.textAlign='center';g.font='700 19px Georgia,serif';L2.forEach((t,i)=>g.fillText(t,W/2,H/2+7-(L2.length-1)*12+i*24))}
-    else{wxfPic(g,s,le-it,seg-it,el,W,H);if(s.cap){g.fillStyle='rgba(0,0,0,.65)';g.fillRect(0,H-30,W,30);g.fillStyle='#fff';g.font='italic 12px Georgia,serif';g.textAlign='center';g.fillText(s.cap.slice(0,58),W/2,H-11)}}
-    // the scene about you: the small ghost in the seats hides behind his popcorn (once a showing)
-    try{if(s.you&&!o&&G.act&&G.act.fx==='movie'&&wxF.hid!==f.wk+':'+si&&le>it){wxF.hid=f.wk+':'+si;say('🍿',3)}}catch(e){}}
+    if(le<it||!wxfReady(s)){let L2=s.bl;if(!L2){L2=s.bl=[];let l='';for(const x of s.big.split(' ')){if((l+' '+x).trim().length>22&&l){L2.push(l);l=x}else l=(l+' '+x).trim()}if(l)L2.push(l)}g.fillStyle='#111';g.fillRect(0,0,W,H);g.strokeStyle='#ddd';g.lineWidth=2;g.strokeRect(14,12,W-28,H-24);g.fillStyle='#eee';g.textAlign='center';g.font='700 19px Georgia,serif';L2.forEach((t,i)=>g.fillText(t,W/2,H/2+7-(L2.length-1)*12+i*24))}
+    else{wxfPic(g,s,le-it,seg-it,el,W,H);if(s.cap){g.font='italic 12.5px Georgia,serif';if(!s.cl){const L=[];let l='';for(const w of s.cap.split(' ')){const t=l?l+' '+w:w;if(l&&g.measureText(t).width>W-26){L.push(l);l=w}else l=t}if(l)L.push(l);if(L.length>2){L.length=2;L[1]=L[1].replace(/[\s,;:.]*\S*$/,'')+'…'}s.cl=L}
+      const n2=s.cl.length,bh=10+n2*15;g.fillStyle='rgba(0,0,0,.7)';g.fillRect(0,H-bh,W,bh);g.fillStyle='#f4f4f4';g.textAlign='center';for(let i=0;i<n2;i++)g.fillText(s.cl[i],W/2,H-bh+16+i*15)}}
+    // the scene about you: the small ghost in the seats hides behind his popcorn for a moment (once a showing; his own popcorn hold, lifted to his face)
+    try{if(s.you&&!o&&G.act&&G.act.fx==='movie'&&wxF.hid!==f.wk+':'+si&&le>it+1.5){wxF.hid=f.wk+':'+si;wxF.hide=performance.now()}}catch(e){}}
   g.globalAlpha=.08+Math.random()*.06;g.fillStyle='#fff';g.fillRect(0,0,W,H);g.globalAlpha=1;g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=1;if(Math.random()<.4){const x=Math.random()*W;g.beginPath();g.moveTo(x,0);g.lineTo(x+Math.random()*4,H);g.stroke()}
   g.fillStyle=wxfGrad(g,'vg',()=>{const q=g.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,W*.65);q.addColorStop(0,'rgba(0,0,0,0)');q.addColorStop(1,'rgba(0,0,0,.55)');return q});g.fillRect(0,0,W,H);g.restore();sc.t.needsUpdate=true}
 {const d0=drawFilm;drawFilm=function(o){const f=o?o.film:MOVIE&&MOVIE.film;if(f&&f.theme==='mocha'){try{return wxfFilm(o)}catch(e){wxF.err='draw:'+e.message;try{(o?o.sc:byId.cinema.screen).c.getContext('2d').restore()}catch(_){}return}}return d0.apply(this,arguments)}}
 // the learned-facts list is for real films only
 {const a0=addLearned;addLearned=function(topic){try{if(wxF.reel&&String(topic).startsWith(wxF.reel.title))return}catch(e){}return a0.apply(this,arguments)}}
 // he goes to the pictures on Saturday evening the way he goes anywhere: one more weighted act (the old movie act stays as it is)
-const WXF_ACT={p:'cinema',s:'seat',doing:'watching the Saturday picture',tags:['movies','stories'],need:{fun:40,curious:25},fx:'movie',mind:true,hw:1.6,ok:t=>{if(!wxfOn(t,'cinema')||hourAt(t)>=22.5)return false;const r=wxfReel(t);if(!r)return false;WXF_ACT.film=r;return!(S.seen||[]).slice(-3).includes(r.title)}};
+const WXF_ACT={p:'cinema',s:'seat',doing:'watching the Saturday movie',tags:['movies','stories'],need:{fun:40,curious:25},fx:'movie',mind:true,hw:1.6,ok:t=>{if(!wxfOn(t,'cinema')||hourAt(t)>=22.5)return false;const r=wxfReel(t);if(!r)return false;WXF_ACT.film=r;return!(S.seen||[]).slice(-3).includes(r.title)}};
 try{ACTS.push(WXF_ACT);I5.acts.push(WXF_ACT)}catch(e){wxF.err='act:'+e.message}
+// the popcorn beat: his own popcorn hold (moHold 'corn') lifted up to his eyes for about four seconds, then down again
+{const h0=moHold;moHold=function(k,t,V){h0.apply(this,arguments);try{if(k==='corn'&&wxF.hide){const e=(performance.now()-wxF.hide)/1e3;if(e>4.6){wxF.hide=0;return}const u=Math.min(1,e/.45,(4.6-e)/.6),w=u*u*(3-2*u),T=moT;T[1]+=.3*w;T[4]+=.3*w;T[7]+=.3*w;T[8]-=.04*w;T[2]-=.04*w;T[5]-=.04*w}}catch(e){}}}
 // during the window, a film he starts at the cinema is the reel
 {const s0=startMovie;startMovie=function(a){try{if(a&&a.fx==='movie'&&wxfOn(Date.now(),'cinema')){const r=wxfReel(Date.now());if(r){a.film=r;wxfQueue()}}}catch(e){}return s0.apply(this,arguments)}}
-// ---- the slow tick (1 Hz, from the frame hook): the reel, the TVs, the cinema when you look in, one cut-out at a time
+// ---- the slow tick (1 Hz, from the house ticker GOV.every): the reel, the TVs, the cinema when you look in, one cut-out at a time
 function wxfTick(){const now=Date.now(),dw=new Date(now).getDay(),sat=dw===6,sun=dw===0,h=hourAt(now);
   const r=(sat&&h>=12)||sun?wxfReel(now):null;if(r){wxfQueue();if(wxF.q.length)wxfPrep(wxF.q.shift())}
   // Sunday: Wendell's late show and your cabin TV play it; any other day they play their old film again
@@ -24186,8 +24211,8 @@ function wxfTick(){const now=Date.now(),dw=new Date(now).getDay(),sat=dw===6,sun
     else{if(TV.film&&TV.film.me)TV.film=wxF.tvF||null;if(typeof CB==='object'&&CB&&CB.film&&CB.film.me)CB.film=wxF.cbF||null}}catch(e){}
   // the cinema plays it by itself from 20:00 to 22:00 while its room is open to the view and nobody started a film
   const c=byId.cinema,on=!!(r&&sat&&h>=20&&h<22&&!MOVIE&&c&&c.screen&&(c.inVis||IN.P===c));if(on){if(!wxF.auto){wxF.auto=1;setMarquee(r.title)}}else if(wxF.auto){wxF.auto=0;if(!MOVIE){try{drawIdleScreen();setMarquee(null)}catch(e){}}}}
-function wxfFrame(dt){if(!wxF.auto||(wxF.last+=dt)<.125)return;wxF.last=0;const r=wxF.reel;if(!r)return;const d=new Date(),el=((d.getHours()-20)*3600+d.getMinutes()*60+d.getSeconds())%MOVIE_LEN;drawFilm({sc:byId.cinema.screen,film:r,el,len:MOVIE_LEN})}
-{const f0=b41Frame;b41Frame=function(dt){const r=f0.apply(this,arguments);try{if((wxF.t1+=dt||0)>=1){wxF.t1=0;wxfTick()}wxfFrame(dt||0)}catch(e){wxF.err='tick:'+e.message}return r}}
+function wxfFrame(dt){if(!wxF.auto||(wxF.last+=dt)<.125)return;wxF.last=0;const r=wxF.reel;if(!r)return;if(wxF.tz==null)wxF.tz=new Date().getTimezoneOffset()*6e4;const el=Math.max(0,Math.floor(((Date.now()-wxF.tz)%864e5)/1e3)-72000)%MOVIE_LEN;drawFilm({sc:byId.cinema.screen,film:r,el,len:MOVIE_LEN})}
+GOV.every('wxFilm',8,dt=>{try{if((wxF.t1+=dt||0)>=1){wxF.t1=0;wxfTick()}wxfFrame(dt||0)}catch(e){wxF.err='tick:'+e.message}});
 // ==== WX END ====
 // ==== JOIN (v20): one thing at a time when the game opens. The replay of the missed hours first, then a look at the town with him in it, then at most one card. ====
 const JN={q:0,tap:-1e9,seen:0,hid:0,r16:0};// q: quiet half seconds in which the town was really on the screen

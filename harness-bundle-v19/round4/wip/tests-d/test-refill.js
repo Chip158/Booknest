@@ -11,5 +11,5 @@ const [dir,sv,date,hour]=process.argv.slice(2);const save=JSON.parse(fs.readFile
     const arch=await new Promise(res=>{const q=indexedDB.open('mocha-pages',1);q.onsuccess=()=>{const db=q.result;const tx=db.transaction('m','readonly');const g=tx.objectStore('m').getAll();g.onsuccess=()=>res(g.result)};q.onerror=()=>res([])});
     let n=0;const c=new Map();for(const rec of arch||[])for(const e of rec.e||[]){n++;const kk=e.t+'|'+e.tag+'|'+e.text;c.set(kk,(c.get(kk)||0)+1)}
     const dup=[...c.values()].filter(v=>v>1).length;const inBoth=S.diary.filter(e=>c.has(e.t+'|'+e.tag+'|'+e.text)).length;
-    return{diary:S.diary.length,q:F.q(),archive:n,archDup:dup,diaryAlsoArchived:inBoth,all:F.all(),missingFromSave:missing.length,oldest:new Date(Math.min(...S.diary.map(e=>+e.t))).toISOString(),rf:m.ws&&m.ws().rf}},save.diary);
+    return{diary:S.diary.length,q:F.q(),archive:n,archDup:dup,diaryAlsoArchived:inBoth,all:F.all(),missingFromSave:missing.length,missing:missing.slice(0,3).map(e=>e.tag+': '+String(e.text).slice(0,80)),oldest:new Date(Math.min(...S.diary.map(e=>+e.t))).toISOString(),rf:m.ws&&m.ws().rf}},save.diary);
   console.log(JSON.stringify({early,after:r,saveDiary:save.diary.length}));console.log('errs',o.errs)}finally{await o.close()}})().catch(e=>{console.error(e);process.exit(1)});

@@ -1,1 +1,1 @@
-// ==== WX (v20 job E): two new surprises, found and never announced. Prefix wx. Hooks wrap b41Frame, drawFilm, tvDraw and startMovie; no edits elsewhere ====
+// ==== WX (v20 job E): two new surprises, found and never announced. Prefix wx. Hooks wrap b41Frame, drawFilm, startMovie and addLearned, add one ACTS entry and set TV.film / CB.film on Sundays; no edits elsewhere ====

@@ -1,0 +1,1 @@
+module.exports=[["1",25000],["JSON.stringify({err:wxT.err,ok:wxT.ok,sn:wxT.sn,lpn:wxT.lpn,nq:wxT.nq,FS:wxT.FS?Array.from(wxT.FS.slice(0,10)).map(v=>+v.toFixed(2)):null,side:Array.from(wxT.sp.slice(8,9)).concat(Array.from(wxT.sp.slice(18,19)))})"]];

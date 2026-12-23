@@ -14158,7 +14158,7 @@ sndDefaults();
 {const s=SET.snd;if(!s.mx1){s.mx1=1;if(s.fx===50)s.fx=40;if(s.am===35)s.am=30}}   // sound pass: the old untouched defaults (fx 50, am 35) move to the new quieter ones once
 AUD={c:null,born:0,T:[],V:{music:[],sfx:[],voices:[]},CAP:{music:8,sfx:4,voices:2},st:{},rl:{},q:[],beds:{},zone:'',bedZ:'',wx:null,E:[],subs:[],mOn:false,idle:0,tierF:null,lisF:null,last:'',w:null,wild:[],cr:null,crSaid:0,gust:0,born2:0,
   // ref/max per emitter type (B20 table)
-  RM:{player:[4,20],shop:[5,24],fire:[1.5,8],babble:[3,12],tink:[6,30],bird:[8,35],train:[30,180],ferry:[40,220],door:[3,12],town:[12,60],clock:[30,160],act:[2.5,12],step:[1.5,8]}};   // sound pass: fire 1.5/8, doors and world one-shots 3/12, activities 2.5/12, footsteps 1.5/8 (shop music keeps 5/24)
+  RM:{player:[4,20],shop:[5,24],fire:[1.5,8],babble:[2.5,12],tink:[6,30],bird:[8,35],train:[30,180],ferry:[40,220],door:[3,12],town:[12,60],clock:[30,160],act:[2.5,12],step:[1.5,8]}};   // sound pass: fire 1.5/8, doors and world one-shots 3/12, activities 2.5/12, footsteps 1.5/8 (shop music keeps 5/24)
 function audTier(){if(AUD.tierF)return AUD.tierF;if(SET.saver||ADAPT.drops>=2)return'LOW';return TOUCH?'MED':'HIGH'}
 function audOn(){return!!(AUD.c&&AUD.c.state==='running'&&SET.snd.mode!=='muted'&&!document.hidden&&!AUD.idle)}
 // ---- engine ----
@@ -14323,11 +14323,15 @@ function audShot(name,o){const A=AUD;o=o||{};A.st[name]=(A.st[name]||0)+1;A.last
   if(o.x!=null&&!o.dst){audLis();const rm=A.RM[o.type||SFT[name]||(AMBS.has(name)?'bird':'door')],s=audSpat(o.x,o.z,o.ref||rm[0],o.max||rm[1],o.noOcc?AP.pid:o.pid);if(s.g<.004){A.st.far=(A.st.far||0)+1;return null}g*=s.g;if(audStk(name,o,g))return null;
     if(s.lp<19000){const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=s.lp;f.connect(dst);dst=f;n.push(f)}if(c.createStereoPanner&&Math.abs(s.pan)>.02){const p=c.createStereoPanner();p.pan.value=s.pan;p.connect(dst);dst=p;n.push(p)}}
   if((o.x==null||o.dst)&&audStk(name,o,g))return null;out.gain.value=g;out.connect(dst);const k=(o.k||1)*(UIS.has(name)?audKey():1);let end=t;for(const p of r(o))end=Math.max(end,audPart(c,out,p,t,k,n));
-  if(DUCKS.has(name)&&!o.noDuck)audDuck(end-t);A.st.played=(A.st.played||0)+1;A.st['p:'+name]=(A.st['p:'+name]||0)+1;const v=audVoice('sfx',n,out,end,g);if(A.stk&&A.stk[name]&&A.stk[name].v===0)A.stk[name].v=v;return v}
+  if(DUCKS.has(name)&&!o.noDuck)audDuck(end-t);A.st.played=(A.st.played||0)+1;A.st['p:'+name]=(A.st['p:'+name]||0)+1;const v=audVoice('sfx',n,out,end,g);audStkSet(name,o,g,v,end-t);return v}
 // F: never two of the same on top of each other. A copy of a sound still in the first 60% of the last one (at most .9 s) is dropped; a clearly nearer one (2x louder) fades the old one out and plays.
 // Arpeggios (o.n), footsteps (rate-limited in ARL) and taps on the screen pass.
-function audStk(name,o,g){if(o.n!=null||name==='step'||name==='stepN'||UIS.has(name))return false;const A=AUD,q=A.stk||(A.stk={}),p=q[name],tn=performance.now()/1000;
-  if(p&&tn<p.u){if(g<=p.g*2||!p.v){A.st.stacked=(A.st.stacked||0)+1;return true}try{audKill(p.v)}catch(e){}}let du=.3;try{for(const x of SFXR[name](o))du=Math.max(du,(x.at||0)+x.d)}catch(e){}q[name]={u:tn+Math.min(.9,du*.6),g,v:0};return false}
+function audStkX(name,o){return o.n!=null||name==='step'||name==='stepN'||UIS.has(name)}
+// critic: the same sound again from the same spot a beat later (>= .12 s) is a rhythm (knock knock, the sweep's four tinks, crossing bells), not a pile, so it passes; the window is set only once a sound really plays, from its real length
+function audStk(name,o,g){if(audStkX(name,o))return false;const A=AUD,p=A.stk&&A.stk[name],tn=performance.now()/1000;if(!p||tn>=p.u||p.v.dead||p.v.freed)return false;
+  if(tn-p.t>=.12&&(o.x==null?p.x==null:p.x!=null&&Math.abs(o.x-p.x)+Math.abs(o.z-p.z)<.6))return false;
+  if(g<=p.g*2){A.st.stacked=(A.st.stacked||0)+1;return true}try{audKill(p.v)}catch(e){}return false}
+function audStkSet(name,o,g,v,du){if(!v||audStkX(name,o))return;const q=AUD.stk||(AUD.stk={}),p=q[name]||(q[name]={}),tn=performance.now()/1000;p.u=tn+Math.min(.9,Math.max(.3,du)*.6);p.t=tn;p.g=g;p.v=v;p.x=o.x==null?null:o.x;p.z=o.z==null?null:o.z}
 SFXEV.on('*',e=>{if(e&&e.name)audShot(e.name,e.data||undefined)});SFXEV.on('tink',e=>{AUD.st.tinkEv=(AUD.st.tinkEv||0)+1;if(e)audShot('tink',{x:e.x,z:e.z})});
 // doors (B9 DOOREV): a creak and latch by style (Mocha's gothic creak, iron gate creak, rail gate clack), the shop bell, thumps, knocks, rattles
 const SHOPBELL=new Set(['records','books','thrift','pet','shop','bakery','plum','green','lantern','pine','willa']);
@@ -14441,10 +14445,10 @@ function audWatch(dt){const A=AUD,now=performance.now(),gd=Math.hypot(G.x-AP.x,G
   if(camS.mode==='walk'&&YOU.moving){w.acc+=Math.hypot(YOU.x-w.fx,YOU.z-w.fz);if(w.acc>1.15){w.acc=0;let f=typeof floorType==='function'?floorType(YOU.x,YOU.z):'grass';if(WEATHER.kind==='snow'&&/grass|sidewalk/.test(f))f='snow';audShot('step',{f,k:.92+AR()*.16,x:YOU.x,z:YOU.z})}}else w.acc=0;w.fx=YOU.x;w.fz=YOU.z;
   if(camS.mode==='walk')audFeet()}
 // F: townsfolk footsteps, walk view only: just the two nearest walkers within 6 m, a soft step every ~.85 m, under yours ('stepN' has its own 1/4 s limit, so yours are never starved)
-function audFeet(){if(typeof TOWN!=='object'||!TOWN.set)return;let b0=null,b1=null,d0=36,d1=36;for(const T of TOWN.set){const n=T.n;if(!n)continue;if(n.hide||!T.c||!T.c.obj||!T.c.obj.visible){n.aF=null;continue}
+function audFeet(){if(typeof TOWN!=='object'||!TOWN.set||audTier()==='LOW')return;let b0=null,b1=null,d0=36,d1=36;for(const T of TOWN.set){const n=T.n;if(!n)continue;if(n.hide||!T.c||!T.c.obj||!T.c.obj.visible){n.aF=null;continue}
     const dx=n.x-AP.x,dz=n.z-AP.z,q=dx*dx+dz*dz;if(q>=36){n.aF=null;continue}if(n.aF==null){n.aF=0;n.aFx=n.x;n.aFz=n.z;continue}const m=Math.hypot(n.x-n.aFx,n.z-n.aFz);n.aF=m>2?0:n.aF+m;n.aFx=n.x;n.aFz=n.z;if(q<d0){d1=d0;b1=b0;d0=q;b0=T}else if(q<d1){d1=q;b1=T}}
   audFoot(b0);audFoot(b1)}
-function audFoot(T){if(!T||T.n.aF<.85)return;const n=T.n;n.aF=0;let f=typeof floorType==='function'?floorType(n.x,n.z):'grass';if(WEATHER.kind==='snow'&&/grass|sidewalk/.test(f))f='snow';audShot('stepN',{f,k:.86+AR()*.14,x:n.x,z:n.z})}
+function audFoot(T){if(!T||T.n.aF<.85)return;if(AUD.V.sfx.length>=AUD.CAP.sfx-1){T.n.aF=0;return}const n=T.n;n.aF=0;let f=typeof floorType==='function'?floorType(n.x,n.z):'grass';if(WEATHER.kind==='snow'&&/grass|sidewalk/.test(f))f='snow';audShot('stepN',{f,k:.86+AR()*.14,x:n.x,z:n.z})}
 // the 10 Hz audio tick (LOW: 400 ms): queue, emitters, voice GC, watchers; beds at 2 Hz; gains, wildlife and idle at 1 Hz
 const ATK={n:0,lt:0};
 function audTick(){const A=AUD;if(!audOn())return;{const tr=audTier();if(ATK.tr!==tr){const was=ATK.tr;ATK.tr=tr;if(was){audRun(true);return}}}const now=performance.now(),dt=ATK.lt?Math.min(.5,(now-ATK.lt)/1000):.1;ATK.lt=now;ATK.n++;audLis();
@@ -23136,7 +23140,7 @@ function wdFUp(e){const F=wdF,q=F.P.get(e.pointerId);if(!q)return;e.stopImmediat
   if(e.type!=='pointercancel'&&q.m<6&&performance.now()-q.t<300&&F.sess.length<2)try{tap(q.x0,q.y0)}catch(_){}// a single quick tap still reaches what is behind the glass
   if(!G.sleep&&mocha.visible){F.look=.9}wdFAsk(now);F.dirty=1}
 addEventListener('pointerup',wdFUp,true);addEventListener('pointercancel',wdFUp,true);
-function wdFSqueak(){const pn=performance.now();if(pn-wdF.sq<330)return;wdF.sq=pn;try{sfx('scrib',{g:.1})}catch(e){}}
+function wdFSqueak(){const pn=performance.now();if(pn-wdF.sq<330)return;wdF.sq=pn;try{sfx('scrib',{g:.2})}catch(e){}}
 // ---- his answer: 3 to 8 s after your finger rests; how likely depends on him; at most every ten minutes (a game of noughts and crosses goes on)
 function wdFMood(){const m=S.heart&&S.heart.m||'';return/giddy|cheer|cozy|warm|playful|loved/.test(m)?.15:/blue|grump|sad|wist|rest/.test(m)?-.18:0}
 function wdFAsk(now){const F=wdF;if(F.tt){F.due=now+1500+Math.random()*1100;return}F.due=now+3000+Math.random()*5000}
