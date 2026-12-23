@@ -3,3 +3,4 @@
 - F5 notes+gifts: done. test-F5 12/12 PASS (pill/door/candle/mailbox/shelf notes as 19px cards in sender's hand, 24 friends x 2 tiers = 48 distinct gifts, catalog-owned tier-2 items, no repeats, generic notes muted). smoke 15 errs []
 - F10 time together + spare key: done. test-F10 14/14 PASS. smoke 1 + 15 errs []
 - A4 no-shrink + visit wish: done. test-A4 PASS (30-day gap unchanged; weight 0.76->9.76; visit within 2 sim days 20/20, median 5.5h)
+- final: all track Q tests PASS on trackQ (F12 8/8, F11 9/9, F5 12/12, F10 14/14, A4 4/4, Qsave 3/3); smoke 15 + 1 errs []; pairwise merges with P and R: 0 conflicts, smoke clean, F12 passes on Q+R
