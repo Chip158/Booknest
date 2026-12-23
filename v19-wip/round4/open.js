@@ -1,0 +1,6 @@
+// node open.js DIR OUTDIR name hour date save|- : what the first minute looks like, no touches (a frame at 3 6 10 15 22 30 45 s)
+const {open}=require('/tmp/claude-0/s/506499491324/scratchpad/h/lib');const fs=require('fs');(async()=>{const [dir,out,name,h,date,sv,away]=process.argv.slice(2);let save=null;if(sv!=='-'){save=JSON.parse(fs.readFileSync(sv,'utf8'));if(save.state)save=JSON.parse(save.state);if(away){const t=new Date(date+'T'+String(h).padStart(2,'0')+':00:00-08:00').getTime();save.presence=save.presence||{};save.presence.l=t-+away*36e5;save.seen=t-+away*36e5}if(save.r16===0)save.r16=1}
+const o=await open({dir,hour:+h,date,dsf:1,save});await o.p.waitForFunction(()=>window.__mocha&&window.__mocha.S,null,{timeout:120000});const t0=Date.now();
+for(const s of[3,6,10,15,22,30,45]){const w=s*1000-(Date.now()-t0);if(w>0)await o.p.waitForTimeout(w);await o.p.screenshot({path:`${out}/${name}-${String(s).padStart(2,'0')}.png`,timeout:120000});
+const st=await o.p.evaluate(()=>window.__ev("JSON.stringify({lapse:wdL.on,f6:F6.on,r16:R16.on,dsp:!document.querySelector('#b29dsp').classList.contains('hidden'),hid:JN.hid,ph:camS.mode,vis:mocha.visible,IN:IN.on,act:G.act&&G.act.doing})"));console.log(name,s,st)}
+console.log(name,'errs',JSON.stringify(o.errs));await o.close();process.exit(0)})()
