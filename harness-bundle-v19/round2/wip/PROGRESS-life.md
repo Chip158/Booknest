@@ -8,3 +8,4 @@ work/build.py rebuilds index.html from before.html + the two blocks + the one na
 4. Dressing (item 4) - DONE first pass: RS.grocery/petstore/records/nursery/studio/arcade/evergreen/lantern; cabin chinking + hearth fire; p.pend for hanging lamps.
 5. Void (item 5) - DONE: rmDome (gradient + 8 dust motes, camera-centred, drawn first).
 Tests: tests/test-life3.js (both builds), tests/test-window.js, tests/judge.py, tests/roomshots.js.
+6. Critic pass - DONE: wall upper colours + band (rmWallMat), lamps on unscaled RMW.litM, home lamp in p.pend (rmPendOne + rsHome wrap), side-wall halo sync (inRoom wrap), records disc hide (rmTick), petstore basket/pet light/whites. Backups backup-critic-1..4, backup-critic-final.html. See CRITIC.md.

@@ -6,3 +6,4 @@
 - [step 4, done] Moving Day: boxes on mdBoxAt(k), glow + DOM arrows, the "show me" view is chosen by rays (fmMdView) and re-aimed once you stop; test-moving passes. backup-3-moving.html
 - [step 5, done] words/tabs/small/budget/saves tests written; tabs+words pass on save14. Settings regroup reuses groups (f8SetUI is async). People line wording, news merge by names.
 - [step 6, running] before/after shots (tests/run-shots.sh -> shots/*.png), then the full suite (tests/run-suite.sh -> tests/out-suite.txt)
+- [step 7, done] Full suite (tests/run-suite.sh, plus reruns out-tabs1280.txt, out-tabsd1.txt, out-budget.txt): all Accept lines PASS. Shots and sheets made. REPORT.md written. backup-4-visual.html
