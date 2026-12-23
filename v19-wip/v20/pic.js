@@ -1,0 +1,6 @@
+// node pic.js DIR OUT hour date w h save|- "js1" "wait1" ... : one shot after running code through __ev
+const {open}=require('../h/lib');const fs=require('fs');(async()=>{const [dir,out,h,date,w,hh,sv,js,wait]=process.argv.slice(2);let save=null;if(sv!=='-'){save=JSON.parse(fs.readFileSync(sv,'utf8'));if(save.state)save=JSON.parse(save.state)}
+const o=await open({dir,hour:+h,date,w:+w,h:+hh,dsf:2,save,touch:+w<900});try{await o.p.waitForFunction(()=>window.__mocha&&window.__mocha.S,null,{timeout:120000});await o.p.waitForTimeout(9000);
+await o.p.evaluate(()=>{document.querySelectorAll('button').forEach(b=>{if(/^(Into town|×|✕)$/.test(b.textContent.trim())&&b.offsetParent)b.click()})});await o.p.waitForTimeout(1500);
+if(js)console.log(out,JSON.stringify(await o.p.evaluate(x=>{try{return String(window.__ev(x)).slice(0,300)}catch(e){return 'ERR '+e.message}},js)));
+await o.p.waitForTimeout(+(wait||9000));await o.p.evaluate(()=>{document.querySelectorAll('button').forEach(b=>{if(/^(Into town|×|✕)$/.test(b.textContent.trim())&&b.offsetParent)b.click()})});await o.p.waitForTimeout(1200);await o.p.screenshot({path:out,timeout:120000});console.log(out,'errs',JSON.stringify(o.errs))}catch(e){console.log(out,'FAIL',e.message.slice(0,200))}await o.close();process.exit(0)})()
