@@ -20,7 +20,7 @@ function wxfKind(pid,tag,txt){const p=String(pid||''),t=String(tag||''),x=String
   if(/^(promenade|pier|ferry|dock|beach|lake)/.test(p)||/Outside/.test(t))return['boat','sea'];if(/^(needle|hill|wheel|lighthouse)/.test(p)||/Views/.test(t))return['needle','view'];if(/^(nursery|park|conservatory|garden)/.test(p)||/Plants|Garden/.test(t))return['fern','plant'];
   if(/^records/.test(p)||/Music/.test(t))return['disc','music'];if(/^cinema/.test(p)||/Movies/.test(t))return['reel','movie'];if(/Work|Job/.test(t))return['coin','work'];if(/Hobby|Growing/.test(t))return['star','hobby'];if(/Discovery/.test(t))return['flag','find'];
   if(/^home/.test(p))return['house','home'];if(/Bought|Shop/.test(t))return['bag','shop'];return['lamp','day']}
-const WXF_V={think:'thinks',want:'wants',have:'has',love:'loves',like:'likes',feel:'feels',need:'needs',hope:'hopes',guess:'guesses',wish:'wishes',know:'knows',mean:'means',miss:'misses',keep:'keeps',forget:'forgets',remember:'remembers',wonder:'wonders',do:'does',go:'goes',try:'tries',am:'is',get:'gets',say:'says',find:'finds',make:'makes',see:'sees',hear:'hears',take:'takes',spend:'spends',sit:'sits',read:'reads',wear:'wears',live:'lives',own:'owns',float:'floats',glow:'glows',walk:'walks',play:'plays',hum:'hums',count:'counts',believe:'believes',look:'looks',write:'writes',drink:'drinks',eat:'eats',watch:'watches',smell:'smells'};
+const WXF_V={think:'thinks',want:'wants',have:'has',love:'loves',like:'likes',feel:'feels',need:'needs',hope:'hopes',guess:'guesses',wish:'wishes',know:'knows',mean:'means',miss:'misses',keep:'keeps',forget:'forgets',remember:'remembers',wonder:'wonders',do:'does',go:'goes',try:'tries',am:'is',get:'gets',say:'says',find:'finds',make:'makes',see:'sees',hear:'hears',take:'takes',spend:'spends',sit:'sits',wear:'wears',live:'lives',own:'owns',float:'floats',glow:'glows',walk:'walks',play:'plays',hum:'hums',count:'counts',believe:'believes',look:'looks',write:'writes',drink:'drinks',eat:'eats',watch:'watches',smell:'smells'};
 const wxfCap=s=>{let a=String(s||'').replace(/\s*\([^)]*\)/g,'').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu,'').replace(/\s+/g,' ').trim();
   a=a.replace(/\bI'm\b/g,"he's").replace(/\bI've\b/g,"he's").replace(/\bI'd\b/g,"he'd").replace(/\bI'll\b/g,"he'll").replace(/\bI\b/g,'he').replace(/\bmy\b/g,'his').replace(/\bMy\b/g,'His').replace(/\bme\b/g,'him').replace(/\bmyself\b/g,'himself').replace(/\bmine\b/g,'his')
    .replace(/\b(he) (\w+)\b/g,(m,p,v)=>WXF_V[v]?p+' '+WXF_V[v]:m).replace(/\bhe don't\b/g,"he doesn't").replace(/\bhe haven't\b/g,"he hasn't");
@@ -30,11 +30,12 @@ const wxfCap=s=>{let a=String(s||'').replace(/\s*\([^)]*\)/g,'').replace(/[\u{1F
 // the week that ends on the Saturday on or before t (Sunday shows the Saturday before)
 function wxfSat(t){const d=new Date(t),w=d.getDay();return new Date(d.getFullYear(),d.getMonth(),d.getDate()-(w===6?0:w+1))}
 function wxfReel(t){const sat=wxfSat(t),key=String(dkey(+sat));if(wxF.wk===key)return wxF.reel;wxF.wk=key;wxF.reel=null;
-  try{const t1=+sat+19*36e5,t0=+sat-6*864e5,nm=(()=>{try{return youName()}catch(e){return''}})(),R=seeded(catHash('reel:'+key));
+  try{const t1=+sat+19*36e5,t0=+sat-6*864e5,nm=(()=>{try{return youName()}catch(e){return''}})(),R=seeded(catHash('reel:'+key)),nmR=nm&&nm.length>1?new RegExp('(^|[^A-Za-z])'+nm.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'($|[^A-Za-z])'):null;
     const E=(S.diary||[]).filter(e=>e&&e.t>=t0&&e.t<t1&&e.text&&!/^(Weather|Rest|Doodle|While you were away|Posted|Town)$/.test(e.tag||''));if(E.length<3)return null;
     // one scene a day at most; big days, the day you came by and a mix of places first
-    const by={};for(const e of E){const d=dkey(e.t),pid=String(e.k||'').split('.')[0]||(PLACES.find(p=>p.name===e.place)||{}).id||'',k=wxfKind(pid,e.tag,e.text),you=!!(nm&&e.text.includes(nm)),sc=(e.big?3:0)+(you?4:0)+(k[1]!=='day'?1:0)+R()*.5;if(!by[d]||by[d].sc<sc)by[d]={e,pid,k,you,sc}}
-    const L=Object.values(by).sort((a,b)=>b.sc-a.sc).slice(0,5).sort((a,b)=>a.e.t-b.e.t);if(L.length<3)return null;
+    const by={};for(const e of E){const d=dkey(e.t),pid=String(e.k||'').split('.')[0]||(PLACES.find(p=>p.name===e.place)||{}).id||'',k=wxfKind(pid,e.tag,e.text),you=!!(nmR&&nmR.test(e.text)),sc=(e.big?3:0)+(you?4:0)+(k[1]!=='day'?1:0)-(/^Getting better at/.test(e.text)?2.5:0)+R()*.5;if(!by[d]||by[d].sc<sc)by[d]={e,pid,k,you,sc}}
+    const S0=Object.values(by).sort((a,b)=>b.sc-a.sc),kn=new Set(),L1=[],L2=[];for(const o of S0){(kn.has(o.k[1])?L2:L1).push(o);kn.add(o.k[1])}// a mix of kinds of day first
+    const L=L1.concat(L2).slice(0,5).sort((a,b)=>a.e.t-b.e.t);if(L.length<3)return null;
     const used=new Set(),cast=new Set(['mocha']),wx=L.map(o=>{if(o.you&&/\b(went|floated|go|went over) (over )?to [^.]{0,24}cabin|knocked|nobody home/i.test(o.e.text))o.k=['house','call'];const B=WXF_LINE[o.you&&o.k[1]!=='call'?'you':o.k[1]]||WXF_LINE.day;let big=B[Math.floor(R()*B.length)];if(used.has(big))big=B.find(b=>!used.has(b))||WXF_LINE.day[0];used.add(big);
       let co=null;for(const c of CAST){const f=c.name.split(' ')[0];if(f.length>2&&new RegExp('\\b'+f+'\\b').test(o.e.text)&&WKIT.FOLKB[c.id]){co=c.id;break}}if(!co&&o.you&&o.k[1]!=='call')co='guy';if(!co){const k=KEEPERS.find(k=>k.shop===o.pid);if(k&&WKIT.FOLKB[k.id])co=k.id}if(!co&&o.k[1]==='wend')co='wendell';
       if(co)cast.add(co);const h=hourAt(o.e.t);let snow=false;try{snow=WX.at(o.e.t)==='snow'}catch(e){}return{big,cap:wxfCap(o.e.text),prop:o.k[0],co,you:o.you,night:h<7||h>=18||o.k[1]==='dark',dk:o.k[1]==='dark',snow,seed:Math.floor(R()*1e6)}});
@@ -60,7 +61,7 @@ function wxfDraw(g,yaw){const W=96,H=128,F=wxF;if(!F.rt){F.rt=new THREE.WebGLRen
   const D=id.data,ol=me?52:18,A=(q,p)=>P[((H-1-q)*W+p)*4+3];for(let q=1;q<H-1;q++)for(let p=1;p<W-1;p++){const o=(q*W+p)*4;if(A(q,p)>=128)continue;if(A(q,p+1)>=128||A(q,p-1)>=128||A(q+1,p)>=128||A(q-1,p)>=128){D[o]=D[o+1]=D[o+2]=ol;D[o+3]=Math.max(D[o+3],me?170:230)}}
   x.putImageData(id,0,0);return{cv,top,y0,y1,ppm:H/sp}}
 // Mocha: a copy of his own body (sheet, face, cheeks, hat or scarf if he wears them; awake eyes, his smile); the others: the WKIT body of the cast, or your guy
-function wxfMake(id){if(id==='mocha'){const g=body.clone(true),B=body.children;for(let i=0;i<B.length&&i<g.children.length;i++){const o=B[i],c=g.children[i];if(sleepEyes.includes(o)||o===mouthO)c.visible=false;else if(eyes.includes(o)||o===smile||moCk.includes(o)||arms.includes(o)||o===shell)c.visible=true}
+function wxfMake(id){if(id==='mocha'){const g=body.clone(true),B=body.children;for(let i=0;i<B.length&&i<g.children.length;i++){const o=B[i],c=g.children[i];if(sleepEyes.includes(o)||o===mouthO||/^mo:/.test(o.name||''))c.visible=false;else if(eyes.includes(o)||o===smile||moCk.includes(o)||arms.includes(o)||o===shell)c.visible=true}
     g.rotation.set(0,0,0);g.position.set(0,.5,0);g.scale.copy(body.scale);const s=new THREE.Group();s.add(g);s.userData.wxMe=1;if(mocha.scale)s.scale.copy(mocha.scale);return[s,.25]}
   if(id==='guy')return[WKIT.wkMake(WKIT.you.table(),{mat:WKIT.WKY,nofar:1}),-.35];
   return[WKIT.wkMake(id,{nofar:1}),-.42]}
@@ -88,11 +89,14 @@ function wxfProp(g,k,x,y,t){if(!k)return;g.fillStyle='#141414';g.strokeStyle='#1
   else if(k==='tea'){R(-16,-20,32,18);R(16,-16,6,8);R(-30,-2,60,3)}else if(k==='bag'){R(-16,-30,32,30);g.lineWidth=3;g.beginPath();g.arc(x,y-30,9,Math.PI,0);g.stroke()}
   else{R(-2,-70,4,70);R(-8,-76,16,8);g.fillStyle='rgba(230,230,230,.35)';C(0,-70,12)}}
 // the picture waits on its intertitle until its own cut-outs are drawn (they jump the queue), so no stand-in shapes are ever shown
-function wxfReady(s){let ok=true;for(const id of ['mocha',s.co]){if(!id||wxF.fig[id])continue;ok=false;const i=wxF.q.indexOf(id);if(i>0)wxF.q.splice(i,1);if(i!==0)wxF.q.unshift(id)}return ok}
+function wxfNeed(id){if(!id||wxF.fig[id])return true;const i=wxF.q.indexOf(id);if(i>0)wxF.q.splice(i,1);if(i!==0)wxF.q.unshift(id);return false}
+function wxfReady(s){const a=wxfNeed(s.co),b=wxfNeed('mocha');return a&&b}
 // a cut-out at its true size (34 px a metre), feet at y; until it is drawn, a plain silhouette of the right size
 function wxfFig(g,id,x,y,flip){const f=wxF.fig[id];if(!f||!f.cv){if(!f&&!wxF.q.includes(id))wxF.q.push(id);const me=id==='mocha',h=me?40:70;g.fillStyle=me?'#ededed':'#1c1c1c';g.beginPath();g.ellipse(x,y-h*.62,h*.3,h*.4,0,0,7);g.fill();g.fillRect(x-h*.3,y-h*.62,h*.6,h*.62);if(me){g.fillStyle='#222';g.fillRect(x-6,y-h*.72,3,5);g.fillRect(x+3,y-h*.72,3,5)}return}
   const s=34/f.ppm,w=f.cv.width*s,h=f.cv.height*s,base=(f.y1+1)*s;g.save();g.translate(x,y);if(flip)g.scale(-1,1);g.drawImage(f.cv,-w/2,-base,w,h);g.restore()}
-function wxfPic(g,sc,p,dur,t,W,H){const k=p/dur,R=seeded(sc.seed),dark=sc.night;
+// a small seeded random for the cut-out town (no closure per frame)
+function wxfR(){wxF.rs=(wxF.rs*1664525+1013904223)>>>0;return wxF.rs/4294967296}
+function wxfPic(g,sc,p,dur,t,W,H){wxF.rs=sc.seed>>>0;const k=p/dur,R=wxfR,dark=sc.night;
   g.fillStyle=wxfGrad(g,dark?'sn':'sd',()=>{const q=g.createLinearGradient(0,0,0,H);q.addColorStop(0,dark?'#2a2a2a':'#dadada');q.addColorStop(1,dark?'#555':'#8a8a8a');return q});g.fillRect(0,0,W,H);
   const blk=sc.dk;if(dark&&!blk){g.fillStyle='#ddd';g.beginPath();g.arc(250,34,12,0,7);g.fill()}
   // the black cut-out town (seeded per scene), a lit window or two at night
@@ -102,12 +106,13 @@ function wxfPic(g,sc,p,dur,t,W,H){const k=p/dur,R=seeded(sc.seed),dark=sc.night;
   // the ghost floats in, meets the scene, hops once, floats on; the co-star stands and bobs
   const e=Math.min(1,k/.4),mx=-30+190*(e*e*(3-2*e))+(k>.82?(k-.82)/.18*170:0),hop=k>.5&&k<.6?Math.sin((k-.5)/.1*Math.PI)*10:0,my=gy-2-Math.sin(t*3.2)*2.5-hop-6;
   if(blk){g.fillStyle=wxfGrad(g,'gl',()=>{const q=g.createRadialGradient(0,0,4,0,0,70);q.addColorStop(0,'rgba(255,255,255,.42)');q.addColorStop(1,'rgba(255,255,255,0)');return q});g.save();g.translate(mx,my-40);g.fillRect(-70,-70,140,140);g.restore()}
-  if(sc.co)wxfFig(g,sc.co,236,gy+2-Math.abs(Math.sin(t*1.4))*1.2,false);wxfFig(g,'mocha',mx,my,mx>236);
+  // when he floats on past his co-star he goes behind them (drawn first), never through their face
+  const cy=gy+2-Math.abs(Math.sin(t*1.4))*1.2,pass=k>.82;if(pass)wxfFig(g,'mocha',mx,my,mx>236);if(sc.co)wxfFig(g,sc.co,236,cy,false);if(!pass)wxfFig(g,'mocha',mx,my,mx>236);
   if(sc.snow){g.fillStyle='rgba(255,255,255,.8)';for(let i=0;i<40;i++)g.fillRect((i*53+t*18)%W,(i*29+t*36)%(H-50),2,2)}}
 // the drawFilm branch for theme 'mocha' (the old films are drawn as before)
 function wxfFilm(o){const c=byId.cinema,sc=o?o.sc:c&&c.screen,M=o||MOVIE;if(!sc||!M)return;const g=sc.c.getContext('2d'),f=M.film,el=o?o.el:T-MOVIE.start,L=M.len,W=320,H=180;g.save();if(o)g.scale(sc.c.width/W,sc.c.height/H);
   const card=(lines,big)=>{g.fillStyle='#111';g.fillRect(0,0,W,H);g.strokeStyle='#ddd';g.lineWidth=2;g.strokeRect(14,12,W-28,H-24);g.strokeRect(20,18,W-40,H-36);g.fillStyle='#eee';g.textAlign='center';lines.forEach((t,i)=>{g.font=(i===0&&big?'700 21px Georgia,serif':'italic 14px Georgia,serif');g.fillText(t,W/2,H/2-((lines.length-1)*14)+i*28)})};
-  if(el<7){card(['',String(f.year),'by '+f.by],true);let fs=21;g.font='700 21px Georgia,serif';while(g.measureText(f.title).width>W-56&&fs>12){fs--;g.font=`700 ${fs}px Georgia,serif`}g.fillText(f.title,W/2,H/2-28)}else if(el>L-6)card(['The End'],true);
+  if(el<7){card(f.c0||(f.c0=['',String(f.year),'by '+f.by]),true);let fs=21;g.font='700 21px Georgia,serif';while(g.measureText(f.title).width>W-56&&fs>12){fs--;g.font=`700 ${fs}px Georgia,serif`}g.fillText(f.title,W/2,H/2-28)}else if(el>L-6)card(f.c1||(f.c1=['The End']),true);
   else{const n=f.wx.length,seg=(L-13)/n,si=Math.min(n-1,Math.floor((el-7)/seg)),le=el-7-si*seg,s=f.wx[si],it=seg*.28;
     if(le<it||!wxfReady(s)){let L2=s.bl;if(!L2){L2=s.bl=[];let l='';for(const x of s.big.split(' ')){if((l+' '+x).trim().length>22&&l){L2.push(l);l=x}else l=(l+' '+x).trim()}if(l)L2.push(l)}g.fillStyle='#111';g.fillRect(0,0,W,H);g.strokeStyle='#ddd';g.lineWidth=2;g.strokeRect(14,12,W-28,H-24);g.fillStyle='#eee';g.textAlign='center';g.font='700 19px Georgia,serif';L2.forEach((t,i)=>g.fillText(t,W/2,H/2+7-(L2.length-1)*12+i*24))}
     else{wxfPic(g,s,le-it,seg-it,el,W,H);if(s.cap){g.font='italic 12.5px Georgia,serif';if(!s.cl){const L=[];let l='';for(const w of s.cap.split(' ')){const t=l?l+' '+w:w;if(l&&g.measureText(t).width>W-26){L.push(l);l=w}else l=t}if(l)L.push(l);if(L.length>2){L.length=2;L[1]=L[1].replace(/[\s,;:.]*\S*$/,'')+'…'}s.cl=L}

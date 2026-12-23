@@ -21754,7 +21754,7 @@ const wsClean=t=>s=>{const f=String(s).replace(/\{\w+\}/g,'x');return wsThin(f,t
 function wsSkip(w){WS.sk++;const q=wsW();q.n=(q.n|0)+1;if(WS.lg)WS.lg.push([Date.now(),'skip',w])}
 // sentences of the last 7 days (from his own diary, so nothing new is stored for this)
 const wsNorm=s=>s.toLowerCase().replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim();
-const wsSplit=x=>String(x).split(/(?<=[.!?])\s+/);
+const wsSplit=x=>String(x).split(/(?<=[.!?])(?<!\b(?:St|Mt|Dr|Mr|Mrs|Ms|Jr|No|vs|[A-Z])\.)\s+/);// critic: not after "St." ("…the bell tower in St. Mark's Square" was cut in two, and the thinning kept only the end)
 function wsRecent(t){const D=S.diary||[],e0=D[0],k=D.length+'|'+(e0?e0.t+':'+String(e0.text).length:'')+'|'+wsDay(t);if(WS.dc.k===k&&WS.dc.m)return WS.dc.m;const m=new Map();
   for(const e of D){if(!e||!e.text||e._ws||e.tag==='Weather')continue;for(const s of wsSplit(e.text)){const n=wsNorm(s);if(n.replace(/ /g,'').length<12)continue;const o=m.get(n);if(o==null||e.t>o)m.set(n,+e.t)}}WS.dc={k,m};return m}
 // a line whose every real sentence was already written this week is not written; repeated sentences are taken out of a line that still says something new
@@ -21774,10 +21774,12 @@ function wsPurge(){WS.mq=0;if(!WS.stub||!S||!Array.isArray(S.diary))return;WS.st
 // the radio: one call a day makes the diary (the call itself still happens)
 function wsRadioToday(t){const d=wsDay(t);for(const e of S.diary||[]){if(!e||e._ws)continue;if(wsDay(e.t)!==d){if(e.t<t-864e5)break;continue}if(e.tag==='Music'&&/Drizzle FM/.test(e.text))return true}return false}
 {const a0=addEntry;addEntry=function(tag,text,place,t,big,key){if(!text||!S)return a0.apply(this,arguments);if(t==null)t=Date.now();let x=String(text),skip=null;
-  try{if(tag==='Workshop'){const m=/^I want to build something: (?:The |my |the )?([^,.]+)/.exec(x);if(m){const nm=m[1].toLowerCase();let e0=null;for(const e of S.diary||[]){if(!e||e._ws||e.t<t-3*864e5)continue;if(e.tag==='Workshop'&&e.t<t&&String(e.text).toLowerCase().includes(nm))e0=e}if(e0)t=+e0.t-6e4}}}catch(e){}// r4: the plan comes before the first trip for its supplies
-  try{if(tag==='Workshop'&&isQuiet&&asleepAt(hourAt(t),t)){const w=sched().wake,d0=+dayStart(t),u=d0+(w+.4+Math.random()*.6)*36e5,m=u>t?u:u+864e5;if(m<Date.now()-6e4)t=Math.round(m)}}catch(e){}// r4: in the catch-up his building pages written at 1 am (a shop visit at 01:00) move to the morning after
+  try{if(tag==='Workshop'){const m=/^I want to build something: (?:The |my |the )?([^,.]+)/.exec(x);if(m){const nm=m[1].toLowerCase();let e0=null;for(const e of S.diary||[]){if(!e||e._ws||e.t<t-3*864e5)continue;if(e.tag==='Workshop'&&e.t<t&&String(e.text).toLowerCase().includes(nm))e0=e}if(e0)t=+e0.t-6e4}
+      else{const lx=x.toLowerCase();for(const e of S.diary||[]){if(!e||e._ws||e.tag!=='Workshop'||!(e.t>t)||e.t-t>2*864e5)continue;const q=/^I want to build something: (?:The |my |the )?([^,.]+)/.exec(String(e.text));if(q&&lx.includes(q[1].toLowerCase().replace(/^mocha's /,''))){e.t=Math.round(t-6e4);WS.dc.k='';S.diary.sort((u,v)=>v.t-u.t);break}}}}}catch(e){}// r4: the plan comes before the first trip for its supplies (critic: also when the plan was written first and the trip is older, "Picked up moss starts… for my Moss Nook" at 20:34, then the plan at 07:12)
+  try{if(tag==='Workshop'&&(isQuiet||t<Date.now()-3e5)&&asleepAt(hourAt(t),t)){const w=sched().wake,d0=+dayStart(t),u=d0+(w+.4+Math.random()*.6)*36e5,m=u>t?u:u+864e5;if(m<Date.now()-6e4)t=Math.round(m)}}catch(e){}
+    try{if(tag==='Workshop'&&(isQuiet||t<Date.now()-3e5)){const b=wsTripEnd(t);if(b&&b+12e5<Date.now()-6e4)t=Math.round(b+(10+Math.random()*20)*6e4)}}catch(e){}// critic: nor while he is away on a trip (a thrift-shop run at 04:23 while he slept at the Hoh)// r4: in the catch-up his building pages written at 1 am (a shop visit at 01:00) move to the morning after
   try{x=wsRewrite(tag,x,t);if(tag==='Music'&&/^Called in to Drizzle FM/.test(x)&&wsRadioToday(t))skip='radio';
-    else if(!big&&!WS.ex&&!WSKEEP.test(tag)){const r=wsThin(x,t);if(r==null)skip=tag;else if(!wsRoom(t))skip='room:'+tag;else x=r}
+    else if(!big&&!WS.ex&&!WSKEEP.test(tag)){let r=wsThin(x,t);if(r!=null&&r!==x&&/^(Asked|Learned)$/.test(tag))r=null;if(r==null)skip=tag;else if(!wsRoom(t))skip='room:'+tag;else x=r}
     else if(!WS.ex&&tag!=='Weather'){const r=wsThin(x,t,{head:1});if(r)x=r}}catch(e){wsErr('entry',e)}// firsts, trips and news are never left out, and keep their first sentence; only a later sentence already written this week is spared
   if(skip){wsSkip(skip);try{wsStub(tag,x,place,t)}catch(e){}return}
   const v0=WS.nv;WS.nv=/^(Thought|Story|Rest|Dream)$/.test(tag)||WS.ex?1:0;try{return a0.call(this,tag,x,place,t,big,key)}finally{WS.nv=v0}}}
@@ -21796,7 +21798,7 @@ const WSTREAS=['Found {it} at {pn}. Keeping it forever. (Ghost forever is a long
   'Picked up {it} at {pn}. I checked if anyone was looking for it. Nobody was. Now somebody has it.','Found {it} at {pn} and turned it over in my hands the whole way home.','At {pn} today: {it}. It fits in my pocket. I don\'t have pockets, but it fits.',
   'Found {it} at {pn}. I don\'t know what it\'s for. I know what it\'s for now: me.'];
 const WSRADIO=['They played it right away.','The DJ said my name wrong, warmly.','It came on after the weather, which felt correct.','They played it twenty minutes later. I waited by the radio like it was a window.','The DJ said "for the ghost on Maple Row." I said "that\'s me" to nobody.','They had to dig for it. I heard the record go on.'];
-function wsRewrite(tag,x,t){const ok={ok:wsClean(t)};const clean=L=>{let c=null;for(let i=0;i<4;i++){const s=wsFresh(L,t,ok);if(!s)break;c=fill(s);if(wsThin(c,t)===c)break}return c};// (a dream that came back this week makes him pick another sleep line)
+function wsRewrite(tag,x,t){x=wsNegFit(x);const ok={ok:wsClean(t)};const clean=L=>{let c=null;for(let i=0;i<4;i++){const s=wsFresh(L,t,ok);if(!s)break;c=fill(s);if(wsThin(c,t)===c)break}return c};// (a dream that came back this week makes him pick another sleep line)
   if(tag==='Rest'){if(/^Went to bed\. The old house creaked/.test(x))return clean(WSBED)||x;
     if(/^(Slept through the night\. Dreamed about|Slept like a log\.|Slept in a little\.|Woke up before the birds|Slept in my own bed\. Dreamed)/.test(x))return clean(WSSLEEP)||x}
   if(tag==='Treasure'){const m=/^Found (.+) at (.+?)\. Keeping it forever\. \(Ghost forever is a long time\.\)$/.exec(x);if(m){const L=wsFresh(WSTREAS,t,ok);if(L)return L.replace(/\{it\}/g,m[1]).replace(/\{It\}/g,m[1][0].toUpperCase()+m[1].slice(1)).replace(/\{pn\}/g,m[2])}}
@@ -21806,8 +21808,8 @@ function wsRewrite(tag,x,t){const ok={ok:wsClean(t)};const clean=L=>{let c=null;
   x=x.replace(/^Bought a little ([a-z][a-z ]*?[^s]s) at /,'Bought some $1 at ');
   if(tag==='Growing'){const m=/^Getting better at (.+)! \(level (\d+)\)$/.exec(x);if(m){const L=wsFresh(WSGROW,t);if(L){const h=m[1];return L.replace(/\{h\}/g,h).replace(/\{H\}/g,h[0].toUpperCase()+h.slice(1)).replace(/\{n\}/g,m[2])}}}// "a little sunflower seeds"
   // r4: the kept lines that came back in the same words (goals, discoveries, things he built): one sentence of them varies
-  if(tag==='Goal'){const ag=g=>(S.diary||[]).some(e=>e&&!e._ws&&e.tag==='Goal'&&t-e.t<3*864e5&&e.t<=t&&String(e.text).includes(g));// r4: the same goal again within three days says so
-    let m=/^Did it! I wanted to (.+), and I did\. ✨$/.exec(x);if(m&&ag(m[1])){const L=wsFresh(WSAGAIN,t);return(L||WSAGAIN[0]).replace('{g}',m[1]).replace('{G}',m[1][0].toUpperCase()+m[1].slice(1))}if(m){const L=wsFresh(WSDID,t);if(L)return L.replace('{g}',m[1]).replace('{G}',m[1][0].toUpperCase()+m[1].slice(1))}
+  if(tag==='Goal'){const ag=(g,dn)=>(S.diary||[]).some(e=>e&&!e._ws&&e.tag==='Goal'&&t-e.t<3*864e5&&e.t<=t&&String(e.text).includes(g)&&(!dn||/✨/.test(e.text)));// critic: "again" only after an earlier one was done (the line that set it does not count)// r4: the same goal again within three days says so
+    let m=/^Did it! I wanted to (.+), and I did\. ✨$/.exec(x);if(m&&ag(m[1],1)){const L=wsFresh(WSAGAIN,t);return(L||WSAGAIN[0]).replace('{g}',m[1]).replace('{G}',m[1][0].toUpperCase()+m[1].slice(1))}if(m){const L=wsFresh(WSDID,t);if(L)return L.replace('{g}',m[1]).replace('{G}',m[1][0].toUpperCase()+m[1].slice(1))}
     m=/^New goal \(I picked it myself\): (.+)\.$/.exec(x);if(m&&ag(m[1])){const L=wsFresh(WSSTILL,t);return(L||WSSTILL[0]).replace('{g}',m[1])}m=/^New goal \(I picked it myself\): /.exec(x);if(m){const L=wsFresh(WSNEWG,t);if(L)return L+x.slice(m[0].length)}}
   if(tag==='Discovery'&&/ Putting it on my map\.$/.test(x)){const L=wsFresh(WSMAP,t);if(L)x=x.replace(/Putting it on my map\.$/,L)}
   if(tag==='Discovery'&&x.includes('It was just out past the edge of where I usually float.')){const L=wsFresh(WSDISC,t);if(L)x=x.replace('It was just out past the edge of where I usually float.',L)}
@@ -21844,6 +21846,8 @@ function wsMood1(e,act,t){t=+t||Date.now();if(act&&act.wsArc)return'';// r4: a s
   if(e>.35){const q=wsW(),d=wsDay(t);if(!q.be||q.be[2]!==d||e>q.be[1])WS.bc=[t,e,d]}if(act&&act.wsArc)return'';// a story line keeps its own ending (it may still be the day's best part)
   if(e>.65)return Math.random()<.22?(wsFresh(WSPOS,t,{strict:1})||''):'';// r4: fewer tails (a reader saw one on nearly every other line)
   if(e<.05){if(Math.random()<.72)return'';const p=act&&WSNEGP[act.p];return p&&Math.random()<.5?(wsFresh([p],t,{strict:1})||''):(wsFresh(WSNEG,t,{strict:1})||'')}return''}
+// critic: a shrug at the end of a warm line reads wrong ("…He's a good listener. Honestly? Not my thing."): the shrug goes when the line itself says it was nice
+function wsNegFit(x){try{x=String(x);for(const n of WSNEG.concat(Object.values(WSNEGP)))if(x.endsWith(n)){const r=x.slice(0,-n.length);if(/\b(good|love[ds]?|lovely|nice|cozy|kind|warm|happy|best|perfect|beautiful|friends?|listener|understanding|proud|smil\w*|laugh\w*)\b/i.test(r))return r}}catch(e){}return x}
 // at bedtime (or the first thing after it) the best moment of the day gets its one "best part"
 function wsBest(){const q=wsW(),be=q.be;if(!be||q.bd>=be[2])return;q.bd=be[2];const e=(S.diary||[]).find(x=>x&&x.t===be[0]&&x.tag!=='Thought'&&!x._ws);if(!e||/^(Goal|Asked|Learned|Weather|Rest|Story)$/.test(e.tag)||WSBEST.some(x=>e.text.includes(x.trim())))return;const tail=wsFresh(/wendell/i.test(e.text+' '+e.tag)?WSBEST.filter(x=>!/Wendell/.test(x)):WSBEST,be[0],{strict:1,min:7});if(tail){let x=e.text;for(const p of WSPOS)if(x.endsWith(p)){x=x.slice(0,-p.length);break}e.text=(x+tail).slice(0,500)}}// r4: not two tails in a row ("Good call, me. The rest of the day was just around it.")
 // thoughts: once a day; the "Day N" line only on round days
@@ -21922,18 +21926,22 @@ function wsStay(a){WS.st=null;if(!a||G.mode!=='activity'||G.act!==a||G.ride||G.l
 // so those minutes are not lived twice; once only: the stay is no longer WS.st, the resume clears G.act, and the page-closed record (pf) is dropped
 const wsKey=a=>(a.p||'')+'|'+String(a.doing||'').slice(0,50);
 LIFE.H.unshift({n:'ws',fn:v=>{if(!v){try{const s=WS.st;if(s&&G.act===s.a&&G.mode==='activity'&&!s.a.wsArc)wsW().pf=[wsKey(s.a),Math.round(s.t0),Math.round(s.L)].concat(s.a.wsFr?[s.a.wsFr]:[])}catch(e){}return}
-  try{const h=hiddenAt,s=WS.st;if(S.ws)delete S.ws.pf;if(!h||Date.now()-h<8*60e3||!s||G.act!==s.a||G.mode!=='activity')return;WS.st=null;WS.fin={a:s.a,L:s.L};WS.fd++;const e=s.t0+s.L*1e3;localOutcome(s.a,Math.min(Date.now(),Math.max(h,e)),false);
-    if(e>h)hiddenAt=Math.max(h,Math.min(e,Date.now()-8*60e3-1e3))}catch(e){wsErr('finish',e)}finally{WS.fin=null}}});
+  try{const h=hiddenAt,s=WS.st;if(S.ws)delete S.ws.pf;if(!h||Date.now()-h<8*60e3||!s||G.act!==s.a||G.mode!=='activity')return;WS.st=null;// critic: paid up to where the catch-up takes over (the stay's end, or 8 min before now when you came back sooner), so no minute is both paid here and lived again by the catch-up
+    const e=Math.max(h,Math.min(s.t0+s.L*1e3,Date.now()-8*60e3-1e3)),L=Math.max(30,Math.min(s.L,(e-s.t0)/1e3));WS.fin={a:s.a,L};WS.fd++;localOutcome(s.a,e,false);
+    if(e>h)hiddenAt=e}catch(e){wsErr('finish',e)}finally{WS.fin=null}}});
 // the page was closed during a stay: it is paid at the next start (when the base resume did not pick the same act up again)
 function wsPaidLate(){const q=S&&S.ws,pf=q&&q.pf;if(!pf)return 0;delete q.pf;if(isNew||awayMs<8*60e3&&G.act&&wsKey(G.act)===pf[0])return 0;
-  let a=ACTS.concat(WSWIN).find(x=>wsKey(x)===pf[0]);if(!a&&pf[3])try{const p=pf[0].split('|')[0];if(byId[p])a=wsFrAct(pf[3],p,null,0)}catch(e){}if(!a||a.npc||a.flick)return 0;const e=pf[1]+pf[2]*1e3;WS.fin={a,L:pf[2]};WS.fd++;try{localOutcome(a,Math.min(Date.now(),e),false)}finally{WS.fin=null}S.diary.sort((x,y)=>y.t-x.t);return 1}
-{const av=arrive;arrive=function(){const a=G.act;const r=av.apply(this,arguments);try{wsStay(a);if(a&&a.wsArc)wsArrive(a);if(a&&a.wsFr&&!isQuiet)wsFrArrive(a)}catch(e){wsErr('stay',e)}return r}}
+  let a=ACTS.concat(WSWIN).find(x=>wsKey(x)===pf[0]);if(!a&&pf[3])try{const p=pf[0].split('|')[0];if(byId[p])a=wsFrAct(pf[3],p,null,0)}catch(e){}if(!a||a.npc||a.flick)return 0;
+  // critic: when the boot catch-up ran, it has already lived the time from the moment the page went away (its first act starts right then), so the stay is paid up to that moment, not past it (and never past now)
+  const c=awayMs>=8*60e3?Date.now()-awayMs:Date.now(),e=Math.min(pf[1]+pf[2]*1e3,c-1e3),L=Math.max(30,Math.min(pf[2],(e-pf[1])/1e3));WS.fin={a,L};WS.fd++;try{localOutcome(a,Math.min(Date.now(),e),false)}finally{WS.fin=null}S.diary.sort((x,y)=>y.t-x.t);return 1}
+{const av=arrive;arrive=function(){const a=G.act;const r=av.apply(this,arguments);try{if(a&&a.fx==='hang'&&!isQuiet)WS.lh=Date.now();// critic: the "no second hangout within 3 h" rule is about the hangouts you watch (a catch-up one at 17:25 no longer takes his evening away)
+    wsStay(a);if(a&&a.wsArc)wsArrive(a);if(a&&a.wsFr&&!isQuiet)wsFrArrive(a)}catch(e){wsErr('stay',e)}return r}}
 const WSBW={sit:['mm.','this is nice','one more minute','where was i…','the light moved','listen','…'],browse:['ooh','hm, no','this one?','oh, look at this','maybe…','not today'],job:['almost done','one more','there.','tidy','hm hm hm'],make:['hm hm hm','careful…','there','oops','okay, again','nearly']},
   WSBRAIN=['listen to it come down','the window\'s all streaks','rain\'s picking up','drip… drip…'],WSBEMO={sit:['note','heart','dots','sparkle'],browse:['?','bulb','sparkle'],job:['sweat','star','note'],make:['bulb','sparkle','note','sweat']};
 // one small beat every 25-45 s while he stays: a word, an emote, a look at the rain, a wave at whoever passes (lifeBeat first, if the LIFE track's is there)
-function wsBeat(now){const s=WS.st;if(!s)return;if(G.act!==s.a||G.mode!=='activity'){WS.st=null;return}if(now<s.nb)return;s.nb=now+(s.a.wsFr?rand(16,28):rand(25,45))*1e3;s.n++;WS.beats++;
+function wsBeat(now){const s=WS.st;if(!s)return;if(G.act!==s.a||G.mode!=='activity'){WS.st=null;return}if(now<s.nb)return;s.nb=now+(s.a.wsFr?rand(14,22):rand(25,45))*1e3;s.n++;WS.beats++;
   try{if(typeof lifeBeat==='function'&&Math.random()<.4&&lifeBeat(s.k==='sit'?'sip':s.k)!==false)return}catch(e){}
-  if(s.a.wsFr&&Math.random()<.85){const c=wsCK(s.a.wsFr),L=WSFT.filter(x=>!s.said.includes(x)&&!(s.a.p==='cafe'&&/café/.test(x)));if(c&&c.obj&&c.obj.visible&&L.length){const x=pick(L);s.said.push(x);kSay(c,x,3.2);return}}
+  if(s.a.wsFr&&Math.random()<.85){const c=wsCK(s.a.wsFr),L=WSFT.filter(x=>!s.said.includes(x)&&!(s.a.p==='cafe'&&/café/.test(x)));if(c&&c.obj&&c.obj.visible&&L.length){const U=WS.ftU||(WS.ftU=[]),L2=L.filter(x=>!U.includes(x)),x=pick(L2.length?L2:L);U.push(x);if(U.length>12)U.shift();s.said.push(x);kSay(c,x,3.2);return}}
   let near=null;try{if(AG.you&&!AG.you.gone&&Math.hypot(YOU.x-G.x,YOU.z-G.z)<7)near='you';else for(const id in TN){const n=TN[id];if(n&&n.x!=null&&!n.hide&&n.walk&&Math.hypot(n.x-G.x,n.z-G.z)<6){near=id;break}}}catch(e){}
   const wet=/rain|drizzle/.test(WEATHER.kind||''),r=Math.random();
   if(near&&r<.5&&!s.said.includes('wave')){s.said.push('wave');say(near==='you'?pick(['oh! hi 👋','hi!! 👋']):'👋',2.4,false);return}
@@ -21941,9 +21949,10 @@ function wsBeat(now){const s=WS.st;if(!s)return;if(G.act!==s.a||G.mode!=='activi
   if(r<.55){const L=(s.a.wsBw||WSBW[s.k]||WSBW.sit).filter(x=>!s.said.includes(x));if(L.length){const x=pick(L);s.said.push(x);say(x,2.6,true);return}}
   try{emote(mocha,pick(WSBEMO[s.k]||WSBEMO.sit),2.2)}catch(e){}}
 // pay and needs follow the length of the stay (the rate per minute stays what it was)
+// critic: pay by his time, walking included: an act and its walk took 78 s in the ground-work build (3.08 a 4-minute visit), so s.L/57.5 paid a 5-minute job 1.36 times the old rate
 {const lo=localOutcome;localOutcome=function(act,t,live){if(!act||!S)return lo.apply(this,arguments);t=t==null?Date.now():+t;const t0=WS.t;WS.t=t;let sv=null;
   try{if(S.ws&&S.ws.be&&wsDay(t)>S.ws.be[2])wsBest()}catch(e){}
-  try{const s=WS.fin&&WS.fin.a===act?WS.fin:WS.st;if((WS.fin&&s===WS.fin||live!==false&&!isQuiet&&s&&s.a===act)&&!act.wsArc){const k=clamp(s.L/57.5,.6,6);sv=[act.need,act.pay];if(act.need){const n={};for(const x in act.need)n[x]=act.need[x]*Math.min(k,3);act.need=n}if(Array.isArray(act.pay))act.pay=[act.pay[0]*Math.min(k,5),act.pay[1]*Math.min(k,5)]}}catch(e){wsErr('scale',e)}
+  try{const s=WS.fin&&WS.fin.a===act?WS.fin:WS.st;if((WS.fin&&s===WS.fin||live!==false&&!isQuiet&&s&&s.a===act)&&!act.wsArc){const k=clamp(s.L/57.5,.6,6);sv=[act.need,act.pay];if(act.need){const n={};for(const x in act.need)n[x]=act.need[x]*Math.min(k,3);act.need=n}if(Array.isArray(act.pay)){const kp=clamp(s.L/78,.6,4);act.pay=[act.pay[0]*kp,act.pay[1]*kp]}}}catch(e){wsErr('scale',e)}
   WS.bc=null;try{if(S.ws&&S.ws.pf&&WS.st&&WS.st.a===act&&live!==false&&!isQuiet)delete S.ws.pf}catch(e){}const x0=WS.ex;WS.ex=act.wsArc||act.wsFr?1:0;// a story beat and an evening with a friend are always written (not thinned, not over the day's room)
   let r;try{r=lo.apply(this,arguments)}finally{WS.t=t0;WS.ex=x0;if(sv){act.need=sv[0];act.pay=sv[1]}try{wsPurge()}catch(e){}}
   try{if(WS.bc){const c=WS.bc,e=(S.diary||[]).find(x=>x&&x.t===c[0]&&x.tag!=='Thought'&&!x._ws);if(e)S.ws.be=[e.t,c[1],c[2],wxHash(e.text)%1e6]}WS.bc=null}catch(e){}
@@ -22021,9 +22030,21 @@ function wsWScene(x,now){if(x==='*wipes his feet*')return Math.random()<.34?x:nu
 // ---------- r4: who comes by in the evening. Wendell on most evenings, his other friends take turns, and some evenings are quiet ----------
 // wsEve(t): 'w' = Wendell's evening (his invites and hangouts as before), 'f' = a friend's evening (he goes to see a friend where they are), 'q' = a quiet one.
 // Seeded by the day, so the catch-up, the live picker and a reload agree. Traditions and an invite already on its way still happen.
-function wsEve(t){const d=wsDay(t),w=Math.floor((d+3)/7),r=seeded(wxHash('eve'+w+'|'+(+S.born||0))),P=['w','w','f','f','f','q','q'];for(let k=0;k<40;k++){for(let i=6;i>0;i--){const j=Math.floor(r()*(i+1)),x=P[i];P[i]=P[j];P[j]=x}if(!/[fq]{3}/.test(P.join('')))break}return P[((d+3)%7+7)%7]}// each week: two of his evenings, three for his other friends (they take turns, so he is still the one who comes most), two quiet ones, in an order of its own
+function wsEve(t){const d=wsDay(t),w=Math.floor((d+3)/7),r=seeded(wxHash('eve'+w+'|'+(+S.born||0))),P=['w','w','f','f','f','q','q'];for(let k=0;k<40;k++){for(let i=6;i>0;i--){const j=Math.floor(r()*(i+1)),x=P[i];P[i]=P[j];P[j]=x}if(!/[fq]{3}/.test(P.join('')))break}
+  // critic: his weekly evening traditions are his evenings (a Tuesday tea at Wendell's on a friend's evening made him 7 of the lines a friend should have had): the deck swaps one of his evenings onto that weekday
+  try{const TI=(S.trad||[]).filter(T=>T&&T.k==='w'&&T.w&&T.w[0]==='wendell'&&+T.h>=16.5&&+T.h<22).map(T=>((+T.dow||0)+6)%7);for(const i of TI)if(P[i]!=='w'){const j=P.findIndex((x,k)=>x==='w'&&!TI.includes(k));if(j>=0){P[j]=P[i];P[i]='w'}}}catch(e){}
+  return P[((d+3)%7+7)%7]}// each week: two of his evenings, three for his other friends (they take turns, so he is still the one who comes most), two quiet ones, in an order of its own
 const wsEveH=t=>{const h=hourAt(t);return h>=16.5&&h<22};
-{const hc=hangCands;hangCands=function(at){const L=hc.apply(this,arguments);try{const t=at==null?Date.now():+at;if(Array.isArray(L)&&L.length&&(wsEveH(t)&&wsEve(t)!=='w'||hangHrs(t)<3))return L.filter(a=>a&&(a.tr||a.inv))}catch(e){}return L}}// and not a second hangout straight after the first (rain-watching, then a floor picnic, then tea: 16 lines in four minutes)
+// critic: the catch-up that runs as you arrive in the evening leaves tonight's visit for when you are there (that afternoon and evening, not the morning); days you do not come are not touched
+const wsHold=(at,hr)=>{try{const n=Date.now();return isQuiet&&+at<n-3e5&&n-at<(hr||6)*36e5&&wsEveH(n)&&wsDay(at)===wsDay(n)}catch(e){return false}};
+{const hc=hangCands;hangCands=function(at){const L=hc.apply(this,arguments);try{const t=at==null?Date.now():+at;if(Array.isArray(L)&&L.length&&(wsEveH(t)&&wsEve(t)!=='w'||t-(WS.lh||0)<3*36e5&&t>=(WS.lh||0)||wsEve(t)==='w'&&wsHold(t)))return L.filter(a=>a&&(a.tr||a.inv));
+    if(Array.isArray(L)&&wsEveH(t)&&wsEve(t)==='w'&&wsFrPeak(t))L.forEach(a=>{if(a&&a.fx==='hang')a.hs=(+a.hs||0)+4})}catch(e){}return L}}// and not a second hangout straight after the first (rain-watching, then a floor picnic, then tea: 16 lines in four minutes)
+// critic: tonight's visit is his habit, like a tradition (the base takes those first 95% of the time): when you are there on his evening, and he is not working, tired or hungry,
+// he usually goes (at each choice 55 times in 100 for Wendell, whose hangouts are long and talkative, 7 in 10 for a friend, who talks a little less than he does: a line every 14-22 s); the deck says whose evening it is, so Wendell's two stay his and a friend's stays theirs. The draw is never forced.
+{const lc=localChoose;localChoose=function(at){const t=at==null?Date.now():+at;try{const h=hourAt(t);if(S&&S.ws&&!isQuiet&&!S.trip&&Math.abs(t-Date.now())<6e4&&h>=18&&h<21&&!asleepAt(h,t)&&!(S.needs&&(S.needs.energy<15||S.needs.snack<15))&&!(S.career&&S.career.j&&shiftNow(t))){
+    let e=wsEve(t),c=e==='w'?hangCands(t).find(a=>a&&a.fx==='hang'):e==='f'?wsFriendCands(t)[0]:null;
+    if(c&&e==='w'&&!c.tr)try{const dn=Math.floor(t/864e5),M=S.wend.mem||[],r=hangPick(t,null,Math.random,h=>!M.some(m=>m[0]===h.id&&dn-m[1]<10));if(r)c=hangAct(r,hangScore(t,r.h))}catch(x){}// one he has not done in ten days (the floor picnic, with the same three lines, was three of his four evenings)
+    if(c&&!ubVeto(c)&&Math.random()<(e==='w'?.55:.7)){try{G.why=[['evening',2,e==='w'?'it\'s Wendell\'s evening':'an evening with a friend']]}catch(x){}return{act:c}}}}catch(e){wsErr('eve',e)}return lc.apply(this,arguments)}}
 {const wi=wInvTick;wInvTick=function(now){try{if(wsEveH(now)&&wsEve(now)!=='w')return}catch(e){}return wi.apply(this,arguments)}}
 // where a friend is at that hour (their own plan), as a place he can go; null when they are at home, asleep or somewhere closed
 const WSFSP={patio:'cafe',sq:'square',pond:'park',easel:'park',birdh:'park',lake:'park',libsteps:'library',prom:'promenade',pier:'promenade',plat:'station'};
@@ -22037,16 +22058,17 @@ const WSFV=['Went to see {n} at {pn} after supper. We didn\'t do anything much. 
   WSFT=['how was your day, really?','i saved you the good spot','the lamps are nice tonight','have you eaten? ghosts eat? no?','tell me about wendell\'s garden','i love this time of the evening','it\'s quieter than the café, this','you\'re easy company, mocha','stay a bit. the night\'s young','i keep meaning to ask: do ghosts get cold?','long day. good day, though','you missed a funny thing this afternoon. well. it was funny to me','look, the lamps came on all at once','do you ever just listen to the street?','i was hoping you\'d come by','tell me one thing you liked today','we should do this more','hm. this is nice'],
   WSFM=['hi hi!','came to find you','okay if i sit?','hello!'];
 function wsFriends(){const B=S.bonds||{};return Object.keys(B).filter(id=>id!=='wendell'&&id!=='you'&&!/^pet:/.test(id)&&CASTB[id]&&(+B[id].p||0)>=15).sort((a,b)=>B[b].p-B[a].p).slice(0,4)}
-function wsFriendCands(at){if(!S||!S.ws||!wsEveH(at)||wsEve(at)!=='f')return[];const h=hourAt(at);if(h<17.5||h>=21.5||asleepAt(h,at))return[];const q=wsW(),d=wsDay(at);if(q.fd===d)return[];
-  const fv=Array.isArray(q.fv)?q.fv:[],last=id=>{const r=fv.filter(x=>x[0]===id).slice(-1)[0];return r?r[1]:-99},F=wsFriends().sort((a,b)=>last(a)-last(b)||wxHash(a+d)%97-wxHash(b+d)%97);
+function wsFriendCands(at){if(!S||!S.ws||!wsEveH(at)||wsEve(at)!=='f'||wsDark(at))return[];const h=hourAt(at);if(h<17.5||h>=21.5||asleepAt(h,at)||wsHold(at))return[];const q=wsW(),d=wsDay(at);if(q.fd===d)return[];
+  // critic: each friend has one evening a week at most (a week with one friend has one friend evening, and the others stay quiet), so Wendell's two stay the most; the closest friend goes first
+  const fv=Array.isArray(q.fv)?q.fv:[],wk=x=>Math.floor((x+3)/7),B=S.bonds||{},F=wsFriends().filter(id=>!fv.some(x=>x[0]===id&&wk(x[1])===wk(d))).sort((a,b)=>(+B[b].p||0)-(+B[a].p||0));
   for(const id of F){let p=null;try{p=wsFriendAt(id,at)}catch(e){}if(!p)continue;return[wsFrAct(id,p,q,d,at)]}return[]}
 const wsFrPeak=at=>{try{const h=hourAt(at);return h>=18.5&&h<20.5}catch(e){return false}};// most friend evenings start around supper's end
 function wsFrAct(id,p,q,d,at){const c=CASTB[id],nm=bondName(id)||c.name.split(' ')[0],pr=c.pr||'they',o=pr==='she'?'her':pr==='he'?'him':'them',p2=pr==='she'?'her':pr==='he'?'his':'their',pn=byId[p].name,N=pr==='she'?'She':pr==='he'?'He':'They';
     const L=WSFV.map(x=>x.replace(/\{n\}/g,nm).replace(/\{N\}/g,N).replace(/\{o\}/g,o).replace(/\{p2\}/g,p2).replace(/\{pn\}/g,pn));if(N==='They')for(let i=0;i<L.length;i++)L[i]=L[i].replace(/They (talked|laughed|said|saved|told)/,'They $1');
     return{p,doing:'visiting '+nm,tags:['friends','people'],need:{social:35,fun:12},hw:12+(q&&q.fd&&d-q.fd>3?2:0)+(at&&wsFrPeak(at)?5:0),lines:L,wsFr:id}}
 const wsCK=id=>{const c=CASTB[id];return c?c.k||{obj:c.obj,name:c.name,id}:null};// the speaker as the pals' talk passes it (a shopkeeper, or a townsperson's body)
-function wsFrArrive(a){const c=wsCK(a.wsFr);setTimeout(()=>{try{say(pick(WSFM),2.4,true)}catch(e){}},500);if(c&&c.obj&&c.obj.visible)setTimeout(()=>{try{kSay(c,pick(WSFG),3.2)}catch(e){}},1900)}
-function wsFrOut(act,t,e){const id=act.wsFr,q=wsW(),d=wsDay(t);q.fd=d;q.fv=(Array.isArray(q.fv)?q.fv:[]).concat([[id,d]]).slice(-8);try{bondAdd(id,6+clamp(+e||0,-1,1)*6,'visit',t)}catch(x){}}
+function wsFrArrive(a){const c=wsCK(a.wsFr);setTimeout(()=>{try{say(pick(WSFM),2.4,true)}catch(e){}},500);if(c&&c.obj&&c.obj.visible)setTimeout(()=>{try{kSay(c,wsDeal('fg',WSFG),3.2)}catch(e){}},1900)}
+function wsFrOut(act,t,e){const id=act.wsFr,q=wsW(),d=wsDay(t);q.fd=d;q.fv=(Array.isArray(q.fv)?q.fv:[]).concat([[id,d]]).slice(-8);try{bondAdd(id,8+clamp(+e||0,0,1)*8,'visit',t)}catch(x){}}
 // ---------- 6. neighbours who talk about the town ----------
 const WSOPEN=['did you hear? {n}','so. {n}','word at the counter is {n}','you\'ll like this. {n}','heard it from two people, so it\'s true: {n}','guess what. {n}','i keep thinking about it. {n}','someone told me {n}','news, if you want it: {n}','small town. {n}','before i forget: {n}','apparently {n}'],
   WSASK=['anything new?','what\'s the news?','tell me something i don\'t know','you look like you\'ve heard something','go on. what is it?'],WSCLOSE=['anyway. that\'s the news','that\'s all i know','small town','see you at the counter','well. there it is','i\'ll tell bea'],
@@ -22071,12 +22093,14 @@ const WSECON=[[/grant|slow stretch/,['good. a slow month is hard on a small shop
 const WSGIFT=[[/tin/,['the tin was the best part. i\'m keeping the tin','i ate mine before i read the note. no regrets']],[/gingerbread|cookie|biscuit/,['i hope there\'s one with my name on it','he leaves crumbs, you know. that\'s how you can tell']]];
 function wsReply(n){const x=String(n[2]).toLowerCase();if(n[1]==='econ'){for(const [re,R] of WSECON)if(re.test(x))return R;return WSREP._}if(n[1]==='gift')for(const [re,R] of WSGIFT)if(re.test(x))return R;return WSREP[n[1]]||WSREP._}
 const wsFirst=id=>{const c=CASTB[id];return c&&c.name?c.name.split(' ')[0].toLowerCase():id};
+// critic: openers and closers dealt like cards (all used before one comes back), not picked at random ("i keep thinking about it" opened 4 of 7 news chats in one week)
+function wsDeal(k,L){const D=WS.dk||(WS.dk={});let d=D[k];if(!d||!d.length||d.some(x=>!L.includes(x)))d=D[k]=L.slice().sort(()=>Math.random()-.5);return d.pop()||pick(L)}
 function wsChatLines(a,b,e,now){const N=S&&S.town&&Array.isArray(S.town.news)?S.town.news:[],key=a+'-'+b,q=wsW(),ba=nBit(a),bb=nBit(b),d=wsDay(now);
   if(Math.random()<.6){const fa=wsFirst(a),fb=wsFirst(b),pop=m=>{let k=0,v=+m||0;while(v>=1){k+=v%2;v=Math.floor(v/2)}return k};
     const C=N.filter(n=>n&&n[2]&&now-n[0]<7*864e5&&n[0]<=now+6e4&&!q.cu.includes(key+'|'+wsH(n[2]))&&!new RegExp('\\b('+fa+'|'+fb+')\\b','i').test(n[2])&&(nHas(n[4],ba)||nHas(n[4],bb)||pop(n[4])>=5)).sort((x,y)=>(nHas(y[4],ba)||nHas(y[4],bb))-(nHas(x[4],ba)||nHas(x[4],bb))||y[0]-x[0]);
-    const n=C[0];if(n){const ka=nHas(n[4],ba)||!nHas(n[4],bb),tx=wsNewsTxt(n[2]),R=wsReply(n),op=pick(WSOPEN).replace('{n}',tx);q.cu.push(key+'|'+wsH(n[2]));if(q.cu.length>30)q.cu.splice(0,q.cu.length-30);n[4]=nSet(nSet(n[4],ba),bb);
-      const cl=pick(WSCLOSE.filter(c=>!op.startsWith(c)));return{news:1,lines:ka?[op,pick(R),cl]:[pick(WSASK),op,pick(R),cl]}}}
-  const kind=e&&e[2],X=WSPALX[kind];if(!X||PALB[key]||PALB[b+'-'+a])return null;const o=[null].concat(X),i=(d+wxHash(key))%o.length;return o[i]?{news:0,lines:o[i].slice()}:null}
+    const n=C[0];if(n){const ka=nHas(n[4],ba)||!nHas(n[4],bb),tx=wsNewsTxt(n[2]),R=wsReply(n),op=wsDeal('op',WSOPEN).replace('{n}',tx);q.cu.push(key+'|'+wsH(n[2]));if(q.cu.length>30)q.cu.splice(0,q.cu.length-30);n[4]=nSet(nSet(n[4],ba),bb);
+      const cl=wsDeal('cl',WSCLOSE.filter(c=>!op.startsWith(c)));return{news:1,lines:ka?[op,pick(R),cl]:[pick(WSASK),op,pick(R),cl]}}}
+  const kind=e&&e[2],X=WSPALX[kind];if(!X||PALB[key]||PALB[b+'-'+a])return null;const o=[null].concat(X),P=WS.pd||(WS.pd={}),c=P[key]&&P[key][0]===d?P[key][1]:0;P[key]=[d,c+1];const i=(d+wxHash(key)+c)%o.length;return o[i]?{news:0,lines:o[i].slice()}:null}// critic: a second talk the same day is the next script, not the same one again ("you measured twice?" at 8:15 and again at 12:36)
 {const tc=tChatStart;tChatStart=function(a,b,force){let tmp=null,had,K=a+'-'+b;try{const e=PALS.find(x=>(x[0]===a&&x[1]===b)||(x[0]===b&&x[1]===a));if(e||force){tmp=wsChatLines(a,b,e,Date.now());if(tmp){had=Object.prototype.hasOwnProperty.call(PALB,K)?PALB[K]:undefined;PALB[K]=tmp.lines}}}catch(e){wsErr('chat',e);tmp=null}
   let r;try{r=tc.apply(this,arguments)}finally{if(tmp){if(had===undefined)delete PALB[K];else PALB[K]=had}}try{if(r&&tmp)r.news=tmp.news}catch(e){}return r}}
 // ---------- 8. small stories: one at a time, a new one 1 to 3 days after the last, none twice in 60 days; a beat is an offer with a weight, never an order ----------
@@ -22134,7 +22158,9 @@ const WSARC={
 const WSARCN=Object.keys(WSARC);
 function wsArcBeat(a){const A=a&&WSARC[a.id];return A&&A.b[a.i]||null}
 // which beat (if any) is on offer right now: its hour, its place open, he is awake, the weather allows; the longer it has waited, the more he wants to go and see
-function wsArcCands(at){if(!S||!S.ws)return[];const a=S.arc;if(!a||wsXmas(at))return[];const B=wsArcBeat(a),A=WSARC[a.id];if(!B||at<a.t)return[];const h=hourAt(at),p=byId[B.p];
+// critic: a story waits while the town's power is out (he is being the lamp; the café's beat would light a dark room)
+const wsDark=at=>{try{return typeof wdO!=='undefined'&&wdO.on&&Math.abs((at==null?Date.now():+at)-Date.now())<6e4}catch(e){return false}};
+function wsArcCands(at){if(!S||!S.ws)return[];const a=S.arc;if(!a||wsXmas(at)||wsDark(at))return[];const B=wsArcBeat(a),A=WSARC[a.id];if(!B||at<a.t)return[];const h=hourAt(at),p=byId[B.p];
   if(!p||!known(p)||h<B.when[0]||h>=B.when[1]||!isOpen(p,h)||asleepAt(h,at))return[];if(B.wx)try{if(!new RegExp('^('+B.wx+')$').test(wxKind(at)))return[]}catch(e){return[]}
   return[{p:B.p,s:B.s||null,doing:B.doing,tags:(B.tags||A.tags).slice(),need:{curious:20,social:10,fun:10},hw:14+((wxHash(a.id+a.i+(+S.born||0))%31)/10)+clamp((at-a.t)/864e5,0,2)*5,lines:B.lines,wsArc:a.id,wsB:a.i}]}
 // the next story: 1 to 3 days after the last, not one told in the last 60 days, its season, every place known
@@ -22168,9 +22194,11 @@ function wsTick(){if(!S||!S.ws||isQuiet)return;const now=Date.now();try{wsPurge(
 function wsBootTidy(from){const D=S.diary;if(!Array.isArray(D))return 0;try{let mv=0;for(const e of D){if(!e||!(e.t>=from)||typeof DIARY0!=='undefined'&&DIARY0.has(e))continue;if(e.big||WSKEEP.test(e.tag))e.text=wsRewrite(e.tag,String(e.text),e.t);
     if(e.tag==='Workshop'&&asleepAt(hourAt(e.t),e.t)){const w=sched().wake,d0=+dayStart(e.t),u=d0+(w+.4+Math.random()*.6)*36e5,m=u>e.t?u:u+864e5;if(m<Date.now()-6e4){e.t=Math.round(m);mv++}}}if(mv)D.sort((a,b)=>b.t-a.t)}catch(x){}const mine=D.filter(e=>e&&!(typeof DIARY0!=='undefined'&&DIARY0.has(e))&&e.t>=from&&!e.big&&!WSKEEP.test(e.tag));if(!mine.length)return 0;// integrator: pages written before he left (DIARY0, set before the boot catchUp) are never tidied away
   S.diary=D.filter(e=>!mine.includes(e));mine.sort((a,b)=>a.t-b.t);let n=0;
-  const q0=isQuiet;isQuiet=true;try{for(const e of mine){const x=wsRewrite(e.tag,String(e.text),e.t),r=wsThin(x,e.t);if(r==null||!wsRoom(e.t)){wsSkip('boot:'+e.tag);n++;continue}e.text=r;S.diary.unshift(e)}}finally{isQuiet=q0}S.diary.sort((a,b)=>b.t-a.t);WS.dc.k='';return n}
+  const q0=isQuiet;isQuiet=true;try{for(const e of mine){const x=wsRewrite(e.tag,String(e.text),e.t),r=wsThin(x,e.t);if(r==null||r!==x&&/^(Asked|Learned)$/.test(e.tag)||!wsRoom(e.t)){wsSkip('boot:'+e.tag);n++;continue}e.text=r;S.diary.unshift(e)}}finally{isQuiet=q0}S.diary.sort((a,b)=>b.t-a.t);WS.dc.k='';return n}
 // r4: a story beat in the boot catch-up goes where his day has a gap (not on top of a shift or a trip he was already writing about)
-function wsBusyAt(t){for(const e of S.diary||[]){if(!e||e._ws)continue;if(e.t<t-36e5)break;if(Math.abs(e.t-t)<25*60e3&&!/^(Weather|Thought|Rest|Sky|Calendar|Lamps|Porch|Growing|Goal|Posted)$/.test(e.tag))return true;if(e.tag==='Trip'&&e.t>t&&e.t-t<6*36e5)return true}return false}
+function wsTripEnd(t){for(const x of S.trips||[])if(x&&t>+x.t0&&t<+x.t1)return+x.t1;const c=S.trip;if(c&&t>+c.t0&&+c.back>t)return+c.back;return 0}
+function wsBusyAt(t){for(const e of S.diary||[]){if(!e||e._ws)continue;if(e.t<t-36e5||e.t>t+6*36e5)continue;// critic: no early stop (the doodle pages of past days sit on top of the diary at boot, unsorted)
+  if(Math.abs(e.t-t)<25*60e3&&!/^(Weather|Thought|Rest|Sky|Calendar|Lamps|Porch|Growing|Goal|Posted)$/.test(e.tag))return true;if(e.tag==='Trip'&&e.t>t&&e.t-t<6*36e5)return true}return false}
 function wsArcCatch(from,now){const q0=isQuiet;isQuiet=true;let n=0;try{for(let t=Math.max(from,now-7*864e5);t<now-5*60e3;t+=40*60e3){if(asleepAt(hourAt(t),t))continue;wsArcTick(t);const c=wsArcCands(t);if(c.length&&Math.random()<.3&&!wsBusyAt(t)){localOutcome(c[0],t,false);n++}}}finally{isQuiet=q0}if(n)S.diary.sort((a,b)=>b.t-a.t);return n}
 try{wsFix(S);wsAddLines()}catch(e){wsErr('boot',e)}LIFE.every(wsTick,1000);
 try{WS.pl=wsPaidLate()}catch(e){wsErr('late',e)}

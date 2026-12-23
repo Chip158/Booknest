@@ -19,7 +19,7 @@ const dir=process.argv[2]||'/tmp/r4/d';const ok=(c,m)=>{console.log((c?'PASS ':'
     const c0=S.coins,n0=S.jobs||0;LIFE.pause('hidden');window.__clk.off+=10*60e3;LIFE.resume('visible');const c1=S.coins,n1=S.jobs||0;
     // the same act finishing again must not pay
     let again=0;try{if(G.act===a){finishAct();again=1}}catch(e){}return{L:Math.round(L),pay:a.pay,paid:c1-c0,jobs:n1-n0,again,act:G.act&&G.act.doing||null,fd:WS.fd,pf:S.ws.pf||null,c2:S.coins-c1}})()`);
-  console.log('  stay',JSON.stringify(sp));ok(sp&&sp.jobs===1&&sp.paid>=Math.floor(sp.pay[0]*Math.min(5,sp.L/57.5)*.9)&&!sp.again&&!sp.pf,'hidden 10 min during a '+(sp&&sp.L)+' s job: paid once '+(sp&&sp.paid)+' coins for the whole stay (pay '+JSON.stringify(sp&&sp.pay)+'), not again on return');
+  console.log('  stay',JSON.stringify(sp));ok(sp&&sp.jobs===1&&sp.paid>=Math.floor(sp.pay[0]*Math.min(4,sp.L/78)*.9/* critic: pay by his time incl. walking (78 s an act)*/)&&!sp.again&&!sp.pf,'hidden 10 min during a '+(sp&&sp.L)+' s job: paid once '+(sp&&sp.paid)+' coins for the whole stay (pay '+JSON.stringify(sp&&sp.pay)+'), not again on return');
   // page closed during a stay: pf on hide, paid at the next start
   const pf=await E(`(()=>{const a=ACTS.find(x=>x.fx==='job'&&x.pay&&x.p!==(G.act&&G.act.p));G.act=a;G.mode='activity';arrive();LIFE.pause('pagehide');const r=S.ws.pf;try{save()}catch(e){}localStorage.setItem('__simT',String(Date.now()+3*36e5));return{pf:r,coins:S.coins,jobs:S.jobs||0}})()`);
   ok(pf.pf&&pf.pf.length===3,'page hidden mid-stay: pf '+JSON.stringify(pf.pf));
