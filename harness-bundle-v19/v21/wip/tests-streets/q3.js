@@ -1,0 +1,2 @@
+(()=>{const out=[];const T=(cx,cz,r,y0,y1,tag)=>{scene.traverse(o=>{if(!(o.isMesh)||!o.geometry||!o.geometry.attributes.position)return;const p=o.geometry.attributes.position;let hit=0;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i);if(Math.abs(x-cx)<r&&Math.abs(z-cz)<r&&y>y0&&y<y1)hit++}if(hit)out.push(tag+' '+[o.name,o.userData.batch,o.material.type,o.visible,hit].join(' '))})};
+T(-38,1.2,.4,.1,.11,'cover');T(-30,7,1,.2,.21,'fc-cafe');T(-52.4,5.05,.3,0,8,'mast');T(-4,12,1.5,.05,.2,'x');return out.join('\n')})()

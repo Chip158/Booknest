@@ -1,0 +1,5 @@
+const S='/tmp/v21/play/shots/';const P=process.env.PFX||'rough';
+const st=[{js:"(()=>{const s=SEATS[24];const ok=youSit(s,1);camS.tx=YOU.x;camS.tz=YOU.z;return JSON.stringify({ok,g:[G.x,G.z],mode:G.mode,act:G.act&&G.act.doing,t:G.timer})})()",wait:3000,snap:S+P+'-00.png'}];
+const poll="(()=>{const W=window;if(!W.__go){if(!(G.mode==='activity'&&!G.sleep&&!/nap|sleep|bath/.test(G.act&&G.act.doing||'')&&Math.hypot(G.x-YOU.x,G.z-YOU.z)<11.5&&!(G.act&&/^(sleep|shift|job|movie)/.test(G.act.fx||''))))return '';W.__go=1;W.__n=0;$('#say').value='i had a rough day';$('#chat').requestSubmit();return 'SNAP typed '+JSON.stringify({act:G.act&&G.act.doing,t:+G.timer.toFixed(1)})}if(W.__n++<24)return 'SNAP '+JSON.stringify({mode:G.mode,act:G.act&&G.act.doing,v21c:!!(G.act&&G.act.v21c),d:+Math.hypot(G.x-YOU.x,G.z-YOU.z).toFixed(1),t:+G.timer.toFixed(1),bub:bubble.classList.contains('show')?bubble.textContent:'',body:V21P.body&&V21P.body.k});return ''})()";
+for(let i=0;i<300;i++)st.push({js:poll,wait:1500,log:0,snapIf:S+P+'-#.png'});
+module.exports=st;

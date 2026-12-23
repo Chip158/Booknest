@@ -1,0 +1,11 @@
+# landmarks PROGRESS
+- 22:30 read brief, plan 9, kit, audit. Test copy of before: tests/t0.
+- 23:00 before pictures (shots/b-*.png, tests/ba.sh). Pipeline: tests/lm-a.js + lm-b.js + apply.py (owned-line edits) -> index.html; tests/syn.sh = apply + node --check + test copy t1.
+- 23:20 Lookout Hill built (V21.std.hill=0): terrace, 5 flights of 12, banks, parapet + iron rail, rings + brass footprint, scope, 2 benches, 2 lamps, hedge, 3 madronas, view wedge treeNo, 9 firs on the old hill.
+- 23:45 Sky Needle: 3 pairs of legs (pinch 1.5 at y25), core, ring at y8, saucer with 24 fins, glass band, halo on 24 spokes with bulbs, open deck 41.3 with leaning panes, golden roof, mast, glass hall, ring path, beds, letters on the ground.
+- 00:15 Bridge Troll: own clay SDF (wkClay is in another scope) + ray mesher (LM.sdMesh, 23 ms); face, hubcap eye, beard, hair ridges, hands, car RAIN 18, earth bank, bridge on two columns with arches.
+- 00:50 Ferry boat (K.part, 30x7x9, tunnel, 14 windows/side, sun deck 4.5, twin stacks, name), dock (planks, pile bundles, green gantries + apron, lanes, cars, hut with FERRY on the roof, NEXT SAILING board), dockX -104.5. Promenade: rail with wooden top on the sea wall (gaps at piers and market zone), kit benches + seats, things every 12 units. Houseboat with gangway pier.
+- 01:10 Wheel: turned .61, A-legs, two rims, 24 bars, spokes, 160+ night bulbs, hub star, 24 cabins as ONE moving mesh (LM.cabTick), booth, rope lane, bulb arch with the name; deck planks over the water. Lighthouse (8 sides, bands, windows, gallery + rail at y 20, lens, cap, heron, cottage, sandy point with logs and pools). Conservatory (palm house, fan window, wings, ribs, plants, plate).
+- 01:20 Block B: capsules (2), hubcap glint, ferry wake, cabin tick. Seats via LM.seats1 (promenade, Needle deck, hill x2, troll hand).
+- 02:10 Budgets: sign rows overflowed (px 40-56 texts) -> px 20-28; cheaper decks/piles/bulbs; postcard 197-212 draws / 322-334 k (limit 300/325 k: at the edge) -> trimmed stair fill, parapet stones, rings, bulbs.
+- 02:30 Boot: builders took ~180 ms -> every landmark's shapes now built after the start in its own K.part, one per idle slice (LM.later); boot CPU t0 2246 vs t1 2139 ms median (noise). Checks: smoke 1/9/15/21 errs [], saves ok, tour ALL errs [].

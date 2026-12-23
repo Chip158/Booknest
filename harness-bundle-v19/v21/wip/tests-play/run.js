@@ -1,0 +1,12 @@
+// node run.js DIR steps.js [hour] [date] [save|-] [w] [h] : steps.js exports an array of steps: {js:'code'|fn-string, wait:ms, snap:'path', log:1, touch:[x,y], key}
+const {open}=require('/tmp/v21/tools/lib');const fs=require('fs');(async()=>{const [dir,sf,h,date,sv,w,hh]=process.argv.slice(2);
+let save=null;const svp=sv||'/tmp/v21/saves/save14.json';if(svp!=='-'){save=JSON.parse(fs.readFileSync(svp,'utf8'));if(save.state)save=JSON.parse(save.state);if(save.r16===0)save.r16=1}
+const steps=require(require('path').resolve(sf));const W=+w||390,H=+hh||844;
+const o=await open({dir,hour:h==null?13:+h,date:date||'2026-12-22',w:W,h:H,dsf:+process.env.DSF||1,save,touch:W<900});const p=o.p;
+const ev=x=>p.evaluate(q=>{try{const r=window.__ev(q);return typeof r==='string'?r:JSON.stringify(r)}catch(e){return 'ERR '+e.message+' '+(e.stack||'').slice(0,300)}},x);
+try{await p.waitForFunction(()=>window.__mocha&&window.__mocha.S,null,{timeout:120000});await p.waitForFunction(()=>window.__ev('BOOT.shown||0')>0,null,{timeout:90000});await p.waitForTimeout(+process.env.W0||2500);
+if(!process.env.KEEP)await ev("try{F6.on&&f6Close();F6.pend=0}catch(e){}try{panelOpen(false)}catch(e){}try{R16.on&&r16Done&&r16Done()}catch(e){}setCamMode('walk')");
+for(const s of steps){if(s.js){const r=await ev(typeof s.js==="function"?"("+s.js.toString()+")()":s.js);if(s.log!==0||String(r).startsWith('SNAP'))console.log((s.n||'')+' '+String(r).slice(0,+process.env.LOGN||600));if(s.snapIf&&String(r).startsWith('SNAP')){global.__k=(global.__k||0)+1;await p.screenshot({path:s.snapIf.replace('#',String(global.__k).padStart(2,'0')),timeout:120000})}}
+ if(s.wipe){const c=await p.context().newCDPSession(p);const T=(t,q)=>c.send('Input.dispatchTouchEvent',{type:t,touchPoints:q});const y=+s.wy||40;await T('touchStart',[{x:12,y,id:7}]);for(let i=1;i<=16;i++){await T('touchMove',[{x:12+i*23,y:y+Math.sin(i/3)*6,id:7}]);await p.waitForTimeout(25)}await T('touchEnd',[])}if(s.tap){await p.touchscreen.tap(s.tap[0],s.tap[1])}if(s.click){await p.mouse.click(s.click[0],s.click[1])}if(s.type){await p.keyboard.type(s.type)}if(s.key){await p.keyboard.press(s.key)}
+ if(s.wait)await p.waitForTimeout(s.wait);if(s.snap){await p.screenshot({path:s.snap,timeout:120000});console.log('snap',s.snap)}}
+}catch(e){console.log('FAIL',e.message.slice(0,300))}console.log('errs',JSON.stringify(o.errs.slice(0,8)));await o.close();process.exit(0)})()

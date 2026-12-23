@@ -1,0 +1,3 @@
+const L=['market','gumwall','needle','wheel','ferry','lighthouse','troll','hill','conservatory','park','square','station','library','home','cafe','bakery'];
+module.exports=[].concat(...L.map(id=>[{js:`fmGoPlace(byId.${id},'card');JSON.stringify({id:'${id}',you:[YOU.x,YOU.z].map(v=>+v.toFixed(1)),a:V21P.arv&&[V21P.arv.yx,V21P.arv.yz].map(v=>+v.toFixed(1))})`,wait:1300,snap:`/tmp/v21/play/shots/arv-${id}.png`}]),
+ [{js:"fmGoMocha();JSON.stringify({you:[YOU.x,YOU.z],g:[G.x,G.z],cam:camera.position})",wait:1300,snap:'/tmp/v21/play/shots/arv-mocha.png'},{wait:2200,snap:'/tmp/v21/play/shots/arv-mocha2.png'},{js:"JSON.stringify(__mocha.play())"}]);
