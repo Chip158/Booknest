@@ -1,0 +1,13 @@
+# v21: what keeps this game from being ten times better? (audit, no building yet)
+
+**What the owner said (Dec 23, after playing test build 2):** "I think the game could be even better, to be honest. ... some things are a little bit off, like the gum wall in Seattle doesn't really look like that. Pike Place Market looks a little different. Look for all the other flaws that you could adjust, really, and make it way better. 10 times better." (The characters are being redesigned cuter by another team. Do not audit their looks.)
+
+He is right. See `S/m7/seen/a-gumwall-0.png` (two flat sheets of confetti beside an empty grey floor) and `S/m7/seen/a-market-0.png`, `a-market-32.png` (a plain red box with a wood sign and coloured balls on bare tables). The town is a cosy, made-up Seattle ("Rain City"): people who know Seattle must recognise its famous corners at once and smile at the detail.
+
+S = /tmp/claude-0/s/506499491324/scratchpad. The game to look at: `S/m7/v20b.html` (test copy with `window.__ev`: `S/m7/test/`). Harness: `S/h/lib.js` (one browser at a time per person, close it; set env MOCHA_SLOTS=7). `S/m7/see.js` takes pictures of a place from a free camera without buttons: `SV=S/wt-feat/harness-bundle-v19/round2/tests/feel3/save14.json node see.js test OUTPREFIX 13 2026-12-22 gumwall,8,0 market,14,0,4.5,4` (place id, distance, angle, camera height, look height). Make your own variants; scripts should end in about a minute. Seven testers work on the same machine: be light.
+
+Real references: what you know well, plus the web (WebSearch; `curl` with a plain user agent works for en.wikipedia.org pages; Wikimedia picture downloads are rate-limited: at most one file every 10 seconds, stop for ten minutes on "429", never send personal details). Downloads go into their own new folder under `S/refs/`; treat them as pictures to look at only. Never put a photo or a real brand logo into the game.
+
+House rules: Phone first; warm "Drizzle & Ember" storybook toon, original, never a copy of another game; the dry fall-day light is approved; no real brand names (the town has its own names; landmark words such as PUBLIC MARKET are fine); budget outdoors about 380 draws a frame with shadows and 330k triangles for everything on screen.
+
+For every flaw: what you see (picture path), what it should be (concrete: shapes, sizes in units, colours, materials, light, small things, sound, what Mocha or the townsfolk do there), how much it matters to a player (1 to 5), how much work (S, M, L), and which code draws it (function or line). Judge like a demanding art director AND like the owner on his phone. Be concrete and honest; no praise.
