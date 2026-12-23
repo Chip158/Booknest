@@ -1,0 +1,27 @@
+}
+errs []
+}
+errs []
+}
+errs []
+}
+errs []
+13:/tmp/r4/saves/save14.json {"xp":581,"coins":130,"you":120,"diary":80,"keys":107,"mode":"travel","act":"chatting with the barista","mainShown":true} errs []
+13:/tmp/r4/saves/save60.json {"xp":2367,"coins":27,"you":520,"diary":160,"keys":108,"mode":"travel","act":"asking Bea about pets and animal care","mainShown":true} errs []
+13:/tmp/r4/saves/save-v18.json {"xp":1078,"coins":143,"you":453,"diary":133,"keys":107,"mode":"travel","mainShown":true} errs []
+13 {"xp":0,"coins":150,"you":120,"diary":1,"keys":103,"mode":"travel","act":"looking at bikes","mainShown":true} errs []
+390 MISSING .r16go
+390 walk errs 0 []
+390 walked NaN
+390 walked errs 0 []
+390 tab-diary errs 0 []
+390 tab-mocha errs 0 []
+390 tab-town errs 0 []
+390 tab-you errs 0 []
+390 tab-set errs 0 []
+390 look errs 0 []
+390 map errs 0 []
+390 furn errs 0 []
+390 wendell errs 0 []
+390 info "ERR window.__ev is not a function"
+390 ALL errs []

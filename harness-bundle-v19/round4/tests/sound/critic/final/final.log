@@ -1,0 +1,43 @@
++ cd /tmp/r4/f/tests/critic
++ bash /tmp/r4/f/tests/check.sh /tmp/r4/f/index.html
+scripts 2 ok
++ for h in 1 9 15 21
++ timeout 300 node /tmp/r4/tools/smoke.js /tmp/r4/f 1 /tmp/r4/f/tests/critic/final/smoke-1.png
++ tail -2
+}
+errs []
++ for h in 1 9 15 21
++ timeout 300 node /tmp/r4/tools/smoke.js /tmp/r4/f 9 /tmp/r4/f/tests/critic/final/smoke-9.png
++ tail -2
+}
+errs []
++ for h in 1 9 15 21
++ timeout 300 node /tmp/r4/tools/smoke.js /tmp/r4/f 15 /tmp/r4/f/tests/critic/final/smoke-15.png
++ tail -2
+}
+errs []
++ for h in 1 9 15 21
++ tail -2
++ timeout 300 node /tmp/r4/tools/smoke.js /tmp/r4/f 21 /tmp/r4/f/tests/critic/final/smoke-21.png
+}
+errs []
++ timeout 500 node /tmp/r4/tools/multi.js /tmp/r4/f /tmp/r4/f/tests/critic/final/save- 13:/tmp/r4/saves/save14.json 13:/tmp/r4/saves/save60.json 13:/tmp/r4/saves/save-v18.json
+13:/tmp/r4/saves/save14.json {"xp":591,"coins":130,"you":120,"diary":80,"keys":107,"mode":"activity","act":"checking the mail","mainShown":true} errs []
+13:/tmp/r4/saves/save60.json {"xp":2377,"coins":27,"you":520,"diary":160,"keys":108,"mode":"travel","act":"looking for orcas","mainShown":true} errs []
+13:/tmp/r4/saves/save-v18.json {"xp":1083,"coins":108,"you":453,"diary":140,"keys":107,"mode":"travel","act":"looking for mushrooms and berries","mainShown":true} errs []
++ timeout 600 node /tmp/r4/tools/tour.js /tmp/claude-0/s/572950046746/scratchpad/tt/crit /tmp/r4/f/tests/critic/final/tour 390 844 13 /tmp/r4/saves/save14.json
+390 start errs 0 []
+390 walk errs 0 []
+390 walked 16.3
+390 walked errs 0 []
+390 tab-diary errs 0 []
+390 tab-mocha errs 0 []
+390 tab-town errs 0 []
+390 tab-you errs 0 []
+390 tab-set errs 0 []
+390 look errs 0 []
+390 map errs 0 []
+390 furn errs 0 []
+390 wendell errs 0 []
+390 info {"c":1,"t":2,"p":80,"g":308,"x":247,"mode":"walk","wk":41}
+390 ALL errs []

@@ -1,0 +1,23 @@
+start        {"m":0.749,"mu":0.3,"am":0.3,"fx":0.4,"vo":0.45,"on":true,"st":"running"}
+m=50         {"m":0.5,"mu":0.3,"am":0.3,"fx":0.4,"vo":0.45,"on":true,"st":"running"}
+mu=0         {"m":0.5,"mu":0,"am":0.3,"fx":0.4,"vo":0.45,"on":true,"st":"running"}
+am=0         {"m":0.5,"mu":0,"am":0,"fx":0.4,"vo":0.45,"on":true,"st":"running"}
+fx=0         {"m":0.5,"mu":0,"am":0,"fx":0.4,"vo":0.45,"on":true,"st":"running"}
+vo=0         {"m":0.5,"mu":0,"am":0,"fx":0.4,"vo":0,"on":true,"st":"running"}
+m=0          {"m":0,"mu":0,"am":0,"fx":0.4,"vo":0,"on":true,"st":"running"}
+m=80         {"m":0.8,"mu":0,"am":0,"fx":0.4,"vo":0,"on":true,"st":"running"}
+mu=30        {"m":0.8,"mu":0.3,"am":0,"fx":0.4,"vo":0,"on":true,"st":"running"}
+am=30        {"m":0.8,"mu":0.3,"am":0.3,"fx":0.4,"vo":0,"on":true,"st":"running"}
+fx=40        {"m":0.8,"mu":0.3,"am":0.3,"fx":0.4,"vo":0,"on":true,"st":"running"}
+vo=45        {"m":0.8,"mu":0.3,"am":0.3,"fx":0.4,"vo":0.45,"on":true,"st":"running"}
+mode quiet   {"m":0.32,"mu":0.3,"am":0.3,"fx":0.4,"vo":0.45,"on":true,"st":"running"}
+mode muted   {"m":0.32,"mu":0.3,"am":0.3,"fx":0.4,"vo":0.45,"on":false,"st":"suspended"}
+mode on      {"m":0.8,"mu":0.3,"am":0.3,"fx":0.4,"vo":0.45,"on":true,"st":"running"}
+muted shot   {"shot":false,"bab":"silent"}
+pill 0       {"m":0.32,"mu":0.3,"am":0.3,"fx":0.4,"vo":0.45,"on":true,"st":"running"}
+pill 1       {"m":0.32,"mu":0.3,"am":0.3,"fx":0.4,"vo":0.45,"on":false,"st":"suspended"}
+pill 2       {"m":0.8,"mu":0.3,"am":0.3,"fx":0.4,"vo":0.45,"on":true,"st":"running"}
+toggle babble "off"
+toggle fire  false
+toggle quiet false
+errs []

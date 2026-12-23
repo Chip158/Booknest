@@ -1,0 +1,12 @@
+pitdry ctx 24.2 wall 24.1 shots 5 beds [ 'park' ] errs []
+pitdry ctx 24.1 wall 24.1 shots 5 beds [ 'park' ] errs []
+rainfire ctx 30.2 wall 30.1 shots 6 beds [ 'park', 'rain' ] errs []
+market ctx 30.1 wall 30.1 shots 16 beds [ 'downtown' ] errs []
+blackout ctx 36.3 wall 36.2 shots 7 beds [ 'downtown' ] errs []
+cafe ctx 30.2 wall 30.2 shots 8 beds [ 'indoor' ] errs []
+train ctx 30.1 wall 30.1 shots 23 beds [ 'indoor' ] errs []
+sleep ctx 25.1 wall 25.1 shots 5 beds [ 'home' ] errs []
+street ctx 30.3 wall 30.3 shots 8 beds [ 'downtown' ] errs []
+{"dense":[40,51.2,2,"home"],"synth":[[0.177,"creak",2,0.4292],[0.177,"bell",2,0.1315],[0.383,"creak",2.5,0.3659],[0.383,"bell",2.5,0.1121],[0.525,"creak",3,0.31],[0.525,"bell",3,0.095],[0.525,"tamp",null,1.0239],[0.525,"creak",3.5,0],[0.525,"bell",3.5,0],[0.549,"creak",4,0],[0.549,"bell",4,0],[0.734,"creak",4.5,0.1908],[0.734,"bell",4.5,0.0585],[0.734,"creak",5,0],[0.897,"creak",5.5,0.1422],[0.897,"bell",5.5,0.0436],[1.547,"pour",null,0.972],[2.662,"crow",25,0.0927]],"synthSt":{"stacked":0},"fake":[],"sl":{"default":[-120,-43,-29.7],"fx0":[-34.7,-36,-30.4],"am0":[-120,-32.9,-30.4],"vo0":[-120,-120,-43.7],"mu0":[-45.7,-120,-37.1],"m0":[-120,-120,-120],"quiet":[-120,-57.5,-36.5],"muted":[-120,-120,-120],"fx100":[-28.7,-32.3,-29]},"hid":[{"st":"running","timers":2,"on":true},{"st":"suspended","timers":0,"on":false,"shot":false,"bab":"silent"},{"st":"running","timers":2,"on":true}],"doors":[["home","iron",0.2],["home","mocha",2],["cabin","rail",10.8],["neighbor","wendell",25.4],["neighbor","wendell",27.8],["cinema","cinema",43.2],["bookstore","books",51.5],["bakery","bakery",60.8]],"stacked":{"stacked":0},"steps":{"stepN":0,"step":0},"near":1,"errs":[]}
+n 129 errs []
+n 127 errs []

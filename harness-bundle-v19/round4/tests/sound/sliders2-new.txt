@@ -1,0 +1,8 @@
+music | slider at default -18.9 | at 0 -85.4 | at 100 -12.9 | master 0 -180
+amb | slider at default -19.4 | at 0 -79.6 | at 100 -10.6 | master 0 -180
+sfx | slider at default -15.6 | at 0 -94.3 | at 100 -9.4 | master 0 -180
+vo | slider at default -15.1 | at 0 -78.8 | at 100 -9.6 | master 0 -180
+mode quiet | -23.6
+mode muted | NaN
+mode on | -15.7
+errs []

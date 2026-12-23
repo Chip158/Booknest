@@ -1,0 +1,1 @@
+{"on":true,"sweepTinks":4,"knock2":2,"mailSame":1,"creakStorm":3,"bellNear":2,"mode":"walk","feetMED":4,"feetLOW":2,"feetFull":3,"sfxV":3,"hid":{"on":false,"st":"running","timers":2,"shot":false,"bab":"silent"},"stk":3,"errs":[]}

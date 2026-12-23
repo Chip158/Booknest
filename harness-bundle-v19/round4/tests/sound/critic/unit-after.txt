@@ -1,0 +1,1 @@
+{"prog0":77,"prog10":79,"u":{"sweep4tinks_160ms":"1111","mail_twice_same_tick":"10","mail_100ms":"10","knock_knock_300ms":"11","creak_6doors_150ms":"101010","bell_far_then_near":"11","bell_near_then_far":"10","gift_ui_twice_200ms":"11","chime_tree_cascade":"1111"},"errs":[]}
