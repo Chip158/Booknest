@@ -3763,14 +3763,14 @@ RS.petstore={walls:null,build(p,R,A){const top=p.h,r=seeded(72);for(const c of R
   rsFrame(R,p,'left',3.9,3.6,1.0,.8,rmArt(r));
   rmShelf(R,p,'right',-2.6,2.9,2.0,[['jar',['#F29FB5','#9FD3C7','#F4F1EA']]],22);rmShelf(R,p,'right',2.2,3.4,2.6,[['ball',['#F29FB5','#F2C14E','#9FD3C7']]],23);rsFrame(R,p,'right',4.6,3.6,.9,.8,rmArt(r));
   rmPlant(R,6.4,4.4,.9,'#2F5F6F',7);p.rmKnee=rmKnee(R,.74,.3)/* round 3: whites that still clipped */}};
-RS.records={walls:null,build(p,R,A){const top=p.h,r=seeded(73);rmWalls(p,'walnut','#3A2A22')/* round 3: screened lighter walnut */;rmFloor(p,R,'honey');rmDropPend(p,R);rsCrown(R,p,['back','left','right'],INT.walnut);fxCone(R,A,p,-1.6,0,3.7,top);fxCone(R,A,p,1.6,0,3.7,top);fxBulb(R,A,p,-2.6,-2.6,3.5,top);
+RS.records={walls:null,build(p,R,A){const top=p.h,r=seeded(73);rmWalls(p,'walnut','#3A2A22')/* round 3: screened lighter walnut */;rmFloor(p,R,'honey',6,'#EEE3D3')/* round 3: a touch darker than the grocery, keeps the shop moody (critic pass: #E4DACB -> #EEE3D3, by day it read grey) */;rmDropPend(p,R);rsCrown(R,p,['back','left','right'],INT.walnut);fxCone(R,A,p,-1.6,0,3.7,top);fxCone(R,A,p,1.6,0,3.7,top);fxBulb(R,A,p,-2.6,-2.6,3.5,top);
   const gig=(c1,c2)=>[[.7,.95,0,0,c1],[.42,.42,0,.12,c2],[.5,.08,0,-.32,6]];
   rsFrame(R,p,'left',-1.3,3.3,.9,1.15,gig(5,3));rsFrame(R,p,'left',.5,3.4,.9,1.15,gig(3,7));rsFrame(R,p,'left',2.4,3.3,.9,1.15,gig(4,6));
   rsFrame(R,p,'right',-1.0,4.2,.9,1.15,gig(7,4));rsFrame(R,p,'right',.9,4.2,.9,1.15,gig(5,6));rsFrame(R,p,'right',3.2,3.1,.9,1.15,gig(3,5));rmShelf(R,p,'right',3.2,2.0,1.4,[['rec',['#C94F4F','#E9B949','#3F8F8A','#6C8EBF']]],31);
   {const g=rsGrp(R,'rug',1);box(1.9,.02,1.6,'#5A3A55',-3.55,.31,2.5,g,false);box(1.6,.022,1.3,'#C9A24A',-3.55,.312,2.5,g,false).scale.y=.5}
   rsPut(R,'gramophone',-3.7,.3,2.15,.6);rsPut(R,'tufted',-3.3,.3,3.15,2.4);fxBanker(R,A,p,-2.0,1.53,-3.35,0);
   rmShelf(R,p,'left',3.4,2.2,1.6,[['rec',['#222222','#E9B949','#C94F4F']]],32);rmRecords3(p,R,A)}};
-RS.nursery={walls:null,build(p,R,A){const top=p.h,r=seeded(74);rmWalls(p,'bead','#BFC7A0');rmFloor(p,R,'honey');rsWainscot(R,p,['back','left','right'],true);rsCrown(R,p,['back','left','right'],INT.ivoryTrim);
+RS.nursery={walls:null,build(p,R,A){const top=p.h,r=seeded(74);rmWalls(p,'bead','#BFC7A0');rmFloor(p,R,'honey',0,'#FFF1E6')/* round 3 critic pass: a faint warm tint, the green night light turned the calm oak olive */;rsWainscot(R,p,['back','left','right'],true);rsCrown(R,p,['back','left','right'],INT.ivoryTrim);
   rsArchWin(R,A,p,'back',1.7,1.6,3.9,1.3);fxSconce(R,A,p,-p.w/2+.36,.6,Math.PI/2,2.7);
   {const g=rsGrp(R,'sillpots');for(let i=0;i<4;i++)b13Pot(g,1.1+i*.4,1.6,-p.d/2+.5,.9,i%2?'fern':0)}
   rmBasket(R,-.8,-1.2,4.4,top,7);rmBasket(R,3.6,-.2,4.4,top,8);rmBasket(R,-4.4,1.0,4.4,top,9);
@@ -3801,7 +3801,7 @@ RS.lantern={walls:null,build(p,R,A){const top=p.h,r=seeded(78);rmWalls(p,'dado',
   rsFrame(R,p,'back',2.6,4.4,.8,.7,rmArt(r));rsFrame(R,p,'back',-2.4,4.4,.7,.6,rmArt(r))}};
 // round 3: records by day, moody but readable (rail off the poster band, light washes on the bins, the counter, the listening corner and the posters)
 function rmRecords3(p,R,A){R.traverse(o=>{if(!o.isMesh)return;if(o.material===MAT['#2a1f1a'])o.material=lam('#4A3024');else if(o.material===MAT['#3a2a22'])o.material=lam('#6A4632')});for(const c of R.children)if(c.userData.kind==='crown')for(const q of c.children){if(Math.abs(q.rotation.y)>.01||q.position.z>-p.d/4)continue;for(const b of q.children.slice())if(Math.abs(b.position.y-4.6)<.01)q.remove(b)}
-  rmWashMesh(p,R,[[-1.6,1.24,0,1.4,3.4,'h'],[1.6,1.24,0,1.4,3.4,'h'],[-2.6,1.745,-3.4,3.0,1.4,'h'],[-3.55,.33,2.55,2.6,2.4,'h'],[0,4.4,-p.d/2+.33,8.6,2.6,'v',0]],[.3,.38])}
+  rmWashMesh(p,R,[[-1.6,1.24,0,1.4,3.4,'h'],[1.6,1.24,0,1.4,3.4,'h'],[-2.6,1.745,-3.4,3.0,1.4,'h'],[-3.55,.33,2.55,2.6,2.4,'h'],[-3.5,.335,2.45,1.7,1.5,'h'],[0,4.4,-p.d/2+.33,8.6,2.6,'v',0]],[.3,.38])}
 // ==== LIFE-3 RS END ====
 // rsRoom: called by layoutRoom after L.fn (pieces enter the lint, the DISPLAY slots and innerMerge); LIT parts merge at once
 function rsRoom(p,R,L){const S=RS[p.id];if(!S)return;const A=rsAcc(p,p.kind==='npchome'?.3:.3);try{rsWalls(p,S.walls);S.build(p,R,A);rsLitMerge(R,p,A);RSL.push(p)}catch(e){console.error('B27Ta rsRoom',p.id,e)}}
@@ -16850,7 +16850,9 @@ function rmHomeWin(){const p=byId.home;if(!p||!p.obj)return 0;const L=[];p.obj.t
     for(const [x,y,z,sx,sy,sz,c] of parts)B.addM('vc',bx,c,M4.compose(V.set(cx+x,cy+y,cz+z),Q.identity(),Sc.set(sx,sy,sz)),0,0,null);
     if(bed){const sy=cy-h/2,px=cx+w*.3,pz=cz+.16,A=(g,c,x,y,sx,sy2,sz,rz)=>B.addM('vc',g,c,M4.compose(V.set(px+x,sy+y,pz),Q.setFromEuler(E.set(0,0,rz||0)),Sc.set(sx,sy2,sz)),0,0,null);
      A(cy8,'#B8643A',0,.11,.15,.22,.15);A(cy8,'#9A5230',0,.225,.17,.05,.17);A(cy8,'#4A3022',0,.252,.14,.01,.14);A(cy8,'#4E7A3A',0,.37,.016,.24,.016);
-     for(const [lx,ly,a] of [[-.09,.36,.7],[.09,.41,-.7],[-.06,.46,.4],[.05,.5,-.3]])A(sp,'#6E9A4A',lx,ly,.1,.045,.07,a);A(sp,'#E9B949',0,.5,.04,.04,.04);Q.identity();RM3.sill=[px,sy,pz]}
+     for(const [lx,ly,a] of [[-.09,.36,.7],[.09,.41,-.7],[-.06,.46,.4],[.05,.5,-.3]])A(sp,'#6E9A4A',lx,ly,.1,.045,.07,a);A(sp,'#E9B949',0,.5,.04,.04,.04);Q.identity();RM3.sill=[px,sy,pz]
+     /* critic pass: a slim walnut casing round the arch (glass edge met the wallpaper bare and read as a sticker) */
+     {const arc=(s,W,H,oy)=>{const hr=H-W*.62;s.moveTo(-W/2,-H/2+oy);s.lineTo(W/2,-H/2+oy);s.lineTo(W/2,-H/2+hr+oy);s.quadraticCurveTo(W/2,H/2-W*.1+oy,0,H/2+oy);s.quadraticCurveTo(-W/2,H/2-W*.1+oy,-W/2,-H/2+hr+oy);s.lineTo(-W/2,-H/2+oy)},sh=new THREE.Shape(),hp=new THREE.Path();arc(sh,w+.2,h+.1,.05);arc(hp,w,h,0);sh.holes.push(hp);B.addM('vc',new THREE.ShapeGeometry(sh,10),INT.walnut,M4.compose(V.set(cx,cy,cz+.012),Q.identity(),Sc.set(1,1,1)),0,0,null)}}
     RM3.homeWin.push([cx,cy,cz,w,h])}
    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.computeBoundingSphere();o.geometry=g;o.material=RMW.glassM;o.userData.rmWin=1;delete o.userData.b12;o.visible=true;RM3.homeWinM=o;
    B.build({vc:BAKEMI},false,o.parent).forEach(m=>{m.userData.keep=1;m.userData.bk=1})}return L.length}
@@ -16865,9 +16867,11 @@ function rmHomeWall(){const p=byId.home;if(!p||!p.obj)return 0;const D=p.d,zw=-D
   // a second, smaller ghost of a frame with its nail, and a lone nail by the doorway side
   add(bx,'#4E7A76',1.55,3.55,zw+.012,.5,.62,.004);add(cy,'#2A2420',1.55,3.98,zw+.02,.018,.03,.018);add(cy,'#2A2420',-10.6,3.7,zw+.02,.018,.03,.018);add(bx,'#8A5E66',-10.6,3.3,zw+.012,.62,.5,.004);
   // torn paper: an irregular patch of bare plaster (cool grey, so the warm room light keeps it plaster and not cardboard), a smaller patch of fresh filler, two curled paper edges
-  const blob=(R0,seed)=>{const r=seeded(seed),sh=new THREE.Shape(),n=11;for(let k=0;k<n;k++){const a=k/n*6.283,rr=R0*(.72+r()*.42);const x=Math.cos(a)*rr*1.35,y=Math.sin(a)*rr*.8;k?sh.lineTo(x,y):sh.moveTo(x,y)}return new THREE.ShapeGeometry(sh)};
-  const b1=blob(.42,41),b2=blob(.2,43);B.addM('vc',b1,'#ADACA0',M4.compose(V.set(-2.7,2.8,zw+.013),Q.identity(),Sc.set(1,1,1)),0,0,null);B.addM('vc',b2,'#C2C0B4',M4.compose(V.set(-2.58,2.76,zw+.016),Q.identity(),Sc.set(1,1,1)),0,0,null);
-  add(bx,'#58847E',-2.62,3.16,zw+.019,.5,.035,.01,.08);add(bx,'#58847E',-3.2,2.62,zw+.019,.04,.22,.01,.3);
+  // critic pass: a torn-paper outline (ragged rectangle, not a round blob), quiet warm-grey plaster inside a thin pale rim of torn paper core, and a crisp trowelled square of filler
+  const tear=(w,h,a,seed)=>{const r=seeded(seed),sh=new THREE.Shape(),C=[[-w/2,-h/2],[w/2,-h/2],[w/2,h/2],[-w/2,h/2]];let k=0;for(let e=0;e<4;e++){const [x0,y0]=C[e],[x1,y1]=C[(e+1)%4],m=e%2?4:6;for(let i=0;i<m;i++){const t=i/m,j=(r()-.5)*a*(e===2?2.2:1);const x=x0+(x1-x0)*t+(e%2?j:0),y=y0+(y1-y0)*t+(e%2?0:j);k++?sh.lineTo(x,y):sh.moveTo(x,y)}}return new THREE.ShapeGeometry(sh)};
+  Q.setFromEuler(E.set(0,0,.05));B.addM('vc',tear(1.12,.72,.09,41),'#B7B3A2',M4.compose(V.set(-2.7,2.74,zw+.011),Q,Sc.set(1,1,1)),0,0,null);B.addM('vc',tear(1.0,.6,.07,41),'#8E8878',M4.compose(V.set(-2.7,2.74,zw+.013),Q,Sc.set(1,1,1)),0,0,null);
+  Q.identity();B.addM('vc',bx,'#A39D8B',M4.compose(V.set(-2.52,2.69,zw+.016),Q,Sc.set(.34,.3,.004)),0,0,null);
+  
   const out=B.build({vc:BAKEMI},false,p.obj);const hw=p.hideW&&p.hideW[0]&&p.hideW[0][0];out.forEach(m=>{m.userData.keep=1;m.userData.bk=1;m.name='rmHomeWall';m.castShadow=false;m.receiveShadow=false;if(Array.isArray(hw))hw.push(m)});RM3.homeWall=out.length;return out.length}
 // ---------- the dark above the walls: shadowed rafters ----------
 function rmDomeBuild(){const g=new THREE.SphereGeometry(1,24,14),pa=g.attributes.position,a=new THREE.Color('#2C1F18'),b=new THREE.Color('#1A1210'),c=new THREE.Color(),P=[],N=[],C=[],I=Array.from(g.index.array),R=seeded(808);
@@ -16895,22 +16899,24 @@ function rmFireBuild(gi){const G=new THREE.Group();G.name='rmHearth';const T=new
    for(let j=0;j<3;j++)for(let i=0;i<3;i++){const a=j*4+i;I.push(a,a+1,a+5,a,a+5,a+4)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));g.setIndex(I);g.computeBoundingSphere();
    const m=new THREE.Mesh(g,RMW.litM);m.castShadow=m.receiveShadow=false;m.userData.keep=1;fg.add(m)}
   // flame tongues: flat cones (base y, height H; thin in z so the three layers and the logs read in front of each other)
-  const gc=new THREE.ConeGeometry(1,1,7),tongue=(list,col,z,oy)=>{const P=[],C=[],c=new THREE.Color(col),v=new THREE.Vector3(),pa=gc.attributes.position,I=gc.index;for(const [x,y,r,H] of list)for(let j=0;j<I.count;j++){v.fromBufferAttribute(pa,I.getX(j));P.push(x+v.x*r,y-oy+(v.y+.5)*H,z+v.z*r*.35);C.push(c.r,c.g,c.b)}
+  const gc=new THREE.ConeGeometry(1,1,7),tongue=(list,col,z,oy)=>{const P=[],C=[],c=new THREE.Color(col),v=new THREE.Vector3(),pa=gc.attributes.position,I=gc.index;for(const [x,y,r,H,ln] of list)for(let j=0;j<I.count;j++){v.fromBufferAttribute(pa,I.getX(j));const u=v.y+.5;P.push(x+v.x*r*(1-.25*u)+(ln||0)*u*u*H,y-oy+u*H,z+v.z*r*.35);C.push(c.r,c.g,c.b)}
    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));g.computeBoundingSphere();const m=new THREE.Mesh(g,RMW.litM);m.castShadow=m.receiveShadow=false;m.userData.keep=1;m.position.y=oy;return m};
-  const lay=[[tongue([[-2.62,.4,.17,.56],[-2.33,.4,.2,.78],[-2.02,.4,.23,.88],[-1.72,.4,.2,.76],[-1.4,.4,.17,.52],[-2.17,.4,.2,.64],[-1.87,.4,.2,.7]],'#EE7430',-4.225,.4),.4,0,.1],
-   [tongue([[-2.38,.43,.14,.5],[-2.08,.43,.16,.64],[-1.8,.43,.15,.56],[-1.56,.43,.12,.42]],'#FFAE3E',-4.17,.43),.43,1.7,.13],
-   [tongue([[-2.2,.45,.08,.3],[-1.95,.45,.1,.38],[-1.72,.45,.07,.27]],'#FFF0B8',-4.115,.45),.45,3.1,.16]];
+  const lay=[[tongue([[-2.62,.4,.17,.5,-.16],[-2.33,.4,.2,.82,.07],[-2.02,.4,.23,.95,-.05],[-1.72,.4,.2,.7,.1],[-1.4,.4,.17,.46,.18],[-2.17,.4,.2,.6,-.12],[-1.87,.4,.2,.76,.04]],'#EE7430',-4.225,.4)/* critic pass: tongues lean and taper (u^2 shear), heights vary more, so they read as flame, not a saw edge */,.4,0,.1],
+   [tongue([[-2.38,.43,.14,.46,-.1],[-2.08,.43,.16,.68,.06],[-1.8,.43,.15,.54,-.08],[-1.56,.43,.12,.4,.12]],'#FFAE3E',-4.17,.43),.43,1.7,.13],
+   [tongue([[-2.2,.45,.08,.3,-.05],[-1.95,.45,.1,.4,.04],[-1.72,.45,.07,.27,.06]],'#FFF0B8',-4.115,.45),.45,3.1,.16]];
   for(const L of lay){const m=L[0];fg.add(m);m.userData.rmFl=L;m.onBeforeRender=rmFlick}
   G.add(fg);const gm=RMW.washM.clone();gm.name='rmFireGlow';const glow=new THREE.Mesh(new THREE.BufferGeometry(),gm);glow.name='rmFireGlow';
   {const P=[],U=[],I=[];let n=0;for(const [cx,y,cz,sx,sz] of [[-2,.296,-3.78,2.9,1.3],[-2,.17,-2.5,4.4,3.2]]){for(const [u,v] of [[-1,-1],[1,-1],[1,1],[-1,1]]){P.push(cx+u*sx/2,y,cz-v*sz/2);U.push((u+1)/2,(v+1)/2)}I.push(n,n+1,n+2,n,n+2,n+3);n+=4}
    glow.geometry.setAttribute('position',new THREE.Float32BufferAttribute(P,3));glow.geometry.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));glow.geometry.setIndex(I);glow.geometry.computeBoundingSphere()}
-  glow.renderOrder=2;glow.castShadow=glow.receiveShadow=false;glow.userData.keep=1;G.add(glow);
+  glow.renderOrder=2;glow.castShadow=glow.receiveShadow=false;glow.userData.keep=1;glow.onBeforeRender=rmGlowFl;G.add(glow);
   RM3.fire={G,ember,fg,glow,lit:null};gi.add(G);return G}
 // per-frame flicker of one flame layer (no allocation): scale about its foot, matrixWorld refreshed here because the scene graph was updated before render
 function rmFlick(){const L=this.userData.rmFl,t=performance.now()*.001,s=1+L[3]*(.55*Math.sin(t*7.1+L[2])+.3*Math.sin(t*13.7+L[2]*2.3)+.15*Math.sin(t*23.3+L[2]*.7));this.scale.set(1+.04*Math.sin(t*5.3+L[2]),s,1);this.updateMatrix();if(this.parent)this.matrixWorld.multiplyMatrices(this.parent.matrixWorld,this.matrix);
   this.modelViewMatrix.multiplyMatrices(arguments[2].matrixWorldInverse,this.matrixWorld)}
+// critic pass: the hearth glow breathes every frame with the outer flame layer (same phase), not in 6 Hz steps; no allocation
+function rmGlowFl(){const f=RM3.fire;if(!f)return;const t=performance.now()*.001,k=f.lit?(.9+.16*(.55*Math.sin(t*7.1)+.3*Math.sin(t*13.7)))*.62:.06;this.material.color.setRGB(k,.604*k,.282*k)}
 function rmFireTick(){if(typeof CB!=='object'||!CB||!CB.gi)return;if(!RM3.fire)rmFireBuild(CB.gi);else if(RM3.fire.G.parent!==CB.gi)CB.gi.add(RM3.fire.G);const f=RM3.fire,h=new Date().getHours(),lit=(h>=17&&h<23);
-  if(f.lit!==lit){f.lit=lit;f.fg.visible=lit;f.ember.scale.set(1,lit?1.4:1,1)}const t=performance.now()*.001,fl=lit?.9+.1*Math.sin(t*6.3)+.06*Math.sin(t*15.1):.12;f.glow.material.color.set('#FF9A48').multiplyScalar(fl*(lit?.62:.5))}
+  if(f.lit!==lit){f.lit=lit;f.fg.visible=lit;f.ember.scale.set(1,lit?1.4:1,1)}}/* critic pass: the glow colour is set per frame by rmGlowFl */
 // round 3: the light washes (records) follow the room: a warm lamp colour, a little stronger at night
 function rmWashCol(){const P=IN.P,k=P&&P.rmWashK;if(!k)return;const na=nightAmt||0;RMW.washM.color.set('#FFC48A').multiplyScalar(k[0]+(k[1]-k[0])*na)}
 // ---------- the 6 Hz job (window only while a room is on; Battery saver 1 Hz) ----------

@@ -7,3 +7,4 @@
 - [x] step 4: in-flight dedupe (no re-render while a file is encoding), boot prefetch no longer fills the old 128 px atlas with the 150 catalog things (thPrefetch wrap, ~9 MB less), year scan of the shelves starts 25 s after boot in 1.5 ms slices. backup-step4.html
 - [x] tests: test-pictures, test-hints, test-words, test-access (390/844/1280), test-saves (3 saves), smoke 9/15/21/1. Final chain: tests/run-final.sh
 - [x] final chain run: all tests PASS (test-words toast line needed a longer wait behind the catalog milestone toasts; rerun PASS). smoke 9/15/21/1 errs []. backup-final.html. REPORT.md written.
+- [x] critic pass: inline tap card under the tapped row, "still to find" placeholder, varied true Field Notes lines, pebble/fish/crab silhouettes, plate-fit for flat kinds, exact block marker. All builder tests + smoke re-run PASS (tests/run-critic.sh). CRITIC.md, shots/final-*.png, backup-critic.html.

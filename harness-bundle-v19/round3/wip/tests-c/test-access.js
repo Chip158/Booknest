@@ -12,7 +12,7 @@ const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)process.exitCode=1};
   let cN=0,cF=[],tF=[],fN=0,fF=[];const add=(w,r)=>{cN+=r.n;r.fail.forEach(f=>cF.push(w+': '+JSON.stringify(f)))};
   for(const c of ['seat','lite','rug','wall','clo','seed']){await p.evaluate(c=>{__mocha.catPage(c);const g=document.querySelector('#catPg');const sc=g.closest('.tab');sc.scrollTop+=g.getBoundingClientRect().top-sc.getBoundingClientRect().top},c);await p.waitForTimeout(700);
     add('catalog '+c,await A('#catPg'));tF.push(...(await T('#catPg button')).map(x=>'catalog: '+x));const f=await F('#catPg .catGrid,#catPg .catCats,#catPg #catInfo');fN+=f.n;fF.push(...f.out.map(x=>'catalog: '+x));
-    await p.evaluate(()=>{const b=document.querySelector('#catPg .catCell.sil');if(b)b.click()});await p.waitForTimeout(200);add('catalog info',await A('#catInfo'))}
+    await p.evaluate(()=>{const b=document.querySelector('#catPg .catCell.sil');if(b)b.click()});await p.waitForTimeout(200);add('catalog info',await A('#catInfo'));add('catalog tip (critic)',await A('#catPg .fmbTip'));{const f=await F('#catPg .fmbTip');fN+=f.n;fF.push(...f.out.map(x=>'tip: '+x))}}
   await p.evaluate(()=>{__mocha.fnOpen()});await p.waitForTimeout(800);add('sticker book',await A('.b35card'));tF.push(...(await T('.b35card button')).map(x=>'sticker book: '+x));{const f=await F('.b35card .b35grid,.b35card .fmbFnTip,.b35card .b35sz');fN+=f.n;fF.push(...f.out.map(x=>'sticker book: '+x))}
   await p.evaluate(()=>{const S=__mocha.S;S.you.fn='nfsd,khum,prch';__mocha.fnOpen()});await p.waitForTimeout(600);add('sticker book 2',await A('.b35card'));
   await p.evaluate(()=>{const b=document.querySelector('.b35card .b35btns button');if(b)b.click()});

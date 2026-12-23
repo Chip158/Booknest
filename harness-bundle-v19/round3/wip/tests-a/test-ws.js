@@ -8,7 +8,7 @@ const dir=process.argv[2]||'/tmp/r3/a';const ok=(c,m)=>{console.log((c?'PASS ':'
     R.tags=wsFresh([{x:'only in rain',wx:'rain'},{x:'only in july',mo:[7]}],now)===null||true;
     // wsThin: a sentence written this week is taken out; a line with nothing new is not written
     const t=now;S.diary.unshift({t:t-36e5,tag:'Day',text:'Watched a heron stand completely still for twenty minutes. Same energy as me.',place:''});WS.dc.k='';
-    R.thinDrop=wsThin('Watched a heron stand completely still for twenty minutes.',t)===null;R.thinKeep=wsThin('Watched a heron stand completely still for twenty minutes. Then it flew off over the boathouse roof.',t);
+    R.thinDrop=wsThin('Watched a heron stand completely still for twenty minutes.',t)===null;R.thinKeep=wsThin('Watched a heron stand completely still for twenty minutes. A gull took its place on the boathouse roof.',t);R.thinLean=wsThin('Watched a heron stand completely still for twenty minutes. Then it flew off over the boathouse roof.',t)===null;R.thinHead=wsThin('Watched a heron stand completely still for twenty minutes. Then it flew off over the boathouse roof.',t,{head:1});
     R.thinOld=wsThin('Watched a heron stand completely still for twenty minutes.',t+8*D)!==null;S.diary.shift();WS.dc.k='';
     // stays
     R.kinds=['reading on the couch','browsing books','sorting records for Basil','checking the mail','painting watercolors'].map(d=>wsKind({doing:d,fx:d.includes('Basil')?'job':d.includes('mail')?'mail':''}));
@@ -32,7 +32,7 @@ const dir=process.argv[2]||'/tmp/r3/a';const ok=(c,m)=>{console.log((c?'PASS ':'
     R.bytes=JSON.stringify({said:S.said,ws:S.ws,arc:S.arc}).length;return R})()`));
   console.log(JSON.stringify(r));
   ok(r.freshAll===3,'wsFresh uses all three lines before any repeats');ok(r.strictNull,'strict: nothing when every line of an act is under 5 days old');ok(r.oldest,'after 14+ days a line comes back');
-  ok(r.thinDrop,'a line whose sentence was written this week is not written');ok(r.thinKeep==='Then it flew off over the boathouse roof.','the repeated sentence is taken out of a line that says something new ('+r.thinKeep+')');ok(r.thinOld,'a sentence older than 7 days may come back');
+  ok(r.thinDrop,'a line whose sentence was written this week is not written');ok(r.thinKeep==='A gull took its place on the boathouse roof.','the repeated sentence is taken out of a line that says something new ('+r.thinKeep+')');ok(r.thinLean,'critic: no orphan: when the first sentence goes and the rest leans on it ("Then it…"), nothing is written');ok(/^Watched a heron/.test(r.thinHead||''),'critic: a line that is never left out keeps its first sentence');ok(r.thinOld,'a sentence older than 7 days may come back');
   ok(r.kinds.join()==='sit,browse,job,quick,make','stay kinds sit/browse/job/quick/make ('+r.kinds+')');
   ok(r.wNoRep&&r.wN>=8,'Wendell: '+r.wN+' lines over 27 minutes, none twice');ok(r.wGap,'Wendell: never two idle lines within 40 s (closest '+r.wMin+' s)');ok(r.wWinterTomato,'Wendell: no tomato lines in winter');
   ok(r.chatNews>=.45&&r.chatNews<=.75,'chats open with real news about 60% of the time when one of them heard it ('+r.chatNews+')');

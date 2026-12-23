@@ -27,12 +27,12 @@ const SETUP=`(()=>{if(window.__sim)return 'again';const VT=[];let vid=9e6;const 
   const Q=[];window.requestAnimationFrame=cb=>{if(cb!==frame)Q.push(cb);return 1};window.cancelAnimationFrame=()=>{};
   renderer.render=function(){};fsRender=function(){};
   LIFE.pause('sim');hiddenAt=0;LIFE.resume('sim');// LIFE intervals become virtual
-  const L=window.__simlog={st:[],ch:[],sp:[],chat:[],di:new Map(),vis:[],err:[],ws:[]};
+  const L=window.__simlog={pl:[],st:[],ch:[],sp:[],chat:[],di:new Map(),vis:[],err:[],ws:[]};
   const lc=localChoose;localChoose=function(at){const r=lc.apply(this,arguments);try{const t=at==null?Date.now():+at,a=r&&r.act;const n=S.needs||{};L.ch.push([t,isQuiet?1:0,a?(a.p||'')+'.'+(a.s||a.doing||'')+(a.fx?'#'+a.fx:''):'explore',a&&a.doing||'',S.heart&&S.heart.m||'',Math.round(n.energy),Math.round(n.snack),Math.round(n.social),Math.round(n.fun),Math.round(n.curious),a&&a.wsArc?a.wsArc:'',wxKind(t),isDark(hourAt(t))?1:0])}catch(e){}return r};
   {const dsc=Object.getOwnPropertyDescriptor(Node.prototype,'textContent');Object.defineProperty(bubble2,'textContent',{configurable:true,get(){return dsc.get.call(this)},set(v){try{const x=String(v),F=L.wf||'';if(!/›\s*$/.test(x)&&!(F&&F!==x&&F.endsWith(x))){L.sp.push([Date.now(),'wendell',x]);L.wf=x}}catch(e){}dsc.set.call(this,v)}})}
   const ks=kSay;kSay=function(k,t,d){try{L.sp.push([Date.now(),k&&k.id||'?',String(t)])}catch(e){}return ks.apply(this,arguments)};
   const tc=tChatStart;tChatStart=function(a,b){const r=tc.apply(this,arguments);try{if(r)L.chat.push([Date.now(),a,b,r.lines.slice(),r.news?1:0])}catch(e){}return r};
-  const av=arrive;arrive=function(){const a=G.act;const r=av.apply(this,arguments);try{if(a&&G.mode==='activity')a.__a=Date.now(),a.__tm=G.timer}catch(e){}return r};
+  const av=arrive;arrive=function(){const a=G.act;const r=av.apply(this,arguments);try{if(a&&G.mode==='activity'){a.__a=Date.now();a.__tm=G.timer;L.pl.push([Date.now(),(a.p||'')+'.'+(a.s||''),a.doing||'',a.fx||'',Math.round(G.timer),typeof WS!=='undefined'&&WS.st&&WS.st.a===a?WS.st.k:''])}}catch(e){}return r};
   const fa=finishAct;finishAct=function(){const a=G.act;try{if(a&&a.__a)L.st.push([a.__a,Date.now()-a.__a,(a.p||'')+'.'+(a.s||''),a.doing||'',a.fx||'',Math.round(a.__tm||0)])}catch(e){}return fa.apply(this,arguments)};
   {let c=S.coins;L.cin=0;L.cout=0;Object.defineProperty(S,'coins',{enumerable:true,configurable:true,get(){return c},set(v){const d=(+v||0)-(+c||0);if(d>0)L.cin+=d;else L.cout-=d;c=v}})}
   window.__sim={VT,Q,
@@ -42,7 +42,7 @@ const SETUP=`(()=>{if(window.__sim)return 'again';const VT=[];let vid=9e6;const 
     jump(ms){LIFE.pause('hidden');__clk.off+=ms;__clk.poff+=ms;LIFE.resume('visible')},
     snap(){for(const e of S.diary){if(!e)continue;L.di.set(e.t+'|'+e.tag,[e.t,e.tag,e.text,e.place||'',e.big?1:0])}},
     state(){const I=S.interests||{},B=S.bonds||{};return{t:Date.now(),coins:S.coins|0,I:Object.fromEntries(Object.entries(I).map(([k,v])=>[k,+(+v).toFixed(2)])),bonds:Object.fromEntries(Object.entries(B).map(([k,b])=>[k,Math.round(b&&b.p||0)])),mood:S.heart&&S.heart.m,needs:S.needs,hobbies:(S.hobbies||[]).map(h=>h.name),arc:S.arc||null,ws:S.ws?JSON.stringify(S.ws).length:0,said:S.said?Object.keys(S.said).length:0,size:JSON.stringify(S).length,home:(S.homeItems&&S.homeItems.home||'').split(';').filter(Boolean).length,dreams:(S.dreams&&S.dreams.a||[]).length,sysn:SYS.n,syslast:SYS.last}},
-    dump(){const o={cin:L.cin,cout:L.cout,st:L.st.splice(0),ch:L.ch.splice(0),sp:L.sp.splice(0),chat:L.chat.splice(0),err:L.err.splice(0),ws:window.__mocha.wsT?__mocha.wsT.take():[]};return o},
+    dump(){const o={pl:L.pl.splice(0),cin:L.cin,cout:L.cout,st:L.st.splice(0),ch:L.ch.splice(0),sp:L.sp.splice(0),chat:L.chat.splice(0),err:L.err.splice(0),ws:window.__mocha.wsT?__mocha.wsT.take():[]};return o},
     diary(){const a=[...L.di.values()];L.di.clear();return a}};
   try{if(__mocha.r16){__mocha.r16.done();S.r16=1}}catch(e){}try{__mocha.wsT&&__mocha.wsT.log(true)}catch(e){}
   return 'ok'})()`;

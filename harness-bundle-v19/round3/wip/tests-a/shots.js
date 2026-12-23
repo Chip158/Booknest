@@ -5,7 +5,7 @@ const {mksim,open}=require('./simlib');const fs=require('fs');
   const ev=js=>p.evaluate(j=>{try{return __ev(j)}catch(e){return 'ERR '+e.message}},js);
   await ev(`try{if(__mocha.r16){__mocha.r16.done();S.r16=1}}catch(e){};try{f6Close()}catch(e){};document.querySelectorAll('#f6card,#b29card').forEach(e=>e.classList.add('hidden'));1`);
   // 1. Wendell in his yard, Mocha walking past: an idle line goes through the season/weather pool
-  console.log('w',await ev(`(()=>{W.path=[];W.busy=0;W.hang=null;W.inv=null;W.inside=false;W.visible=true;W.x=12.6;W.z=49.6;G.x=16;G.z=52;G.mode='idle';G.timer=30;G.act=null;WS.wt=0;wSay('ah, tea weather',6);return bubble2.textContent})()`));
+  console.log('w',await ev(`(()=>{W.path=[];W.busy=0;W.hang=null;W.inv=null;W.inside=false;W.visible=true;W.x=12.6;W.z=49.6;G.x=16;G.z=52;G.mode='idle';G.timer=30;G.act=null;WS.wt=0;WS.wn=0;wSay('ah, tea weather',6);return bubble2.textContent})()`));
   await p.waitForTimeout(2500);await p.screenshot({path:pre+'-wendell.png'});
   // 2. a story beat as it happens: Hank's shelf, first beat, Mocha arrives at Puget Pantry
   console.log('beat',await ev(`(()=>{S.arc={id:'shelf',i:0,t:Date.now()-6e4,d:0,v:0};const c=wsArcCands(Date.now())[0];if(!c)return 'no cand '+JSON.stringify(S.arc);const w=spotWorld(c.p,c.s);G.x=w.x;G.z=w.z;G.act=c;G.mode='travel';G.target={x:w.x,z:w.z};arrive();return c.doing+' | '+(WS.st&&WS.st.k)+' '+Math.round(WS.st&&WS.st.L)})()`));

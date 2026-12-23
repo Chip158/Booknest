@@ -1,0 +1,1 @@
+module.exports=async(p,T)=>{const h=+process.env.HR||13;await p.evaluate(h=>{const M=__mocha;M.shotMode('mocha-home',{h,wx:'clear'});const P=M.byId.home;M.inside.tapGo(P.x+7.2,P.z-1.4);M.inside.tick(300,.05)},h);await T.wait(3500);await T.shot(`/tmp/r3/b/work/${process.env.TAG}.png`)};
