@@ -1,0 +1,4 @@
+const {open}=require('../h/lib');const fs=require('fs');(async()=>{let s=JSON.parse(fs.readFileSync(process.argv[3],'utf8'));if(s.state)s=JSON.parse(s.state);const t=new Date('2026-12-22T17:00:00-08:00').getTime()-7*36e5;s.presence=s.presence||{};s.presence.l=t;s.lastSeen=t;
+const o=await open({dir:process.argv[2],hour:17,date:'2026-12-22',save:s});await o.p.waitForFunction(()=>window.__mocha&&window.__mocha.S,null,{timeout:120000});const t0=Date.now();let last='';
+while(Date.now()-t0<130e3){await o.p.waitForTimeout(4000);const r=await o.p.evaluate(()=>window.__ev("JSON.stringify({on:F6.on,pend:F6.pend,auto:F6.auto,tries:F6.tries,q:JN.q,fr:GOV.fr,busy:(()=>{const p=F6.pend;return f6Busy()})(),pop:popBusy(),may:typeof fsMay==='function'?fsMay('f6'):null,mode:camS.mode})"));if(r!==last)console.log(((Date.now()-t0)/1000).toFixed(0),r);last=r;if(JSON.parse(r).on)break}
+console.log(o.errs);await o.close();process.exit(0)})()
