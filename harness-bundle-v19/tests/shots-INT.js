@@ -1,0 +1,28 @@
+// INT19: phone (390x844) screenshots of every new v19 card and screen into /tmp/v19/shots/ (60-day save; a brand-new save for the opening card)
+const {open}=require('/home/user/Booknest/ghost-town/tools/test/lib.js');const fs=require('fs');const dir=process.argv[2]||'/tmp/v19/merged',D=process.argv[3]||'/tmp/v19/shots',W=+(process.env.W||390),H=+(process.env.HH||844),sfx=W>H?'-land':'';
+const w=ms=>new Promise(q=>setTimeout(q,ms));
+(async()=>{const s=JSON.parse(fs.readFileSync('/tmp/v19/save60.json','utf8'));const pnow=Date.parse('2026-12-22T15:00:00-08:00');s.lastSeen=pnow-5*36e5;if(s.presence)s.presence.l=pnow-5*36e5;s.f6={d:0,t:0,h:[]};
+  let o=await open({dir,hour:15,w:W,h:H,touch:true,save:s});let p=o.p;await p.waitForFunction(()=>window.__mocha&&window.__mocha.S&&window.__mocha.f6,null,{timeout:120000});await p.waitForTimeout(15000);
+  const snap=async(n,js,ms)=>{try{if(js)await p.evaluate(js);await p.waitForTimeout(ms||900);await p.screenshot({path:`${D}/${n}${sfx}.png`});console.log('shot',n)}catch(e){console.log('ERR',n,e.message)}};
+  const clean=()=>{const M=__mocha;try{M.f6.close()}catch(e){}try{while(M.Q5.cur)M.q5Close()}catch(e){}try{M.q11CardClose&&M.q11CardClose()}catch(e){}try{M.f18.close()}catch(e){}try{document.querySelector('#panel').classList.add('hidden');document.body.classList.remove('panelOpen')}catch(e){}document.querySelectorAll('#b29dsp,#b29card,#f13card').forEach(e=>e.classList.add('hidden'))};
+  await p.evaluate(`window.__clean=${clean.toString()}`);
+  console.log('today open?',await p.evaluate(()=>__mocha.f6.open()));
+  await snap('today',()=>{const M=__mocha;if(!M.f6.open()){M.S.visYou.mb.push([Date.now(),'the kettle is on. -M']);M.S.you.home.mb=1;M.f6.show()}});
+  await snap('diary',async()=>{window.__clean();__mocha.openTab('diary')},1500);
+  await snap('diary-older',()=>{const b=[...document.querySelectorAll('#tab-diary button')].find(b=>/older/i.test(b.textContent));if(b)b.scrollIntoView({block:'center'})},900);
+  await snap('chapter',()=>{const b=document.querySelector('#tab-diary .f13book, #tab-diary [data-ch], #tab-diary .f13 button');if(b)b.click()},1200);
+  await snap('doodle',()=>{const M=__mocha;document.querySelectorAll('#f13card').forEach(e=>e.classList.add('hidden'));M.f18.big()},1000);
+  await snap('cabin-jobs',async()=>{const M=__mocha;M.f18.close();M.openTab('you');await new Promise(q=>setTimeout(q,600));const e=document.querySelector('#q11sec');if(e)e.scrollIntoView({block:'start'})},1200);
+  await snap('cabin-job-card',()=>{const M=__mocha;M.S.you.coins=(M.S.you.coins|0)+200;const i=M.Q11.findIndex(q=>!M.q11Has(q[0]));M.q11Start(i);M.q11Tap()},900);
+  await snap('keepsake-shelf',async()=>{const M=__mocha;try{document.querySelector('#q11w .q5x').click()}catch(e){}M.openTab('you');await new Promise(q=>setTimeout(q,600));const e=document.querySelector('#q5shelf');if(e)e.scrollIntoView({block:'start'})},1200);
+  await snap('note-card',()=>{const M=__mocha;M.q5Open({text:"I saved you the last cinnamon roll. It is behind the register, under a napkin, and it has your name on it in icing. -Juniper",from:'juniper',t:Date.now(),keep:false})},1000);
+  await snap('mocha-note',()=>{const M=__mocha;M.q5Close();M.q5Open({text:"came by! you were out. I left a pinecone on your step. it's a good one. -M",from:'mocha',t:Date.now(),meta:'a note on the door',keep:false})},1000);
+  await snap('sit-view',()=>{const M=__mocha;M.q5Close();window.__clean();M.setCamMode('walk');__you().sit(12,0)},7000);
+  await snap('sit-bench',()=>{const M=__mocha;M.r9.exit('test');__you().stand&&__you().stand();const s=M.r9.frames().find(f=>f.tag==='q11bench');if(s){M.r9.R9.fr={};__you().sit(s.id,0)}},8000);
+  await snap('viewfinder',()=>{const M=__mocha;M.r9.exit('test');M.r17.open('tab')},2000);
+  await snap('postcard',()=>{const M=__mocha;M.r17.set({fr:'post',look:1,pose:1});M.r17.shot()},2500);
+  console.log('errs',JSON.stringify(o.errs.slice(0,4)));await o.close();
+  o=await open({dir,hour:15,w:W,h:H,touch:true});p=o.p;await p.waitForFunction(()=>window.__mocha&&window.__mocha.S,null,{timeout:120000});await p.waitForTimeout(12000);
+  await snap('opening-card',()=>{const M=__mocha;if(!M.r16.st().on)M.r16.show()},1200);
+  await snap('welcome-after-opening',()=>{const M=__mocha;M.r16.done()},14000);
+  console.log('errs',JSON.stringify(o.errs.slice(0,4)));await o.close()})().catch(e=>{console.error(e);process.exit(1)});
