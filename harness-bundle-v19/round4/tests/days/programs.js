@@ -1,0 +1,3 @@
+// node programs.js <dir with __ev> [hour=15] : shader programs, draws and triangles after 25 s at 390x844 (PHONE)
+const {open}=require('/tmp/r4/tools/lib.js');(async()=>{const o=await open({dir:process.argv[2],hour:+(process.argv[3]||15)});try{await o.p.waitForFunction(()=>window.__mocha&&window.__ev,null,{timeout:180000});await o.p.waitForTimeout(25000);
+  const r=await o.p.evaluate(()=>__ev('({programs:renderer.info.programs.length,calls:renderer.info.render.calls,tris:renderer.info.render.triangles})'));console.log(process.argv[2],JSON.stringify(r),'errs',o.errs.length)}finally{await o.close()}})();

@@ -1,0 +1,58 @@
+== c8s8
+diary lines a day (all tags, 8 days)                         12.8
+diary lines repeating a sentence of the last 7 days          1 of 102 = 1.0%
+diary lines exactly repeating a line of the last 7 days      0.0%
+"Best part of my day." most in one day / total               1 / 1
+"Loved it." total                                            1
+top repeated sentences                                       [('find a place nobody told me about again', 1)]
+tags                                                         [('Goal', 7), ('People', 7), ('Thought', 7), ('Friends', 7), ('Treasure', 5), ('Discovery', 5), ('Home', 5), ('Work', 5), ('Outside', 4), ('Town', 4), ('Rest', 4), ('Mail', 3), ('Holidays', 3), ('Asked', 3)]
+choices                                                      169
+moods at choices                                             cheerful 30%, proud 21%, sleepy 16%, restless 9%, content 8%, warm 5%, wistful 5%, cozy 5%, nervous 2%
+moods seen per week                                          [9, 5]
+need energy median / lowest tenth / min                      69 / 41 / 26
+need snack median / lowest tenth / min                       50 / 31 / 22
+need social median / lowest tenth / min                      79 / 55 / 34
+need fun median / lowest tenth / min                         85 / 68 / 55
+need curious median / lowest tenth / min                     77 / 54 / 32
+December bike rides / choices                                6 / 169 = 3.6%
+December bike rides in rain after dark                       0
+December tomato lines (speech + diary)                       0
+live stay browse: n, median s, min s, share >=120 s          3, 122, 74, 67%
+live stay make: n, median s, min s, share >=120 s            1, 44, 44, 0%
+live stay other (keeps its old length): n, median s, min s, share >=120 s 4, 50, 42, 0%
+live stay own timer (bench): n, median s, min s, share >=120 s 1, 46, 46, 0%
+live stay own timer (bikeride): n, median s, min s, share >=120 s 1, 58, 58, 0%
+live stay own timer (calendar): n, median s, min s, share >=120 s 2, 56, 45, 0%
+live stay own timer (ferry): n, median s, min s, share >=120 s 2, 77, 46, 0%
+live stay own timer (ride): n, median s, min s, share >=120 s 1, 80, 80, 0%
+live stay quick: n, median s, min s, share >=120 s           6, 48, 32, 0%
+planned live stay browse: n, median s, min s, share >=120 s  8, 168, 41, 75%
+planned live stay job: n, median s, min s, share >=120 s     3, 354, 255, 100%
+planned live stay make: n, median s, min s, share >=120 s    1, 44, 44, 0%
+planned live stay other (keeps its old length): n, median s, min s, share >=120 s 4, 50, 41, 0%
+planned live stay own timer (bench): n, median s, min s, share >=120 s 1, 46, 46, 0%
+planned live stay own timer (bikeride): n, median s, min s, share >=120 s 1, 57, 57, 0%
+planned live stay own timer (calendar): n, median s, min s, share >=120 s 2, 55, 45, 0%
+planned live stay own timer (ferry): n, median s, min s, share >=120 s 2, 45, 45, 0%
+planned live stay own timer (hang): n, median s, min s, share >=120 s 2, 1000000000, 1000000000, 100%
+planned live stay own timer (ride): n, median s, min s, share >=120 s 1, 50, 50, 0%
+planned live stay own timer (trip): n, median s, min s, share >=120 s 1, 1000000000, 1000000000, 100%
+planned live stay quick: n, median s, min s, share >=120 s   6, 48, 32, 0%
+planned live stay sit/read/tea: n, median s, min s, share >=120 s 13, 262, 210, 100%
+coins earned / spent over the run                            375 / 370 (end 155)
+NPC lines                                                    110
+Wendell share of NPC lines                                   16%
+NPC lines by speaker                                         [('dale', 24), ('gus', 24), ('wendell', 18), ('birch', 17), ('juniper', 7), ('rosalind', 5), ('willa', 3), ('hank', 3)]
+Wendell top lines                                            [('stay warm out there 🧣', 1), ("knock knock. it's only me", 1), ('lead the way, mocha', 1), ("kettle's on. sit, sit", 1), ('ah, that reminds me…', 1), ('Fog so thick we crossed by foghorn alone. Halfway over, somebody started singing, and by Bainbridge the whole ferry was singing along.', 1)]
+pal chats / with news                                        12 / 7
+second friend (160) first on day                             None
+bonds at end                                                 [('wendell', 88), ('dot', 53), ('hank', 46), ('juniper', 39), ('kip', 34), ('willa', 29)]
+interests at end: top 6                                      [('cozy', 5.97), ('bikes', 5.89), ('people', 5.77), ('tea', 4.97), ('cooking', 4.83), ('helping', 4.64)]
+interests at the cap (>=13.9) / below zero                   0 / 5
+top three changed (day to day)                               3
+story events                                                 Counter({'skip': 124, 'avail': 37, 'beat': 7, 'offer': 2, 'start': 2, 'end': 1})
+stories                                                      [[1797181745296.5225, 'start', 'shelf'], [1797367253066.9124, 'end', 'shelf'], [1797540023043.8975, 'start', 'letter']]
+errors                                                       0
+sys errors (SYS.n)                                           0
+save size end                                                60128
+ws save bytes                                                565

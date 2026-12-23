@@ -1,0 +1,47 @@
+== c8o21b
+diary lines a day (all tags, 21 days)                        13.0
+diary lines repeating a sentence of the last 7 days          16 of 265 = 6.0%
+diary lines exactly repeating a line of the last 7 days      1.5%
+"Best part of my day." most in one day / total               0 / 0
+"Loved it." total                                            9
+top repeated sentences                                       [('it keeps being worth it', 3), ('try two things ive never done again', 2), ('find a place nobody told me about again', 2), ('its in my yard now', 2), ('i did it again try two things ive never done', 1), ('wrote a letter to the moon', 1), ('my map is one place bigger', 1), ('find a little treasure done one more time', 1), ('i seem to like that one', 1), ('slept wonderfully', 1), ('mabel paid me  plus  in tips', 1)]
+tags                                                         [('Home', 23), ('Doodle', 20), ('Workshop', 20), ('Rest', 19), ('Goal', 16), ('Work', 15), ('Friends', 14), ('Outside', 14), ('Food', 13), ('Wendell', 10), ('Reading', 9), ('Weather', 8), ('Thought', 7), ('Learned', 7)]
+choices                                                      12
+moods at choices                                             sleepy 33%, warm 25%, proud 25%, cheerful 8%, giddy 8%
+moods seen per week                                          [3, 3, 1]
+need energy median / lowest tenth / min                      52 / 42 / 38
+need snack median / lowest tenth / min                       50 / 28 / 28
+need social median / lowest tenth / min                      95 / 70 / 55
+need fun median / lowest tenth / min                         92 / 70 / 60
+need curious median / lowest tenth / min                     82 / 60 / 42
+December bike rides / choices                                0 / 9 = 0.0%
+December bike rides in rain after dark                       0
+December tomato lines (speech + diary)                       0
+live stay browse: n, median s, min s, share >=120 s          1, 50, 50, 0%
+live stay other (keeps its old length): n, median s, min s, share >=120 s 1, 68, 68, 0%
+live stay own timer (calendar): n, median s, min s, share >=120 s 1, 75, 75, 0%
+live stay quick: n, median s, min s, share >=120 s           3, 48, 38, 0%
+planned live stay browse: n, median s, min s, share >=120 s  2, 115, 49, 50%
+planned live stay job: n, median s, min s, share >=120 s     4, 262, 240, 100%
+planned live stay make: n, median s, min s, share >=120 s    2, 216, 194, 100%
+planned live stay other (keeps its old length): n, median s, min s, share >=120 s 2, 64, 62, 0%
+planned live stay own timer (calendar): n, median s, min s, share >=120 s 1, 74, 74, 0%
+planned live stay quick: n, median s, min s, share >=120 s   3, 47, 37, 0%
+planned live stay sit/read/tea: n, median s, min s, share >=120 s 11, 293, 218, 100%
+coins earned / spent over the run                            0 / 0 (end 79)
+NPC lines                                                    69
+Wendell share of NPC lines                                   38%
+NPC lines by speaker                                         [('wendell', 26), ('rosalind', 15), ('hank', 12), ('mabel', 7), ('gus', 5), ('chip', 2), ('luma', 2)]
+Wendell top lines                                            [('one more chapter…', 2), ('left a bowl out to see how much rain. a lot', 1), ('flat light. good for reading, bad for photographs', 1), ("say no more. coat's on", 1), ('*a soft knock*', 1), ('*wipes his feet*', 1)]
+pal chats / with news                                        2 / 1
+second friend (160) first on day                             (20, ['mabel'])
+bonds at end                                                 [('wendell', 316), ('mabel', 167), ('rosalind', 91), ('juniper', 84), ('hank', 81), ('rowan', 67)]
+interests at end: top 6                                      [('gaming', 10.83), ('cozy', 5.85), ('reading', 5.74), ('people', 5.7), ('friends', 5.38), ('cooking', 5.25)]
+interests at the cap (>=13.9) / below zero                   0 / 4
+top three changed (day to day)                               0
+story events                                                 Counter({'skip': 4, 'offer': 1})
+stories                                                      []
+errors                                                       0
+sys errors (SYS.n)                                           0
+save size end                                                91971
+ws save bytes                                                635

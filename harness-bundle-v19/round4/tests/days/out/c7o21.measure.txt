@@ -1,0 +1,52 @@
+== c7o21
+diary lines a day (all tags, 21 days)                        13.9
+diary lines repeating a sentence of the last 7 days          31 of 283 = 11.0%
+diary lines exactly repeating a line of the last 7 days      1.1%
+"Best part of my day." most in one day / total               0 / 0
+"Loved it." total                                            10
+top repeated sentences                                       [('at rain city cinema', 3), ('travelling is wonderful', 3), ('bought a ferry ticket', 2), ('bought a ticket from rowan', 2), ('we didnt decide', 2), ('nobody told me to', 2), ('the city got bigger and bigger over the water until it was home again', 1), ('my little city looks extra cozy after a trip', 1), ('putting it on my map', 1), ('sat by the little lighthouse and listened to the waves', 1), ('i learned that the ferry from downtown seattle to bainbridge island ta', 1), ('i learned that the seattlebainbridge route is one of the busiest in th', 1)]
+tags                                                         [('Trip', 44), ('Workshop', 22), ('Doodle', 19), ('Home', 19), ('Rest', 18), ('Goal', 14), ('Asked', 13), ('Work', 13), ('Friends', 10), ('Outside', 10), ('Wendell', 9), ('Learned', 8), ('Weather', 8), ('Thought', 6)]
+choices                                                      17
+moods at choices                                             warm 41%, giddy 18%, restless 12%, proud 12%, sleepy 12%, nervous 6%
+moods seen per week                                          [4, 2, 3]
+need energy median / lowest tenth / min                      48 / 46 / 40
+need snack median / lowest tenth / min                       44 / 29 / 28
+need social median / lowest tenth / min                      99 / 48 / 37
+need fun median / lowest tenth / min                         100 / 91 / 60
+need curious median / lowest tenth / min                     84 / 58 / 27
+December bike rides / choices                                0 / 15 = 0.0%
+December bike rides in rain after dark                       0
+December tomato lines (speech + diary)                       0
+live stay browse: n, median s, min s, share >=120 s          1, 122, 122, 100%
+live stay own timer (hang): n, median s, min s, share >=120 s 2, 100, 94, 0%
+live stay own timer (mkbuild): n, median s, min s, share >=120 s 1, 70, 70, 0%
+live stay own timer (movie): n, median s, min s, share >=120 s 1, 152, 152, 100%
+live stay own timer (needle): n, median s, min s, share >=120 s 1, 66, 66, 0%
+live stay quick: n, median s, min s, share >=120 s           4, 48, 34, 0%
+live stay sit/read/tea: n, median s, min s, share >=120 s    2, 219, 213, 100%
+planned live stay browse: n, median s, min s, share >=120 s  2, 134, 120, 100%
+planned live stay job: n, median s, min s, share >=120 s     1, 350, 350, 100%
+planned live stay own timer (hang): n, median s, min s, share >=120 s 6, 1000000000, 1000000000, 100%
+planned live stay own timer (mkbuild): n, median s, min s, share >=120 s 1, 69, 69, 0%
+planned live stay own timer (movie): n, median s, min s, share >=120 s 1, 150, 150, 100%
+planned live stay own timer (needle): n, median s, min s, share >=120 s 1, 65, 65, 0%
+planned live stay own timer (trip): n, median s, min s, share >=120 s 2, 1000000000, 1000000000, 100%
+planned live stay quick: n, median s, min s, share >=120 s   4, 47, 33, 0%
+planned live stay sit/read/tea: n, median s, min s, share >=120 s 13, 299, 180, 100%
+coins earned / spent over the run                            0 / 0 (end 91)
+NPC lines                                                    48
+Wendell share of NPC lines                                   52%
+NPC lines by speaker                                         [('wendell', 25), ('hank', 8), ('rowan', 8), ('luma', 2), ('basil', 1), ('monty', 1), ('dot', 1), ('chip', 1)]
+Wendell top lines                                            [('butter, sugar, a pinch of patience', 2), ("one lick. ghost's honor", 2), ('and a little ferry for Juniper', 2), ("that's how you know it's good", 2), ('stay warm out there 🧣', 1), ('got the woodstove going. first fire of the year smells like dust and old letters', 1)]
+pal chats / with news                                        0 / 0
+second friend (160) first on day                             None
+bonds at end                                                 [('wendell', 282), ('juniper', 144), ('rowan', 95), ('bea', 65), ('hank', 55), ('monty', 53)]
+interests at end: top 6                                      [('heights', 8.32), ('travel', 8.01), ('plants', 7.94), ('people', 5.93), ('cozy', 5.29), ('ocean', 4.77)]
+interests at the cap (>=13.9) / below zero                   0 / 1
+top three changed (day to day)                               0
+story events                                                 Counter({'skip': 4, 'avail': 1})
+stories                                                      []
+errors                                                       0
+sys errors (SYS.n)                                           0
+save size end                                                102789
+ws save bytes                                                472

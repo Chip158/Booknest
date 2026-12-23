@@ -1,0 +1,57 @@
+== c6v18
+diary lines a day (all tags, 15 days)                        12.4
+diary lines repeating a sentence of the last 7 days          0 of 186 = 0.0%
+diary lines exactly repeating a line of the last 7 days      0.0%
+"Best part of my day." most in one day / total               1 / 2
+"Loved it." total                                            0
+top repeated sentences                                       []
+tags                                                         [('Friends', 18), ('Home', 17), ('Thought', 15), ('Work', 13), ('Workshop', 13), ('Rest', 9), ('People', 9), ('Mystery', 7), ('Mail', 6), ('Music', 6), ('Food', 5), ('Asked', 4), ('Goal', 4), ('Treasure', 4)]
+choices                                                      291
+moods at choices                                             cheerful 25%, proud 20%, cozy 11%, content 9%, warm 8%, giddy 8%, sleepy 8%, wistful 5%, restless 4%, nervous 2%, lonely 1%
+moods seen per week                                          [11, 11, 5]
+need energy median / lowest tenth / min                      73 / 46 / 30
+need snack median / lowest tenth / min                       49 / 31 / 22
+need social median / lowest tenth / min                      77 / 49 / 22
+need fun median / lowest tenth / min                         82 / 61 / 35
+need curious median / lowest tenth / min                     66 / 41 / 17
+December bike rides / choices                                0 / 291 = 0.0%
+December bike rides in rain after dark                       0
+December tomato lines (speech + diary)                       0
+live stay browse: n, median s, min s, share >=120 s          3, 136, 131, 100%
+live stay make: n, median s, min s, share >=120 s            5, 147, 41, 80%
+live stay other (keeps its old length): n, median s, min s, share >=120 s 4, 61, 51, 0%
+live stay own timer (hang): n, median s, min s, share >=120 s 2, 130, 127, 100%
+live stay own timer (mkbuild): n, median s, min s, share >=120 s 2, 65, 58, 0%
+live stay own timer (ride): n, median s, min s, share >=120 s 1, 81, 81, 0%
+live stay own timer (shift): n, median s, min s, share >=120 s 12, 62, 42, 0%
+live stay own timer (visitYou): n, median s, min s, share >=120 s 1, 69, 69, 0%
+live stay quick: n, median s, min s, share >=120 s           10, 40, 35, 0%
+live stay sit/read/tea: n, median s, min s, share >=120 s    2, 218, 207, 100%
+planned live stay browse: n, median s, min s, share >=120 s  8, 183, 125, 100%
+planned live stay job: n, median s, min s, share >=120 s     11, 288, 247, 100%
+planned live stay make: n, median s, min s, share >=120 s    7, 172, 40, 86%
+planned live stay other (keeps its old length): n, median s, min s, share >=120 s 5, 65, 51, 0%
+planned live stay own timer (hang): n, median s, min s, share >=120 s 4, 1000000000, 1000000000, 100%
+planned live stay own timer (mkbuild): n, median s, min s, share >=120 s 2, 64, 57, 0%
+planned live stay own timer (ride): n, median s, min s, share >=120 s 1, 53, 53, 0%
+planned live stay own timer (shift): n, median s, min s, share >=120 s 13, 63, 42, 0%
+planned live stay own timer (visitYou): n, median s, min s, share >=120 s 2, 500000034, 68, 50%
+planned live stay quick: n, median s, min s, share >=120 s   11, 40, 34, 0%
+planned live stay sit/read/tea: n, median s, min s, share >=120 s 19, 276, 187, 100%
+coins earned / spent over the run                            1327 / 952 (end 416)
+NPC lines                                                    160
+Wendell share of NPC lines                                   23%
+NPC lines by speaker                                         [('wendell', 37), ('dale', 29), ('birch', 22), ('gus', 20), ('mabel', 18), ('juniper', 7), ('hank', 6), ('willa', 5)]
+Wendell top lines                                            [('the roses are under their straw. i check on them anyway', 2), ('oh! is that mocha?', 2), ('seed catalogs. i read them like other people read mysteries', 2), ("*knock knock* it's Wendell! brought a covered dish", 2), ('quiet sort of sky. the birds are keeping their voices down', 1), ("well I'll be! come in, come in", 1)]
+pal chats / with news                                        15 / 7
+second friend (160) first on day                             None
+bonds at end                                                 [('mabel', 159), ('wendell', 157), ('you', 150), ('hank', 125), ('basil', 90), ('rowan', 83)]
+interests at end: top 6                                      [('music', 11.52), ('writing', 9.14), ('plants', 7.71), ('cozy', 5.89), ('cooking', 5.51), ('helping', 4.88)]
+interests at the cap (>=13.9) / below zero                   0 / 5
+top three changed (day to day)                               7
+story events                                                 Counter({'skip': 230, 'avail': 52, 'beat': 11, 'offer': 3, 'start': 3, 'end': 2, 'lapse': 1})
+stories                                                      [[1797021608162.3528, 'start', 'shelf'], [1797183655069.3606, 'end', 'shelf'], [1797367380460.3938, 'start', 'mitten'], [1797724951327.2268, 'lapse', 'mitten'], [1797895054444.304, 'start', 'letter'], [1798071177669.7197, 'end', 'letter']]
+errors                                                       0
+sys errors (SYS.n)                                           0
+save size end                                                101178
+ws save bytes                                                901

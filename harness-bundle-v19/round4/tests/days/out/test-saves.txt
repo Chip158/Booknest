@@ -1,0 +1,21 @@
+PASS save60: no page errors ([])
+PASS save60: hobbies intact (11)
+PASS save60: dreams intact (1)
+PASS save60: no bond lower than in the save (13 bonds)
+PASS save60: every older diary page the base copy keeps is still there, or (critic) only pushed past the 160-page cap by one more new page, where the base archive takes it (152, missing 0, past the cap 0, in the archive queue 0)
+PASS save60: WONDER-3 fields filled, 125 bytes
+save60 diary base/after 160 160 coins 27 27 keys 108 108 ws err ""
+PASS save14: no page errors ([])
+PASS save14: hobbies intact (2)
+PASS save14: dreams intact (1)
+PASS save14: no bond lower than in the save (4 bonds)
+PASS save14: every older diary page the base copy keeps is still there, or (critic) only pushed past the 160-page cap by one more new page, where the base archive takes it (73, missing 0, past the cap 0, in the archive queue 0)
+PASS save14: WONDER-3 fields filled, 125 bytes
+save14 diary base/after 80 80 coins 130 130 keys 107 107 ws err ""
+PASS v18: no page errors ([])
+PASS v18: hobbies intact (0)
+PASS v18: dreams intact (2)
+PASS v18: no bond lower than in the save (4 bonds)
+PASS v18: every older diary page the base copy keeps is still there, or (critic) only pushed past the 160-page cap by one more new page, where the base archive takes it (58, missing 0, past the cap 0, in the archive queue 0)
+PASS v18: WONDER-3 fields filled, 462 bytes
+v18 diary base/after 134 134 coins 0 144 keys 107 107 ws err ""

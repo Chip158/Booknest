@@ -1,0 +1,14 @@
+PASS evenings over 120 days: Wendell 51, a friend 36, quiet 33 (longest run without Wendell 4)
+PASS no Wendell hangout candidate at 19:00 on a friend or quiet evening (traditions kept): [["f",0,0],["f",0,0],["f",0,0],["q",0,0],["w",1,0],["w",1,0],["f",0,0],["w",1,0]]
+PASS friend visit on offer on friend evenings: 20 of 50 hours; friends ["juniper","pippin"]
+  e.g. [[0,17.5,"juniper","cafe","visiting Juniper","Went to see Juniper at Drizzle & Bean Café after supper. We didn't do anything much. That was the plan."],[0,18.5,"juniper","cafe","visiting Juniper","Went to see Juniper at Drizzle & Bean Café after supper. We didn't do anything much. That was the plan."],[1,17.5,"juniper","cafe","visiting Juniper","Went to see Juniper at Drizzle & Bean Café after supper. We didn't do anything much. That was the plan."],[1,18.5,"juniper","cafe","visiting Juniper","Went to see Juniper at Drizzle & Bean Café after supper. We didn't do anything much. That was the plan."],[2,17.5,"juniper","cafe","visiting Juniper","Went to see Juniper at Drizzle & Bean Café after supper. We didn't do anything much. That was the plan."],[2,18.5,"juniper","cafe","visiting Juniper","Went to see Juniper at Drizzle & Bean Café after supper. We didn't do anything much. That was the plan."]]
+PASS every friend who can be found in the evening takes a turn: juniper (reachable: juniper)
+PASS friend lines filled
+  friend outcome {"id":"juniper","line":"Kept Juniper company at Drizzle & Bean Café tonight. She laughed at something I said. I'm going to say it again sometime.","tag":"Friends","bond":[26,38],"fd":20792}
+PASS a friend visit is written even on a full day, and the bond grows
+  stay {"L":295,"pay":[12,20],"paid":84,"jobs":1,"again":0,"act":null,"fd":1,"pf":null,"c2":0}
+PASS hidden 10 min during a 295 s job: paid once 84 coins for the whole stay (pay [12,20]), not again on return
+PASS page hidden mid-stay: pf ["cafe|helping Juniper at the counter",1796526016357,321]
+  late {"pl":1,"pf":null,"coins":194,"jobs":26,"line":"Alphabetized a whole crate of records for Basil. Found three albums with rain on the cover. Very Seattle. Basil paid me 16 coins."}
+PASS the closed stay is paid once at the next start (WS.pl=1, jobs 25 -> 26)
+errs []

@@ -1,0 +1,62 @@
+hook at 564
+0 {
+  f: 93,
+  mode: 'activity',
+  act: 'decorating for the holidays',
+  btn: [
+    'expandPanel', 'closePanel',
+    '📖Diary',     '👻Mocha',
+    '🏘️Town',       '🎒You',
+    '⚙️Settings',   'modeBtn',
+    'msgBtn',      'mapBtn',
+    'bookBtn',     'zIn',
+    'zOut',        'sendBtn',
+    'Into town'
+  ]
+}
+1 {
+  f: 183,
+  mode: 'activity',
+  act: 'decorating for the holidays',
+  btn: [
+    'expandPanel', 'closePanel',
+    '📖Diary',     '👻Mocha',
+    '🏘️Town',       '🎒You',
+    '⚙️Settings',   'modeBtn',
+    'msgBtn',      'mapBtn',
+    'bookBtn',     'zIn',
+    'zOut',        'sendBtn',
+    'Into town'
+  ]
+}
+2 {
+  f: 272,
+  mode: 'activity',
+  act: 'decorating for the holidays',
+  btn: [
+    'expandPanel', 'closePanel',
+    '📖Diary',     '👻Mocha',
+    '🏘️Town',       '🎒You',
+    '⚙️Settings',   'modeBtn',
+    'msgBtn',      'mapBtn',
+    'bookBtn',     'zIn',
+    'zOut',        'sendBtn',
+    'Into town'
+  ]
+}
+3 {
+  f: 361,
+  mode: 'activity',
+  act: 'decorating for the holidays',
+  btn: [
+    'expandPanel', 'closePanel',
+    '📖Diary',     '👻Mocha',
+    '🏘️Town',       '🎒You',
+    '⚙️Settings',   'modeBtn',
+    'msgBtn',      'mapBtn',
+    'bookBtn',     'zIn',
+    'zOut',        'sendBtn',
+    'Into town'
+  ]
+}
+errs []

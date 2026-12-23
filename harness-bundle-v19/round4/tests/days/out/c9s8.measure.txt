@@ -1,0 +1,61 @@
+== c9s8
+diary lines a day (all tags, 8 days)                         14.9
+diary lines repeating a sentence of the last 7 days          1 of 119 = 0.8%
+diary lines exactly repeating a line of the last 7 days      0.0%
+"Best part of my day." most in one day / total               1 / 1
+"Loved it." total                                            0
+top repeated sentences                                       [('find a place nobody told me about again', 1)]
+tags                                                         [('Trip', 12), ('Goal', 8), ('Friends', 8), ('Rest', 7), ('Discovery', 5), ('Home', 5), ('Art', 5), ('Holidays', 5), ('Asked', 5), ('Treasure', 5), ('People', 5), ('Learned', 4), ('Outside', 4), ('Reading', 4)]
+choices                                                      160
+moods at choices                                             sleepy 21%, cheerful 16%, proud 12%, warm 11%, restless 10%, cozy 8%, content 7%, giddy 5%, lonely 4%, nervous 4%, wistful 2%
+moods seen per week                                          [11, 5]
+need energy median / lowest tenth / min                      76 / 47 / 18
+need snack median / lowest tenth / min                       50 / 32 / 25
+need social median / lowest tenth / min                      80 / 48 / 19
+need fun median / lowest tenth / min                         84 / 60 / 45
+need curious median / lowest tenth / min                     79 / 53 / 27
+December bike rides / choices                                0 / 160 = 0.0%
+December bike rides in rain after dark                       0
+December tomato lines (speech + diary)                       0
+live stay browse: n, median s, min s, share >=120 s          4, 186, 151, 100%
+live stay make: n, median s, min s, share >=120 s            6, 169, 41, 83%
+live stay other (keeps its old length): n, median s, min s, share >=120 s 2, 69, 65, 0%
+live stay own timer (ferry): n, median s, min s, share >=120 s 1, 45, 45, 0%
+live stay own timer (lighthouse): n, median s, min s, share >=120 s 1, 43, 43, 0%
+live stay own timer (mkbuild): n, median s, min s, share >=120 s 1, 41, 41, 0%
+live stay own timer (needle): n, median s, min s, share >=120 s 1, 47, 47, 0%
+live stay own timer (ride): n, median s, min s, share >=120 s 1, 84, 84, 0%
+live stay own timer (tripback): n, median s, min s, share >=120 s 2, 7, 7, 0%
+live stay quick: n, median s, min s, share >=120 s           1, 31, 31, 0%
+live stay sit/read/tea: n, median s, min s, share >=120 s    2, 205, 196, 100%
+planned live stay browse: n, median s, min s, share >=120 s  6, 183, 149, 100%
+planned live stay job: n, median s, min s, share >=120 s     3, 330, 243, 100%
+planned live stay make: n, median s, min s, share >=120 s    6, 167, 41, 83%
+planned live stay other (keeps its old length): n, median s, min s, share >=120 s 3, 72, 64, 0%
+planned live stay own timer (calendar): n, median s, min s, share >=120 s 1, 71, 71, 0%
+planned live stay own timer (ferry): n, median s, min s, share >=120 s 1, 45, 45, 0%
+planned live stay own timer (lighthouse): n, median s, min s, share >=120 s 1, 43, 43, 0%
+planned live stay own timer (mkbuild): n, median s, min s, share >=120 s 1, 41, 41, 0%
+planned live stay own timer (needle): n, median s, min s, share >=120 s 2, 49, 46, 0%
+planned live stay own timer (ride): n, median s, min s, share >=120 s 1, 62, 62, 0%
+planned live stay own timer (trip): n, median s, min s, share >=120 s 1, 1000000000, 1000000000, 100%
+planned live stay own timer (tripback): n, median s, min s, share >=120 s 2, 8, 8, 0%
+planned live stay quick: n, median s, min s, share >=120 s   3, 58, 31, 0%
+planned live stay sit/read/tea: n, median s, min s, share >=120 s 10, 288, 190, 100%
+coins earned / spent over the run                            301 / 335 (end 116)
+NPC lines                                                    67
+Wendell share of NPC lines                                   22%
+NPC lines by speaker                                         [('dale', 16), ('wendell', 15), ('birch', 10), ('gus', 6), ('rosalind', 3), ('rowan', 3), ('juniper', 3), ('basil', 2)]
+Wendell top lines                                            [('not a cloud. the gulls look confused', 2), ('the windows across the street are on fire with the sun, in a nice way', 1), ("blue sky. i don't trust it, but i'll take it", 1), ('i make the porridge thicker in winter. nobody tells you that, but you do', 1), ('the roses are under their straw. i check on them anyway', 1), ('stay warm out there 🧣', 1)]
+pal chats / with news                                        9 / 7
+second friend (160) first on day                             None
+bonds at end                                                 [('wendell', 59), ('rowan', 50), ('juniper', 43), ('basil', 34), ('tabitha', 34), ('bea', 29)]
+interests at end: top 6                                      [('learning', 11.6), ('art', 8.19), ('cozy', 5.67), ('people', 5.27), ('reading', 3.95), ('coffee', 3.9)]
+interests at the cap (>=13.9) / below zero                   0 / 6
+top three changed (day to day)                               3
+story events                                                 Counter({'skip': 133, 'avail': 25, 'beat': 5, 'offer': 2, 'start': 2, 'end': 1})
+stories                                                      [[1797202204860.8855, 'start', 'seat'], [1797388612975.0276, 'end', 'seat'], [1797613903392.7524, 'start', 'shelf']]
+errors                                                       0
+sys errors (SYS.n)                                           0
+save size end                                                69564
+ws save bytes                                                588

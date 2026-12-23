@@ -1,0 +1,63 @@
+== b4f1
+diary lines a day (all tags, 34 days)                        12.9
+diary lines repeating a sentence of the last 7 days          14 of 439 = 3.2%
+diary lines exactly repeating a line of the last 7 days      0.5%
+"Best part of my day." most in one day / total               1 / 2
+"Loved it." total                                            2
+top repeated sentences                                       [('i picked it myself', 3), ('bought a ticket from rowan', 2), ('checked my mailbox and found a package from mom and dad', 1), ('i wanted to find a little treasure and i did', 1), ('i wanted to try two things ive never done and i did', 1), ('drew it in my notebook three times', 1), ('it looks more like itself now', 1), ('saw glass art shaped like waves and flowers and something that was eit', 1), ('wrote a postcard to mom and dad with a little drawing of tacoma on the', 1), ('caught the train home from tacoma', 1), ('got back from tacoma', 1)]
+tags                                                         [('Workshop', 30), ('Thought', 29), ('Friends', 29), ('Food', 26), ('Rest', 26), ('Home', 23), ('Work', 21), ('People', 20), ('Wendell', 18), ('Trip', 18), ('Town', 15), ('Music', 14), ('Outside', 12), ('Asked', 12)]
+choices                                                      706
+moods at choices                                             cheerful 22%, proud 15%, warm 15%, cozy 11%, sleepy 9%, content 9%, giddy 9%, restless 5%, nervous 4%, wistful 3%
+moods seen per week                                          [10, 10, 10, 10, 10]
+need energy median / lowest tenth / min                      72 / 44 / 28
+need snack median / lowest tenth / min                       53 / 32 / 17
+need social median / lowest tenth / min                      82 / 56 / 29
+need fun median / lowest tenth / min                         84 / 61 / 18
+need curious median / lowest tenth / min                     70 / 44 / 18
+December bike rides / choices                                4 / 512 = 0.8%
+December bike rides in rain after dark                       0
+December tomato lines (speech + diary)                       0
+live stay browse: n, median s, min s, share >=120 s          10, 175, 56, 90%
+live stay make: n, median s, min s, share >=120 s            6, 142, 42, 67%
+live stay other (keeps its old length): n, median s, min s, share >=120 s 13, 50, 41, 0%
+live stay own timer (bench): n, median s, min s, share >=120 s 1, 75, 75, 0%
+live stay own timer (calendar): n, median s, min s, share >=120 s 6, 58, 44, 0%
+live stay own timer (hang): n, median s, min s, share >=120 s 15, 123, 80, 67%
+live stay own timer (lighthouse): n, median s, min s, share >=120 s 2, 43, 40, 0%
+live stay own timer (shift): n, median s, min s, share >=120 s 36, 55, 41, 0%
+live stay own timer (tripback): n, median s, min s, share >=120 s 2, 8, 6, 0%
+live stay own timer (unpack): n, median s, min s, share >=120 s 1, 69, 69, 0%
+live stay quick: n, median s, min s, share >=120 s           28, 46, 30, 0%
+live stay sit/read/tea: n, median s, min s, share >=120 s    5, 185, 44, 80%
+planned live stay browse: n, median s, min s, share >=120 s  13, 190, 55, 92%
+planned live stay job: n, median s, min s, share >=120 s     8, 307, 261, 100%
+planned live stay make: n, median s, min s, share >=120 s    15, 181, 42, 87%
+planned live stay other (keeps its old length): n, median s, min s, share >=120 s 15, 52, 41, 0%
+planned live stay own timer (bench): n, median s, min s, share >=120 s 1, 74, 74, 0%
+planned live stay own timer (calendar): n, median s, min s, share >=120 s 8, 58, 43, 0%
+planned live stay own timer (hang): n, median s, min s, share >=120 s 24, 1000000000, 1000000000, 100%
+planned live stay own timer (lighthouse): n, median s, min s, share >=120 s 2, 43, 40, 0%
+planned live stay own timer (mkbuild): n, median s, min s, share >=120 s 2, 64, 63, 0%
+planned live stay own timer (movie): n, median s, min s, share >=120 s 1, 150, 150, 100%
+planned live stay own timer (shift): n, median s, min s, share >=120 s 47, 55, 41, 0%
+planned live stay own timer (tripback): n, median s, min s, share >=120 s 2, 7, 6, 0%
+planned live stay own timer (unpack): n, median s, min s, share >=120 s 1, 69, 69, 0%
+planned live stay quick: n, median s, min s, share >=120 s   34, 47, 30, 0%
+planned live stay sit/read/tea: n, median s, min s, share >=120 s 57, 283, 44, 98%
+coins earned / spent over the run                            1457 / 1259 (end 348)
+NPC lines                                                    526
+Wendell share of NPC lines                                   41%
+NPC lines by speaker                                         [('wendell', 217), ('juniper', 70), ('dale', 66), ('birch', 48), ('gus', 40), ('hank', 13), ('pippin', 12), ('basil', 12)]
+Wendell top lines                                            [('*knock knock*', 9), ('stay warm out there 🧣', 7), ('happy holidays! ❄️', 7), ('ah, my favourite ghost', 6), ('flat light. good for reading, bad for photographs', 4), ('goodnight, neighbor', 4)]
+pal chats / with news                                        36 / 18
+second friend (160) first on day                             (16, ['juniper'])
+bonds at end                                                 [('wendell', 715), ('juniper', 442), ('rowan', 172), ('hank', 171), ('basil', 171), ('rosalind', 120)]
+interests at end: top 6                                      [('cooking', 13.94), ('plants', 8.36), ('trains', 7.07), ('cozy', 5.97), ('friends', 5.97), ('people', 5.96)]
+interests at the cap (>=13.9) / below zero                   1 / 2
+top three changed (day to day)                               6
+story events                                                 Counter({'skip': 535, 'avail': 123, 'beat': 22, 'offer': 7, 'start': 6, 'end': 5, 'lapse': 1})
+stories                                                      [[1795469402051.896, 'start', 'pigeon'], [1795808379666.6343, 'end', 'pigeon'], [1796074077696.0862, 'start', 'letter'], [1796354288704.5579, 'end', 'letter'], [1796585159760.7249, 'start', 'soup'], [1796755477643.0867, 'end', 'soup'], [1796870044063, 'start', 'seat'], [1797086507572.484, 'lapse', 'seat'], [1797367204708, 'start', 'mitten'], [1797712803805, 'end', 'mitten'], [1797820386939, 'start', 'song'], [1797967368206.7368, 'end', 'song']]
+errors                                                       0
+sys errors (SYS.n)                                           0
+save size end                                                162556
+ws save bytes                                                1660

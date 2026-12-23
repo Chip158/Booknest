@@ -1,0 +1,62 @@
+hook at 590
+0 {
+  f: 93,
+  mode: 'idle',
+  act: null,
+  btn: [
+    'expandPanel', 'closePanel',
+    '📖Diary',     '👻Mocha',
+    '🏘️Town',       '🎒You',
+    '⚙️Settings',   'modeBtn',
+    'msgBtn',      'mapBtn',
+    'bookBtn',     'zIn',
+    'zOut',        'sendBtn',
+    'Into town'
+  ]
+}
+1 {
+  f: 168,
+  mode: 'travel',
+  act: 'watching the rain with Wendell',
+  btn: [
+    'expandPanel', 'closePanel',
+    '📖Diary',     '👻Mocha',
+    '🏘️Town',       '🎒You',
+    '⚙️Settings',   'modeBtn',
+    'msgBtn',      'mapBtn',
+    'bookBtn',     'zIn',
+    'zOut',        'sendBtn',
+    'Into town'
+  ]
+}
+2 {
+  f: 202,
+  mode: 'travel',
+  act: 'watching the rain with Wendell',
+  btn: [
+    'expandPanel', 'closePanel',
+    '📖Diary',     '👻Mocha',
+    '🏘️Town',       '🎒You',
+    '⚙️Settings',   'modeBtn',
+    'msgBtn',      'mapBtn',
+    'bookBtn',     'zIn',
+    'zOut',        'sendBtn',
+    'Into town'
+  ]
+}
+3 {
+  f: 241,
+  mode: 'activity',
+  act: 'watching the rain with Wendell',
+  btn: [
+    'expandPanel', 'closePanel',
+    '📖Diary',     '👻Mocha',
+    '🏘️Town',       '🎒You',
+    '⚙️Settings',   'modeBtn',
+    'msgBtn',      'mapBtn',
+    'bookBtn',     'zIn',
+    'zOut',        'sendBtn',
+    'Into town'
+  ]
+}
+errs []

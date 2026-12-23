@@ -1,0 +1,13 @@
+stops [["home","moon",0.7,22.3,1],["cafe","cup",5.26,8.3,1]]
+0 {"on":true,"s":0.5,"hour":22.12,"cap":"the hours you missed"}
+1 {"on":true,"s":1.7,"hour":0.73,"cap":"the hours you missed"}
+2 {"on":true,"s":2.7,"hour":3.55,"cap":"the hours you missed"}
+3 {"on":true,"s":3.8,"hour":6.53,"cap":"the hours you missed"}
+4 {"on":true,"s":4.8,"hour":7.72,"cap":"the hours you missed"}
+5 {"on":true,"s":5.8,"hour":8.9,"cap":"the hours you missed"}
+6 {"on":true,"s":6.8,"hour":10.08,"cap":"the hours you missed"}
+7 {"on":true,"s":7.9,"hour":11.38,"cap":"the hours you missed"}
+8 {"on":true,"s":8.9,"hour":11.98,"cap":"the hours you missed"}
+9 {"on":true,"s":10.1,"hour":null,"cap":"the hours you missed"}
+10 {"on":false,"s":10.8,"hour":null,"cap":"the hours you missed"}
+errs []

@@ -1,0 +1,61 @@
+hook at 360
+0 {
+  f: 102,
+  mode: 'activity',
+  act: 'sleeping on his blanket nest',
+  btn: [
+    'expandPanel', 'closePanel',
+    '📖Diary',     '👻Mocha',
+    '🏘️Town',       '🎒You',
+    '⚙️Settings',   'modeBtn',
+    'msgBtn',      'mapBtn',
+    'bookBtn',     'zIn',
+    'zOut',        'sendBtn'
+  ]
+}
+1 {
+  f: 192,
+  mode: 'activity',
+  act: 'sleeping on his blanket nest',
+  btn: [
+    'expandPanel', 'closePanel',
+    '📖Diary',     '👻Mocha',
+    '🏘️Town',       '🎒You',
+    '⚙️Settings',   'modeBtn',
+    'msgBtn',      'mapBtn',
+    'bookBtn',     'zIn',
+    'zOut',        'sendBtn',
+    'Into town'
+  ]
+}
+2 {
+  f: 282,
+  mode: 'activity',
+  act: 'sleeping on his blanket nest',
+  btn: [
+    'expandPanel', 'closePanel',
+    '📖Diary',     '👻Mocha',
+    '🏘️Town',       '🎒You',
+    '⚙️Settings',   'modeBtn',
+    'msgBtn',      'mapBtn',
+    'bookBtn',     'zIn',
+    'zOut',        'sendBtn',
+    'Into town'
+  ]
+}
+3 {
+  f: 372,
+  mode: 'activity',
+  act: 'sleeping on his blanket nest',
+  btn: [
+    'expandPanel', 'closePanel',
+    '📖Diary',     '👻Mocha',
+    '🏘️Town',       '🎒You',
+    '⚙️Settings',   'modeBtn',
+    'msgBtn',      'mapBtn',
+    'bookBtn',     'zIn',
+    'zOut',        'sendBtn',
+    'Into town'
+  ]
+}
+errs []

@@ -1,0 +1,61 @@
+== c2f1
+diary lines a day (all tags, 34 days)                        12.8
+diary lines repeating a sentence of the last 7 days          4 of 434 = 0.9%
+diary lines exactly repeating a line of the last 7 days      0.0%
+"Best part of my day." most in one day / total               1 / 4
+"Loved it." total                                            2
+top repeated sentences                                       [('mystery novels level', 2), ('checked my mailbox and found a package from mom and dad', 1), ('nobody told me to', 1)]
+tags                                                         [('Home', 37), ('Workshop', 32), ('Thought', 31), ('Music', 31), ('Friends', 28), ('Rest', 25), ('Work', 21), ('Hobby', 17), ('Goal', 15), ('Mystery', 15), ('Food', 14), ('Reading', 14), ('Growing', 14), ('Trip', 13)]
+choices                                                      655
+moods at choices                                             cheerful 25%, warm 15%, proud 13%, cozy 11%, sleepy 11%, content 8%, giddy 6%, restless 4%, wistful 3%, nervous 2%, lonely 2%
+moods seen per week                                          [10, 11, 10, 10, 10]
+need energy median / lowest tenth / min                      75 / 46 / 26
+need snack median / lowest tenth / min                       52 / 33 / 21
+need social median / lowest tenth / min                      68 / 43 / 24
+need fun median / lowest tenth / min                         84 / 62 / 27
+need curious median / lowest tenth / min                     72 / 43 / 19
+December bike rides / choices                                3 / 486 = 0.6%
+December bike rides in rain after dark                       0
+December tomato lines (speech + diary)                       0
+live stay browse: n, median s, min s, share >=120 s          14, 159, 69, 93%
+live stay make: n, median s, min s, share >=120 s            6, 164, 128, 100%
+live stay other (keeps its old length): n, median s, min s, share >=120 s 12, 55, 42, 0%
+live stay own timer (hang): n, median s, min s, share >=120 s 1, 73, 73, 0%
+live stay own timer (jukebox): n, median s, min s, share >=120 s 2, 48, 46, 0%
+live stay own timer (mkbuild): n, median s, min s, share >=120 s 3, 58, 54, 0%
+live stay own timer (ride): n, median s, min s, share >=120 s 1, 79, 79, 0%
+live stay own timer (shift): n, median s, min s, share >=120 s 23, 58, 41, 0%
+live stay own timer (tripback): n, median s, min s, share >=120 s 2, 7, 7, 0%
+live stay quick: n, median s, min s, share >=120 s           11, 48, 30, 0%
+live stay sit/read/tea: n, median s, min s, share >=120 s    7, 200, 188, 100%
+planned live stay browse: n, median s, min s, share >=120 s  22, 172, 68, 95%
+planned live stay job: n, median s, min s, share >=120 s     10, 317, 255, 100%
+planned live stay make: n, median s, min s, share >=120 s    12, 177, 127, 100%
+planned live stay other (keeps its old length): n, median s, min s, share >=120 s 14, 53, 41, 0%
+planned live stay own timer (bench): n, median s, min s, share >=120 s 1, 63, 63, 0%
+planned live stay own timer (bikeride): n, median s, min s, share >=120 s 1, 43, 43, 0%
+planned live stay own timer (hang): n, median s, min s, share >=120 s 5, 1000000000, 1000000000, 100%
+planned live stay own timer (jukebox): n, median s, min s, share >=120 s 2, 47, 45, 0%
+planned live stay own timer (mkbuild): n, median s, min s, share >=120 s 3, 58, 53, 0%
+planned live stay own timer (ride): n, median s, min s, share >=120 s 1, 68, 68, 0%
+planned live stay own timer (shift): n, median s, min s, share >=120 s 30, 57, 41, 0%
+planned live stay own timer (tripback): n, median s, min s, share >=120 s 2, 7, 7, 0%
+planned live stay quick: n, median s, min s, share >=120 s   12, 47, 30, 0%
+planned live stay sit/read/tea: n, median s, min s, share >=120 s 58, 275, 185, 100%
+coins earned / spent over the run                            1707 / 1485 (end 372)
+NPC lines                                                    336
+Wendell share of NPC lines                                   30%
+NPC lines by speaker                                         [('wendell', 101), ('rosalind', 52), ('dale', 44), ('gus', 29), ('birch', 29), ('mabel', 17), ('juniper', 16), ('basil', 13)]
+Wendell top lines                                            [('stay warm out there 🧣', 5), ("*knock knock* it's Wendell! brought a covered dish", 4), ('rain on the porch roof. best sound there is', 3), ('mocha! good timing', 3), ('happy holidays! ❄️', 3), ("a bit of suet out for the chickadees. they don't say thank you. they don't have to", 3)]
+pal chats / with news                                        24 / 17
+second friend (160) first on day                             (20, ['rosalind'])
+bonds at end                                                 [('rosalind', 323), ('wendell', 299), ('mabel', 191), ('juniper', 167), ('basil', 127), ('hank', 111)]
+interests at end: top 6                                      [('mystery', 13.68), ('reading', 13.67), ('music', 13.46), ('home decor', 9.44), ('cozy', 5.93), ('people', 5.9)]
+interests at the cap (>=13.9) / below zero                   0 / 5
+top three changed (day to day)                               2
+story events                                                 Counter({'skip': 512, 'avail': 115, 'beat': 28, 'offer': 7, 'start': 7, 'end': 6})
+stories                                                      [[1795455430559.9153, 'start', 'shelf'], [1795654009292.8484, 'end', 'shelf'], [1795795201639.4138, 'start', 'crow'], [1796054907428.2944, 'end', 'crow'], [1796314930189.7642, 'start', 'letter'], [1796438088989.008, 'end', 'letter'], [1796684544767.7185, 'start', 'soup'], [1796952550691.01, 'end', 'soup'], [1797120240967.9736, 'start', 'song'], [1797367040921, 'end', 'song'], [1797475003299.1316, 'start', 'seat'], [1797725624145.1196, 'end', 'seat'], [1797891139530.0356, 'start', 'mitten']]
+errors                                                       0
+sys errors (SYS.n)                                           0
+save size end                                                143521
+ws save bytes                                                1747

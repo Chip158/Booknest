@@ -1,0 +1,63 @@
+== b4v18
+diary lines a day (all tags, 15 days)                        12.5
+diary lines repeating a sentence of the last 7 days          8 of 188 = 4.3%
+diary lines exactly repeating a line of the last 7 days      0.5%
+"Best part of my day." most in one day / total               1 / 2
+"Loved it." total                                            1
+top repeated sentences                                       [('i picked it myself', 6), ('someone ordered something sad but danceable i made a lavender latte', 1), ('juniper paid me  plus  in tips', 1)]
+tags                                                         [('Thought', 15), ('Work', 14), ('Friends', 14), ('Rest', 13), ('Workshop', 12), ('Home', 10), ('People', 9), ('Music', 8), ('Reading', 8), ('Goal', 7), ('Discovery', 5), ('Learned', 4), ('Wendell', 4), ('Outside', 4)]
+choices                                                      292
+moods at choices                                             cheerful 26%, proud 20%, cozy 12%, warm 11%, sleepy 9%, content 7%, giddy 5%, restless 4%, wistful 3%, nervous 2%, lonely 0%
+moods seen per week                                          [10, 11, 5]
+need energy median / lowest tenth / min                      73 / 44 / 28
+need snack median / lowest tenth / min                       48 / 31 / 18
+need social median / lowest tenth / min                      75 / 46 / 28
+need fun median / lowest tenth / min                         86 / 66 / 38
+need curious median / lowest tenth / min                     70 / 47 / 31
+December bike rides / choices                                2 / 292 = 0.7%
+December bike rides in rain after dark                       0
+December tomato lines (speech + diary)                       0
+live stay browse: n, median s, min s, share >=120 s          7, 174, 133, 100%
+live stay make: n, median s, min s, share >=120 s            3, 129, 124, 100%
+live stay other (keeps its old length): n, median s, min s, share >=120 s 6, 47, 41, 0%
+live stay own timer (bench): n, median s, min s, share >=120 s 1, 47, 47, 0%
+live stay own timer (bikeride): n, median s, min s, share >=120 s 1, 59, 59, 0%
+live stay own timer (calendar): n, median s, min s, share >=120 s 1, 57, 57, 0%
+live stay own timer (hang): n, median s, min s, share >=120 s 5, 118, 104, 40%
+live stay own timer (jukebox): n, median s, min s, share >=120 s 1, 72, 72, 0%
+live stay own timer (lighthouse): n, median s, min s, share >=120 s 1, 57, 57, 0%
+live stay own timer (ride): n, median s, min s, share >=120 s 1, 83, 83, 0%
+live stay own timer (visitYou): n, median s, min s, share >=120 s 2, 66, 66, 0%
+live stay quick: n, median s, min s, share >=120 s           2, 56, 52, 0%
+live stay sit/read/tea: n, median s, min s, share >=120 s    4, 202, 183, 100%
+planned live stay browse: n, median s, min s, share >=120 s  13, 187, 131, 100%
+planned live stay job: n, median s, min s, share >=120 s     8, 270, 247, 100%
+planned live stay make: n, median s, min s, share >=120 s    6, 149, 123, 100%
+planned live stay other (keeps its old length): n, median s, min s, share >=120 s 8, 53, 40, 0%
+planned live stay own timer (bench): n, median s, min s, share >=120 s 1, 46, 46, 0%
+planned live stay own timer (bikeride): n, median s, min s, share >=120 s 1, 58, 58, 0%
+planned live stay own timer (calendar): n, median s, min s, share >=120 s 1, 56, 56, 0%
+planned live stay own timer (hang): n, median s, min s, share >=120 s 7, 1000000000, 1000000000, 100%
+planned live stay own timer (jukebox): n, median s, min s, share >=120 s 1, 71, 71, 0%
+planned live stay own timer (lighthouse): n, median s, min s, share >=120 s 1, 56, 56, 0%
+planned live stay own timer (ride): n, median s, min s, share >=120 s 1, 64, 64, 0%
+planned live stay own timer (visitYou): n, median s, min s, share >=120 s 4, 500000033, 65, 50%
+planned live stay quick: n, median s, min s, share >=120 s   2, 56, 52, 0%
+planned live stay sit/read/tea: n, median s, min s, share >=120 s 25, 285, 181, 100%
+coins earned / spent over the run                            867 / 852 (end 88)
+NPC lines                                                    176
+Wendell share of NPC lines                                   49%
+NPC lines by speaker                                         [('wendell', 87), ('dale', 30), ('birch', 20), ('gus', 14), ('hank', 4), ('juniper', 3), ('willa', 3), ('rosalind', 3)]
+Wendell top lines                                            [('stay warm out there 🧣', 5), ('*knock knock*', 5), ('happy holidays! ❄️', 3), ('seed catalogs. i read them like other people read mysteries', 3), ('thank you kindly, mocha', 3), ('butter, sugar, a pinch of patience', 3)]
+pal chats / with news                                        15 / 10
+second friend (160) first on day                             None
+bonds at end                                                 [('wendell', 262), ('you', 150), ('hank', 130), ('juniper', 121), ('basil', 85), ('rowan', 34)]
+interests at end: top 6                                      [('music', 12.21), ('plants', 8.99), ('writing', 6.46), ('cozy', 5.9), ('helping', 5.54), ('nature', 5.38)]
+interests at the cap (>=13.9) / below zero                   0 / 4
+top three changed (day to day)                               6
+story events                                                 Counter({'skip': 240, 'avail': 29, 'beat': 11, 'offer': 3, 'start': 3, 'end': 3})
+stories                                                      [[1797017802750.067, 'start', 'shelf'], [1797190091670.203, 'end', 'shelf'], [1797360185716.0684, 'start', 'mitten'], [1797536197102.321, 'end', 'mitten'], [1797799204598, 'start', 'seat'], [1797964846764.2678, 'end', 'seat']]
+errors                                                       0
+sys errors (SYS.n)                                           0
+save size end                                                105029
+ws save bytes                                                1236

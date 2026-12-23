@@ -1,0 +1,62 @@
+hook at 563
+0 {
+  f: 89,
+  mode: 'idle',
+  act: null,
+  btn: [
+    'expandPanel', 'closePanel',
+    '📖Diary',     '👻Mocha',
+    '🏘️Town',       '🎒You',
+    '⚙️Settings',   'modeBtn',
+    'msgBtn',      'mapBtn',
+    'bookBtn',     'zIn',
+    'zOut',        'sendBtn',
+    'Into town'
+  ]
+}
+1 {
+  f: 169,
+  mode: 'travel',
+  act: 'admiring the lamp walls',
+  btn: [
+    'expandPanel', 'closePanel',
+    '📖Diary',     '👻Mocha',
+    '🏘️Town',       '🎒You',
+    '⚙️Settings',   'modeBtn',
+    'msgBtn',      'mapBtn',
+    'bookBtn',     'zIn',
+    'zOut',        'sendBtn',
+    'Into town'
+  ]
+}
+2 {
+  f: 215,
+  mode: 'travel',
+  act: 'admiring the lamp walls',
+  btn: [
+    'expandPanel', 'closePanel',
+    '📖Diary',     '👻Mocha',
+    '🏘️Town',       '🎒You',
+    '⚙️Settings',   'modeBtn',
+    'msgBtn',      'mapBtn',
+    'bookBtn',     'zIn',
+    'zOut',        'sendBtn',
+    'Into town'
+  ]
+}
+3 {
+  f: 263,
+  mode: 'travel',
+  act: 'admiring the lamp walls',
+  btn: [
+    'expandPanel', 'closePanel',
+    '📖Diary',     '👻Mocha',
+    '🏘️Town',       '🎒You',
+    '⚙️Settings',   'modeBtn',
+    'msgBtn',      'mapBtn',
+    'bookBtn',     'zIn',
+    'zOut',        'sendBtn',
+    'Into town'
+  ]
+}
+errs []

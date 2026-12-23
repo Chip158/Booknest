@@ -1,0 +1,53 @@
+== b4o21
+diary lines a day (all tags, 21 days)                        14.1
+diary lines repeating a sentence of the last 7 days          38 of 288 = 13.2%
+diary lines exactly repeating a line of the last 7 days      3.1%
+"Best part of my day." most in one day / total               1 / 1
+"Loved it." total                                            3
+top repeated sentences                                       [('i made a thing that wasnt there before which is kind of the best feeli', 5), ('i picked it myself', 4), ('it was just out past the edge of where i usually float', 4), ('i wanted to try two things ive never done and i did', 3), ('i wanted to find a little treasure and i did', 2), ('resourceful ghost', 2), ('getting better at orca spotting', 2), ('bought a ticket from rowan', 2), ('i wanted to find a place nobody told me about and i did', 1), ('drew it in my notebook three times', 1), ('doodled my day on a scrap of paper me  a whale', 1), ('i used my very neatest handwriting', 1)]
+tags                                                         [('Trip', 29), ('Workshop', 24), ('Doodle', 20), ('Rest', 19), ('Goal', 17), ('Asked', 17), ('Home', 15), ('Work', 13), ('Wendell', 12), ('Friends', 10), ('People', 9), ('Mystery', 9), ('Weather', 8), ('Town', 8)]
+choices                                                      24
+moods at choices                                             cheerful 29%, content 17%, proud 17%, giddy 12%, warm 12%, restless 8%, cozy 4%
+moods seen per week                                          [5, 4, 3]
+need energy median / lowest tenth / min                      49 / 42 / 30
+need snack median / lowest tenth / min                       32 / 24 / 23
+need social median / lowest tenth / min                      94 / 69 / 54
+need fun median / lowest tenth / min                         91 / 53 / 52
+need curious median / lowest tenth / min                     98 / 59 / 43
+December bike rides / choices                                0 / 22 = 0.0%
+December bike rides in rain after dark                       0
+December tomato lines (speech + diary)                       0
+live stay browse: n, median s, min s, share >=120 s          3, 184, 126, 100%
+live stay other (keeps its old length): n, median s, min s, share >=120 s 6, 52, 2, 0%
+live stay own timer (bench): n, median s, min s, share >=120 s 2, 57, 47, 0%
+live stay own timer (calendar): n, median s, min s, share >=120 s 1, 60, 60, 0%
+live stay own timer (hang): n, median s, min s, share >=120 s 3, 126, 98, 67%
+live stay quick: n, median s, min s, share >=120 s           4, 53, 34, 0%
+live stay sit/read/tea: n, median s, min s, share >=120 s    1, 198, 198, 100%
+planned live stay browse: n, median s, min s, share >=120 s  3, 181, 124, 100%
+planned live stay job: n, median s, min s, share >=120 s     6, 305, 244, 100%
+planned live stay make: n, median s, min s, share >=120 s    1, 178, 178, 100%
+planned live stay other (keeps its old length): n, median s, min s, share >=120 s 7, 52, 2, 0%
+planned live stay own timer (bench): n, median s, min s, share >=120 s 2, 56, 47, 0%
+planned live stay own timer (calendar): n, median s, min s, share >=120 s 1, 59, 59, 0%
+planned live stay own timer (hang): n, median s, min s, share >=120 s 9, 1000000000, 1000000000, 100%
+planned live stay own timer (trip): n, median s, min s, share >=120 s 1, 1000000000, 1000000000, 100%
+planned live stay quick: n, median s, min s, share >=120 s   4, 53, 34, 0%
+planned live stay sit/read/tea: n, median s, min s, share >=120 s 9, 318, 41, 89%
+coins earned / spent over the run                            0 / 0 (end 135)
+NPC lines                                                    62
+Wendell share of NPC lines                                   68%
+NPC lines by speaker                                         [('wendell', 42), ('rosalind', 4), ('dot', 4), ('basil', 3), ('rowan', 2), ('gus', 2), ('hank', 2), ('monty', 1)]
+Wendell top lines                                            [('happy holidays! ❄️', 3), ('stay warm out there 🧣', 3), ('…', 2), ("you don't say", 2), ('butter, sugar, a pinch of patience', 2), ("door's open. it always is, for you", 1)]
+pal chats / with news                                        1 / 1
+second friend (160) first on day                             None
+bonds at end                                                 [('wendell', 321), ('juniper', 154), ('rowan', 90), ('rosalind', 75), ('monty', 74), ('hank', 56)]
+interests at end: top 6                                      [('ocean', 12.84), ('mystery', 11.04), ('people', 5.97), ('friends', 5.64), ('art', 4.92), ('cooking', 4.6)]
+interests at the cap (>=13.9) / below zero                   0 / 2
+top three changed (day to day)                               0
+story events                                                 Counter({'skip': 5})
+stories                                                      []
+errors                                                       0
+sys errors (SYS.n)                                           0
+save size end                                                99873
+ws save bytes                                                622

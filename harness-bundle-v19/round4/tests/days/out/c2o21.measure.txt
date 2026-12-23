@@ -1,0 +1,49 @@
+== c2o21
+diary lines a day (all tags, 21 days)                        13.4
+diary lines repeating a sentence of the last 7 days          14 of 274 = 5.1%
+diary lines exactly repeating a line of the last 7 days      0.0%
+"Best part of my day." most in one day / total               0 / 0
+"Loved it." total                                            3
+top repeated sentences                                       [('putting it on my map', 4), ('at rain city cinema', 2), ('its in my yard now', 2), ('we didnt decide', 2), ('drew a doodle before bed wendell', 1), ('checked my mailbox and found a package from mom and dad', 1), ('nobody told me to', 1), ('level  at poetry', 1)]
+tags                                                         [('Workshop', 28), ('Doodle', 21), ('Goal', 19), ('Rest', 18), ('Home', 15), ('Friends', 14), ('Wendell', 13), ('Asked', 11), ('Reading', 11), ('Work', 10), ('Mystery', 10), ('People', 10), ('Thought', 8), ('Weather', 8)]
+choices                                                      22
+moods at choices                                             proud 32%, content 14%, restless 9%, warm 9%, cheerful 9%, sleepy 9%, cozy 9%, lonely 5%, giddy 5%
+moods seen per week                                          [6, 4, 5]
+need energy median / lowest tenth / min                      52 / 42 / 42
+need snack median / lowest tenth / min                       45 / 32 / 29
+need social median / lowest tenth / min                      98 / 73 / 27
+need fun median / lowest tenth / min                         100 / 76 / 60
+need curious median / lowest tenth / min                     96 / 59 / 34
+December bike rides / choices                                0 / 19 = 0.0%
+December bike rides in rain after dark                       0
+December tomato lines (speech + diary)                       0
+live stay browse: n, median s, min s, share >=120 s          2, 126, 74, 50%
+live stay make: n, median s, min s, share >=120 s            2, 153, 125, 100%
+live stay other (keeps its old length): n, median s, min s, share >=120 s 2, 21, 2, 0%
+live stay own timer (hang): n, median s, min s, share >=120 s 1, 101, 101, 0%
+live stay quick: n, median s, min s, share >=120 s           4, 45, 35, 0%
+live stay sit/read/tea: n, median s, min s, share >=120 s    1, 212, 212, 100%
+planned live stay browse: n, median s, min s, share >=120 s  4, 182, 72, 75%
+planned live stay job: n, median s, min s, share >=120 s     4, 304, 272, 100%
+planned live stay make: n, median s, min s, share >=120 s    6, 190, 123, 100%
+planned live stay other (keeps its old length): n, median s, min s, share >=120 s 3, 40, 3, 0%
+planned live stay own timer (hang): n, median s, min s, share >=120 s 3, 1000000000, 1000000000, 100%
+planned live stay quick: n, median s, min s, share >=120 s   4, 44, 35, 0%
+planned live stay sit/read/tea: n, median s, min s, share >=120 s 9, 245, 198, 100%
+coins earned / spent over the run                            0 / 0 (end 20)
+NPC lines                                                    60
+Wendell share of NPC lines                                   70%
+NPC lines by speaker                                         [('wendell', 42), ('rosalind', 5), ('gus', 4), ('basil', 4), ('hank', 2), ('mabel', 1), ('rowan', 1), ('dot', 1)]
+Wendell top lines                                            [('dark by four. i light the lamp at three, out of spite', 1), ('left a bowl out to see how much rain. a lot', 1), ('puddle in the usual place. i walk around it out of respect', 1), ('no rain yet. the sky is thinking about it', 1), ('the gutters are singing again', 1), ('flat light. good for reading, bad for photographs', 1)]
+pal chats / with news                                        2 / 2
+second friend (160) first on day                             (21, ['rosalind'])
+bonds at end                                                 [('wendell', 355), ('rosalind', 162), ('juniper', 116), ('mabel', 88), ('rowan', 77), ('hank', 69)]
+interests at end: top 6                                      [('reading', 13.37), ('writing', 12.86), ('people', 5.97), ('cozy', 5.97), ('friends', 5.74), ('learning', 5.38)]
+interests at the cap (>=13.9) / below zero                   0 / 4
+top three changed (day to day)                               0
+story events                                                 Counter({'skip': 5, 'avail': 1})
+stories                                                      []
+errors                                                       0
+sys errors (SYS.n)                                           0
+save size end                                                92964
+ws save bytes                                                837

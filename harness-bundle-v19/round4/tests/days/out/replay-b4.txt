@@ -1,0 +1,11 @@
+{"beats":8}
+12-19T20:40 Mystery Cedar Lake Park -> park not picked [{"pid":"home","t":1797676803805,"t1":1797690303805,"sc":2.5},{"pid":"promenade","t":1797694719834.6543,"t1":1797694719834.6543,"sc":0.66},{"pid":"home","t":1797696965637,"t1":1797697144120,"sc":0.59}]
+12-17T16:16 Mystery Drizzle & Bean Café -> cafe IN THE REPLAY [{"pid":"home","t":1797488167256,"t1":1797517867256,"sc":2.5},{"pid":"cafe","t":1797524167256,"t1":1797524167256,"sc":0.67}]
+12-17T00:00 Mystery Salmon Street Market -> market IN THE REPLAY [{"pid":"cafe","t":1797437754695,"t1":1797437754695,"sc":3.59},{"pid":"market","t":1797465632363.9421,"t1":1797465632364.9421,"sc":1.37}]
+12-15T20:40 Mystery Waterfront Promenade -> promenade IN THE REPLAY [{"pid":"home","t":1797331204708,"t1":1797344704708,"sc":2.5},{"pid":"promenade","t":1797351544593,"t1":1797351544593,"sc":0.62},{"pid":"market","t":1797356181004.0515,"t1":1797356181004.0515,"sc":0.6},{"pid":"promenade","t":1797367101272,"t1":1797367204708,"sc":0.88}]
+12-10T02:34 Reading Rainy Day Books -> bookstore not picked [{"pid":"home","t":1796848725753,"t1":1796848725753,"sc":0.73},{"pid":"cafe","t":1796848804284,"t1":1796848804284,"sc":0.64},{"pid":"square","t":1796869801704,"t1":1796869801704,"sc":4.3},{"pid":"townhall","t":1796869860709,"t1":1796869860709,"sc":0.61}]
+12-08T18:44 Food Wendell's House -> neighbor IN THE REPLAY [{"pid":"home","t":1796719477643.0867,"t1":1796740177643.0867,"sc":2.5},{"pid":"square","t":1796741221998.002,"t1":1796741221998.002,"sc":0.68},{"pid":"home","t":1796746698721,"t1":1796746698721,"sc":0.4},{"pid":"neighbor","t":1796755477643.0867,"t1":1796755477643.0867,"sc":0.72}]
+12-08T02:31 Food Rainy Day Books -> bookstore IN THE REPLAY [{"pid":"bookstore","t":1796697073624,"t1":1796697073624,"sc":0.81}]
+12-07T21:31 Food Salmon Street Market -> market not picked [{"pid":"home","t":1796643110662.3235,"t1":1796653910662.3235,"sc":2.5}]
+beats in the replay 5 of 8
+errs []
