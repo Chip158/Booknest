@@ -1,0 +1,22 @@
+PASS the year scan leaves the shop stock cache as it was (1 -> 0 keys; scan 190 ms of work in 3 ms slices)
+PASS all 150 catalog things have a short hint and a sentence
+PASS short hints fit two lines (longest 28 chars: "at Drizzle Threads · Nov–Feb")
+PASS no hint names its thing (none)
+PASS every shop a hint names really shelves the thing within a year (0 wrong: none)
+PASS the months a hint names are the only months it is shelved (0 wrong: none)
+PASS no shop that shelves a thing is left out of its hint (0: )
+PASS no hint still waiting for the scan
+  no shop: bel "a prize, not sold"
+PASS things whose hint names no shop are really never shelved (ok)
+  samples:
+    ch1 | at Evergreen Home | Not found yet. Look on the shelves at Evergreen Home & Hearth or Second Story Thrift. Shelves change every day.
+    fpq | at Evergreen Home | Not found yet. Look on the shelves at Evergreen Home & Hearth. Shelves change every day.
+    bel | a prize, not sold | Not found yet. This one is a thank-you for finding everything else in the catalog.
+    lsv | at Evergreen Home | Not found yet. Look on the shelves at Evergreen Home & Hearth or Second Story Thrift. Shelves change every day.
+    rck | at Evergreen Home | Not found yet. Look on the shelves at Evergreen Home & Hearth or Second Story Thrift. Shelves change every day.
+PASS all 46 Field Notes entries have a hint
+PASS no Field Notes hint names its entry
+PASS the sticker book on a fresh save: 46 soft silhouettes with hints, 46 drawn, 0 bare "?" left (["on the beach, or now and then in the crab pot","a common find along the beach","on the beach, any day"])
+PASS after 4 finds: 4 real stickers, 42 silhouettes
+PASS closing the sticker book drops its silhouettes (0 left)
+PASS no page errors (0)

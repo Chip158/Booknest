@@ -1,0 +1,4 @@
+PASS 1280x760: every text on the new surfaces is at least 4.5:1 (491 checked, 0 below)
+PASS 1280x760: every button in the catalog and the sticker book is at least 44x44 (0 smaller)
+PASS 1280x760: every text in the catalog cells, the sticker book and the shop card line is at least 12.5 px (345 checked, 0 smaller)
+PASS no page errors (0)

@@ -1,0 +1,27 @@
+shot sil
+shot cat-seat
+shot cat-rug
+shot cat-wall
+shot cat-lite
+shot cat-clo
+shot cat-toy
+shot cat-kit
+shot cat-rec
+shot tap
+tip: {
+  text: 'Not found yet. Look on the shelves at Evergreen Home & Hearth or Second Story Thrift. Shelves change every day.',
+  top: 226,
+  bottom: 300,
+  scBottom: 312,
+  fs: '13px'
+}
+shot tap2
+tip2: Tufted Parlour Chair · 120 coins · Gothic ParlorEvery button holds a little tuft of velvet in place.
+tip toggled off: true
+tap info: Tufted Parlour Chair · 120 coins · Gothic ParlorEvery button holds a little tuft of velvet in place.
+shot fn
+shot fn-pier
+shot fn-sky
+shot fn2
+state {"preCut":150,"scan":{"i":6205,"done":true,"ms":146.6,"wall":147,"k0":20261222},"cached":62,"gc":89,"gd":89,"bytes":468108,"peak":468108,"queued":0,"pend":false,"made":62,"freed":0,"scratch":false,"buf":false,"pbo":true,"err":[],"shopN":0,"toastN":0,"fs":0,"thb":{"cache":45,"pages":4,"q":0},"programs":67,"tex":207,"geo":342}
+errs []

@@ -1,0 +1,44 @@
+early {"scan":{"i":0,"done":false,"ms":0,"wall":0,"k0":20261222},"first":["still to find","still to find","still to find"]}
+shot early
+early tap: Not found yet. It turns up on shop shelves around town; give the book a moment to check which ones.
+after scan ["at Evergreen Home","at Evergreen Home","at the café"]
+fast-scroll frames {"n":74,"med":133.3,"p95":183.3,"max":200.1}
+idle frames {"n":20,"med":133.4,"p95":200.1,"max":200.1}
+after fast scroll {"vis":3,"blank":0,"state":{"cached":150,"bytes":1028620,"err":[],"queued":0}}
+blank cells after settling per category []
+programs 67 67 closed {"cached":0,"bytes":0,"buf":false,"pbo":false,"scratch":false,"programs":67} reopened {"vis":9,"ok":9,"programs":67,"hidden":false}
+shot sil
+shot cat-seat
+shot cat-rug
+shot cat-wall
+shot cat-lite
+shot cat-clo
+shot cat-toy
+shot cat-kit
+shot cat-rec
+shot tap
+tip: {
+  text: 'Not found yet. Look on the shelves at Evergreen Home & Hearth or Second Story Thrift. Shelves change every day.',
+  top: 667,
+  bottom: 742,
+  scBottom: 774,
+  fs: '13px'
+}
+shot tap2
+tip2: Tufted Parlour Chair · 120 coins · Gothic ParlorEvery button holds a little tuft of velvet in place.
+tip toggled off: true
+tap info: Tufted Parlour Chair · 120 coins · Gothic ParlorEvery button holds a little tuft of velvet in place.
+shot fn
+shot fn-pier
+shot fn-sky
+shot fn2
+shot shop
+shop meta: a floor for your cabin · Gothic Parlor set
+gz 20
+toast: 📰 the Gazette came, with 20 coins inside
+shot toast
+ledger div: null
+Neighbor Dividend in page: false
+state {"preCut":150,"scan":{"i":6205,"done":true,"ms":260.7,"wall":12145,"k0":20261222},"cached":1,"gc":350,"gd":350,"bytes":7560,"peak":1028620,"queued":0,"pend":false,"made":239,"freed":2,"scratch":false,"buf":false,"pbo":true,"err":[],"shopN":1,"toastN":1,"fs":0,"thb":{"cache":47,"pages":6,"q":0},"programs":67,"tex":183,"geo":332}
+errs []
+fin

@@ -1,0 +1,29 @@
+   seat | rck | a seat for your cabin · Cabin Rustic and Cottage Bloom sets
+   tabl | tbl | a table for your cabin · Cabin Rustic set
+   bed | lbd | a bed for your cabin · Cabin Rustic set
+   stor | bks | storage for your cabin · Gothic Parlor set
+   misc | pno | a big piece for your cabin · Gothic Parlor set · a rare one
+   lite | msl | a light for your cabin · Mushroom Forest set
+   plnt | frn | a plant for your cabin · Cottage Bloom set
+   rug | rgd | a rug for your cabin · Cabin Rustic set
+   wall | map | something for your walls · Seattle Souvenirs and Ferry & Harbor sets
+   kit | stv | for your kitchen · Cottage Bloom set
+   elec | rad | a gadget for your cabin · Retro Arcade set
+   toy | frm | a little thing to keep · Seattle Souvenirs and Ferry & Harbor sets
+   seas | gpl | a seasonal decoration · Pumpkin Patch and Harvest sets
+   wpap | wps | wallpaper for your cabin · Rainy Day set
+   flor | fpl | a floor for your cabin · Cabin Rustic set
+   clo | wht | something to wear · Pumpkin Patch and Witchy Apothecary sets
+   food | pie | something to eat · Coffeehouse and Cottage Bloom sets
+   rec | r01 | a record to play · Rainy Day set
+   seed | ssp | seeds for your garden · Cottage Bloom set
+PASS Herringbone Floor card reads "a floor for your cabin · Gothic Parlor set"
+PASS no card in any of the 19 categories shows a size or a price band
+PASS every category says what the thing is for
+   today: 📰 the Gazette came, with 20 coins inside collect
+PASS the Today card says "the Gazette came, with N coins inside"
+PASS the toast reads "📰 the Gazette came, with 20 coins inside"
+PASS the ledger line reads "the Gazette came 📰" (the Gazette came 📰+20)
+PASS "Neighbor Dividend" no longer shows anywhere on the page
+PASS the shop card picture is the new catalog picture (fmbP fmbShop ishT wait)
+PASS no page errors (0)

@@ -1,0 +1,27 @@
+shot sil
+shot cat-seat
+shot cat-rug
+shot cat-wall
+shot cat-lite
+shot cat-clo
+shot cat-toy
+shot cat-kit
+shot cat-rec
+shot tap
+tip: null
+shot tap2
+tip2: null
+tip toggled off: true
+tap info: Tufted Parlour Chair · 120 coins · Gothic ParlorEvery button holds a little tuft of velvet in place.
+shot fn
+shot fn-pier
+shot fn-sky
+shot fn2
+shot shop
+shop meta: floors · Gothic Parlor · 0.5×0.5×0.1 m · furniture · 30-160
+gz 20
+toast: 📰 Jot left the Rain City Gazette in your mailbox · Neighbor Dividend +20 🪙
+shot toast
+ledger div: null
+Neighbor Dividend in page: true
+errs []

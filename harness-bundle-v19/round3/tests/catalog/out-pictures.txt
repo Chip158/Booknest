@@ -1,0 +1,17 @@
+before {"programs":67,"tex":174,"geo":265,"thb":{"cache":11,"pages":1,"q":0}}
+lazy 14 {"have":6,"n":14} {"have":14,"n":14}
+PASS lazy: before scrolling 6 of 14 clothing pictures were made, after scrolling 14 of 14
+PASS every catalog cell has its picture (150 cells in 19 categories, 50 silhouettes; missing: none)
+PASS no "???" left in the catalog (0)
+per item: render+read issue ms med 1.4 max 21.4 | land+compose ms med 1.4 max 6.8 | latency ms med 251.5 max 630.7 | file bytes med 7350 max 14532 | n 150
+PASS 0 new shader programs (67 -> 67)
+PASS no texture or geometry left behind: 215 picture geometries made, 215 disposed; the block makes no texture, material or light (none); renderer textures 174 -> 180, geometries 265 -> 296 (the town keeps loading)
+PASS the catalog no longer fills the old 128 px atlas: THB holds 12 cells, none new from the catalog (the rest belong to pockets, storage and today's picks) (others: none)
+PASS picture files for the whole catalog: 1097 KB now, 1097 KB peak (limit 3 MB); scratch while drawing 2.5 MB (read-back 1 MB, 512 canvas 1 MB, two 256 canvases), freed when the queue is empty (scratch now false)
+PASS main-thread work per picture: median 2.8 ms (render 1.4 + land 1.4), one picture per frame at most (SwiftShader)
+PASS no FEEL-3B errors ([])
+PASS book closed: 0 pictures, 0 bytes, read-back buffer freed, scratch freed, 0 images still holding a file
+PASS book opened again: 9 of 9 visible pictures back
+PASS still 0 new programs after closing and opening (67)
+PASS after closing and opening, still every picture geometry disposed (224/224)
+PASS no page errors (0)

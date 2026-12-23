@@ -1,0 +1,18 @@
+save60.json before {"keys":101,"diary":160,"coins":27,"paint":1,"mail":0,"bonds":13,"you":62,"owned":2,"learned":17,"posts":0} after {"keys":103,"diary":160,"coins":40,"paint":1,"mail":0,"bonds":16,"you":62,"owned":4,"learned":19,"posts":0}
+PASS save60.json: every saved top-level key is still there (none missing)
+PASS save60.json: nothing lost (diary 160->160, paintings 1->1, mail 0->0, bonds 13->16, posts 0->0)
+PASS save60.json: S.you.pv filled by fmFix ({})
+PASS save60.json: no FEEL-3 or FEEL-3B hook errors ([])
+PASS save60.json: no page errors ([])
+save14.json before {"keys":100,"diary":73,"coins":130,"paint":0,"mail":1,"bonds":4,"you":60,"owned":0,"learned":5,"posts":1} after {"keys":102,"diary":88,"coins":115,"paint":0,"mail":1,"bonds":9,"you":60,"owned":1,"learned":6,"posts":1}
+PASS save14.json: every saved top-level key is still there (none missing)
+PASS save14.json: nothing lost (diary 73->88, paintings 0->0, mail 1->1, bonds 4->9, posts 1->1)
+PASS save14.json: S.you.pv filled by fmFix ({"cafe":5,"bookstore":3,"records":2,"neighbor":1})
+PASS save14.json: no FEEL-3 or FEEL-3B hook errors ([])
+PASS save14.json: no page errors ([])
+save-v18.json before {"keys":96,"diary":58,"coins":152,"paint":1,"mail":0,"bonds":4,"you":62,"owned":1,"learned":3,"posts":0} after {"keys":102,"diary":69,"coins":2,"paint":1,"mail":0,"bonds":6,"you":62,"owned":1,"learned":4,"posts":0}
+PASS save-v18.json: every saved top-level key is still there (none missing)
+PASS save-v18.json: nothing lost (diary 58->69, paintings 1->1, mail 0->0, bonds 4->6, posts 0->0)
+PASS save-v18.json: S.you.pv filled by fmFix ({})
+PASS save-v18.json: no FEEL-3 or FEEL-3B hook errors ([])
+PASS save-v18.json: no page errors ([])
