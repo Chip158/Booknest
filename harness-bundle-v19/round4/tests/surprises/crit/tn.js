@@ -1,0 +1,1 @@
+module.exports=[["1",15000],["(()=>{const T=TOWN.set[0];const o={keys:Object.keys(T.n).join(','),walk:TOWN.set.filter(t=>t.n.walk).length,vis:TOWN.set.filter(t=>t.c.obj&&t.c.obj.visible).length,mv:TOWN.set.filter(t=>t.c.obj&&t.c.obj.userData.st&&t.c.obj.userData.st.mv).length};return JSON.stringify(o)})()"]];

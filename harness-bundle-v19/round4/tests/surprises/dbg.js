@@ -1,0 +1,4 @@
+module.exports=[["1",8000],
+["__mocha.setCamMode('walk');__mocha.you(8,72);let k=0;window._iv=setInterval(()=>{k++;const a=k*.03;YOU.x=8+Math.cos(a)*4;YOU.z=72+Math.sin(a)*2.2;if(k>200)clearInterval(_iv)},100);CAM.push('wxtest',{prio:3,tx:8,ty:0,tz:72,dist:9,pitch:1.1,yaw:.4,lock:true,ease:12,range:[1,120]});'w'",25000],
+["(()=>{const g=wxT.geo,P=g.attributes.position.array,S_=g.attributes.aS.array,W=g.attributes.aW.array;const L=[];for(let q=0;q<wxT.nq;q++){const v=q*4;if(Math.hypot(P[v*3]-8,P[v*3+2]-72)<6)L.push([q,+P[v*3].toFixed(1),+P[v*3+1].toFixed(3),+P[v*3+2].toFixed(1),+S_[v*3].toFixed(2),+S_[v*3+1].toFixed(2),S_[v*3+2],+(wxT.mat.uniforms.wxU.value.x-W[v*3]).toFixed(0)])}return JSON.stringify({n:L.length,L:L.slice(0,10),C:wxT.mat.uniforms.wxC.value.toArray()})})()",500,"/tmp/r4/e/shots/dbg-guy.png"],
+];

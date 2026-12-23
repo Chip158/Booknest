@@ -1,0 +1,2 @@
+module.exports=[require('../shots.js'),["wxShot(-30,28,0.5,12,.7)",40000],
+["(()=>{const o=[];const A=wxT.sp;for(let i=0;i<wxT.sn;i++)o.push([+A[i*10].toFixed(2),+A[i*10+2].toFixed(2),A[i*10+7],+A[i*10+9].toFixed(1),+A[i*10+4].toFixed(0)]);const B=wxT.sr;for(let i=0;i<wxT.srn;i++)o.push([+B[i*10].toFixed(2),+B[i*10+2].toFixed(2),B[i*10+6],+B[i*10+8].toFixed(1),+B[i*10+3].toFixed(0)]);return 'PTS'+JSON.stringify({now:(Date.now()-wxT.base)/1e3,o})})()"]];

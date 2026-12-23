@@ -1,0 +1,2 @@
+module.exports=[["1",3000],
+["(()=>{const V=new THREE.Box3(),out=[];mocha.updateMatrixWorld(true);const f=navFloor(G.x,G.z);mocha.traverseVisible(m=>{if(m.isMesh||m.isSprite||m.isPoints){const g=m.geometry;if(!g.boundingBox)g.computeBoundingBox();const b=g.boundingBox.clone().applyMatrix4(m.matrixWorld);out.push((m.name||m.type)+':'+(b.min.y-f).toFixed(2)+'..'+(b.max.y-f).toFixed(2)+(m.parent===body?'B':''))}});return out.join(' ')})()"]];

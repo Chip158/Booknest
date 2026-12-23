@@ -1,0 +1,3 @@
+module.exports=[require('../shots.js'),["wxClose();1",4000],
+["(()=>{const far=ACTS.filter(a=>byId[a.p]&&!byId[a.p].interior&&Math.hypot(byId[a.p].x-G.x,byId[a.p].z-G.z)>60);startAct(Object.assign({},far[0]),'test');return 'go'})()",30000],
+["(()=>{const A=wxT.lr,n=wxT.lrn,o=[];for(let j=Math.max(0,wxT.lri-25);j<wxT.lri;j++){const q=j*10;o.push([A[q].toFixed(1),A[q+2].toFixed(1),A[q+1].toFixed(3),'k'+A[q+6],'b'+A[q+7],'ga'+A[q+8].toFixed(1)].join(' '))}return JSON.stringify({G:[G.x.toFixed(1),G.z.toFixed(1)],mode:G.mode,lrn:n,lri:wxT.lri,nq:wxT.nq,uC:wxT.uC,aC0:wxT.aC0,cl:wxT.cl,snowg:SNOWG.value,o})})()"]];

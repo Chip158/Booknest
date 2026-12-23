@@ -1,0 +1,7 @@
+module.exports=[require('../shots.js'),["wxShot(-10,20,0.5,12,.7)",12000],
+["(()=>{const o={};for(const c of CAST.slice(0,8))if(c.obj)o[c.id]=wxFig(c.obj).map(v=>+v.toFixed(3));return 'before '+JSON.stringify(o)})()"],
+["(()=>{for(const c of CAST)if(c.obj&&c.obj.scale.y===1)c.obj.scale.setScalar(.7);wxT.n8=0;const o={};for(const c of CAST.slice(0,8))if(c.obj)o[c.id]=wxFig(c.obj).map(v=>+v.toFixed(3));return 'scaled .7 '+JSON.stringify(o)})()",20000],
+["(()=>{const A=wxT.lp,m={};for(let i=0;i<wxT.lpn;i++){const k=A[i*10+7];if(k===0){const v=Math.abs(A[i*10+8]).toFixed(2);m[v]=(m[v]||0)+1}}return 'live boot print scales '+JSON.stringify(m)+' FS0 '+wxT.FS[0].toFixed(2)})()"],
+["(()=>{const mk=WKIT.wkMake;WKIT.wkMake=function(){const g=mk.apply(this,arguments);g.scale.multiplyScalar(.7);return g};wxF.fig={};wxF.q.length=0;wxF.wk='';const r=wxfReel(Date.now());wxfQueue();return 'reel '+(r&&r.cast)})()",12000],
+["JSON.stringify(Object.keys(wxF.fig).map(k=>{const f=wxF.fig[k];return k+': top '+(+f.top).toFixed(2)+' rows '+f.y0+'-'+f.y1+' drawn px '+((f.y1-f.y0)*34/f.ppm).toFixed(1)+' (=height*34: '+(f.top*34).toFixed(1)+')'}))"],
+["(()=>{const r=wxF.reel,n=r.wx.length,L=150,seg=(L-13)/n;const c=document.createElement('canvas');c.width=640;c.height=180*Math.ceil(n/2);const g=c.getContext('2d');const sc={c:document.createElement('canvas'),t:{}};sc.c.width=320;sc.c.height=180;for(let i=0;i<n;i++){drawFilm({sc,film:r,el:7+i*seg+seg*.62,len:L});g.drawImage(sc.c,(i%2)*320,Math.floor(i/2)*180)}return c.toDataURL()})()"]];

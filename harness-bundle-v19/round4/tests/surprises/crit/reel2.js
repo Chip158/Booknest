@@ -1,0 +1,4 @@
+module.exports=[["1",4000],
+["(()=>{wxF.wk='';const r=wxfReel(Date.now());if(!r)return 'NOREEL '+wxF.err;wxfQueue();return JSON.stringify({title:r.title,cast:r.cast,scenes:r.scenes,wx:r.wx.map(s=>[s.big,s.cap,s.prop,s.co,s.you,s.night])},null,0)})()",9000],
+["JSON.stringify({err:wxF.err,q:wxF.q,n:wxF.n,ms:wxF.ms,figs:Object.keys(wxF.fig).map(k=>k+':'+(wxF.fig[k].cv?wxF.fig[k].y0+'-'+wxF.fig[k].y1+'/'+(+wxF.fig[k].top).toFixed(2):'none'))})",3000],
+["(()=>{const r=wxF.reel,n=r.wx.length,L=150,seg=(L-13)/n;const c=document.createElement('canvas');c.width=640;c.height=180*Math.ceil((n+1)/2);const g=c.getContext('2d');const sc={c:document.createElement('canvas'),t:{}};sc.c.width=320;sc.c.height=180;const els=[3];for(let i=0;i<n;i++)els.push(7+i*seg+seg*.62);for(let i=0;i<els.length;i++){drawFilm({sc,film:r,el:els[i],len:L});g.drawImage(sc.c,(i%2)*320,Math.floor(i/2)*180)}return c.toDataURL()})()"]];
