@@ -1700,7 +1700,7 @@ function scoreAct(a,ctx,why){const at=(ctx&&ctx.at)||Date.now(),h=ctx&&ctx.h!=nu
     const parts=[];try{userBias(a,{at,h},parts)}catch(e){}parts.forEach(p=>why.push(['you:'+p[0],p[1],ubWords(p[0],a,at)]))}return s}
 function b29Why(a,at){const W=[];scoreAct(a,{at,h:hourAt(at)},W);const pos=W.filter(w=>w[1]>0).sort((x,y)=>y[1]-x[1]);let top=pos.slice(0,3);const u=pos.find(w=>/^you:/.test(w[0]));if(u&&!top.includes(u))top=top.slice(0,2).concat([u]);if(!top.length)top=[['self',1,'he just felt like it']];return top}
 // routine repeats merge within 6 h ("(x3 today)"); big entries tell you later (toTell) when you're away; a few entries spark feelings
-function b29Merge(tag,text,t,key){if(!key||!Array.isArray(S.diary)||B29X.includes(tag))return false;for(let i=0;i<Math.min(12,S.diary.length);i++){const e=S.diary[i];if(!e||e.big||e.core||e.k!==key||e.tag!==tag||(tag==='Calendar'&&/today!/.test(e.text))||Math.abs(t-e.t)>=6*36e5)continue;e.n=(e.n||1)+1;e.t=Math.max(+e.t,t);e.text=String(text).replace(/ \(x\d+ today\)$/,'').slice(0,470)+` (x${e.n} today)`;if(i){S.diary.splice(i,1);S.diary.unshift(e)}return true}return false}
+function b29Merge(tag,text,t,key){if(!key||!Array.isArray(S.diary)||B29X.includes(tag))return false;for(let i=0;i<Math.min(12,S.diary.length);i++){const e=S.diary[i];if(!e||e.big||e.core||e.k!==key||e.tag!==tag||(tag==='Calendar'&&/today!/.test(e.text))||Math.abs(t-e.t)>=6*36e5)continue;{const w=String(e.text).replace(/ \(x\d+ today\)$/,'');if(w!==String(text).replace(/ \(x\d+ today\)$/,'').slice(0,470)){const q=Array.isArray(S.f8q)?S.f8q:(S.f8q=[]);q.push({t:+e.t,tag:e.tag,text:w,place:e.place||'',big:false})}}/* other words: the older page goes to the archive, only the count is merged */e.n=(e.n||1)+1;e.t=Math.max(+e.t,t);e.text=String(text).replace(/ \(x\d+ today\)$/,'').slice(0,470)+` (x${e.n} today)`;if(i){S.diary.splice(i,1);S.diary.unshift(e)}return true}return false}
 function b29Tag(tag,big,text,t){try{if(tag==='Treasure')spark('win',.8,t);else if(tag==='Discovery')spark('first',1,t);else if(tag==='Money')spark('win',.6,t);else if(tag==='Trip')spark('party',.6,t);else if(big&&tag==='Friends')spark('loved',1,t);
   if(big&&Array.isArray(S.toTell)&&(isQuiet||!isPresent())&&!/^(Rest|Weather)$/.test(tag)){S.toTell.push({k:'big',x:String(text).slice(0,90).replace(/^I /,'i ').replace(/^./,c=>c.toLowerCase())+' ✨',t});if(S.toTell.length>8)S.toTell.splice(0,S.toTell.length-8)}}catch(e){}}
 // consolidate one day (sleep transition and each night boundary in catchUp): merge repeats, the S.days ring, core promotion, firsts, decay, tonight's dream
@@ -21542,6 +21542,8 @@ function wsFix(s){s=s||S;if(!wsO(s))return s;
   const w=wsO(s.ws)?s.ws:(s.ws={});w.bd=+w.bd||0;w.be=Array.isArray(w.be)&&w.be.length===4?w.be.map(x=>+x||0):null;w.th=+w.th||0;w.ti=typeof w.ti==='string'?w.ti.slice(0,60):'';w.n=Math.max(0,Math.min(1e6,w.n|0));
   w.an=+w.an||0;w.ah=(Array.isArray(w.ah)?w.ah:[]).filter(a=>Array.isArray(a)&&typeof a[0]==='string').map(a=>[a[0].slice(0,10),+a[1]||0,a[2]?1:0]).slice(-12);
   w.wl=(Array.isArray(w.wl)?w.wl:[]).filter(a=>Array.isArray(a)&&typeof a[0]==='string').map(a=>[a[0].slice(0,5),+a[1]||0]).slice(-60);w.cu=(Array.isArray(w.cu)?w.cu:[]).filter(x=>typeof x==='string').map(x=>x.slice(0,24)).slice(-30);
+  // r4: pf = the stay he was in when the page went away [act key, start, length s] (paid in full when you come back, or at the next start); dropped after 2 days
+  const pf=w.pf;w.pf=Array.isArray(pf)&&typeof pf[0]==='string'&&pf[0].length<=64&&+pf[1]>0&&+pf[2]>=30&&+pf[2]<=360&&Date.now()-pf[1]<2*864e5?[pf[0],Math.round(+pf[1]),Math.round(+pf[2])].concat(typeof pf[3]==='string'&&CASTB[pf[3]]?[pf[3]]:[]):null;if(!w.pf)delete w.pf;w.fd=+w.fd||0;w.fv=(Array.isArray(w.fv)?w.fv:[]).filter(a=>Array.isArray(a)&&typeof a[0]==='string').map(a=>[a[0].slice(0,12),+a[1]||0]).slice(-8);
   const a=s.arc;s.arc=wsO(a)&&typeof a.id==='string'&&WSARC[a.id]?{id:a.id,i:Math.max(0,Math.min(9,a.i|0)),t:+a.t||0,d:+a.d||0,v:+a.v||0}:null;return s}
 {const m0=migrate;migrate=function(){const r=m0.apply(this,arguments);try{wsFix(S)}catch(e){wsErr('fix',e)}return r}}
 {const f0=fresh;fresh=function(){const s=f0.apply(this,arguments);try{wsFix(s)}catch(e){}return s}}
@@ -21564,7 +21566,7 @@ const wsClean=t=>s=>{const f=String(s).replace(/\{\w+\}/g,'x');return wsThin(f,t
 function wsSkip(w){WS.sk++;const q=wsW();q.n=(q.n|0)+1;if(WS.lg)WS.lg.push([Date.now(),'skip',w])}
 // sentences of the last 7 days (from his own diary, so nothing new is stored for this)
 const wsNorm=s=>s.toLowerCase().replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim();
-const wsSplit=x=>String(x).split(/(?<=[.!?])\s+/);
+const wsSplit=x=>String(x).split(/(?<=[.!?])(?<!\b(?:St|Mt|Dr|Mr|Mrs|Ms|Jr|No|vs|[A-Z])\.)\s+/);// critic: not after "St." ("…the bell tower in St. Mark's Square" was cut in two, and the thinning kept only the end)
 function wsRecent(t){const D=S.diary||[],e0=D[0],k=D.length+'|'+(e0?e0.t+':'+String(e0.text).length:'')+'|'+wsDay(t);if(WS.dc.k===k&&WS.dc.m)return WS.dc.m;const m=new Map();
   for(const e of D){if(!e||!e.text||e._ws||e.tag==='Weather')continue;for(const s of wsSplit(e.text)){const n=wsNorm(s);if(n.replace(/ /g,'').length<12)continue;const o=m.get(n);if(o==null||e.t>o)m.set(n,+e.t)}}WS.dc={k,m};return m}
 // a line whose every real sentence was already written this week is not written; repeated sentences are taken out of a line that still says something new
@@ -21572,7 +21574,7 @@ function wsRecent(t){const D=S.diary||[],e0=D[0],k=D.length+'|'+(e0?e0.t+':'+Str
 // "Woke up with the feeling still on me, like a coat."). So a line whose first sentence was already written this week is not written at all (o.head: lines that are never left out keep it).
 function wsThin(text,t,o){const m=wsRecent(t),P=wsSplit(text),keep=[];let fresh=0,rep=0,first=false;
   let cut=false;for(let i=0;i<P.length;i++){const s=P[i],n=wsNorm(s),q=n.replace(/ /g,'').length>=12;const u=q?m.get(n):null;const r=u!=null&&u<=t+6e4&&t-u<7*864e5;if(r&&i===0&&o&&o.head){keep.push(s);cut=false;continue}if(r){rep++;cut=true;if(i===0)first=true;continue}if(!q&&cut)continue;cut=false;if(q)fresh++;keep.push(s)}// a short tail ("Almost.") goes with the sentence it belongs to
-  if(!rep)return text;if(!fresh||first)return null;return keep.join(' ')}
+  if(!rep)return text;if(!fresh||first)return null;const out=keep.join(' ');if(out.length<48&&text.length>out.length+20&&!(o&&o.head))return null;return out}// r4: what is left must still be a line ("Tried to make salmon chowder in my kitchen." was not)
 const WSKEEP=/^(Moved in|Money|Neighbor|New hobby|New family member|Trip|Christmas|Holidays|Mail|Note|Discovery|While you were away|Doodle|Story|Ghost friends|October|Wishes|Weather|Dream|Snow|Orca)$/;
 // how many ordinary lines a day: while you are away about 7, spread over his waking hours; what you watch him do is written up to 10 in all (firsts, trips and news are never counted out)
 function wsRoom(t){const d=wsDay(t),D=S.diary||[];let n=0;for(const e of D){if(!e||e._ws||e.big||WSKEEP.test(e.tag))continue;if(wsDay(e.t)===d)n++;else if(e.t<t-864e5)break}
@@ -21584,8 +21586,12 @@ function wsPurge(){WS.mq=0;if(!WS.stub||!S||!Array.isArray(S.diary))return;WS.st
 // the radio: one call a day makes the diary (the call itself still happens)
 function wsRadioToday(t){const d=wsDay(t);for(const e of S.diary||[]){if(!e||e._ws)continue;if(wsDay(e.t)!==d){if(e.t<t-864e5)break;continue}if(e.tag==='Music'&&/Drizzle FM/.test(e.text))return true}return false}
 {const a0=addEntry;addEntry=function(tag,text,place,t,big,key){if(!text||!S)return a0.apply(this,arguments);if(t==null)t=Date.now();let x=String(text),skip=null;
+  try{if(tag==='Workshop'){const m=/^I want to build something: (?:The |my |the )?([^,.]+)/.exec(x);if(m){const nm=m[1].toLowerCase();let e0=null;for(const e of S.diary||[]){if(!e||e._ws||e.t<t-3*864e5)continue;if(e.tag==='Workshop'&&e.t<t&&String(e.text).toLowerCase().includes(nm))e0=e}if(e0)t=+e0.t-6e4}
+      else{const lx=x.toLowerCase();for(const e of S.diary||[]){if(!e||e._ws||e.tag!=='Workshop'||!(e.t>t)||e.t-t>2*864e5)continue;const q=/^I want to build something: (?:The |my |the )?([^,.]+)/.exec(String(e.text));if(q&&lx.includes(q[1].toLowerCase().replace(/^mocha's /,''))){e.t=Math.round(t-6e4);WS.dc.k='';S.diary.sort((u,v)=>v.t-u.t);break}}}}}catch(e){}// r4: the plan comes before the first trip for its supplies (critic: also when the plan was written first and the trip is older, "Picked up moss starts… for my Moss Nook" at 20:34, then the plan at 07:12)
+  try{if(tag==='Workshop'&&(isQuiet||t<Date.now()-3e5)&&asleepAt(hourAt(t),t)){const w=sched().wake,d0=+dayStart(t),u=d0+(w+.4+Math.random()*.6)*36e5,m=u>t?u:u+864e5;if(m<Date.now()-6e4)t=Math.round(m)}}catch(e){}
+    try{if(tag==='Workshop'&&(isQuiet||t<Date.now()-3e5)){const b=wsTripEnd(t);if(b&&b+12e5<Date.now()-6e4)t=Math.round(b+(10+Math.random()*20)*6e4)}}catch(e){}// critic: nor while he is away on a trip (a thrift-shop run at 04:23 while he slept at the Hoh)// r4: in the catch-up his building pages written at 1 am (a shop visit at 01:00) move to the morning after
   try{x=wsRewrite(tag,x,t);if(tag==='Music'&&/^Called in to Drizzle FM/.test(x)&&wsRadioToday(t))skip='radio';
-    else if(!big&&!WS.ex&&!WSKEEP.test(tag)){const r=wsThin(x,t);if(r==null)skip=tag;else if(!wsRoom(t))skip='room:'+tag;else x=r}
+    else if(!big&&!WS.ex&&!WSKEEP.test(tag)){let r=wsThin(x,t);if(r!=null&&r!==x&&/^(Asked|Learned)$/.test(tag))r=null;if(r==null)skip=tag;else if(!wsRoom(t))skip='room:'+tag;else x=r}
     else if(!WS.ex&&tag!=='Weather'){const r=wsThin(x,t,{head:1});if(r)x=r}}catch(e){wsErr('entry',e)}// firsts, trips and news are never left out, and keep their first sentence; only a later sentence already written this week is spared
   if(skip){wsSkip(skip);try{wsStub(tag,x,place,t)}catch(e){}return}
   const v0=WS.nv;WS.nv=/^(Thought|Story|Rest|Dream)$/.test(tag)||WS.ex?1:0;try{return a0.call(this,tag,x,place,t,big,key)}finally{WS.nv=v0}}}
@@ -21594,17 +21600,17 @@ function wsRadioToday(t){const d=wsDay(t);for(const e of S.diary||[]){if(!e||e._
   if(u!=null&&u<=d+1&&d-u<4)return text;q[k]=d}catch(e){}return r}}
 // whole lines that came from small fixed lists elsewhere: sleep, treasures, the radio
 const WSSLEEP=['Slept through the night. Dreamed about {dream}.','Slept like a log. A ghostly, floaty log.',{x:'Slept in a little. The rain on the roof was too cozy.',wx:'rain|drizzle'},'Stayed in bed late. The morning was too still to get up for.',
-  'Slept well. Woke up once at three, listened to the house for a while, and went back.','Dreamed about {dream}. Woke up with the feeling still on me, like a coat.','Slept with the curtains open. The streetlamp kept watch.',
+  'Slept well. Woke up once at three, listened to the house for a while, and went back.','Woke up with a dream still on me, like a coat. Dreamed about {dream}.','Slept with the curtains open. The streetlamp kept watch.',
   'Woke up before the birds, said good morning to the ceiling, and got up.','Slept deeply. Nothing to report, which is its own kind of report.',{x:'Woke to the gutters dripping. Lay there counting drips until I lost count.',wx:'rain|drizzle'},
   {x:'Slept in the soft quiet that comes with snow.',wx:'snow'},{x:'Woke up and the window was white with fog. Stayed under the blanket a little longer, out of respect.',wx:'fog'},'Had a dream I can\'t remember, only that someone in it was kind.',
-  'Dreamed about {dream}. It all made sense at the time.','Slept the whole night through without floating off the bed once. Progress.','Woke up early and watched the room go from blue to grey to ordinary.'];
+  'Slept deep and long. Dreamed about {dream}.','Slept the whole night through without floating off the bed once. Progress.','Woke up early and watched the room go from blue to grey to ordinary.'];
 const WSBED=['Went to bed. The old house creaked softly and I drifted off.','Went to bed early. The radiator ticked like a slow clock.','Turned off the lamp and listened to the street go quiet one house at a time.','Went to bed thinking about tomorrow, then about nothing, then about nothing at all.',
   {x:'Went to bed with the rain. It talked the whole time. I didn\'t mind.',wx:'rain|drizzle'},'Said goodnight to the house. It didn\'t answer, but it settled.','Bed. The blanket was where I left it. That\'s a comfort, every night.'];
 const WSTREAS=['Found {it} at {pn}. Keeping it forever. (Ghost forever is a long time.)','Found {it} at {pn}. It\'s on my shelf now, between two other things I couldn\'t leave behind.','{It} at {pn}, just lying there like it was waiting for somebody careful.',
   'Picked up {it} at {pn}. I checked if anyone was looking for it. Nobody was. Now somebody has it.','Found {it} at {pn} and turned it over in my hands the whole way home.','At {pn} today: {it}. It fits in my pocket. I don\'t have pockets, but it fits.',
   'Found {it} at {pn}. I don\'t know what it\'s for. I know what it\'s for now: me.'];
 const WSRADIO=['They played it right away.','The DJ said my name wrong, warmly.','It came on after the weather, which felt correct.','They played it twenty minutes later. I waited by the radio like it was a window.','The DJ said "for the ghost on Maple Row." I said "that\'s me" to nobody.','They had to dig for it. I heard the record go on.'];
-function wsRewrite(tag,x,t){const ok={ok:wsClean(t)};const clean=L=>{let c=null;for(let i=0;i<4;i++){const s=wsFresh(L,t,ok);if(!s)break;c=fill(s);if(wsThin(c,t)===c)break}return c};// (a dream that came back this week makes him pick another sleep line)
+function wsRewrite(tag,x,t){x=wsNegFit(x);const ok={ok:wsClean(t)};const clean=L=>{let c=null;for(let i=0;i<4;i++){const s=wsFresh(L,t,ok);if(!s)break;c=fill(s);if(wsThin(c,t)===c)break}return c};// (a dream that came back this week makes him pick another sleep line)
   if(tag==='Rest'){if(/^Went to bed\. The old house creaked/.test(x))return clean(WSBED)||x;
     if(/^(Slept through the night\. Dreamed about|Slept like a log\.|Slept in a little\.|Woke up before the birds|Slept in my own bed\. Dreamed)/.test(x))return clean(WSSLEEP)||x}
   if(tag==='Treasure'){const m=/^Found (.+) at (.+?)\. Keeping it forever\. \(Ghost forever is a long time\.\)$/.exec(x);if(m){const L=wsFresh(WSTREAS,t,ok);if(L)return L.replace(/\{it\}/g,m[1]).replace(/\{It\}/g,m[1][0].toUpperCase()+m[1].slice(1)).replace(/\{pn\}/g,m[2])}}
@@ -21613,7 +21619,23 @@ function wsRewrite(tag,x,t){const ok={ok:wsClean(t)};const clean=L=>{let c=null;
   if(tag==='Mail'){const m=/^Wrote back to Mom and Dad and floated the letter out to my mailbox\. (.*)$/.exec(x);if(m){const L=wsFresh(WSWRITE,t,ok);if(L)return L}}
   x=x.replace(/^Bought a little ([a-z][a-z ]*?[^s]s) at /,'Bought some $1 at ');
   if(tag==='Growing'){const m=/^Getting better at (.+)! \(level (\d+)\)$/.exec(x);if(m){const L=wsFresh(WSGROW,t);if(L){const h=m[1];return L.replace(/\{h\}/g,h).replace(/\{H\}/g,h[0].toUpperCase()+h.slice(1)).replace(/\{n\}/g,m[2])}}}// "a little sunflower seeds"
+  // r4: the kept lines that came back in the same words (goals, discoveries, things he built): one sentence of them varies
+  if(tag==='Goal'){const ag=(g,dn)=>(S.diary||[]).some(e=>e&&!e._ws&&e.tag==='Goal'&&t-e.t<3*864e5&&e.t<=t&&String(e.text).includes(g)&&(!dn||/✨/.test(e.text)));// critic: "again" only after an earlier one was done (the line that set it does not count)// r4: the same goal again within three days says so
+    let m=/^Did it! I wanted to (.+), and I did\. ✨$/.exec(x);if(m&&ag(m[1],1)){const L=wsFresh(WSAGAIN,t);return(L||WSAGAIN[0]).replace('{g}',m[1]).replace('{G}',m[1][0].toUpperCase()+m[1].slice(1))}if(m){const L=wsFresh(WSDID,t);if(L)return L.replace('{g}',m[1]).replace('{G}',m[1][0].toUpperCase()+m[1].slice(1))}
+    m=/^New goal \(I picked it myself\): (.+)\.$/.exec(x);if(m&&ag(m[1])){const L=wsFresh(WSSTILL,t);return(L||WSSTILL[0]).replace('{g}',m[1])}m=/^New goal \(I picked it myself\): /.exec(x);if(m){const L=wsFresh(WSNEWG,t);if(L)return L+x.slice(m[0].length)}}
+  if(tag==='Discovery'&&/ Putting it on my map\.$/.test(x)){const L=wsFresh(WSMAP,t);if(L)x=x.replace(/Putting it on my map\.$/,L)}
+  if(tag==='Discovery'&&x.includes('It was just out past the edge of where I usually float.')){const L=wsFresh(WSDISC,t);if(L)x=x.replace('It was just out past the edge of where I usually float.',L)}
+  if(tag==='Workshop'){if(x.includes('I made a thing that wasn\'t there before, which is kind of the best feeling.')){const L=wsFresh(WSMADE,t);if(L)x=x.replace('I made a thing that wasn\'t there before, which is kind of the best feeling.',L)}
+    if(/Free! Resourceful ghost\.$/.test(x)){const L=wsFresh(WSRES,t);if(L)x=x.replace(/Resourceful ghost\.$/,L)}}
   return x}
+const WSDID=['Did it! I wanted to {g}, and I did. ✨','Done: {g}. ✨ I said I would.','I wanted to {g}. Now I have. ✨','Ticked one off: {g}. ✨','{G}: done. ✨ Small, but mine.','I set out to {g}, and look at that. ✨'],
+  WSNEWG=['New goal (I picked it myself): ','New goal, my own idea: ','I\'ve set myself a goal: ','My own goal this time: ','Next thing I want, all my idea: '],
+  WSDISC=['It was just out past the edge of where I usually float.','I took a turn I don\'t usually take, and there it was.','I must have floated past it a hundred times.','Nobody told me about it, so I found it myself.','It was right there the whole time, being a place.','I only went that way because of a cat.'],
+  WSMADE=['I made a thing that wasn\'t there before, which is kind of the best feeling.','Now there\'s one more thing in town that I made.','I stood back and looked at it for a long time.','My hands are tired in the good way. Ghost hands, but still.','I keep going past just to see it there.','It\'s small, but it wasn\'t there yesterday.'],
+  WSAGAIN=['{G}, again. ✨ It keeps being worth it.','{G}: done, one more time. ✨','I did it again: {g}. ✨ I seem to like that one.','{G} again! ✨ Second helpings.'],
+  WSSTILL=['Still on it: {g}. One more round.','Same goal as before, my choice: {g}.','Going again: {g}.','Not done with this one yet: {g}.'],
+  WSMAP=['Putting it on my map.','It\'s on my map now.','Drew it onto my map in pencil, then in pen.','My map is one place bigger.'],
+  WSRES=['Resourceful ghost.','Waste not.','One person\'s junk is my building supply.','The lady at the till winked.'];
 // a hobby levelling up (the same words every two days before)
 const WSGROW=['Getting better at {h}! (level {n})','{H}, level {n}. I can feel it in my hands now.','Level {n} at {h}. Small steps, but they add up.','Something clicked at {h} today. Level {n}.','I\'m starting to feel at home in {h}. Level {n}.','Level {n} at {h}. Last week\'s hard part is this week\'s easy part.','{H}: level {n}. I didn\'t notice it happening, and then it had.'];
 // writing home (the base line came back every few days in the same words)
@@ -21632,11 +21654,14 @@ const WSPOS=[' Loved it.',' I\'d go again.',' Good call, me.',' Worth it.',' Mor
   WSNEGP={arcade:' The claw machine and I are taking some time apart.',wheel:' Too windy up there. My sheet had opinions.',gumwall:' I don\'t think I\'m a gum wall ghost any more. I used to be. People change.'};
 const WSBEST=[' Best part of my day.',' That was the day, really.',' If today had a middle, that was it.',' I keep coming back to that one.',' The rest of the day was just around it.',' I\'ll remember that one.',' I\'d do today again for that alone.',' That\'s the bit I\'ll tell Wendell.',' The good part. I could tell at the time.'];
 function wsMood(e,act,t){try{return wsMood1(e,act,t)}catch(x){return e>.65?pick([' Loved it.','','']):e<.05?pick([' Honestly? Not my thing.',' Kind of boring, to be honest.',' Hmm. Not sure about this one.']):''}}// (the boot catch-up runs before this block: then the old tails, without "best part")
-function wsMood1(e,act,t){t=+t||Date.now();if(e>.35){const q=wsW(),d=wsDay(t);if(!q.be||q.be[2]!==d||e>q.be[1])WS.bc=[t,e,d]}if(act&&act.wsArc)return'';// a story line keeps its own ending (it may still be the day's best part)
-  if(e>.65)return Math.random()<.3?(wsFresh(WSPOS,t,{strict:1})||''):'';
-  if(e<.05){if(Math.random()<.5)return'';const p=act&&WSNEGP[act.p];return p&&Math.random()<.5?(wsFresh([p],t,{strict:1})||''):(wsFresh(WSNEG,t,{strict:1})||'')}return''}
+function wsMood1(e,act,t){t=+t||Date.now();if(act&&act.wsArc)return'';// r4: a story's beat is never the day's "best part" (the story tells itself)
+  if(e>.35){const q=wsW(),d=wsDay(t);if(!q.be||q.be[2]!==d||e>q.be[1])WS.bc=[t,e,d]}if(act&&act.wsArc)return'';// a story line keeps its own ending (it may still be the day's best part)
+  if(e>.65)return Math.random()<.22?(wsFresh(WSPOS,t,{strict:1})||''):'';// r4: fewer tails (a reader saw one on nearly every other line)
+  if(e<.05){if(Math.random()<.72)return'';const p=act&&WSNEGP[act.p];return p&&Math.random()<.5?(wsFresh([p],t,{strict:1})||''):(wsFresh(WSNEG,t,{strict:1})||'')}return''}
+// critic: a shrug at the end of a warm line reads wrong ("…He's a good listener. Honestly? Not my thing."): the shrug goes when the line itself says it was nice
+function wsNegFit(x){try{x=String(x);for(const n of WSNEG.concat(Object.values(WSNEGP)))if(x.endsWith(n)){const r=x.slice(0,-n.length);if(/\b(good|love[ds]?|lovely|nice|cozy|kind|warm|happy|best|perfect|beautiful|friends?|listener|understanding|proud|smil\w*|laugh\w*)\b/i.test(r))return r}}catch(e){}return x}
 // at bedtime (or the first thing after it) the best moment of the day gets its one "best part"
-function wsBest(){const q=wsW(),be=q.be;if(!be||q.bd>=be[2])return;q.bd=be[2];const e=(S.diary||[]).find(x=>x&&x.t===be[0]&&x.tag!=='Thought'&&!x._ws);if(!e||WSBEST.some(x=>e.text.includes(x.trim())))return;const tail=wsFresh(/wendell/i.test(e.text+' '+e.tag)?WSBEST.filter(x=>!/Wendell/.test(x)):WSBEST,be[0],{strict:1,min:7});if(tail)e.text=(e.text+tail).slice(0,500)}
+function wsBest(){const q=wsW(),be=q.be;if(!be||q.bd>=be[2])return;q.bd=be[2];const e=(S.diary||[]).find(x=>x&&x.t===be[0]&&x.tag!=='Thought'&&!x._ws);if(!e||/^(Goal|Asked|Learned|Weather|Rest|Story)$/.test(e.tag)||WSBEST.some(x=>e.text.includes(x.trim())))return;const tail=wsFresh(/wendell/i.test(e.text+' '+e.tag)?WSBEST.filter(x=>!/Wendell/.test(x)):WSBEST,be[0],{strict:1,min:7});if(tail){let x=e.text;for(const p of WSPOS)if(x.endsWith(p)){x=x.slice(0,-p.length);break}e.text=(x+tail).slice(0,500)}}// r4: not two tails in a row ("Good call, me. The rest of the day was just around it.")
 // thoughts: once a day; the "Day N" line only on round days
 const WSTHO=['I thought today would be about one big thing. It turned out to be about four small ones.','Nobody said my name today and it was still a good day. That\'s new.','I keep saving the window seat for someone. I don\'t know who yet.',
   'Some days I forget I\'m a ghost. Then I walk through a door I meant to open.','The town is louder in the morning and kinder in the evening. I\'m still learning the middle.','I counted the things I\'m sure of. It was a short list, but everything on it was good.',
@@ -21709,13 +21734,26 @@ function wsStay(a){WS.st=null;if(!a||G.mode!=='activity'||G.act!==a||G.ride||G.l
   if(a.flick||a.npc||a.mind&&a.fx==='research'||/^(sleep|trip|tripback|ferry|movie|ride|hang|bench|benchjoin|visitYou|visitNote|away|shift|unpack|mkbuild|mkgather|jukebox|bikeride|calendar)$/.test(a.fx||'')||a.hx||a.p==='needle'||a.p==='lighthouse'&&G.lh)return;
   const k=wsKind(a);if(!k)return;const R=WSSTAY[k],L=rand(R[0],R[1]);G.timer=L;WS.st={a,k,L,t0:Date.now(),nb:Date.now()+rand(25,45)*1e3,n:0,said:[]}}
 // a stay still going when you close the game is finished as you leave (paid for the minutes you watched; the catch-up lives the rest), not dropped by the resume
-LIFE.H.unshift({n:'ws',fn:v=>{if(!v)return;try{const h=hiddenAt,s=WS.st;if(!h||Date.now()-h<8*60e3||!s||G.act!==s.a||G.mode!=='activity')return;WS.st=null;WS.fin={a:s.a,L:clamp((h-s.t0)/1e3,57.5,s.L)};WS.fd++;localOutcome(s.a,Math.min(h,s.t0+s.L*1e3),false)}catch(e){wsErr('finish',e)}finally{WS.fin=null}}});
-{const av=arrive;arrive=function(){const a=G.act;const r=av.apply(this,arguments);try{wsStay(a);if(a&&a.wsArc)wsArrive(a)}catch(e){wsErr('stay',e)}return r}}
+// r4: he is paid for the whole stay he does, not only the minutes you watched (the stay goes on while you look away), and the catch-up starts where the stay ends,
+// so those minutes are not lived twice; once only: the stay is no longer WS.st, the resume clears G.act, and the page-closed record (pf) is dropped
+const wsKey=a=>(a.p||'')+'|'+String(a.doing||'').slice(0,50);
+LIFE.H.unshift({n:'ws',fn:v=>{if(!v){try{const s=WS.st;if(s&&G.act===s.a&&G.mode==='activity'&&!s.a.wsArc)wsW().pf=[wsKey(s.a),Math.round(s.t0),Math.round(s.L)].concat(s.a.wsFr?[s.a.wsFr]:[])}catch(e){}return}
+  try{const h=hiddenAt,s=WS.st;if(S.ws)delete S.ws.pf;if(!h||Date.now()-h<8*60e3||!s||G.act!==s.a||G.mode!=='activity')return;WS.st=null;// critic: paid up to where the catch-up takes over (the stay's end, or 8 min before now when you came back sooner), so no minute is both paid here and lived again by the catch-up
+    const e=Math.max(h,Math.min(s.t0+s.L*1e3,Date.now()-8*60e3-1e3)),L=Math.max(30,Math.min(s.L,(e-s.t0)/1e3));WS.fin={a:s.a,L};WS.fd++;localOutcome(s.a,e,false);
+    if(e>h)hiddenAt=e}catch(e){wsErr('finish',e)}finally{WS.fin=null}}});
+// the page was closed during a stay: it is paid at the next start (when the base resume did not pick the same act up again)
+function wsPaidLate(){const q=S&&S.ws,pf=q&&q.pf;if(!pf)return 0;delete q.pf;if(isNew||awayMs<8*60e3&&G.act&&wsKey(G.act)===pf[0])return 0;
+  let a=ACTS.concat(WSWIN).find(x=>wsKey(x)===pf[0]);if(!a&&pf[3])try{const p=pf[0].split('|')[0];if(byId[p])a=wsFrAct(pf[3],p,null,0)}catch(e){}if(!a||a.npc||a.flick)return 0;
+  // critic: when the boot catch-up ran, it has already lived the time from the moment the page went away (its first act starts right then), so the stay is paid up to that moment, not past it (and never past now)
+  const c=awayMs>=8*60e3?Date.now()-awayMs:Date.now(),e=Math.min(pf[1]+pf[2]*1e3,c-1e3),L=Math.max(30,Math.min(pf[2],(e-pf[1])/1e3));WS.fin={a,L};WS.fd++;try{localOutcome(a,Math.min(Date.now(),e),false)}finally{WS.fin=null}S.diary.sort((x,y)=>y.t-x.t);return 1}
+{const av=arrive;arrive=function(){const a=G.act;const r=av.apply(this,arguments);try{if(a&&a.fx==='hang'&&!isQuiet)WS.lh=Date.now();// critic: the "no second hangout within 3 h" rule is about the hangouts you watch (a catch-up one at 17:25 no longer takes his evening away)
+    wsStay(a);if(a&&a.wsArc)wsArrive(a);if(a&&a.wsFr&&!isQuiet)wsFrArrive(a)}catch(e){wsErr('stay',e)}return r}}
 const WSBW={sit:['mm.','this is nice','one more minute','where was i…','the light moved','listen','…'],browse:['ooh','hm, no','this one?','oh, look at this','maybe…','not today'],job:['almost done','one more','there.','tidy','hm hm hm'],make:['hm hm hm','careful…','there','oops','okay, again','nearly']},
   WSBRAIN=['listen to it come down','the window\'s all streaks','rain\'s picking up','drip… drip…'],WSBEMO={sit:['note','heart','dots','sparkle'],browse:['?','bulb','sparkle'],job:['sweat','star','note'],make:['bulb','sparkle','note','sweat']};
 // one small beat every 25-45 s while he stays: a word, an emote, a look at the rain, a wave at whoever passes (lifeBeat first, if the LIFE track's is there)
-function wsBeat(now){const s=WS.st;if(!s)return;if(G.act!==s.a||G.mode!=='activity'){WS.st=null;return}if(now<s.nb)return;s.nb=now+rand(25,45)*1e3;s.n++;WS.beats++;
+function wsBeat(now){const s=WS.st;if(!s)return;if(G.act!==s.a||G.mode!=='activity'){WS.st=null;return}if(now<s.nb)return;s.nb=now+(s.a.wsFr?rand(14,22):rand(25,45))*1e3;s.n++;WS.beats++;
   try{if(typeof lifeBeat==='function'&&Math.random()<.4&&lifeBeat(s.k==='sit'?'sip':s.k)!==false)return}catch(e){}
+  if(s.a.wsFr&&Math.random()<.85){const c=wsCK(s.a.wsFr),L=WSFT.filter(x=>!s.said.includes(x)&&!(s.a.p==='cafe'&&/café/.test(x)));if(c&&c.obj&&c.obj.visible&&L.length){const U=WS.ftU||(WS.ftU=[]),L2=L.filter(x=>!U.includes(x)),x=pick(L2.length?L2:L);U.push(x);if(U.length>12)U.shift();s.said.push(x);kSay(c,x,3.2);return}}
   let near=null;try{if(AG.you&&!AG.you.gone&&Math.hypot(YOU.x-G.x,YOU.z-G.z)<7)near='you';else for(const id in TN){const n=TN[id];if(n&&n.x!=null&&!n.hide&&n.walk&&Math.hypot(n.x-G.x,n.z-G.z)<6){near=id;break}}}catch(e){}
   const wet=/rain|drizzle/.test(WEATHER.kind||''),r=Math.random();
   if(near&&r<.5&&!s.said.includes('wave')){s.said.push('wave');say(near==='you'?pick(['oh! hi 👋','hi!! 👋']):'👋',2.4,false);return}
@@ -21723,12 +21761,14 @@ function wsBeat(now){const s=WS.st;if(!s)return;if(G.act!==s.a||G.mode!=='activi
   if(r<.55){const L=(s.a.wsBw||WSBW[s.k]||WSBW.sit).filter(x=>!s.said.includes(x));if(L.length){const x=pick(L);s.said.push(x);say(x,2.6,true);return}}
   try{emote(mocha,pick(WSBEMO[s.k]||WSBEMO.sit),2.2)}catch(e){}}
 // pay and needs follow the length of the stay (the rate per minute stays what it was)
+// critic: pay by his time, walking included: an act and its walk took 78 s in the ground-work build (3.08 a 4-minute visit), so s.L/57.5 paid a 5-minute job 1.36 times the old rate
 {const lo=localOutcome;localOutcome=function(act,t,live){if(!act||!S)return lo.apply(this,arguments);t=t==null?Date.now():+t;const t0=WS.t;WS.t=t;let sv=null;
   try{if(S.ws&&S.ws.be&&wsDay(t)>S.ws.be[2])wsBest()}catch(e){}
-  try{const s=WS.fin&&WS.fin.a===act?WS.fin:WS.st;if((WS.fin&&s===WS.fin||live!==false&&!isQuiet&&s&&s.a===act)&&!act.wsArc){const k=clamp(s.L/57.5,.6,6);sv=[act.need,act.pay];if(act.need){const n={};for(const x in act.need)n[x]=act.need[x]*Math.min(k,3);act.need=n}if(Array.isArray(act.pay))act.pay=[act.pay[0]*Math.min(k,5),act.pay[1]*Math.min(k,5)]}}catch(e){wsErr('scale',e)}
-  WS.bc=null;const x0=WS.ex;WS.ex=act.wsArc?1:0;let r;try{r=lo.apply(this,arguments)}finally{WS.t=t0;WS.ex=x0;if(sv){act.need=sv[0];act.pay=sv[1]}try{wsPurge()}catch(e){}}
+  try{const s=WS.fin&&WS.fin.a===act?WS.fin:WS.st;if((WS.fin&&s===WS.fin||live!==false&&!isQuiet&&s&&s.a===act)&&!act.wsArc){const k=clamp(s.L/57.5,.6,6);sv=[act.need,act.pay];if(act.need){const n={};for(const x in act.need)n[x]=act.need[x]*Math.min(k,3);act.need=n}if(Array.isArray(act.pay)){const kp=clamp(s.L/78,.6,4);act.pay=[act.pay[0]*kp,act.pay[1]*kp]}}}catch(e){wsErr('scale',e)}
+  WS.bc=null;try{if(S.ws&&S.ws.pf&&WS.st&&WS.st.a===act&&live!==false&&!isQuiet)delete S.ws.pf}catch(e){}const x0=WS.ex;WS.ex=act.wsArc||act.wsFr?1:0;// a story beat and an evening with a friend are always written (not thinned, not over the day's room)
+  let r;try{r=lo.apply(this,arguments)}finally{WS.t=t0;WS.ex=x0;if(sv){act.need=sv[0];act.pay=sv[1]}try{wsPurge()}catch(e){}}
   try{if(WS.bc){const c=WS.bc,e=(S.diary||[]).find(x=>x&&x.t===c[0]&&x.tag!=='Thought'&&!x._ws);if(e)S.ws.be=[e.t,c[1],c[2],wxHash(e.text)%1e6]}WS.bc=null}catch(e){}
-  try{if(act.wsArc)wsArcDone(act,t,live!==false&&!isQuiet)}catch(e){wsErr('arc',e)}return r}}
+  try{if(act.wsArc)wsArcDone(act,t,live!==false&&!isQuiet);if(act.wsFr)wsFrOut(act,t,LOE.e)}catch(e){wsErr('arc',e)}return r}}
 // ---------- 4. winter is winter: the two outings that were still missing (the other four came with the ground work) ----------
 const WSWIN=[{p:'hill',doing:'sledding on Lookout Hill',tags:['heights','nature'],need:{fun:40,energy:-6},k:'sled',wsBw:['wheee…','one more go','cold!','that was the fast bit','okay, slowly this time'],lines:['Went sledding on Lookout Hill on a tea tray. Ghosts are very light. I mostly went down slowly and thought about it.','Somebody\'s kid lent me a red plastic sled. I went down once, came back up and gave it back. Once is a lot.',
    'Sledded down Lookout Hill into a bank of snow and lay there looking up. From down there it was snowing upward.','The hill was full of kids and shouting. I took the quiet side. The quiet side is slower and just as good.','Rode a flattened box down the hill. It folded at the bottom and so did I.']},
@@ -21737,7 +21777,7 @@ const WSWIN=[{p:'hill',doing:'sledding on Lookout Hill',tags:['heights','nature'
 function wsSnowy(at){try{for(const d of [0,8,16,24,36])if(wxKind(at-d*36e5)==='snow')return true}catch(e){}return false}
 {const hc=holCands;holCands=function(at){const L=hc.apply(this,arguments);try{at=at==null?Date.now():+at;if(Array.isArray(L)&&sysWinter(at)){const h=hourAt(at),dk=isDark(h),wk=wxKind(at);
     if(!dk&&h>=9&&h<16&&wsSnowy(at)&&wk!=='rain')L.push(Object.assign({hw:.6},WSWIN[0]));if(h>=8&&h<17.5&&isOpen(byId.market,h)&&!/^(rain)$/.test(wk)&&new Date(at).getMonth()!==10)L.push(Object.assign({hw:.4},WSWIN[1]))}
-    wsArcCands(at).forEach(a=>L.push(a))}catch(e){wsErr('cands',e)}return L}}
+    wsArcCands(at).forEach(a=>L.push(a));wsFriendCands(at).forEach(a=>L.push(a))}catch(e){wsErr('cands',e)}return L}}
 // ---------- Wendell: his own lines, by season and weather, a few about yesterday; one at most every 40 s, none twice in 6 hours ----------
 const WSWS={winter:['the roses are under their straw. i check on them anyway','dark by four. i light the lamp at three, out of spite','found my good scarf. it was in the good scarf drawer, of all places','the pond\'s got a skin of ice. the ducks walk on it like they own it',
    'i make the porridge thicker in winter. nobody tells you that, but you do','my knees know about the cold a day before the radio does','seed catalogs. i read them like other people read mysteries','the kettle\'s on more than it\'s off this time of year',
@@ -21772,10 +21812,12 @@ const wsSeason=t=>{const m=new Date(t).getMonth();return m<2||m===11?'winter':m<
 function wsWPool(k,t){if(k==='greet'){const h=hourAt(t);return WSWGREET.filter(x=>typeof x==='string'||h>=x.h[0]&&h<x.h[1]).map(x=>typeof x==='string'?x:x.x)}if(k==='fill')return WSWFILL;if(k==='busy')return WSWHOST.concat(wsWYest(t));const wk=wxKind(t),wx=/rain|drizzle/.test(wk)?'rain':WSWX[wk]?wk:'cloudy',L=WSWS[wsSeason(t)].concat(WSWX[wx],wsWYest(t));
   return sysWinter(t)?L.filter(x=>!/tomato/.test(x)):L}
 function wsWYest(t){const m=S.wend&&S.wend.mem,dn=Math.floor(t/864e5);if(!Array.isArray(m)||!m.length)return[];const y=m.filter(x=>x&&x[1]===dn-1).slice(-1)[0];if(!y)return[];return[WSWY[y[0]]||WSWY._[wxHash(y[0])%2]]}
-{const hl=holLine;holLine=function(){const r=hl.apply(this,arguments);try{if(r&&typeof r==='string'){WS.hl.add(r);if(WS.hl.size>80)WS.hl.clear()}}catch(e){}return r}}
-function wsWLine(x,k,now){if(now<WS.wn&&!(k==='greet'&&now-WS.wt>20e3)&&!(now-lastInput<500&&k!=='busy'))return null;if(k==='zzz'){WS.wt=now;WS.wn=now+40e3;return x}const q=wsW(),m=now/6e4,used=new Map(q.wl.map(a=>[a[0],a[1]]));
-  const win=k==='fill'?20:360;let L=k==='hol'?[x].concat(wsWPool('idle',now)):wsWPool(k,now);L=L.filter(s=>{const u=used.get(wsH(s));return u==null||m-u>=win||u>m+1});if(!L.length)return null;
-  const old=L.filter(s=>{const u=used.get(wsH(s));return u==null||m-u>=1440});const s=k==='hol'&&L[0]===x&&Math.random()<.5?x:pick(old.length?old:L);q.wl.push([wsH(s),Math.round(m)]);if(q.wl.length>60)q.wl.splice(0,q.wl.length-60);WS.wt=now;WS.wn=now+(k==='fill'?60e3:40e3+Math.random()*30e3);WS.ws++;return s}
+// r4: one holiday greeting is heard once in three hours, whoever says it (Juniper, Wendell and the shops all used the same two all December); callers fall back to their own lines
+{const hl=holLine,HT=new Map();holLine=function(){const r=hl.apply(this,arguments);try{if(r&&typeof r==='string'){const n=Date.now(),u=HT.get(r);if(u&&n-u<3*36e5&&n>=u)return null;HT.set(r,n);WS.hl.add(r);if(WS.hl.size>80)WS.hl.clear()}}catch(e){}return r}}
+function wsWLine(x,k,now){if(now<(WS.wq||0)&&k!=='busy')return null;try{if(/^(idle|hol)$/.test(k)&&wsEveH(now)&&wsEve(now)!=='w'&&now-WS.wt<150e3)return null}catch(e){}// r4: on an evening that is not his, he keeps more to himself
+  if(now<WS.wn&&!(k==='greet'&&now-WS.wt>20e3)&&!(now-lastInput<500&&k!=='busy'))return null;if(k==='zzz'){WS.wt=now;WS.wn=now+40e3;return x}const q=wsW(),m=now/6e4,used=new Map(q.wl.map(a=>[a[0],a[1]]));
+  const win=k==='fill'?20:360;let L=k==='hol'?[x].concat(wsWPool('idle',now)):wsWPool(k,now);L=L.filter(s=>{const u=used.get(wsH(s));return u==null||m-u>=(k==='hol'&&s===x?2880:win)||u>m+1});if(!L.length)return null;
+  const old=L.filter(s=>{const u=used.get(wsH(s));return u==null||m-u>=1440});const s=k==='hol'&&L[0]===x&&Math.random()<.5?x:pick(old.length?old:L);q.wl.push([wsH(s),Math.round(m)]);if(q.wl.length>60)q.wl.splice(0,q.wl.length-60);WS.wt=now;WS.wn=now+(k==='fill'?150e3:40e3+Math.random()*30e3);WS.ws++;return s}
 const WSWFILL=['ah, this is nice','mm-hm','well I\'ll be','back on the boats we\'d say the same','that\'s the way of it','you don\'t say','oh, go on','quite right','i remember a winter like this','hm. yes'];
 // nobody hears a line said far from everyone: his idle lines wait until somebody is near (the camera, as the pals' talk does)
 function wsWFar(){try{if(!W.visible)return true;const c=camera.position,y=AG.you&&!AG.you.gone;return!(Math.hypot(W.x-G.x,W.z-G.z)<20||y&&Math.hypot(W.x-YOU.x,W.z-YOU.z)<20||Math.hypot(W.x-c.x,W.z-c.z)<30)}catch(e){return false}}
@@ -21787,10 +21829,58 @@ const WSWSC={'hello? oh, mocha!':['hello? oh, mocha!','hello, wendell speaking. 
  'well hello, neighbor!':['well hello, neighbor!','knock knock. it\'s only me','hello hello. is this the place with the tea?','it\'s me. i brought my good mood and nothing else'],
  'come back soon, now':['come back soon, now','mind the doorstop on your way out','that was lovely, mocha','same time soon, i hope','thank you for the company. it\'s the best kind','go carefully. and come back']};
 WSWSC['mind the doorstop on your way out']=WSWSC['that was lovely, mocha']=WSWSC['come back soon, now'];
-function wsWScene(x,now){if(x==='*wipes his feet*')return Math.random()<.34?x:null;const L=WSWSC[x];if(!L)return x;const q=wsW(),m=now/6e4,used=new Map(q.wl.map(a=>[a[0],a[1]]));
+// r4: the rest of his visit lines that came back word for word (the knock was 9 times in a month, "goodnight, neighbor" every other evening)
+WSWSC['*knock knock*']=['*knock knock*','*tap tap tap*','*knock, knock-knock*','*knock knock* it\'s only me','*a soft knock*'];
+WSWSC['goodnight, neighbor']=WSWSC['thank you kindly, mocha']=WSWSC['same time next week?']=['goodnight, neighbor','thank you kindly, mocha','same time next week?','night night. mind the step','that did me good. goodnight','sleep well, little ghost','i\'ll see myself out. goodnight'];
+WSWSC['I made too much soup. Again.']=['I made too much soup. Again.','soup. there was extra. there\'s always extra','i made a pot for six. there\'s one of me','the soup got away from me. have some'];
+WSWSC['the kettle will keep']=['the kettle will keep','no matter. the kettle will keep','another night, then','i\'ll keep the pot warm for tomorrow'];
+function wsWScene(x,now){if(x==='*wipes his feet*')return Math.random()<.34?x:null;const L=WSWSC[x];if(!L)return x;if(L===WSWSC['come back soon, now']||L===WSWSC['goodnight, neighbor'])WS.wq=now+180e3;// r4: after goodbye he lets the evening be quiet a while
+  const q=wsW(),m=now/6e4,used=new Map(q.wl.map(a=>[a[0],a[1]]));
   const age=s=>{const u=used.get(wsH(s));return u==null||u>m+1?1e9:m-u};const N=L.filter(s=>age(s)===1e9),F=N.length?N:L.filter(s=>age(s)>=4320);const s=F.length?pick(F):L.slice().sort((a,b)=>age(b)-age(a))[0];q.wl.push([wsH(s),Math.round(m)]);if(q.wl.length>60)q.wl.splice(0,q.wl.length-60);return s}
 {const w0=wSay;wSay=function(t,d){try{const x=String(t);if(WSWSC[x]||x==='*wipes his feet*'){const y=wsWScene(x,Date.now());if(y==null)return;return w0.call(this,y,d)}const fl=HFILL.w.includes(x),k=x==='z z z'?'zzz':fl?'fill':WS.hl.has(x)?'hol':WSWBUSY.has(x)?'busy':WSWG0.has(x)?'greet':W_LINES.includes(x)?'idle':null;
     if(k){if(/^(idle|hol|zzz)$/.test(k)&&wsWFar())return;const y=wsWLine(x,k,Date.now());if(y==null)return;t=y}}catch(e){wsErr('wendell',e)}return w0.call(this,t,d)}}
+// ---------- r4: who comes by in the evening. Wendell on most evenings, his other friends take turns, and some evenings are quiet ----------
+// wsEve(t): 'w' = Wendell's evening (his invites and hangouts as before), 'f' = a friend's evening (he goes to see a friend where they are), 'q' = a quiet one.
+// Seeded by the day, so the catch-up, the live picker and a reload agree. Traditions and an invite already on its way still happen.
+function wsEve(t){const d=wsDay(t),w=Math.floor((d+3)/7),r=seeded(wxHash('eve'+w+'|'+(+S.born||0))),P=['w','w','f','f','f','q','q'];for(let k=0;k<40;k++){for(let i=6;i>0;i--){const j=Math.floor(r()*(i+1)),x=P[i];P[i]=P[j];P[j]=x}if(!/[fq]{3}/.test(P.join('')))break}
+  // critic: his weekly evening traditions are his evenings (a Tuesday tea at Wendell's on a friend's evening made him 7 of the lines a friend should have had): the deck swaps one of his evenings onto that weekday
+  try{const TI=(S.trad||[]).filter(T=>T&&T.k==='w'&&T.w&&T.w[0]==='wendell'&&+T.h>=16.5&&+T.h<22).map(T=>((+T.dow||0)+6)%7);for(const i of TI)if(P[i]!=='w'){const j=P.findIndex((x,k)=>x==='w'&&!TI.includes(k));if(j>=0){P[j]=P[i];P[i]='w'}}}catch(e){}
+  return P[((d+3)%7+7)%7]}// each week: two of his evenings, three for his other friends (they take turns, so he is still the one who comes most), two quiet ones, in an order of its own
+const wsEveH=t=>{const h=hourAt(t);return h>=16.5&&h<22};
+// critic: the catch-up that runs as you arrive in the evening leaves tonight's visit for when you are there (that afternoon and evening, not the morning); days you do not come are not touched
+const wsHold=(at,hr)=>{try{const n=Date.now();return isQuiet&&+at<n-3e5&&n-at<(hr||6)*36e5&&wsEveH(n)&&wsDay(at)===wsDay(n)}catch(e){return false}};
+{const hc=hangCands;hangCands=function(at){const L=hc.apply(this,arguments);try{const t=at==null?Date.now():+at;if(Array.isArray(L)&&L.length&&(wsEveH(t)&&wsEve(t)!=='w'||t-(WS.lh||0)<3*36e5&&t>=(WS.lh||0)||wsEve(t)==='w'&&wsHold(t)))return L.filter(a=>a&&(a.tr||a.inv));
+    if(Array.isArray(L)&&wsEveH(t)&&wsEve(t)==='w'&&wsFrPeak(t))L.forEach(a=>{if(a&&a.fx==='hang')a.hs=(+a.hs||0)+4})}catch(e){}return L}}// and not a second hangout straight after the first (rain-watching, then a floor picnic, then tea: 16 lines in four minutes)
+// critic: tonight's visit is his habit, like a tradition (the base takes those first 95% of the time): when you are there on his evening, and he is not working, tired or hungry,
+// he usually goes (at each choice 55 times in 100 for Wendell, whose hangouts are long and talkative, 7 in 10 for a friend, who talks a little less than he does: a line every 14-22 s); the deck says whose evening it is, so Wendell's two stay his and a friend's stays theirs. The draw is never forced.
+{const lc=localChoose;localChoose=function(at){const t=at==null?Date.now():+at;try{const h=hourAt(t);if(S&&S.ws&&!isQuiet&&!S.trip&&Math.abs(t-Date.now())<6e4&&h>=18&&h<21&&!asleepAt(h,t)&&!(S.needs&&(S.needs.energy<15||S.needs.snack<15))&&!(S.career&&S.career.j&&shiftNow(t))){
+    let e=wsEve(t),c=e==='w'?hangCands(t).find(a=>a&&a.fx==='hang'):e==='f'?wsFriendCands(t)[0]:null;
+    if(c&&e==='w'&&!c.tr)try{const dn=Math.floor(t/864e5),M=S.wend.mem||[],r=hangPick(t,null,Math.random,h=>!M.some(m=>m[0]===h.id&&dn-m[1]<10));if(r)c=hangAct(r,hangScore(t,r.h))}catch(x){}// one he has not done in ten days (the floor picnic, with the same three lines, was three of his four evenings)
+    if(c&&!ubVeto(c)&&Math.random()<(e==='w'?.55:.7)){try{G.why=[['evening',2,e==='w'?'it\'s Wendell\'s evening':'an evening with a friend']]}catch(x){}return{act:c}}}}catch(e){wsErr('eve',e)}return lc.apply(this,arguments)}}
+{const wi=wInvTick;wInvTick=function(now){try{if(wsEveH(now)&&wsEve(now)!=='w')return}catch(e){}return wi.apply(this,arguments)}}
+// where a friend is at that hour (their own plan), as a place he can go; null when they are at home, asleep or somewhere closed
+const WSFSP={patio:'cafe',sq:'square',pond:'park',easel:'park',birdh:'park',lake:'park',libsteps:'library',prom:'promenade',pier:'promenade',plat:'station'};
+function wsFriendAt(id,at){const h=hourAt(at),b=blockAt(tPlan(id,at),h);if(!b||/^(rest|sleep|nap|close|open)$/.test(b[5]||''))return null;const p=byId[b[3]]&&b[3]!=='home'?b[3]:WSFSP[b[3]],P=p&&byId[p];
+  if(!P||p==='home'||p==='neighbor'||!known(P)||P.hours&&!WSFSP[b[3]]&&!isOpen(P,h))return null;return p}
+const WSFV=['Went to see {n} at {pn} after supper. We didn\'t do anything much. That was the plan.','Found {n} at {pn} and kept {o} company for a while. {N} talked, I listened, the lamps came on.',
+  'Spent the evening with {n} at {pn}. {N} told me about {p2} day and asked about mine. I said "Wendell" and "rain" and that seemed to cover it.','Dropped in on {n} at {pn}. {N} saved me a seat like it was normal. It is now.',
+  'Evening at {pn} with {n}. We watched people go home one by one until it was just us and the lamp.','Kept {n} company at {pn} tonight. {N} laughed at something I said. I\'m going to say it again sometime.',
+  'Went looking for {n} and found {o} at {pn}. Neither of us was in a hurry. Good evening, the slow kind.','Sat with {n} at {pn} for a bit. {N} said "you\'re easy company, Mocha." I\'m keeping that.'],
+  WSFG=['oh! mocha. come sit','look who it is','mocha! perfect timing','there you are','evening, mocha','hey, you. pull up a chair'],
+  WSFT=['how was your day, really?','i saved you the good spot','the lamps are nice tonight','have you eaten? ghosts eat? no?','tell me about wendell\'s garden','i love this time of the evening','it\'s quieter than the café, this','you\'re easy company, mocha','stay a bit. the night\'s young','i keep meaning to ask: do ghosts get cold?','long day. good day, though','you missed a funny thing this afternoon. well. it was funny to me','look, the lamps came on all at once','do you ever just listen to the street?','i was hoping you\'d come by','tell me one thing you liked today','we should do this more','hm. this is nice'],
+  WSFM=['hi hi!','came to find you','okay if i sit?','hello!'];
+function wsFriends(){const B=S.bonds||{};return Object.keys(B).filter(id=>id!=='wendell'&&id!=='you'&&!/^pet:/.test(id)&&CASTB[id]&&(+B[id].p||0)>=15).sort((a,b)=>B[b].p-B[a].p).slice(0,4)}
+function wsFriendCands(at){if(!S||!S.ws||!wsEveH(at)||wsEve(at)!=='f'||wsDark(at))return[];const h=hourAt(at);if(h<17.5||h>=21.5||asleepAt(h,at)||wsHold(at))return[];const q=wsW(),d=wsDay(at);if(q.fd===d)return[];
+  // critic: each friend has one evening a week at most (a week with one friend has one friend evening, and the others stay quiet), so Wendell's two stay the most; the closest friend goes first
+  const fv=Array.isArray(q.fv)?q.fv:[],wk=x=>Math.floor((x+3)/7),B=S.bonds||{},F=wsFriends().filter(id=>!fv.some(x=>x[0]===id&&wk(x[1])===wk(d))).sort((a,b)=>(+B[b].p||0)-(+B[a].p||0));
+  for(const id of F){let p=null;try{p=wsFriendAt(id,at)}catch(e){}if(!p)continue;return[wsFrAct(id,p,q,d,at)]}return[]}
+const wsFrPeak=at=>{try{const h=hourAt(at);return h>=18.5&&h<20.5}catch(e){return false}};// most friend evenings start around supper's end
+function wsFrAct(id,p,q,d,at){const c=CASTB[id],nm=bondName(id)||c.name.split(' ')[0],pr=c.pr||'they',o=pr==='she'?'her':pr==='he'?'him':'them',p2=pr==='she'?'her':pr==='he'?'his':'their',pn=byId[p].name,N=pr==='she'?'She':pr==='he'?'He':'They';
+    const L=WSFV.map(x=>x.replace(/\{n\}/g,nm).replace(/\{N\}/g,N).replace(/\{o\}/g,o).replace(/\{p2\}/g,p2).replace(/\{pn\}/g,pn));if(N==='They')for(let i=0;i<L.length;i++)L[i]=L[i].replace(/They (talked|laughed|said|saved|told)/,'They $1');
+    return{p,doing:'visiting '+nm,tags:['friends','people'],need:{social:35,fun:12},hw:12+(q&&q.fd&&d-q.fd>3?2:0)+(at&&wsFrPeak(at)?5:0),lines:L,wsFr:id}}
+const wsCK=id=>{const c=CASTB[id];return c?c.k||{obj:c.obj,name:c.name,id}:null};// the speaker as the pals' talk passes it (a shopkeeper, or a townsperson's body)
+function wsFrArrive(a){const c=wsCK(a.wsFr);setTimeout(()=>{try{say(pick(WSFM),2.4,true)}catch(e){}},500);if(c&&c.obj&&c.obj.visible)setTimeout(()=>{try{kSay(c,wsDeal('fg',WSFG),3.2)}catch(e){}},1900)}
+function wsFrOut(act,t,e){const id=act.wsFr,q=wsW(),d=wsDay(t);q.fd=d;q.fv=(Array.isArray(q.fv)?q.fv:[]).concat([[id,d]]).slice(-8);try{bondAdd(id,8+clamp(+e||0,0,1)*8,'visit',t)}catch(x){}}
 // ---------- 6. neighbours who talk about the town ----------
 const WSOPEN=['did you hear? {n}','so. {n}','word at the counter is {n}','you\'ll like this. {n}','heard it from two people, so it\'s true: {n}','guess what. {n}','i keep thinking about it. {n}','someone told me {n}','news, if you want it: {n}','small town. {n}','before i forget: {n}','apparently {n}'],
   WSASK=['anything new?','what\'s the news?','tell me something i don\'t know','you look like you\'ve heard something','go on. what is it?'],WSCLOSE=['anyway. that\'s the news','that\'s all i know','small town','see you at the counter','well. there it is','i\'ll tell bea'],
@@ -21815,12 +21905,14 @@ const WSECON=[[/grant|slow stretch/,['good. a slow month is hard on a small shop
 const WSGIFT=[[/tin/,['the tin was the best part. i\'m keeping the tin','i ate mine before i read the note. no regrets']],[/gingerbread|cookie|biscuit/,['i hope there\'s one with my name on it','he leaves crumbs, you know. that\'s how you can tell']]];
 function wsReply(n){const x=String(n[2]).toLowerCase();if(n[1]==='econ'){for(const [re,R] of WSECON)if(re.test(x))return R;return WSREP._}if(n[1]==='gift')for(const [re,R] of WSGIFT)if(re.test(x))return R;return WSREP[n[1]]||WSREP._}
 const wsFirst=id=>{const c=CASTB[id];return c&&c.name?c.name.split(' ')[0].toLowerCase():id};
+// critic: openers and closers dealt like cards (all used before one comes back), not picked at random ("i keep thinking about it" opened 4 of 7 news chats in one week)
+function wsDeal(k,L){const D=WS.dk||(WS.dk={});let d=D[k];if(!d||!d.length||d.some(x=>!L.includes(x)))d=D[k]=L.slice().sort(()=>Math.random()-.5);return d.pop()||pick(L)}
 function wsChatLines(a,b,e,now){const N=S&&S.town&&Array.isArray(S.town.news)?S.town.news:[],key=a+'-'+b,q=wsW(),ba=nBit(a),bb=nBit(b),d=wsDay(now);
   if(Math.random()<.6){const fa=wsFirst(a),fb=wsFirst(b),pop=m=>{let k=0,v=+m||0;while(v>=1){k+=v%2;v=Math.floor(v/2)}return k};
     const C=N.filter(n=>n&&n[2]&&now-n[0]<7*864e5&&n[0]<=now+6e4&&!q.cu.includes(key+'|'+wsH(n[2]))&&!new RegExp('\\b('+fa+'|'+fb+')\\b','i').test(n[2])&&(nHas(n[4],ba)||nHas(n[4],bb)||pop(n[4])>=5)).sort((x,y)=>(nHas(y[4],ba)||nHas(y[4],bb))-(nHas(x[4],ba)||nHas(x[4],bb))||y[0]-x[0]);
-    const n=C[0];if(n){const ka=nHas(n[4],ba)||!nHas(n[4],bb),tx=wsNewsTxt(n[2]),R=wsReply(n),op=pick(WSOPEN).replace('{n}',tx);q.cu.push(key+'|'+wsH(n[2]));if(q.cu.length>30)q.cu.splice(0,q.cu.length-30);n[4]=nSet(nSet(n[4],ba),bb);
-      const cl=pick(WSCLOSE.filter(c=>!op.startsWith(c)));return{news:1,lines:ka?[op,pick(R),cl]:[pick(WSASK),op,pick(R),cl]}}}
-  const kind=e&&e[2],X=WSPALX[kind];if(!X||PALB[key]||PALB[b+'-'+a])return null;const o=[null].concat(X),i=(d+wxHash(key))%o.length;return o[i]?{news:0,lines:o[i].slice()}:null}
+    const n=C[0];if(n){const ka=nHas(n[4],ba)||!nHas(n[4],bb),tx=wsNewsTxt(n[2]),R=wsReply(n),op=wsDeal('op',WSOPEN).replace('{n}',tx);q.cu.push(key+'|'+wsH(n[2]));if(q.cu.length>30)q.cu.splice(0,q.cu.length-30);n[4]=nSet(nSet(n[4],ba),bb);
+      const cl=wsDeal('cl',WSCLOSE.filter(c=>!op.startsWith(c)));return{news:1,lines:ka?[op,pick(R),cl]:[pick(WSASK),op,pick(R),cl]}}}
+  const kind=e&&e[2],X=WSPALX[kind];if(!X||PALB[key]||PALB[b+'-'+a])return null;const o=[null].concat(X),P=WS.pd||(WS.pd={}),c=P[key]&&P[key][0]===d?P[key][1]:0;P[key]=[d,c+1];const i=(d+wxHash(key)+c)%o.length;return o[i]?{news:0,lines:o[i].slice()}:null}// critic: a second talk the same day is the next script, not the same one again ("you measured twice?" at 8:15 and again at 12:36)
 {const tc=tChatStart;tChatStart=function(a,b,force){let tmp=null,had,K=a+'-'+b;try{const e=PALS.find(x=>(x[0]===a&&x[1]===b)||(x[0]===b&&x[1]===a));if(e||force){tmp=wsChatLines(a,b,e,Date.now());if(tmp){had=Object.prototype.hasOwnProperty.call(PALB,K)?PALB[K]:undefined;PALB[K]=tmp.lines}}}catch(e){wsErr('chat',e);tmp=null}
   let r;try{r=tc.apply(this,arguments)}finally{if(tmp){if(had===undefined)delete PALB[K];else PALB[K]=had}}try{if(r&&tmp)r.news=tmp.news}catch(e){}return r}}
 // ---------- 8. small stories: one at a time, a new one 1 to 3 days after the last, none twice in 60 days; a beat is an offer with a weight, never an order ----------
@@ -21878,7 +21970,9 @@ const WSARC={
 const WSARCN=Object.keys(WSARC);
 function wsArcBeat(a){const A=a&&WSARC[a.id];return A&&A.b[a.i]||null}
 // which beat (if any) is on offer right now: its hour, its place open, he is awake, the weather allows; the longer it has waited, the more he wants to go and see
-function wsArcCands(at){if(!S||!S.ws)return[];const a=S.arc;if(!a||wsXmas(at))return[];const B=wsArcBeat(a),A=WSARC[a.id];if(!B||at<a.t)return[];const h=hourAt(at),p=byId[B.p];
+// critic: a story waits while the town's power is out (he is being the lamp; the café's beat would light a dark room)
+const wsDark=at=>{try{return typeof wdO!=='undefined'&&wdO.on&&Math.abs((at==null?Date.now():+at)-Date.now())<6e4}catch(e){return false}};
+function wsArcCands(at){if(!S||!S.ws)return[];const a=S.arc;if(!a||wsXmas(at)||wsDark(at))return[];const B=wsArcBeat(a),A=WSARC[a.id];if(!B||at<a.t)return[];const h=hourAt(at),p=byId[B.p];
   if(!p||!known(p)||h<B.when[0]||h>=B.when[1]||!isOpen(p,h)||asleepAt(h,at))return[];if(B.wx)try{if(!new RegExp('^('+B.wx+')$').test(wxKind(at)))return[]}catch(e){return[]}
   return[{p:B.p,s:B.s||null,doing:B.doing,tags:(B.tags||A.tags).slice(),need:{curious:20,social:10,fun:10},hw:14+((wxHash(a.id+a.i+(+S.born||0))%31)/10)+clamp((at-a.t)/864e5,0,2)*5,lines:B.lines,wsArc:a.id,wsB:a.i}]}
 // the next story: 1 to 3 days after the last, not one told in the last 60 days, its season, every place known
@@ -21895,18 +21989,43 @@ function wsArcTick(t){if(!S||!S.ws)return;const a=S.arc;if(a){if(t-a.t>2*864e5&&
 function wsArrive(a){const B=wsArcBeat({id:a.wsArc,i:a.wsB});if(!B)return;if(B.say)setTimeout(()=>{try{say(B.say,3,true)}catch(e){}},400);if(B.npc){const k=KEEPERS.find(x=>x.id===B.npc[0]);if(k&&k.obj&&k.obj.visible)setTimeout(()=>{try{kSay(k,B.npc[1],3.5)}catch(e){}},1700)}}
 // in catch-up the story moves on with the hours he lives through (localChoose is called with each moment)
 {const lc=localChoose;localChoose=function(at){const t=at==null?Date.now():+at;try{wsArcTick(t)}catch(e){wsErr('arc',e)}const r=lc.apply(this,arguments);try{if(WS.lg&&S.arc&&wsArcCands(t).length)WS.lg.push([t,'avail',(r&&r.act&&r.act.wsArc?'took ':'not ')+S.arc.id+':'+S.arc.i+(isQuiet?' q':' live')])}catch(e){}return r}}
+// r4: a story's page counts as one of the day's real moments (the replay of the missed hours, the Dispatch and the chapters pick by this score)
+const WSARCP=new Set();try{for(const id of WSARCN){const A=WSARC[id];for(const b of A.b)for(const l of b.lines)WSARCP.add(l.slice(0,40));WSARCP.add(A.end.slice(0,40))}}catch(e){}
+const wsIsBeat=e=>!!(e&&e.text&&WSARCP.has(String(e.text).slice(0,40)));
+{const bs=b29Score;b29Score=function(e){const r=bs.apply(this,arguments);try{if(wsIsBeat(e))return r+1.4}catch(x){}return r}}
 function wdArcLine(){try{const a=S&&S.arc;if(!a||a.i<1)return'';return WSARC[a.id].w}catch(e){return''}}
 {const wc=whyCard;whyCard=function(kind){const r=wc.apply(this,arguments);try{const x=wdArcLine(),el=$('#b29card');if(x&&el&&!el.querySelector('.wsArc')){const u=el.querySelector('ul');if(u){const li=document.createElement('li');li.className='wsArc';li.textContent='he\'s '+x;u.appendChild(li)}}}catch(e){}return r}}
+// r4: his little musings while he walks: the bike, the phone, the goal, the trees and his interests once in 20 hours each, any other within 90 minutes ("Waffles and me, ready to roll" was 40 times a month, "my phone is so cute" 31, the goal 28),
+// and the interest line names one interest ("reading… i really like music" mixed two); when all of them were said lately he simply hums or says nothing
+{const mu=muse,MU=new Map();muse=function(){let m=null;try{const n=Date.now();for(let i=0;i<4;i++){let x=mu.apply(this,arguments);if(!x)return x;const r=/^(.+)… i really like (.+)$/.exec(x);
+    if(r)x=pick([`${r[1]}… i really like ${r[1]}`,`thinking about ${r[1]} again`,`more ${r[1]} soon, i hope`,`${r[1]}. it's grown on me`]);const g=/📱/.test(x)?'phone':/ready to roll/.test(x)?'bike':/^goal:/.test(x)?'goal':/more city out/.test(x)?'city':/^saving up/.test(x)?'save':/really like|^thinking about|soon, i hope|grown on me/.test(x)?'like':null,k=g||x.replace(/\d+/g,'#'),u=MU.get(k),w=g?20*36e5:90*6e4;if(u&&n-u<w&&n>=u)continue;MU.set(k,n);if(MU.size>60)MU.clear();return x}}catch(e){return mu.apply(this,arguments)}return m}}
 // ---------- the clock: one light tick a second (beats, bedtime, stories) ----------
 function wsTick(){if(!S||!S.ws||isQuiet)return;const now=Date.now();try{wsPurge()}catch(e){}try{wsBeat(now)}catch(e){wsErr('beat',e)}try{if(asleepAt(hourAt(now),now))wsBest()}catch(e){}if((WS.tk=(WS.tk|0)+1)%15===0)try{wsArcTick(now)}catch(e){wsErr('arc',e)}}
 {const cs=consolidate;consolidate=function(ds,de){const r=cs.apply(this,arguments);try{if(S.ws&&S.ws.be&&S.ws.be[2]<wsDay(Math.min(+de||Date.now(),Date.now())))wsBest()}catch(e){}return r}}
 // the boot catch-up ran before this block was read: its lines get the same care afterwards (rewritten, thinned, spread over the day), and the story moves on through those hours
-function wsBootTidy(from){const D=S.diary;if(!Array.isArray(D))return 0;const mine=D.filter(e=>e&&!DIARY0.has(e)&&e.t>=from&&!e.big&&!WSKEEP.test(e.tag));if(!mine.length)return 0;S.diary=D.filter(e=>!mine.includes(e));mine.sort((a,b)=>a.t-b.t);let n=0;
-  const q0=isQuiet;isQuiet=true;try{for(const e of mine){const x=wsRewrite(e.tag,String(e.text),e.t),r=wsThin(x,e.t);if(r==null||!wsRoom(e.t)){wsSkip('boot:'+e.tag);n++;continue}e.text=r;S.diary.unshift(e)}}finally{isQuiet=q0}S.diary.sort((a,b)=>b.t-a.t);WS.dc.k='';return n}
-function wsArcCatch(from,now){const q0=isQuiet;isQuiet=true;let n=0;try{for(let t=Math.max(from,now-7*864e5);t<now-5*60e3;t+=40*60e3){if(asleepAt(hourAt(t),t))continue;wsArcTick(t);const c=wsArcCands(t);if(c.length&&Math.random()<.3){localOutcome(c[0],t,false);n++}}}finally{isQuiet=q0}if(n)S.diary.sort((a,b)=>b.t-a.t);return n}
+function wsBootTidy(from){const D=S.diary;if(!Array.isArray(D))return 0;try{let mv=0;for(const e of D){if(!e||!(e.t>=from)||typeof DIARY0!=='undefined'&&DIARY0.has(e))continue;if(e.big||WSKEEP.test(e.tag))e.text=wsRewrite(e.tag,String(e.text),e.t);
+    if(e.tag==='Workshop'&&asleepAt(hourAt(e.t),e.t)){const w=sched().wake,d0=+dayStart(e.t),u=d0+(w+.4+Math.random()*.6)*36e5,m=u>e.t?u:u+864e5;if(m<Date.now()-6e4){e.t=Math.round(m);mv++}}}if(mv)D.sort((a,b)=>b.t-a.t)}catch(x){}const mine=D.filter(e=>e&&!(typeof DIARY0!=='undefined'&&DIARY0.has(e))&&e.t>=from&&!e.big&&!WSKEEP.test(e.tag));if(!mine.length)return 0;// integrator: pages written before he left (DIARY0, set before the boot catchUp) are never tidied away
+  S.diary=D.filter(e=>!mine.includes(e));mine.sort((a,b)=>a.t-b.t);let n=0;
+  const q0=isQuiet;isQuiet=true;try{for(const e of mine){const x=wsRewrite(e.tag,String(e.text),e.t),r=wsThin(x,e.t);if(r==null||r!==x&&/^(Asked|Learned)$/.test(e.tag)||!wsRoom(e.t)){wsSkip('boot:'+e.tag);n++;continue}e.text=r;S.diary.unshift(e)}}finally{isQuiet=q0}S.diary.sort((a,b)=>b.t-a.t);WS.dc.k='';return n}
+// r4: a story beat in the boot catch-up goes where his day has a gap (not on top of a shift or a trip he was already writing about)
+function wsTripEnd(t){for(const x of S.trips||[])if(x&&t>+x.t0&&t<+x.t1)return+x.t1;const c=S.trip;if(c&&t>+c.t0&&+c.back>t)return+c.back;return 0}
+function wsBusyAt(t){for(const e of S.diary||[]){if(!e||e._ws)continue;if(e.t<t-36e5||e.t>t+6*36e5)continue;// critic: no early stop (the doodle pages of past days sit on top of the diary at boot, unsorted)
+  if(Math.abs(e.t-t)<25*60e3&&!/^(Weather|Thought|Rest|Sky|Calendar|Lamps|Porch|Growing|Goal|Posted)$/.test(e.tag))return true;if(e.tag==='Trip'&&e.t>t&&e.t-t<6*36e5)return true}return false}
+function wsArcCatch(from,now){const q0=isQuiet;isQuiet=true;let n=0;try{for(let t=Math.max(from,now-7*864e5);t<now-5*60e3;t+=40*60e3){if(asleepAt(hourAt(t),t))continue;wsArcTick(t);const c=wsArcCands(t);if(c.length&&Math.random()<.3&&!wsBusyAt(t)){localOutcome(c[0],t,false);n++}}}finally{isQuiet=q0}if(n)S.diary.sort((a,b)=>b.t-a.t);return n}
 try{wsFix(S);wsAddLines()}catch(e){wsErr('boot',e)}LIFE.every(wsTick,1000);
+try{WS.pl=wsPaidLate()}catch(e){wsErr('late',e)}
 try{if(!isNew&&awayMs>=8*60e3){const now=Date.now(),from=now-awayMs-6e4;WS.boot=[wsBootTidy(from),wsArcCatch(from,now)]}}catch(e){wsErr('boot2',e)}
-try{Object.assign(window.__mocha,{ws:()=>({err:WS.err,sk:WS.sk,beats:WS.beats,wendell:WS.ws,stay:WS.st?{k:WS.st.k,L:Math.round(WS.st.L),n:WS.st.n}:null,arc:S.arc,said:Object.keys(S.said||{}).length,ws:S.ws}),wsT:{wsFresh,wsThin,wsArcCands,wsArcNext,wsArcTick,wsChatLines,wsWLine,WSARC,WSLINES,wsAddLines,log:on=>{WS.lg=on?[]:null;return WS.lg},take:()=>{const l=WS.lg?WS.lg.splice(0):[];return l}},wdArcLine})}catch(e){}
+// r4: the boot catch-up (before the archive's hook exists) pushed old pages past the 160 cut; after the tidy the diary is short again. The pages it pushed come back
+// (from the save as it was before this start, or the archive queue), newest first, up to 160; the rest go to the archive queue once (f8Queue and the archive skip pages they have)
+function wsRefill(){const D=S.diary;if(isNew||!Array.isArray(D))return 0;let raw=null;try{raw=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+  const K=e=>f8K(e),have=new Set(D.map(K));let old=Infinity;for(const e of D)if(e&&+e.t<old)old=+e.t;const P=[];
+  const add=e=>{if(!e||typeof e!=='object'||!e.text||!(+e.t>0)||e._ws||+e.t>old)return;const k=K(e);if(have.has(k))return;have.add(k);P.push(e)};
+  if(raw&&raw.born===S.born&&Array.isArray(raw.diary))raw.diary.forEach(add);if(Array.isArray(S.f8q))S.f8q.forEach(add);if(!P.length)return 0;
+  P.sort((a,b)=>b.t-a.t);const back=P.slice(0,Math.max(0,160-D.length)),B=new Set(back.map(K));
+  if(back.length){if(Array.isArray(S.f8q))S.f8q=S.f8q.filter(e=>!B.has(K(e)));S.diary=D.concat(back).sort((a,b)=>b.t-a.t);WS.dc.k=''}
+  const rest=P.slice(back.length).filter(e=>!(S.f8q||[]).includes(e));if(rest.length)try{f8Queue(rest)}catch(e){}WS.rf=[back.length,rest.length];return back.length}
+try{wsRefill()}catch(e){wsErr('refill',e)}
+try{Object.assign(window.__mocha,{ws:()=>({rf:WS.rf||null,pl:WS.pl||0,err:WS.err,sk:WS.sk,beats:WS.beats,wendell:WS.ws,stay:WS.st?{k:WS.st.k,L:Math.round(WS.st.L),n:WS.st.n}:null,arc:S.arc,said:Object.keys(S.said||{}).length,ws:S.ws}),wsT:{wsFresh,wsThin,wsArcCands,wsArcNext,wsArcTick,wsChatLines,wsWLine,WSARC,WSLINES,wsAddLines,log:on=>{WS.lg=on?[]:null;return WS.lg},take:()=>{const l=WS.lg?WS.lg.splice(0):[];return l}},wdArcLine})}catch(e){}
 // ==== WONDER-3 END ====
 // ==== FEEL-3 (v20): paper you want to read. The paper map (+ F2 one-tap places), the paper book (five tabs, Mocha's page, Letters), words that sound like a person,
 //  Moving Day fixes, bigger targets, a five-group Settings page (one Battery saver row), text size, calm motion, and decorate's "put it all back". New code only;
@@ -24421,6 +24540,296 @@ const lzNY=t=>{const d=new Date(t),h=hourAt(t);return d.getMonth()===11&&d.getDa
 {const f=localChoose;localChoose=function(at=Date.now()){const d=new Date(at),h=hourAt(at);if(d.getMonth()===11&&d.getDate()===25&&h<13&&!asleepAt(h,at)&&G.mode!=='trip')try{const p=L=>L.find(x=>x.hx==='presents'),a=p(holCands(at));if(a){const n=Date.now(),live=!isQuiet&&Math.abs(at-n)<6e4;if(live||!(dkey(n)===dkey(at)&&hourAt(n)<13)){if(live)G.why=[['holiday',3,'it is Christmas morning']];return{act:a}}
   let r=f.apply(this,arguments);for(let i=0;i<5&&r&&r.act&&r.act.hx==='presents';i++)r=f.apply(this,arguments);return r}}catch(e){}return f.apply(this,arguments)}}
 // ==== V20 life END ====
+// ==== WX (v20 job E): two new surprises, found and never announced. Prefix wx. Hooks wrap b41Frame, drawFilm, startMovie and addLearned, add one ACTS entry and set TV.film / CB.film on Sundays; no edits elsewhere ====
+// ---- (1) the snow tells on everyone. After a snowfall (snowing now, or snow in the almanac within 30 h) every walker leaves marks in it: Mocha a soft drag line from his hem,
+//  boots, paws, split hooves, a crow's three toes, a raccoon's little hands, the ghost friends a ring where they hovered, a thin line where a bike went. Live marks come from
+//  the real walkers near the view; the hours before the page opened are rebuilt from the same sources the town runs on (his diary, everybody's day plan, Jot's mail round,
+//  the peanut dish). They fill in while it snows (about 18 min), melt in rain and fade over the day. They lie on the real surface (navFloor + 1 cm, polygon offset), only
+//  where the ground shader really shows snow (the same cover noise and switches as PATCH 'g'). ONE draw (one mesh, multiply blend), one program (prewarmed), no light, off on
+//  Battery saver and in rooms. Buffers are made once; the frame hook only samples numbers.
+const wxT={on:0,ok:1,err:null,mesh:null,mat:null,geo:null,MAXQ:2400,nq:0,base:0,boot:Date.now(),R:58,RR:[20,38,58],
+  sp:new Float32Array(7000*10),sn:0,sr:new Float32Array(5000*10),srn:0,              // rebuilt hours: prints [x,y,z,yaw,t,C,R,kind,side,ga], ribbon points [x,y,z,t,C,R,kind,brk,ga,0]
+  lp:new Float32Array(2600*10),lpn:0,lpi:0,lr:new Float32Array(1800*10),lrn:0,lri:0,  // live rings, same layouts
+  A:null,aH:0,aN:0,aC0:0,aR0:0,cl:0,rl:0,                                             // almanac table (cumulative snow / rain minutes per hour from aH), live minutes since boot
+  fx:0,fz:0,bx:1e9,bz:1e9,bt:0,dirty:0,t4:0,t8:0,tc:9,s0:0,job:null,ji:0,W:null,n8:0,stat:{built:0,ms:0,jobs:0}};
+// print kinds: [half width, half length, strength, atlas cell, stride (0 = one stamp)]; ribbon kinds 8 hem, 9 bike: [half width, strength, cell, tile length]
+const wxKP=[[.1,.19,.8,0,.66],[.09,.1,.78,1,.44],[.085,.1,.8,2,.5],[.1,.1,.72,3,.24],[.66,.66,.55,4,0],[.1,.12,.78,5,.4]],wxKR={8:[.34,.56,8,1.7],9:[.05,.75,9,.9]};
+const wxV=new THREE.Vector3(),WXT_AT=[['position',3],['uv',2],['aW',3],['aS',3]];
+// feet follow the body that walks: figure height (the kit's u.top, else the bounding box) sets print size and stride, the kit's hip width sets the spacing
+//  (nothing hard-coded to today's bodies; bird, paw and bike marks keep their own sizes). sc = height / 2.15 m, clamped
+const wxBB=new THREE.Box3();
+function wxFig(g){let h=0,ox=0;try{const u=g&&g.userData;h=(+(u&&u.top)||0)*(g&&g.scale?g.scale.y:1);const B=u&&u.wk&&u.wk.B;if(B&&B.hip)ox=Math.abs(B.hip[0])*(g.scale?g.scale.x:1);if(!h&&g){wxBB.setFromObject(g);h=wxBB.max.y-wxBB.min.y}}catch(e){}const sc=Math.max(.35,Math.min(1.5,(h||2.15)/2.15));return[sc,ox>.02?Math.min(.3,ox*.8):.1*sc]}
+function wxSpecies(c){const s=String(c&&c.species||'');if(c&&(c.kind==='ghost'||/ghost/.test(s)))return 4;if(/crow|heron|goose|owl|duck|gull/.test(s))return 3;if(/goat|sheep|moose|deer|elk/.test(s))return 2;if(/cat|beagle|dog|fox/.test(s)&&c.kind==='pet')return 1;if(/moth|bat/.test(s))return -1;return 0}
+// ---- the atlas: 4 x 4 cells of 128 px, alpha = how deep the mark is (drawn once, at the first snow)
+function wxAtlas(){const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d'),E=(cx,cy,rx,ry,a,r)=>{g.save();g.translate(cx,cy);g.rotate(r||0);g.scale(rx,ry);const q=g.createRadialGradient(0,0,0,0,0,1);q.addColorStop(0,`rgba(255,255,255,${a})`);q.addColorStop(.62,`rgba(255,255,255,${a*.82})`);q.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=q;g.beginPath();g.arc(0,0,1,0,7);g.fill();g.restore()},C=(i,f)=>{g.save();g.translate((i%4)*128,Math.floor(i/4)*128);f();g.restore()};
+  C(0,()=>{E(64,44,30,40,.95);E(64,100,24,24,.9);g.globalCompositeOperation='destination-out';g.fillStyle='rgba(0,0,0,.16)';for(let y=26;y<76;y+=17)g.fillRect(38,y,52,5)});// boot: forefoot and heel, a little tread
+  C(1,()=>{E(64,86,30,24,.95);for(const [x,y] of [[30,48],[52,32],[76,32],[98,48]])E(x,y,13,16,.9)});// paw: pad and four toes
+  C(2,()=>{E(44,64,18,46,.95,-.08);E(84,64,18,46,.95,.08)});// split hoof
+  C(3,()=>{g.strokeStyle='rgba(255,255,255,.9)';g.lineCap='round';g.lineWidth=9;g.beginPath();for(const a of [-.5,0,.5]){g.moveTo(64,80);g.lineTo(64+Math.sin(a)*46,80-Math.cos(a)*50)}g.moveTo(64,80);g.lineTo(64,116);g.stroke()});// three toes and a spur
+  C(4,()=>{for(const [w,a] of [[22,.35],[12,.6]]){g.strokeStyle=`rgba(255,255,255,${a})`;g.lineWidth=w;g.beginPath();g.arc(64,64,46,0,7);g.stroke()}});// a ghost's ring
+  C(5,()=>{E(64,84,26,26,.92);for(let i=0;i<5;i++){const a=-1+i*.5;E(64+Math.sin(a)*36,80-Math.cos(a)*40,7,15,.88,a)}});// a raccoon's hand
+  C(8,()=>{const d=g.createImageData(128,128);for(let y=0;y<128;y++){const v=(y-64)/64,b=Math.exp(-Math.pow(Math.abs(v)/.62,3.2));for(let x=0;x<128;x++){const r=.85+.15*Math.sin(x/128*6.2832*3+v*2.2),e=Math.max(0,b*r*(1-.25*Math.exp(-Math.pow((Math.abs(v)-.55)/.12,2))));d.data.set([255,255,255,Math.round(255*Math.min(1,e*.95))],(y*128+x)*4)}}g.putImageData(d,0,256)});// his hem: a soft band, a slow ripple, no ends
+  C(9,()=>{const d=g.createImageData(128,128);for(let y=0;y<128;y++){const v=(y-64)/64,b=Math.exp(-Math.pow(Math.abs(v)/.55,4));for(let x=0;x<128;x++){const t=(x%16)<9?1:.72;d.data.set([255,255,255,Math.round(255*b*t*.95)],(y*128+x)*4)}}g.putImageData(d,128,256)});// a tyre
+  const t=new THREE.CanvasTexture(c);t.minFilter=THREE.LinearFilter;t.magFilter=THREE.LinearFilter;t.generateMipmaps=false;return t}
+// ---- the one material: multiply (dst x src), fog and bend like the ground, the snow cover of PATCH 'g' recomputed per fragment so a mark never sits on bare paving
+function wxMat(){if(wxT.mat)return wxT.mat;const U=THREE.UniformsUtils.merge([THREE.UniformsLib.fog,{map:{value:null},wxU:{value:new THREE.Vector4()},wxC:{value:new THREE.Vector4(0,0,0,0)}}]);U.map.value=wxAtlas();U.bendP=BEND;
+  const m=new THREE.ShaderMaterial({uniforms:U,fog:true,transparent:true,depthWrite:false,depthTest:true,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4,blending:THREE.CustomBlending,blendEquation:THREE.AddEquation,blendSrc:THREE.ZeroFactor,blendDst:THREE.SrcColorFactor,blendSrcAlpha:THREE.ZeroFactor,blendDstAlpha:THREE.OneFactor,
+   vertexShader:'uniform vec4 bendP;uniform vec4 wxU;attribute vec3 aW;attribute vec3 aS;varying vec2 vUv;varying vec3 vS;varying vec2 vXZ;\n#include <fog_pars_vertex>\nvoid main(){vUv=uv;vXZ=position.xz;float age=max(0.,wxU.x-aW.x);float k=aS.y*exp(-max(0.,wxU.y-aW.y)/18.)*exp(-max(0.,wxU.z-aW.z)/40.)*(1.-smoothstep(32400.,64800.,age))*(.5+.5*exp(-age/10800.));vS=vec3(aS.x,k,aS.z);vec4 mvPosition=modelViewMatrix*vec4(position,1.);'+BEND_GLSL+'gl_Position=projectionMatrix*mvPosition;if(k<.004)gl_Position=vec4(2.,2.,2.,1.);\n#include <fog_vertex>\n}',
+   fragmentShader:'uniform sampler2D map;uniform vec4 wxC;varying vec2 vUv;varying vec3 vS;varying vec2 vXZ;\n#include <fog_pars_fragment>\nfloat wxH(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float wxN(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(wxH(i),wxH(i+vec2(1.,0.)),f.x),mix(wxH(i+vec2(0.,1.)),wxH(i+vec2(1.,1.)),f.x),f.y);}\nvoid main(){float cl=mod(vS.z,4.),rw=floor(vS.z/4.);vec2 q=(vec2(cl,3.-rw)+.03+.94*vec2(fract(vUv.x),clamp(vUv.y,0.,1.)))*.25;float a=texture2D(map,q).a;float n=wxN(vXZ*.42)*.55+wxN(vXZ*1.6)*.3+wxN(vXZ*5.3)*.15;float cov=vS.x<-.5?0.:vS.x>.95?max(wxC.x,wxC.y):wxC.x*smoothstep(.26,.45,n);a*=vS.y*cov;if(a<.004)discard;vec3 c=mix(vec3(1.),vec3(.52,.6,.75)-wxC.z*vec3(.08,.07,.03),a);\n#ifdef USE_FOG\n#ifdef FOG_EXP2\nfloat ff=1.-exp(-fogDensity*fogDensity*fogDepth*fogDepth);\n#else\nfloat ff=smoothstep(fogNear,fogFar,fogDepth);\n#endif\nc=mix(c,vec3(1.),ff);\n#endif\ngl_FragColor=vec4(c,1.);}'});
+  m.side=THREE.DoubleSide;m.name="wxTracks";m.userData.noBend=1;return wxT.mat=m}
+function wxGeo(nq){const g=new THREE.BufferGeometry(),nv=nq*4,I=new Uint16Array(nq*6);for(let q=0;q<nq;q++){const v=q*4,i=q*6;I[i]=v;I[i+1]=v+1;I[i+2]=v+2;I[i+3]=v;I[i+4]=v+2;I[i+5]=v+3}
+  const A=(n,k)=>{const a=new THREE.BufferAttribute(new Float32Array(nv*k),k);a.setUsage(THREE.DynamicDrawUsage);g.setAttribute(n,a);return a};A('position',3);A('uv',2);A('aW',3);A('aS',3);g.setIndex(new THREE.BufferAttribute(I,1));g.setDrawRange(0,0);return g}
+function wxMesh(){if(wxT.mesh)return wxT.mesh;wxT.geo=wxGeo(wxT.MAXQ);const m=new THREE.Mesh(wxT.geo,wxMat());m.name='wxTracks';m.frustumCulled=false;m.castShadow=m.receiveShadow=false;m.renderOrder=-2;m.visible=false;m.raycast=()=>{};m.matrixAutoUpdate=false;scene.add(m);return wxT.mesh=m}
+// a real quad (the same attributes) for the PREWARM pass, so the program is ready before the first snow
+PREWARM.add('wx:tracks',()=>{const g=wxGeo(1),m=new THREE.Mesh(g,wxMat());const P=g.attributes.position.array;P.set([0,0,0,1,0,0,1,0,1,0,0,1]);g.attributes.aS.array.fill(1);g.setDrawRange(0,6);m.frustumCulled=false;return m});
+// ---- weather sums: minutes of snow and of rain since the table's first hour (the almanac up to the page opening, then what really falls on screen)
+function wxAlmK(k){return k==='snow'?[1,0]:k==='rain'?[0,1]:k==='drizzle'?[0,.5]:[0,0]}
+function wxTable(){const now=wxT.boot,h1=Math.floor(now/36e5),h0=h1-56;if(wxT.A&&wxT.aH===h0)return;const n=h1-h0+1,A=new Float32Array((n+1)*2);for(let i=0;i<n;i++){let k='';try{k=WX.at(h0*36e5+i*36e5+18e5)}catch(e){}const w=wxAlmK(k);A[(i+1)*2]=A[i*2]+w[0]*60;A[(i+1)*2+1]=A[i*2+1]+w[1]*60}
+  wxT.A=A;wxT.aH=h0;wxT.aN=n;const c=wxAlm(now);wxT.aC0=c[0];wxT.aR0=c[1]}
+const wxAO=[0,0];
+function wxAlm(t){const A=wxT.A,f=t/36e5-wxT.aH;if(!A||f<=0){wxAO[0]=wxAO[1]=0;return wxAO}const i=Math.min(wxT.aN-1,Math.floor(f)),r=Math.min(1,f-i);wxAO[0]=A[i*2]+(A[(i+1)*2]-A[i*2])*r;wxAO[1]=A[i*2+1]+(A[(i+1)*2+1]-A[i*2+1])*r;return wxAO}
+// the snow spell the marks belong to: start of the latest snow within 30 h (0 = no fresh snow)
+function wxSpell(now){let last=-1;for(let k=0;k<=30;k++){let w='';try{w=WX.at(now-k*36e5)}catch(e){}if(w==='snow'){last=k;break}}if(last<0)return WEATHER.kind==='snow'?now-6e5:0;let s=last;for(let k=last+1;k<=48;k++){let w='';try{w=WX.at(now-k*36e5)}catch(e){}if(w!=='snow')break;s=k}return Math.floor((now-s*36e5)/36e5)*36e5}
+// ---- stamping. y = the walking floor + 1 cm; ga = how the ground shader covers that surface (lawn 1, pavement .3, road and square 0, like PATCH 'g')
+function wxOut(x,z){if(Math.abs(x)>230||Math.abs(z)>230)return false;try{if(inHome(x,z))return false;const L=wxT.IP||(wxT.IP=PLACES.filter(q=>q.interior&&q.kind!=='home'&&q.w));for(let i=0;i<L.length;i++)if(inBuilding(L[i],x,z))return false;
+   // only on the ground (and Lookout Hill, which holds snow): nothing on fountains, steps, ramps or statues, and no print hanging over a kerb (a kerb is .14 high: a short gap there, as when you step up)
+   const f=navFloor(x,z),hl=byId.hill;if(f>.62&&!(hl&&Math.hypot(x-hl.x,z-hl.z)<34)||Math.abs(navFloor(x+.25,z)-f)>.1||Math.abs(navFloor(x-.25,z)-f)>.1||Math.abs(navFloor(x,z+.25)-f)>.1||Math.abs(navFloor(x,z-.25)-f)>.1)return false}catch(e){return false}return true}
+function wxGa(y){return y<.03?1:Math.abs(y-.14)<.012?.3:Math.abs(y-.12)<.01?.1:y>.45&&y<.55?.3:Math.abs(y-.058)<.01||Math.abs(y-ROADTOP)<.012||Math.abs(y-.155)<.01?0:1}
+// the snow surface: lawns in the town's batched ground sit a few cm above 0 here and there, so the flat low faces of every snow-covered ground mesh are rasterized once
+//  into a half-metre grid of heights (max, in cm; built in slices before the rebuilt hours); paving and hills come from navFloor
+const WXG={N:960,O:240,C:.5,a:null,k:null,L:null,i:0,j:0,done:0,ms:0,tri:0};
+function wxGridJob(){const G=WXG;if(G.done)return true;const t0=performance.now();if(!G.a){G.a=new Uint8Array(G.N*G.N);G.k=new Uint8Array(G.N*G.N);G.L=[];scene.traverse(o=>{if(!o.isMesh||o.isSkinnedMesh||o===wxT.mesh)return;const m=o.material;if(m&&!Array.isArray(m)&&m.userData&&m.userData.gsnow!=null)G.L.push(o)});G.i=0;G.j=0}
+  const V=[0,0,0,0,0,0,0,0,0],A=G.a,K=G.k,N=G.N;while(G.i<G.L.length&&performance.now()-t0<3){const o=G.L[G.i],g=o.geometry,P=g.attributes.position,I=g.index,n=I?I.count:P.count,e=o.matrixWorld.elements,gs=+o.material.userData.gsnow,CA=g.attributes.color;
+    for(let c=0;c<60000&&G.j<n;c++,G.j+=3){for(let k=0;k<3;k++){const v=I?I.getX(G.j+k):G.j+k,x=P.getX(v),y=P.getY(v),z=P.getZ(v);V[k*3]=e[0]*x+e[4]*y+e[8]*z+e[12];V[k*3+1]=e[1]*x+e[5]*y+e[9]*z+e[13];V[k*3+2]=e[2]*x+e[6]*y+e[10]*z+e[14]}
+      const ym=Math.max(V[1],V[4],V[7]);if(ym>.1||Math.min(V[1],V[4],V[7])<-.03)continue;const ux=V[3]-V[0],uy=V[4]-V[1],uz=V[5]-V[2],vx=V[6]-V[0],vy=V[7]-V[1],vz=V[8]-V[2],nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx,nl=Math.hypot(nx,ny,nz);if(nl<1e-9||Math.abs(ny)/nl<.9)continue;G.tri++;
+      let cd=gs>.95?1:2;if(gs<-.5){cd=3;if(CA){let r=0,gg=0,b=0;for(let k=0;k<3;k++){const v=I?I.getX(G.j+k):G.j+k;r+=CA.getX(v);gg+=CA.getY(v);b+=CA.getZ(v)}if(gg>=r*1.15&&gg>=b*1.2)cd=1}}
+      const q=Math.round((ym+.02)*100)+1,x0=Math.max(0,Math.floor((Math.min(V[0],V[3],V[6])+G.O)/G.C)),x1=Math.min(N-1,Math.floor((Math.max(V[0],V[3],V[6])+G.O)/G.C)),z0=Math.max(0,Math.floor((Math.min(V[2],V[5],V[8])+G.O)/G.C)),z1=Math.min(N-1,Math.floor((Math.max(V[2],V[5],V[8])+G.O)/G.C)),d=ux*vz-uz*vx;
+      for(let zi=z0;zi<=z1;zi++)for(let xi=x0;xi<=x1;xi++){const px=(xi+.5)*G.C-G.O-V[0],pz=(zi+.5)*G.C-G.O-V[2],a=(px*vz-pz*vx)/d,b=(ux*pz-uz*px)/d,h=.36/Math.max(.5,Math.hypot(ux,uz,vx,vz));if(a<-h||b<-h||a+b>1+h)continue;const k=zi*N+xi;if(A[k]<q){A[k]=q;K[k]=cd}}}
+    if(G.j>=n){G.i++;G.j=0}}G.ms+=performance.now()-t0;if(G.i>=G.L.length){G.done=1;G.L=null}return!!G.done}
+function wxGY(x,z){const G=WXG;if(!G.a)return -1;const xi=Math.floor((x+G.O)/G.C),zi=Math.floor((z+G.O)/G.C);if(xi<0||zi<0||xi>=G.N||zi>=G.N)return -1;const v=G.a[zi*G.N+xi];return v?(v-1)/100-.02:-1}
+function wxGK(x,z){const G=WXG;if(!G.k)return 0;const xi=Math.floor((x+G.O)/G.C),zi=Math.floor((z+G.O)/G.C);return xi<0||zi<0||xi>=G.N||zi>=G.N?0:G.k[zi*G.N+xi]}
+function wxPut(A,i,x,z,yaw,t,C,R,kind,side){const f=navFloor(x,z),gy=wxGY(x,z),y=Math.max(f,gy),o=i*10,gc=gy>f+.005?wxGK(x,z):0;A[o]=x;A[o+1]=y+(WXG.done?.012:.05);A[o+2]=z;A[o+3]=yaw;A[o+4]=(t-wxT.base)/1e3;A[o+5]=C;A[o+6]=R;A[o+7]=kind;A[o+8]=side;A[o+9]=gc===1?1:gc===2?.3:gc===3?-1:wxGa(f)}
+function wxSyn(x,z,yaw,t,kind,side){if(wxT.sn>=7000||!wxOut(x,z))return;const c=wxAlm(t);wxPut(wxT.sp,wxT.sn++,x,z,yaw,t,c[0],c[1],kind,side)}
+function wxSynR(x,z,t,kind,brk){if(wxT.srn>=5000)return;if(!wxOut(x,z)){wxT.rb=1;return}const c=wxAlm(t),A=wxT.sr,o=wxT.srn*10;wxPut(A,wxT.srn,x,z,0,t,c[0],c[1],kind,0);const y=A[o+1],ga=A[o+9];A[o+3]=(t-wxT.base)/1e3;A[o+4]=c[0];A[o+5]=c[1];A[o+6]=kind;A[o+7]=brk||wxT.rb?1:0;A[o+8]=ga;A[o+9]=0;A[o+1]=y;wxT.rb=0;wxT.srn++}
+// a walk along a polyline (x,z pairs) from t0 to t1: prints every stride, left and right, or ribbon points every .45 m
+function wxWalk(P,n,t0,t1,kind,sc,fo){sc=sc||1;fo=fo||.1;const sz=kind===0||kind===2||kind===5;let L=0;for(let i=1;i<n;i++)L+=Math.hypot(P[i*2]-P[i*2-2],P[i*2+1]-P[i*2-1]);if(L<.5)return;const rib=kind>=8,st=rib?.45:(wxKP[kind][4]||.5)*(sz?sc:1);let s=0,side=1,nx=0;wxT.rb=1;
+  for(let i=1;i<n;i++){const ax=P[i*2-2],az=P[i*2-1],bx=P[i*2],bz=P[i*2+1],d=Math.hypot(bx-ax,bz-az);if(d<1e-3)continue;const yaw=Math.atan2(bx-ax,bz-az),ux=(bx-ax)/d,uz=(bz-az)/d;
+    while(nx<=s+d){const f=(nx-s)/d,lo=rib?0:wxT.lo||0,x=ax+(bx-ax)*f+uz*lo,z=az+(bz-az)*f-ux*lo,t=t0+(t1-t0)*(nx/L);if(kind===3&&L>7&&nx>2.6&&nx<L-2.6){nx+=st;continue}if(rib)wxSynR(x,z,t,kind,0);else if(kind===3){wxSyn(x-uz*.07,z+ux*.07,yaw,t,kind,1);wxSyn(x+uz*.07,z-ux*.07,yaw,t+1,kind,-1)}else{const o=(sz?fo:.08)*side;wxSyn(x+uz*o,z-ux*o,yaw,t,kind,side*(sz?sc:1));side=-side}nx+=st}s+=d}}
+function wxRoute(ax,az,bx,bz,ag,t0,t1,kind,sc,fo){if(Math.hypot(bx-ax,bz-az)<1)return;let r=null;try{r=navRoute(ax,az,bx,bz,ag||null)}catch(e){}const P=r&&r.ok&&r.n>1?r.P:new Float32Array([ax,az,bx,bz]),n=r&&r.ok&&r.n>1?r.n:2;
+  let L=0;for(let i=1;i<n;i++)L+=Math.hypot(P[i*2]-P[i*2-2],P[i*2+1]-P[i*2-1]);if(t1==null)t1=t0+L/2.4*1e3;else if(t0==null)t0=t1-L/2.4*1e3;wxWalk(P,n,t0,t1,kind,sc,fo)}
+// ---- the hours before the page opened, rebuilt in small slices (about 3 ms a frame)
+function wxPlanPt(T,b,t){const c=T.c;if(b&&b[3]==='mail'){const m=MAILR[Math.floor(hourAt(t)*60/6)%MAILR.length];return[m[0]+.8,m[1]+.8]}const f={c,n:{w:{x:0,z:0,ry:0,inP:null,hide:false}}};let o=null;try{o=tWhere(f,b)}catch(e){}return o?[o.x,o.z]:null}
+function wxJobs(t0,t1){const J=[];
+  // Mocha: the places in his diary in order, then from the last one to where he is now
+  J.push(()=>{const D=(S.diary||[]).filter(e=>e&&e.k&&e.t>=t0&&e.t<=t1).sort((a,b)=>a.t-b.t);let pv=null;for(const e of D){const pid=String(e.k).split('.')[0];if(!byId[pid])continue;let q=null;try{q=spotWorld(pid,String(e.k).slice(pid.length+1))}catch(e2){}if(!q)continue;
+    if(pv&&pv.pid!==pid)wxRoute(pv.x,pv.z,q.x,q.z,null,null,e.t-6e4,/\b(rode|biked|bike ride)\b/i.test(e.text||'')?9:8);pv={pid,x:q.x,z:q.z}}
+    if(pv&&Math.hypot(pv.x-G.x,pv.z-G.z)>2)wxRoute(pv.x,pv.z,G.x,G.z,null,null,t1,8)});
+  // everybody in town: their day plan sampled every 15 min; each change of place is a walk
+  for(const T of TOWN.set)J.push(()=>{const c=T.c,k=wxSpecies(c);if(k<0)return;let hh=0;for(const ch of String(c.id))hh=(hh*31+ch.charCodeAt(0))%997;wxT.lo=(hh%9-4)*.09;const plan=d=>tPlan(c.id,d);let pb=null,pp=null;
+    for(let t=t0;t<=t1;t+=9e5){const b=blockAt(plan(t),hourAt(t)),key=b?b.join('|'):'';if(pb!==null&&key!==pb){const q=wxPlanPt(T,b,t);if(k===4){if(q&&b&&b[3]==='spot')wxSyn(q[0],q[1],0,t,4,1)}else if(q&&pp){const f=wxFig(c.obj);wxRoute(pp[0],pp[1],q[0],q[1],T.a,null,t,k,f[0],f[1])}if(q)pp=q}else if(pb===null)pp=wxPlanPt(T,b,t);pb=key;
+      if(c.id==='jot'&&b&&b[3]==='mail'){const m=MAILR[Math.floor(hourAt(t)*60/6)%MAILR.length];for(let j=0;j<5;j++){const a=j*1.3+t%7;wxSyn(m[0]+.8+Math.cos(a)*.5,m[1]+.8+Math.sin(a)*.5,a,t+j*2e4,3,j%2?1:-1)}}}});
+  J.push(()=>{wxT.lo=0});
+  // Wendell: his own plan; on a snack night (1 night in 3) a little round to the bins by his side yard at 1 am, on his hands
+  J.push(()=>{const nb=byId.neighbor;if(!nb)return;const dr=[nb.dx,nb.dz],pt=b=>{if(!b)return dr;if(b[2]==='go'&&byId[b[3]])return[byId[b[3]].dx,byId[b[3]].dz];if(b[3]==='porch')return[dr[0]+.6,dr[1]+.9];return dr};let pb=null,pp=dr;
+    for(let t=t0;t<=t1;t+=9e5){const P=planFor('wendell',t),b=blockAt(P,hourAt(t)),key=b?b.join('|'):'';if(pb!==null&&key!==pb){const q=pt(b);if(Math.hypot(q[0]-pp[0],q[1]-pp[1])>1)wxRoute(pp[0],pp[1],q[0],q[1],null,null,t,0);pp=q;
+      if(b&&b[5]==='snack'){const a=(nb.ry||0)+Math.PI/2,x1=dr[0]+Math.sin(a)*5.5,z1=dr[1]+Math.cos(a)*5.5+2;wxRoute(dr[0],dr[1],x1,z1,null,t,null,5);wxRoute(x1,z1,dr[0]+.4,dr[1]+.2,null,t+12e4,null,5)}}pb=key}});
+  // the crow at your peanut dish: hops round the porch and over to the mailbox, the morning after peanuts were out
+  J.push(()=>{const y=S.you,h=y&&y.home,cb=byId.cabin;if(!h||!cb)return;const pea=+h.pea||0,came=y.crow&&y.crow.d===curDay();if(!(pea&&pea>=t0-12*36e5||came))return;const tt=Math.max(t0,Math.min(t1,dFromKey(dkey(t1)).getTime()+6.6*36e5));
+    for(let j=0;j<16;j++){const q=toWorld(cb,-2.2+Math.sin(j*1.9)*.9+j*.05,8.3+Math.cos(j*1.3)*.6+j*.12);wxSyn(q.x,q.z,j*.7,tt+j*9e3,3,j%2?1:-1)}});
+  return J}
+function wxJobTick(){if(!WXG.done){wxGridJob();return}const J=wxT.job;if(!J)return;const t=performance.now();while(wxT.ji<J.length&&performance.now()-t<3){try{J[wxT.ji]()}catch(e){wxT.err='job:'+e.message}wxT.ji++;wxT.dirty=1}if(wxT.ji>=J.length){wxT.job=null;wxT.stat.jobs++}}
+function wxStart(s0,keep){wxT.s0=s0;wxT.sn=wxT.srn=0;if(!keep){wxT.lpn=wxT.lpi=wxT.lrn=wxT.lri=0;wxT.cl=wxT.rl=0;wxT.boot=Date.now();wxT.base=wxT.boot-3*864e5;wxTable()}wxT.uC=wxT.aC0+wxT.cl;wxT.uR=wxT.aR0+wxT.rl;if(!wxT.W){wxT.W=new Float32Array((CAST.length+3)*4);wxT.K=Int8Array.from(CAST,wxSpecies)}wxT.W.fill(1e9);
+  let t0=Math.max(s0,wxT.boot-18*36e5);{const cB=wxT.aC0;for(let t=wxT.boot;t>t0;t-=9e5)if(cB-wxAlm(t)[0]>75){t0=t;break}}wxT.job=t0<wxT.boot-6e4?wxJobs(t0,wxT.boot):null;wxT.ji=0;wxT.dirty=1}
+// ---- live: walkers near the view, sampled 8 times a second (numbers only)
+function wxLive(i,x,z,kind,yaw0){const W=wxT.W,o=i*4;let lx=W[o],lz=W[o+1];const d=Math.hypot(x-lx,z-lz);if(d>3.5||lx>1e8){W[o]=x;W[o+1]=z;W[o+2]=0;if(kind>=8)wxT.lbrk=1;return}if(d<.02)return;
+  const F=wxT.FS,sz=kind===0||kind===2||kind===5,sc=sz&&F[i*2]?F[i*2]:1,st=kind>=8?.45:(wxKP[kind][4]||.5)*sc,yaw=Math.atan2(x-lx,z-lz),ux=(x-lx)/d,uz=(z-lz)/d;let a=W[o+2]+d;const now=Date.now(),C=wxT.aC0+wxT.cl,R=wxT.aR0+wxT.rl;
+  while(a>=st){a-=st;const f=1-a/d,px=lx+(x-lx)*Math.max(0,Math.min(1,f)),pz=lz+(z-lz)*Math.max(0,Math.min(1,f));if(!wxOut(px,pz)){if(kind>=8)wxT.lbrk=1;continue}
+    if(kind>=8){const A=wxT.lr,k=wxT.lri,q=k*10;wxPut(A,k,px,pz,0,now,C,R,kind,0);const y=A[q+1],ga=A[q+9];A[q+3]=(now-wxT.base)/1e3;A[q+4]=C;A[q+5]=R;A[q+6]=kind;A[q+7]=wxT.lbrk||wxT.lk!==i?1:0;A[q+8]=ga;A[q+9]=0;A[q+1]=y;wxT.lbrk=0;wxT.lk=i;wxT.lri=(k+1)%1800;wxT.lrn=Math.min(1800,wxT.lrn+1)}
+    else{const s=W[o+3]>0?1:-1;W[o+3]=-s;const ox=kind===3?.07:sz?(F[i*2+1]||.1):.08;wxPut(wxT.lp,wxT.lpi,px+uz*ox*s,pz-ux*ox*s,yaw,now,C,R,kind,s*sc);wxT.lpi=(wxT.lpi+1)%2600;wxT.lpn=Math.min(2600,wxT.lpn+1);
+      if(kind===3){wxPut(wxT.lp,wxT.lpi,px-uz*ox*s,pz+ux*ox*s,yaw,now+1,C,R,kind,-s);wxT.lpi=(wxT.lpi+1)%2600;wxT.lpn=Math.min(2600,wxT.lpn+1)}}wxT.dirty=1}
+  W[o]=x;W[o+1]=z;W[o+2]=a}
+function wxSample(){const fx=wxT.fx,fz=wxT.fz,R2=46*46;if(!wxT.FS||(wxT.n8=(wxT.n8+1)%480)===1){const F=wxT.FS||(wxT.FS=new Float32Array((CAST.length+3)*2));for(let i=0;i<CAST.length;i++)if(CAST[i].obj){const f=wxFig(CAST[i].obj);F[i*2]=f[0];F[i*2+1]=f[1]}try{const f=wxFig(visitor);F[CAST.length*2]=f[0];F[CAST.length*2+1]=f[1]}catch(e){}}
+  for(let i=0;i<CAST.length;i++){const c=CAST[i],g=c.obj;if(!g||!g.visible||!g.parent)continue;const x=g.position.x,z=g.position.z;if((x-fx)*(x-fx)+(z-fz)*(z-fz)>R2||g.position.y-navFloor(x,z)>.4){wxT.W[i*4]=1e9;continue}const k=wxT.K[i];if(k<0||k===4)continue;wxLive(i,x,z,k===1&&c.kind!=='pet'?0:k)}
+  const n=CAST.length;if(visitor&&visitor.visible){let bk=0;try{bk=WKIT.you.helm?1:0}catch(e){}wxLive(n,YOU.x,YOU.z,bk?9:0)}else wxT.W[n*4]=1e9;
+  if(mocha.visible&&G.mode!=='trip'&&!G.lift&&mocha.position.y-navFloor(G.x,G.z)<1.3)wxLive(n+1,G.x,G.z,G.biking?9:8);else wxT.W[(n+1)*4]=1e9}
+// ---- build the mesh around the view: newest marks win when there are too many
+function wxQuad(q,ax,ay,az,bx,by,bz,cx,cy,cz,dx,dy,dz,u0,v0,u1,v1,tt,C,R,ga,k,cell){const g=wxT.geo,P=g.attributes.position.array,U=g.attributes.uv.array,W=g.attributes.aW.array,S_=g.attributes.aS.array,v=q*4;
+  P[v*3]=ax;P[v*3+1]=ay;P[v*3+2]=az;P[v*3+3]=bx;P[v*3+4]=by;P[v*3+5]=bz;P[v*3+6]=cx;P[v*3+7]=cy;P[v*3+8]=cz;P[v*3+9]=dx;P[v*3+10]=dy;P[v*3+11]=dz;
+  U[v*2]=u0;U[v*2+1]=v0;U[v*2+2]=u1;U[v*2+3]=v0;U[v*2+4]=u1;U[v*2+5]=v1;U[v*2+6]=u0;U[v*2+7]=v1;
+  for(let j=0;j<4;j++){W[(v+j)*3]=tt;W[(v+j)*3+1]=C;W[(v+j)*3+2]=R;S_[(v+j)*3]=ga;S_[(v+j)*3+1]=k;S_[(v+j)*3+2]=cell}}
+function wxAlive(t,C,R){const age=wxT.now-t;return age<64800&&Math.exp(-Math.max(0,wxT.uC-C)/18)*Math.exp(-Math.max(0,wxT.uR-R)/40)>.02}
+function wxPrints(A,n,q,r0,r1){const fx=wxT.fx,fz=wxT.fz,a2=r0*r0,b2=r1*r1;for(let i=n-1;i>=0&&q<wxT.MAXQ;i--){const o=i*10,x=A[o],z=A[o+2],d2=(x-fx)*(x-fx)+(z-fz)*(z-fz);if(d2>b2||d2<=a2||!wxAlive(A[o+4],A[o+5],A[o+6]))continue;const K=wxKP[A[o+7]],y=A[o+1],s=Math.sin(A[o+3]),c=Math.cos(A[o+3]),f=Math.abs(A[o+8])||1,hw=K[0]*f,hl=K[1]*f,rx=c*hw,rz=-s*hw,fx_=s*hl,fz_=c*hl,m=A[o+8]<0;
+    wxQuad(q++,x-rx-fx_,y,z-rz-fz_,x+rx-fx_,y,z+rz-fz_,x+rx+fx_,y,z+rz+fz_,x-rx+fx_,y,z-rz+fz_,m?.999:0,0,m?0:.999,1,A[o+4],A[o+5],A[o+6],A[o+9],K[2],K[3])}return q}
+function wxRibs(A,n,ring,q){const fx=wxT.fx,fz=wxT.fz,R2=wxT.R*wxT.R;let u=0,pl=null;const start=ring?(ring.i-ring.n+ring.cap)%ring.cap:0,cap=ring?ring.cap:n,cnt=ring?ring.n:n;let px=0,pz=0,py=0,pk=-1,lx0=0,lz0=0,rx0=0,rz0=0,have=0,fr=1;
+  for(let j=0;j<cnt&&q<wxT.MAXQ;j++){const o=((start+j)%cap)*10,x=A[o],y=A[o+1],z=A[o+2],k=A[o+6],brk=j===0||A[o+7]>0||k!==pk;const K=wxKR[k]||wxKR[8];
+    const near=(x-fx)*(x-fx)+(z-fz)*(z-fz)<R2;if(brk||!have){have=near?1:0;px=x;py=y;pz=z;pk=k;u=0;fr=1;continue}
+    const dx=x-px,dz=z-pz,d=Math.hypot(dx,dz);if(d<1e-3)continue;if(d>3){px=x;pz=z;py=y;have=0;fr=1;continue}const nx=-dz/d*K[0],nz=dx/d*K[0];
+    // next segment direction for a mitred joint (shared edge = no overlap at corners)
+    let mx=nx,mz=nz;const o2=((start+j+1)%cap)*10;if(j+1<cnt&&!(A[o2+7]>0)&&A[o2+6]===k){const ex=A[o2]-x,ez=A[o2+2]-z,e=Math.hypot(ex,ez);if(e>1e-3){let ax=nx/K[0]+(-ez/e),az=nz/K[0]+(ex/e);const al=Math.hypot(ax,az);if(al>.3){ax/=al;az/=al;const dot=ax*(-dz/d)+az*(dx/d),sc=K[0]/Math.max(.62,dot);mx=ax*sc;mz=az*sc}}}
+    if(fr){lx0=px+nx;lz0=pz+nz;rx0=px-nx;rz0=pz-nz;fr=0}const u1=u+d/K[3];
+    if(near&&wxAlive(A[o+3],A[o+4],A[o+5]))wxQuad(q++,lx0,py,lz0,x+mx,y,z+mz,x-mx,y,z-mz,rx0,py,rz0,0,0,0,0,A[o+3],A[o+4],A[o+5],A[o+8],K[1],K[2]);
+    // ribbon uv: u along (tiles), v across; written after the quad so the strip runs left edge (v 1) to right edge (v 0)
+    if(near&&q>0){const U=wxT.geo.attributes.uv.array,v=(q-1)*4;U[v*2]=u;U[v*2+1]=1;U[v*2+2]=u1;U[v*2+3]=1;U[v*2+4]=u1;U[v*2+5]=0;U[v*2+6]=u;U[v*2+7]=0}
+    lx0=x+mx;lz0=z+mz;rx0=x-mx;rz0=z-mz;px=x;py=y;pz=z;u=u1}return q}
+function wxBuild(){const t=performance.now();wxT.now=(Date.now()-wxT.base)/1e3;let q=0;
+  q=wxRibs(wxT.lr,0,{i:wxT.lri,n:wxT.lrn,cap:1800},q);q=wxRibs(wxT.sr,wxT.srn,null,q);
+  for(let r=0;r<3;r++){const r0=r?wxT.RR[r-1]:-1,r1=wxT.RR[r];q=wxPrints(wxT.lp,wxT.lpn,q,r0,r1);q=wxPrints(wxT.sp,wxT.sn,q,r0,r1)}wxT.nq=q;const g=wxT.geo;g.setDrawRange(0,q*6);
+  for(const [n,k] of WXT_AT){const a=g.attributes[n];a.updateRange.offset=0;a.updateRange.count=Math.max(1,q*4*k);a.needsUpdate=true}
+  wxT.bx=wxT.fx;wxT.bz=wxT.fz;wxT.bt=performance.now();wxT.dirty=0;wxT.stat.built++;wxT.stat.ms=+(performance.now()-t).toFixed(2);wxT.mesh.visible=q>0}
+// ---- the tick (GOV.every, 8 Hz): sampling, 4 Hz uniforms, rebuild when the view moved or something new was laid
+function wxFocus(){camera.getWorldDirection(wxV);const cp=camera.position;let d=wxV.y<-.05?Math.min(48,(cp.y-.1)/-wxV.y):30;wxT.fx=cp.x+wxV.x*d;wxT.fz=cp.z+wxV.z*d}
+function wxTrackFrame(dt){if(!wxT.ok)return;if((wxT.tc+=dt)>=10){wxT.tc=0;const off=SET.saver||TIER.n===0,now=Date.now(),s0=off?0:wxSpell(now);if(!s0){if(wxT.on){wxT.on=0;if(wxT.mesh)wxT.mesh.visible=false;wxT.job=null}}else{wxMesh();if(!wxT.on||s0!==wxT.s0)wxStart(s0,wxT.on);wxT.on=1}}
+  if(!wxT.on)return;if(IN.on||(typeof RSV==='object'&&RSV.on)){wxT.mesh.visible=false;wxJobTick();return}
+  const k=WEATHER.kind;if(k==='snow')wxT.cl+=dt/60;else if(k==='rain')wxT.rl+=dt/60;else if(k==='drizzle')wxT.rl+=dt/120;
+  wxJobTick();if((wxT.t8+=dt)>=.125){wxT.t8=0;wxFocus();wxSample()}
+  if((wxT.t4+=dt)>=.25){wxT.t4=0;wxT.uC=wxT.aC0+wxT.cl;wxT.uR=wxT.aR0+wxT.rl;const U=wxT.mat.uniforms;U.wxU.value.set((Date.now()-wxT.base)/1e3,wxT.uC,wxT.uR,0);U.wxC.value.set(SNOWG.value,SEASON.snowy?1:0,nightAmt||0,0);
+    const mv=Math.hypot(wxT.fx-wxT.bx,wxT.fz-wxT.bz),el=performance.now()-wxT.bt;if(mv>9&&el>400||wxT.dirty&&el>1500||el>20000)wxBuild();else if(wxT.nq)wxT.mesh.visible=true}}
+// driven by the house ticker (GOV.every: 8 Hz, every frame while the rebuilt hours are being laid down)
+GOV.every('wxTracks',8,dt=>{try{wxTrackFrame(Math.min(1,dt||0))}catch(e){wxT.err='frame:'+e.message;wxT.ok=0;try{if(wxT.mesh)wxT.mesh.visible=false}catch(_){}}},()=>wxT.on&&wxT.ok&&(!!wxT.job||!WXG.done));
+// ---- (2) Mocha in the pictures. Each Saturday the Rain City Newsreel is cut from his real week (the diary, Sunday to Saturday): a title card, five scenes, The End.
+//  Every scene: a comic intertitle ("OUR HERO MEETS A SANDWICH."), then a black cut-out town with the prop of that place, his co-star and a small white ghost, and the
+//  diary's own line in the third person underneath. The people are the WKIT bodies, Mocha is a copy of his own body (face, sheet, size), each drawn once by the game's
+//  renderer with the game's own lights on layer 6 (no new program) and kept as a grey cut-out. It plays at the cinema on Saturday from 19:30 (when he goes, and by
+//  itself from 20:00 to 22:00 when you look in), on Wendell's late-show TV and on your cabin TV all Sunday. He may choose to go (a weighted act, like any other); in the
+//  scene about you he hides behind his popcorn. Nothing announces it.
+const wxF={reel:null,wk:'',fig:{},q:[],rt:null,px:null,cam:null,err:null,t1:0,auto:0,last:0,hid:'',tvF:null,cbF:null,n:0,G:new Map(),ms:0};
+const WXF_LINE={food:['OUR HERO MEETS A SANDWICH.','OUR HERO AND THE GREAT SOUP.','A HUNGRY GHOST. A BRAVE SPOON.'],read:['OUR HERO READS. THE BOOK WINS.','A GHOST, A BOOK, A RAINY DAY.'],bike:['OUR HERO VERSUS THE HILL.','TWO WHEELS. NO LEGS. NO PROBLEM.'],
+ sea:['OUR HERO GAZES AT THE SEA.','THE BOATS WAVE BACK.'],wend:['OUR HERO AND THE MASKED NEIGHBOUR.','TEA WITH A RACCOON. AGAIN.'],you:['OUR HERO HAS A VISITOR!','A FRIEND COMES BY. HE PRETENDS HE WAS NOT WAITING.'],work:['OUR HERO EARNS AN HONEST COIN.','A DAY OF HARD WORK (MOSTLY).'],
+ hobby:['OUR HERO PRACTISES. AND PRACTISES.','PRACTICE MAKES ALMOST PERFECT.'],movie:['OUR HERO GOES TO THE PICTURES.'],plant:['OUR HERO AND THE STUBBORN FERN.','A GHOST WITH A GREEN THUMB.'],find:['OUR HERO DISCOVERS A NEW PLACE!','WHERE NO GHOST HAS FLOATED BEFORE.'],
+ train:['OUR HERO CATCHES THE TRAIN.','ALL ABOARD!'],rain:['IT RAINED. OUR HERO DID NOT MIND.'],view:['OUR HERO, VERY HIGH UP.','THE WHOLE TOWN, VERY SMALL.'],home:['OUR HERO AT HOME.','A GHOST AND HIS HOUSE.'],music:['OUR HERO HEARS A TUNE.'],shop:['OUR HERO GOES SHOPPING.'],day:['OUR HERO HAS A DAY.'],
+ call:['OUR HERO PAYS A CALL.','KNOCK KNOCK. NOBODY HOME.'],dark:['THE NIGHT THE LIGHTS WENT OUT.','OUR HERO GLOWS IN THE DARK.'],mail:['A PARCEL FROM HOME!','MAIL FOR OUR HERO!'],xmas:['A VERY MERRY GHOST.','OUR HERO AND THE BOX FROM HOME.'],
+ wish:['OUR HERO HAS A BIG IDEA.','OUR HERO MAKES A PLAN.'],dream:['A DREAM COMES TRUE!'],learn:['OUR HERO LEARNS A THING.','DID YOU KNOW? HE DOES NOW.'],pal:['OUR HERO MAKES A FRIEND.','FRIENDS, OFFICIALLY.'],trip:['OUR HERO GOES AWAY. AND COMES BACK.']};
+const WXF_TITLE=["OUR HERO'S WEEK",'THE GHOST OF MAPLE ROW','A SMALL GHOST IN A RAINY TOWN','SEVEN DAYS OF OUR HERO','THE FLOATING ONE'];
+// place, tag and words -> [prop, line key]
+function wxfKind(pid,tag,txt){const p=String(pid||''),t=String(tag||''),x=String(txt||'');if(/power went out|blackout|lights went out/i.test(x))return['','dark'];if(/Christmas|Holidays/.test(t))return['gift','xmas'];if(/^(Mail|Letters)$/.test(t)||/package from|parcel|box from Mom/i.test(x))return['gift','mail'];
+  if(/dream came true|came true/i.test(x))return['star','dream'];if(/^(Dream|Wishes)$/.test(t))return['star','wish'];if(/\bnew hobby\b/i.test(x))return['star','hobby'];if(/^I (think I )?want\b/.test(x))return['star','wish'];if(/^Trip$/.test(t)&&!/\btrain\b/i.test(x))return['bag','trip'];if(/^(Learned|Asked)$/.test(t))return['books','learn'];if(/^Friends$/.test(t)&&/\b(regulars|friends) now\b/.test(x))return['tea','pal'];
+  if(/Wendell/.test(x)&&/^(neighbor|home|wendell)?$/.test(p))return['tea','wend'];if(/^(station|train)/.test(p)||/\btrain\b/i.test(x))return['train','train'];
+  if(/^(cafe|bakery|market|grocery|diner|deli)/.test(p)||/Food|Cooking/.test(t))return[p==='market'?'fish':'pot','food'];if(/^(library|bookstore)/.test(p)||/Reading/.test(t))return['books','read'];if(/^bikes/.test(p)||/Bikes/.test(t)||/\bbike\b/i.test(x))return['bike','bike'];
+  if(/^(promenade|pier|ferry|dock|beach|lake)/.test(p)||/Outside/.test(t))return['boat','sea'];if(/^(needle|hill|wheel|lighthouse)/.test(p)||/Views/.test(t))return['needle','view'];if(/^(nursery|park|conservatory|garden)/.test(p)||/Plants|Garden/.test(t))return['fern','plant'];
+  if(/^records/.test(p)||/Music/.test(t))return['disc','music'];if(/^cinema/.test(p)||/Movies/.test(t))return['reel','movie'];if(/Work|Job/.test(t))return['coin','work'];if(/Hobby|Growing/.test(t))return['star','hobby'];if(/Discovery/.test(t))return['flag','find'];
+  if(/^home/.test(p))return['house','home'];if(/Bought|Shop/.test(t))return['bag','shop'];return['lamp','day']}
+const WXF_V={think:'thinks',want:'wants',have:'has',love:'loves',like:'likes',feel:'feels',need:'needs',hope:'hopes',guess:'guesses',wish:'wishes',know:'knows',mean:'means',miss:'misses',keep:'keeps',forget:'forgets',remember:'remembers',wonder:'wonders',do:'does',go:'goes',try:'tries',am:'is',get:'gets',say:'says',find:'finds',make:'makes',see:'sees',hear:'hears',take:'takes',spend:'spends',sit:'sits',wear:'wears',live:'lives',own:'owns',float:'floats',glow:'glows',walk:'walks',play:'plays',hum:'hums',count:'counts',believe:'believes',look:'looks',write:'writes',drink:'drinks',eat:'eats',watch:'watches',smell:'smells'};
+const wxfCap=s=>{let a=String(s||'').replace(/\s*\([^)]*\)/g,'').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu,'').replace(/\s+/g,' ').trim();
+  a=a.replace(/\bI'm\b/g,"he's").replace(/\bI've\b/g,"he's").replace(/\bI'd\b/g,"he'd").replace(/\bI'll\b/g,"he'll").replace(/\bI\b/g,'he').replace(/\bmy\b/g,'his').replace(/\bMy\b/g,'His').replace(/\bme\b/g,'him').replace(/\bmyself\b/g,'himself').replace(/\bmine\b/g,'his')
+   .replace(/\b(he) (\w+)\b/g,(m,p,v)=>WXF_V[v]?p+' '+WXF_V[v]:m).replace(/\bhe don't\b/g,"he doesn't").replace(/\bhe haven't\b/g,"he hasn't");
+  // whole sentences while they fit two lines (a quote is never cut in the middle)
+  const P=a.split(/(?<=[.!?…])\s+/),out=[];let q=0;for(const x of P){if(out.length){const even=((out.join(' ').match(/["“”]/g)||[]).length%2)===0;if(even&&q>=46)break;if(q+x.length>92){if(q<30||!even)out.push(x);break}}out.push(x);q+=x.length+1}
+  a=out.join(' ');if(a.length>96){a=a.slice(0,94);a=a.slice(0,Math.max(40,a.lastIndexOf(' ')))+'…'}a=a.replace(/[:;,]$/,'');if(!/[.!?…"”]$/.test(a))a+='.';a=a.replace(/([.!?…]\s+)(he|his)\b/g,(m,p,w)=>p+w.charAt(0).toUpperCase()+w.slice(1));return a.charAt(0).toUpperCase()+a.slice(1)};
+// the week that ends on the Saturday on or before t (Sunday shows the Saturday before)
+function wxfSat(t){const d=new Date(t),w=d.getDay();return new Date(d.getFullYear(),d.getMonth(),d.getDate()-(w===6?0:w+1))}
+function wxfReel(t){const sat=wxfSat(t),key=String(dkey(+sat));if(wxF.wk===key)return wxF.reel;wxF.wk=key;wxF.reel=null;
+  try{const t1=+sat+19*36e5,t0=+sat-6*864e5,nm=(()=>{try{return youName()}catch(e){return''}})(),R=seeded(catHash('reel:'+key)),nmR=nm&&nm.length>1?new RegExp('(^|[^A-Za-z])'+nm.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'($|[^A-Za-z])'):null;
+    const E=(S.diary||[]).filter(e=>e&&e.t>=t0&&e.t<t1&&e.text&&!/^(Weather|Rest|Doodle|While you were away|Posted|Town)$/.test(e.tag||''));if(E.length<3)return null;
+    // one scene a day at most; big days, the day you came by and a mix of places first
+    const by={};for(const e of E){const d=dkey(e.t),pid=String(e.k||'').split('.')[0]||(PLACES.find(p=>p.name===e.place)||{}).id||'',k=wxfKind(pid,e.tag,e.text),you=!!(nmR&&nmR.test(e.text)),sc=(e.big?3:0)+(you?4:0)+(k[1]!=='day'?1:0)-(/^Getting better at/.test(e.text)?2.5:0)+R()*.5;if(!by[d]||by[d].sc<sc)by[d]={e,pid,k,you,sc}}
+    const S0=Object.values(by).sort((a,b)=>b.sc-a.sc),kn=new Set(),L1=[],L2=[];for(const o of S0){(kn.has(o.k[1])?L2:L1).push(o);kn.add(o.k[1])}// a mix of kinds of day first
+    const L=L1.concat(L2).slice(0,5).sort((a,b)=>a.e.t-b.e.t);if(L.length<3)return null;
+    const used=new Set(),cast=new Set(['mocha']),wx=L.map(o=>{if(o.you&&/\b(went|floated|go|went over) (over )?to [^.]{0,24}cabin|knocked|nobody home/i.test(o.e.text))o.k=['house','call'];const B=WXF_LINE[o.you&&o.k[1]!=='call'?'you':o.k[1]]||WXF_LINE.day;let big=B[Math.floor(R()*B.length)];if(used.has(big))big=B.find(b=>!used.has(b))||WXF_LINE.day[0];used.add(big);
+      let co=null;for(const c of CAST){const f=c.name.split(' ')[0];if(f.length>2&&new RegExp('\\b'+f+'\\b').test(o.e.text)&&WKIT.FOLKB[c.id]){co=c.id;break}}if(!co&&o.you&&o.k[1]!=='call')co='guy';if(!co){const k=KEEPERS.find(k=>k.shop===o.pid);if(k&&WKIT.FOLKB[k.id])co=k.id}if(!co&&o.k[1]==='wend')co='wendell';
+      if(co)cast.add(co);const h=hourAt(o.e.t);let snow=false;try{snow=WX.at(o.e.t)==='snow'}catch(e){}return{big,cap:wxfCap(o.e.text),prop:o.k[0],co,you:o.you,night:h<7||h>=18||o.k[1]==='dark',dk:o.k[1]==='dark',snow,seed:Math.floor(R()*1e6)}});
+    wxF.reel={title:WXF_TITLE[Math.floor(R()*WXF_TITLE.length)],year:sat.getFullYear(),by:'the Rain City Newsreel',theme:'mocha',me:1,wk:key,wx,cast:[...cast],scenes:wx.map(s=>s.big.toLowerCase().replace(/[.!?]+$/,'').replace(/[.!?] /g,', ')),facts:['the ghost in it looks a lot like me','I look taller on the big screen','somebody in the back row clapped at my part','the sandwich was not acting']}}catch(e){wxF.err='reel:'+e.message;wxF.reel=null}
+  return wxF.reel}
+// reel windows: the cinema on Saturday from 19:30, the TVs all Sunday
+function wxfOn(t,where){const d=new Date(t),w=d.getDay(),h=d.getHours()+d.getMinutes()/60;if(where==='cinema')return w===6&&h>=19.5;return w===0}
+// ---- the cut-outs: one figure per call, drawn by the game's renderer on layer 6 (the lights see layer 6 only while drawing), read back once
+const wxfBox=new THREE.Box3();
+function wxfDraw(g,yaw){const W=96,H=128,F=wxF;if(!F.rt){F.rt=new THREE.WebGLRenderTarget(W,H);F.px=new Uint8Array(W*H*4);F.cam=new THREE.PerspectiveCamera(16,W/H,.5,80);F.cam.layers.set(6)}
+  g.traverse(o=>o.layers.set(6));g.position.set(0,.3,0);g.rotation.y=yaw;scene.add(g);g.updateMatrixWorld(true);const u=g.userData;let top=u&&u.wk&&u.top*(g.scale?g.scale.y:1);if(!top){wxfBox.setFromObject(g);top=wxfBox.max.y-.3}
+  const c=F.cam,sp=Math.max(1.2,top+.25),d=sp/2/Math.tan(8*Math.PI/180),cy=.3+top*.5;c.aspect=W/H;c.position.set(0,cy+d*.05,d);c.lookAt(0,cy,0);c.updateProjectionMatrix();c.updateMatrixWorld();
+  const Ls=[];scene.traverse(o=>{if(o.isLight)Ls.push(o)});const K=Ls.map(l=>[l,l.intensity,l.color.clone(),l.groundColor&&l.groundColor.clone(),l.position.clone(),l.layers.mask]);let sn=0;
+  for(const l of Ls){l.layers.enable(6);if(l.isHemisphereLight){l.intensity=.7;l.color.set('#dfe3f0');l.groundColor.set('#9a958a')}else if(l.isDirectionalLight&&!sn){sn=1;l.intensity=.5;l.color.set('#fff4e6');l.position.set(l.target.position.x-19,l.target.position.y+77,l.target.position.z+34)}else l.intensity=0}
+  const R=renderer,prt=R.getRenderTarget(),pa=R.getClearAlpha(),pc=new THREE.Color();R.getClearColor(pc);const au=R.shadowMap.autoUpdate,nu=R.shadowMap.needsUpdate,bg=scene.background,fg=scene.fog,fn=fg&&fg.near,ff=fg&&fg.far,B=BENDC.clone(),up=BENDUP.clone(),by=BEND.value.y,t0=performance.now();
+  R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=false;scene.background=null;if(fg){fg.near=900;fg.far=1e4}BENDC.copy(c.position);BEND.value.y=900;
+  try{R.setRenderTarget(F.rt);R.setClearColor(0,0);R.clear();R.render(scene,c);R.readRenderTargetPixels(F.rt,0,0,W,H,F.px)}finally{for(const [l,i,c0,g0,p0,m] of K){l.intensity=i;l.color.copy(c0);if(g0)l.groundColor.copy(g0);l.position.copy(p0);l.layers.mask=m}R.setRenderTarget(prt);R.setClearColor(pc,pa);R.shadowMap.autoUpdate=au;R.shadowMap.needsUpdate=nu;scene.background=bg;if(fg){fg.near=fn;fg.far=ff}BENDC.copy(B);BENDUP.copy(up);BEND.value.y=by;scene.remove(g)}
+  F.ms=+(performance.now()-t0).toFixed(1);
+  // a silent-film grey: people darker (cut-outs with a little inner detail), the ghost stays pearl white with his dark eyes; y0..y1 = the rows the figure fills
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d'),id=x.createImageData(W,H),P=F.px,me=!!(u&&u.wxMe);let y0=H,y1=0;
+  for(let q=0;q<H;q++)for(let p=0;p<W;p++){const i=((H-1-q)*W+p)*4,o=(q*W+p)*4,a=P[i+3];if(!a)continue;const l=(.2126*P[i]+.7152*P[i+1]+.0722*P[i+2])/255,v=me?Math.min(1,.16+1.02*l):Math.min(1,.17+.78*l);id.data[o]=id.data[o+1]=id.data[o+2]=Math.round(v*255);id.data[o+3]=a;if(q<y0)y0=q;if(q>y1)y1=q}
+  // a thin dark edge round every cut-out, so a grey figure still reads against the grey town and the white ghost against a pale sky
+  const D=id.data,ol=me?52:18,A=(q,p)=>P[((H-1-q)*W+p)*4+3];for(let q=1;q<H-1;q++)for(let p=1;p<W-1;p++){const o=(q*W+p)*4;if(A(q,p)>=128)continue;if(A(q,p+1)>=128||A(q,p-1)>=128||A(q+1,p)>=128||A(q-1,p)>=128){D[o]=D[o+1]=D[o+2]=ol;D[o+3]=Math.max(D[o+3],me?170:230)}}
+  x.putImageData(id,0,0);return{cv,top,y0,y1,ppm:H/sp}}
+// Mocha: a copy of his own body (sheet, face, cheeks, hat or scarf if he wears them; awake eyes, his smile); the others: the WKIT body of the cast, or your guy
+function wxfMake(id){if(id==='mocha'){const g=body.clone(true),B=body.children;for(let i=0;i<B.length&&i<g.children.length;i++){const o=B[i],c=g.children[i];if(sleepEyes.includes(o)||o===mouthO||/^mo:/.test(o.name||''))c.visible=false;else if(eyes.includes(o)||o===smile||moCk.includes(o)||arms.includes(o)||o===shell)c.visible=true}
+    g.rotation.set(0,0,0);g.position.set(0,.5,0);g.scale.copy(body.scale);const s=new THREE.Group();s.add(g);s.userData.wxMe=1;if(mocha.scale)s.scale.copy(mocha.scale);return[s,.25]}
+  if(id==='guy')return[WKIT.wkMake(WKIT.you.table(),{mat:WKIT.WKY,nofar:1}),-.35];
+  return[WKIT.wkMake(id,{nofar:1}),-.42]}
+function wxfPrep(id){if(wxF.fig[id])return wxF.fig[id];let g=null;try{const m=wxfMake(id);g=m[0];const u=g.userData;if(u&&u.wk){u.st.mv=0;u.st.pose=null;u.wk.ph=0;u.wk.md='';u.wk.bt=9;u.wk.late=0;if(u.head)u.head.rotation.set(0,0,0);WKIT.wkPose(u,0,1.2)}
+    wxF.fig[id]=wxfDraw(g,m[1]);wxF.n++}catch(e){wxF.err='fig:'+id+':'+e.message;wxF.fig[id]={cv:null}}
+  // a fresh figure owns its skinned geometry: free it (materials are the town's, shared; Mocha's copy shares his own geometry and is only dropped)
+  try{if(g&&id!=='mocha')g.traverse(o=>{if(o.isSkinnedMesh&&o.geometry)o.geometry.dispose()})}catch(e){}return wxF.fig[id]}
+function wxfQueue(){const r=wxF.reel;if(!r)return;for(const id of r.cast)if(!wxF.fig[id]&&!wxF.q.includes(id))wxF.q.push(id)}
+// ---- drawing: 320 x 180 like the old films (the TVs scale it)
+function wxfGrad(g,k,f){let m=wxF.G.get(g);if(!m){m={};wxF.G.set(g,m)}return m[k]||(m[k]=f())}
+function wxfProp(g,k,x,y,t){if(!k)return;g.fillStyle='#141414';g.strokeStyle='#141414';const R=(a,b,w,h)=>g.fillRect(x+a,y+b,w,h),C=(a,b,r)=>{g.beginPath();g.arc(x+a,y+b,r,0,7);g.fill()};
+  if(k==='train'){R(-40,-34,62,30);R(10,-50,14,18);R(-40,-6,62,4);for(const a of [-30,-10,12])C(a,0,6);g.fillStyle='rgba(60,60,60,.5)';for(let i=0;i<4;i++){g.beginPath();g.arc(x+18-i*12,y-60-i*7+Math.sin(t*2+i)*2,6+i*2,0,7);g.fill()}}
+  else if(k==='pot'){R(-22,-26,44,26);R(-28,-28,56,5);R(-30,-20,6,4);R(24,-20,6,4);g.fillStyle='rgba(90,90,90,.55)';for(let i=0;i<3;i++){g.beginPath();g.arc(x-10+i*10,y-40-((t*12+i*9)%22),4+i,0,7);g.fill()}}
+  else if(k==='fish'){g.beginPath();g.ellipse(x,y-14,26,10,0,0,7);g.fill();g.beginPath();g.moveTo(x+22,y-14);g.lineTo(x+36,y-24);g.lineTo(x+36,y-4);g.fill();R(-34,-4,68,4)}
+  else if(k==='books'){for(let i=0;i<6;i++)R(-24+(i%2)*4,-8-i*8,44-(i%3)*6,7);R(-30,-2,60,3)}
+  else if(k==='bike'){g.lineWidth=3;for(const a of [-20,20]){g.beginPath();g.arc(x+a,y-12,12,0,7);g.stroke()}g.beginPath();g.moveTo(x-20,y-12);g.lineTo(x-4,y-30);g.lineTo(x+14,y-30);g.lineTo(x+20,y-12);g.moveTo(x-4,y-30);g.lineTo(x,y-12);g.lineTo(x-20,y-12);g.moveTo(x+14,y-30);g.lineTo(x+12,y-38);g.stroke()}
+  else if(k==='boat'){const b=Math.sin(t*1.6)*2;R(-40,-14+b,80,12);R(-10,-32+b,24,18);R(-2,-44+b,5,12);g.strokeStyle='#2a2a2a';g.lineWidth=2;for(let i=0;i<3;i++){g.beginPath();for(let a=-60;a<=60;a+=6)g.lineTo(x+a,y+2+i*5+Math.sin(a*.12+t*2+i)*1.5);g.stroke()}}
+  else if(k==='needle'){R(-3,-88,6,88);g.beginPath();g.ellipse(x,y-80,22,6,0,0,7);g.fill();R(-1,-104,2,18);g.beginPath();g.moveTo(x-16,y);g.lineTo(x,y-50);g.lineTo(x+16,y);g.lineWidth=3;g.stroke()}
+  else if(k==='fern'){R(-14,-18,28,18);for(let i=0;i<7;i++){const a=-1.2+i*.4+Math.sin(t+i)*.05;g.beginPath();g.ellipse(x+Math.sin(a)*20,y-30-Math.cos(a)*12,5,18,a,0,7);g.fill()}}
+  else if(k==='disc'){C(0,-26,22);g.fillStyle='#9a9a9a';C(0,-26,5)}else if(k==='reel'){C(-14,-40,14);C(16,-40,14);R(-20,-24,40,22)}
+  else if(k==='coin'){C(0,-20,16);g.fillStyle='#9a9a9a';C(0,-20,9)}else if(k==='star'){g.beginPath();for(let i=0;i<10;i++){const r=i%2?8:18,a=i*Math.PI/5+t*.4;g.lineTo(x+Math.sin(a)*r,y-26-Math.cos(a)*r)}g.fill()}
+  else if(k==='flag'){R(-1,-50,3,50);g.beginPath();g.moveTo(x+2,y-50);g.lineTo(x+28+Math.sin(t*3)*2,y-43);g.lineTo(x+2,y-36);g.fill()}
+  else if(k==='house'){R(-26,-30,52,30);g.beginPath();g.moveTo(x-32,y-30);g.lineTo(x,y-52);g.lineTo(x+32,y-30);g.fill();g.fillStyle='#bdbdbd';R(-6,-16,12,16);R(12,-24,8,8)}
+  else if(k==='gift'){R(-18,-26,36,26);R(-21,-30,42,6);g.fillStyle='#9a9a9a';R(-3,-30,6,30);g.beginPath();g.ellipse(x-7,y-33,7,4,.4,0,7);g.ellipse(x+7,y-33,7,4,-.4,0,7);g.fill()}
+  else if(k==='tea'){R(-16,-20,32,18);R(16,-16,6,8);R(-30,-2,60,3)}else if(k==='bag'){R(-16,-30,32,30);g.lineWidth=3;g.beginPath();g.arc(x,y-30,9,Math.PI,0);g.stroke()}
+  else{R(-2,-70,4,70);R(-8,-76,16,8);g.fillStyle='rgba(230,230,230,.35)';C(0,-70,12)}}
+// the picture waits on its intertitle until its own cut-outs are drawn (they jump the queue), so no stand-in shapes are ever shown
+function wxfNeed(id){if(!id||wxF.fig[id])return true;const i=wxF.q.indexOf(id);if(i>0)wxF.q.splice(i,1);if(i!==0)wxF.q.unshift(id);return false}
+function wxfReady(s){const a=wxfNeed(s.co),b=wxfNeed('mocha');return a&&b}
+// a cut-out at its true size (34 px a metre), feet at y; until it is drawn, a plain silhouette of the right size
+function wxfFig(g,id,x,y,flip){const f=wxF.fig[id];if(!f||!f.cv){if(!f&&!wxF.q.includes(id))wxF.q.push(id);const me=id==='mocha',h=me?40:70;g.fillStyle=me?'#ededed':'#1c1c1c';g.beginPath();g.ellipse(x,y-h*.62,h*.3,h*.4,0,0,7);g.fill();g.fillRect(x-h*.3,y-h*.62,h*.6,h*.62);if(me){g.fillStyle='#222';g.fillRect(x-6,y-h*.72,3,5);g.fillRect(x+3,y-h*.72,3,5)}return}
+  const s=34/f.ppm,w=f.cv.width*s,h=f.cv.height*s,base=(f.y1+1)*s;g.save();g.translate(x,y);if(flip)g.scale(-1,1);g.drawImage(f.cv,-w/2,-base,w,h);g.restore()}
+// a small seeded random for the cut-out town (no closure per frame)
+function wxfR(){wxF.rs=(wxF.rs*1664525+1013904223)>>>0;return wxF.rs/4294967296}
+function wxfPic(g,sc,p,dur,t,W,H){wxF.rs=sc.seed>>>0;const k=p/dur,R=wxfR,dark=sc.night;
+  g.fillStyle=wxfGrad(g,dark?'sn':'sd',()=>{const q=g.createLinearGradient(0,0,0,H);q.addColorStop(0,dark?'#2a2a2a':'#dadada');q.addColorStop(1,dark?'#555':'#8a8a8a');return q});g.fillRect(0,0,W,H);
+  const blk=sc.dk;if(dark&&!blk){g.fillStyle='#ddd';g.beginPath();g.arc(250,34,12,0,7);g.fill()}
+  // the black cut-out town (seeded per scene), a lit window or two at night
+  g.fillStyle='#2b2b2b';let x=0;while(x<W){const w=18+Math.floor(R()*26),h=36+Math.floor(R()*54);g.fillRect(x,H-50-h,w,h+2);if(R()<.4){g.beginPath();g.moveTo(x-2,H-50-h);g.lineTo(x+w/2,H-62-h);g.lineTo(x+w+2,H-50-h);g.fill()}if(dark&&!blk&&R()<.6){g.fillStyle='#bbb';g.fillRect(x+5,H-40-h,5,6);g.fillStyle='#2b2b2b'}x+=w+2}
+  g.fillStyle=sc.snow?'#f2f2f2':'#3a3a3a';g.fillRect(0,H-52,W,52);g.fillStyle=sc.snow?'#cfcfcf':'#4a4a4a';g.fillRect(0,H-52,W,2);
+  const gy=H-44;wxfProp(g,sc.prop,92,gy,t);
+  // the ghost floats in, meets the scene, hops once, floats on; the co-star stands and bobs
+  const e=Math.min(1,k/.4),mx=-30+190*(e*e*(3-2*e))+(k>.82?(k-.82)/.18*170:0),hop=k>.5&&k<.6?Math.sin((k-.5)/.1*Math.PI)*10:0,my=gy-2-Math.sin(t*3.2)*2.5-hop-6;
+  if(blk){g.fillStyle=wxfGrad(g,'gl',()=>{const q=g.createRadialGradient(0,0,4,0,0,70);q.addColorStop(0,'rgba(255,255,255,.42)');q.addColorStop(1,'rgba(255,255,255,0)');return q});g.save();g.translate(mx,my-40);g.fillRect(-70,-70,140,140);g.restore()}
+  // when he floats on past his co-star he goes behind them (drawn first), never through their face
+  const cy=gy+2-Math.abs(Math.sin(t*1.4))*1.2,pass=k>.82;if(pass)wxfFig(g,'mocha',mx,my,mx>236);if(sc.co)wxfFig(g,sc.co,236,cy,false);if(!pass)wxfFig(g,'mocha',mx,my,mx>236);
+  if(sc.snow){g.fillStyle='rgba(255,255,255,.8)';for(let i=0;i<40;i++)g.fillRect((i*53+t*18)%W,(i*29+t*36)%(H-50),2,2)}}
+// the drawFilm branch for theme 'mocha' (the old films are drawn as before)
+function wxfFilm(o){const c=byId.cinema,sc=o?o.sc:c&&c.screen,M=o||MOVIE;if(!sc||!M)return;const g=sc.c.getContext('2d'),f=M.film,el=o?o.el:T-MOVIE.start,L=M.len,W=320,H=180;g.save();if(o)g.scale(sc.c.width/W,sc.c.height/H);
+  const card=(lines,big)=>{g.fillStyle='#111';g.fillRect(0,0,W,H);g.strokeStyle='#ddd';g.lineWidth=2;g.strokeRect(14,12,W-28,H-24);g.strokeRect(20,18,W-40,H-36);g.fillStyle='#eee';g.textAlign='center';lines.forEach((t,i)=>{g.font=(i===0&&big?'700 21px Georgia,serif':'italic 14px Georgia,serif');g.fillText(t,W/2,H/2-((lines.length-1)*14)+i*28)})};
+  if(el<7){card(f.c0||(f.c0=['',String(f.year),'by '+f.by]),true);let fs=21;g.font='700 21px Georgia,serif';while(g.measureText(f.title).width>W-56&&fs>12){fs--;g.font=`700 ${fs}px Georgia,serif`}g.fillText(f.title,W/2,H/2-28)}else if(el>L-6)card(f.c1||(f.c1=['The End']),true);
+  else{const n=f.wx.length,seg=(L-13)/n,si=Math.min(n-1,Math.floor((el-7)/seg)),le=el-7-si*seg,s=f.wx[si],it=seg*.28;
+    if(le<it||!wxfReady(s)){let L2=s.bl;if(!L2){L2=s.bl=[];let l='';for(const x of s.big.split(' ')){if((l+' '+x).trim().length>22&&l){L2.push(l);l=x}else l=(l+' '+x).trim()}if(l)L2.push(l)}g.fillStyle='#111';g.fillRect(0,0,W,H);g.strokeStyle='#ddd';g.lineWidth=2;g.strokeRect(14,12,W-28,H-24);g.fillStyle='#eee';g.textAlign='center';g.font='700 19px Georgia,serif';L2.forEach((t,i)=>g.fillText(t,W/2,H/2+7-(L2.length-1)*12+i*24))}
+    else{wxfPic(g,s,le-it,seg-it,el,W,H);if(s.cap){g.font='italic 12.5px Georgia,serif';if(!s.cl){const L=[];let l='';for(const w of s.cap.split(' ')){const t=l?l+' '+w:w;if(l&&g.measureText(t).width>W-26){L.push(l);l=w}else l=t}if(l)L.push(l);if(L.length>2){L.length=2;L[1]=L[1].replace(/[\s,;:.]*\S*$/,'')+'…'}s.cl=L}
+      const n2=s.cl.length,bh=10+n2*15;g.fillStyle='rgba(0,0,0,.7)';g.fillRect(0,H-bh,W,bh);g.fillStyle='#f4f4f4';g.textAlign='center';for(let i=0;i<n2;i++)g.fillText(s.cl[i],W/2,H-bh+16+i*15)}}
+    // the scene about you: the small ghost in the seats hides behind his popcorn for a moment (once a showing; his own popcorn hold, lifted to his face)
+    try{if(s.you&&!o&&G.act&&G.act.fx==='movie'&&wxF.hid!==f.wk+':'+si&&le>it+1.5){wxF.hid=f.wk+':'+si;wxF.hide=performance.now()}}catch(e){}}
+  g.globalAlpha=.08+Math.random()*.06;g.fillStyle='#fff';g.fillRect(0,0,W,H);g.globalAlpha=1;g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=1;if(Math.random()<.4){const x=Math.random()*W;g.beginPath();g.moveTo(x,0);g.lineTo(x+Math.random()*4,H);g.stroke()}
+  g.fillStyle=wxfGrad(g,'vg',()=>{const q=g.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,W*.65);q.addColorStop(0,'rgba(0,0,0,0)');q.addColorStop(1,'rgba(0,0,0,.55)');return q});g.fillRect(0,0,W,H);g.restore();sc.t.needsUpdate=true}
+{const d0=drawFilm;drawFilm=function(o){const f=o?o.film:MOVIE&&MOVIE.film;if(f&&f.theme==='mocha'){try{return wxfFilm(o)}catch(e){wxF.err='draw:'+e.message;try{(o?o.sc:byId.cinema.screen).c.getContext('2d').restore()}catch(_){}return}}return d0.apply(this,arguments)}}
+// the learned-facts list is for real films only
+{const a0=addLearned;addLearned=function(topic){try{if(wxF.reel&&String(topic).startsWith(wxF.reel.title))return}catch(e){}return a0.apply(this,arguments)}}
+// he goes to the pictures on Saturday evening the way he goes anywhere: one more weighted act (the old movie act stays as it is)
+const WXF_ACT={p:'cinema',s:'seat',doing:'watching the Saturday movie',tags:['movies','stories'],need:{fun:40,curious:25},fx:'movie',mind:true,hw:1.6,ok:t=>{if(!wxfOn(t,'cinema')||hourAt(t)>=22.5)return false;const r=wxfReel(t);if(!r)return false;WXF_ACT.film=r;return!(S.seen||[]).slice(-3).includes(r.title)}};
+try{ACTS.push(WXF_ACT);I5.acts.push(WXF_ACT)}catch(e){wxF.err='act:'+e.message}
+// the popcorn beat: his own popcorn hold (moHold 'corn') lifted up to his eyes for about four seconds, then down again
+{const h0=moHold;moHold=function(k,t,V){h0.apply(this,arguments);try{if(k==='corn'&&wxF.hide){const e=(performance.now()-wxF.hide)/1e3;if(e>4.6){wxF.hide=0;return}const u=Math.min(1,e/.45,(4.6-e)/.6),w=u*u*(3-2*u),T=moT;T[1]+=.3*w;T[4]+=.3*w;T[7]+=.3*w;T[8]-=.04*w;T[2]-=.04*w;T[5]-=.04*w}}catch(e){}}}
+// during the window, a film he starts at the cinema is the reel
+{const s0=startMovie;startMovie=function(a){try{if(a&&a.fx==='movie'&&wxfOn(Date.now(),'cinema')){const r=wxfReel(Date.now());if(r){a.film=r;wxfQueue()}}}catch(e){}return s0.apply(this,arguments)}}
+// ---- the slow tick (1 Hz, from the house ticker GOV.every): the reel, the TVs, the cinema when you look in, one cut-out at a time
+function wxfTick(){const now=Date.now(),dw=new Date(now).getDay(),sat=dw===6,sun=dw===0,h=hourAt(now);
+  const r=(sat&&h>=12)||sun?wxfReel(now):null;if(r){wxfQueue();if(wxF.q.length)wxfPrep(wxF.q.shift())}
+  // Sunday: Wendell's late show and your cabin TV play it; any other day they play their old film again
+  try{if(sun&&r){if(TV.film!==r){if(TV.film&&!TV.film.me)wxF.tvF=TV.film;TV.film=r}if(typeof CB==='object'&&CB&&CB.film!==r){if(CB.film&&!CB.film.me)wxF.cbF=CB.film;CB.film=r}}
+    else{if(TV.film&&TV.film.me)TV.film=wxF.tvF||null;if(typeof CB==='object'&&CB&&CB.film&&CB.film.me)CB.film=wxF.cbF||null}}catch(e){}
+  // the cinema plays it by itself from 20:00 to 22:00 while its room is open to the view and nobody started a film
+  const c=byId.cinema,on=!!(r&&sat&&h>=20&&h<22&&!MOVIE&&c&&c.screen&&(c.inVis||IN.P===c));if(on){if(!wxF.auto){wxF.auto=1;setMarquee(r.title)}}else if(wxF.auto){wxF.auto=0;if(!MOVIE){try{drawIdleScreen();setMarquee(null)}catch(e){}}}}
+function wxfFrame(dt){if(!wxF.auto||(wxF.last+=dt)<.125)return;wxF.last=0;const r=wxF.reel;if(!r)return;if(wxF.tz==null)wxF.tz=new Date().getTimezoneOffset()*6e4;const el=Math.max(0,Math.floor(((Date.now()-wxF.tz)%864e5)/1e3)-72000)%MOVIE_LEN;drawFilm({sc:byId.cinema.screen,film:r,el,len:MOVIE_LEN})}
+GOV.every('wxFilm',8,dt=>{try{if((wxF.t1+=dt||0)>=1){wxF.t1=0;wxfTick()}wxfFrame(dt||0)}catch(e){wxF.err='tick:'+e.message}});
+// ==== WX END ====
 // ==== JOIN (v20): one thing at a time when the game opens. The replay of the missed hours first, then a look at the town with him in it, then at most one card. ====
 const JN={q:0,tap:-1e9,seen:0,hid:0,r16:0};// q: quiet half seconds in which the town was really on the screen
 for(const ev of['pointerdown','click','keydown'])addEventListener(ev,()=>{JN.tap=performance.now()},true);

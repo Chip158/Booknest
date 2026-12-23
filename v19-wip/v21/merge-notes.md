@@ -27,3 +27,6 @@
 - m8/v20c.html = m7/v20b.html (stories + diary fix) + round 4 sound. Next: b20/* (ancestor v20/base.html), round 4 D and E (ancestor m7/v20a.html).
 - v21/base0.html = m8/y5.html = stories + diary fix + sound + testers speed, first, out, in, menus (ancestor v20/base.html). STILL TO MERGE into the v21 line: b20/cam, b20/life (ancestor v20/base.html), round 4 D and E (ancestor m7/v20a.html). BOOT.done() must stay the last line before `})();`.
 - m9/z4.html = v21/base0.html + cam + life + Today-waits-while-walking = test link 3. Merge into the v21 line with ancestor v21/base0.html.
+- m9/z5.html = z4 + round 4 E (snow tracks, Mocha in the pictures). D still to come (ancestor m7/v20a.html). Switching to Battery saver during play compiles ~25 programs: fix later.
+- m9/z8.html = NEWEST JOINED GAME (21:20 UTC) = z5 + round 4 D (days) + merge rule keeps older words (b29Merge -> f8q). dl2 GONE 0 on B12 and B11. Ancestor for the v21 line: v21/base0.html.
+- Test link 3 (m9/z4) does not have E, D and the merge rule.
