@@ -1,0 +1,15 @@
+PASS paint goes to step 2 (on true, step 2, name Sam)
+PASS customize opens Your Look (Moving Day card steps aside: true)
+PASS #mochaPill and #sky are hidden in Your Look (none, none)
+PASS Your Look casts one ray to his head and picks a clear yaw (tries [[0,null]])
+PASS the first-walk auto-open waits while Your Look is open
+PASS done (closing Your Look) goes to step 3 after 400 ms (on true, step 3)
+PASS "Show me": all 3 boxes unblocked on 4 of 5 rays within 4 s (rays [5,5,4], after 2800 ms, {"rays":[5,5,4],"blk":["2:cabinLogs","2:cabinLogs","2:cabinLogs","2:cabinLogs","2:cabinLogs","2:cabinLogs","2:cabinLogs","2:cabinLogs","2:cabinLogs"],"you":[40.4,65.7],"mdv":{"sc":544.7,"mn":4,"zn":78.3004145720631,"sep":164,"off":0.6,"pt":0.65,"d":9.5,"tx":40.1,"tz":68.4,"cx":34.62905166001138,"cy":7.915791968296881,"cz":60.403136984764956},"yaw":3.71,"pitch":0.64,"cam":"moving","pos":[34.9,7.78,60.04]})
+PASS 5 s later the show-me view still holds and every box is still clear (rays [5,5,4], camera moving)
+PASS the walk-screen chips step aside while the boxes are shown (opacity 0,0,0,0)
+PASS all three boxes sit in the clear middle of the screen, away from the top pills, the right-hand buttons and the joystick ([[351,207],[387,221],[506,269]])
+  boxes on screen [[351,207,0.85],[387,221,0.844],[505,269,0.823]] ["translate(349px, 186px) block","translate(386px, 200px) block","translate(508px, 247px) block"]
+PASS bobbing arrows over the closed boxes (block,block,block)
+PASS boxes through one helper mdBoxAt(k): [[-2.2,5.6],[-1.1,5.6],[2,5.6]]
+PASS a tap on the first box unpacks it (box bits 1)
+PASS no page errors (0)

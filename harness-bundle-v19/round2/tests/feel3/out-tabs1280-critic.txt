@@ -1,0 +1,32 @@
+PASS five tabs, picture over word, 54 px: 📖Diary 74x54 | 👻Mocha 74x54 | 🏘️Town 74x54 | 🎒You 74x54 | ⚙️Settings 74x54
+PASS tab diary: opens (tab-diary, leaf diary, 2 items), title "Diary"
+PASS tab mocha: opens (tab-mocha, leaf me, 3 items), title "Mocha"
+PASS tab town: opens (tab-town, leaf cal, 7 items), title "Town"
+PASS tab you: opens (tab-you, leaf you, 21 items), title "You"
+PASS tab settings: opens (tab-set, leaf set, 10 items), title "Settings"
+PASS every sub-page opens from its button: me, notes, cal, people, week, tnews, biz, letters
+PASS openTab aliases and leaf ids: me:me notes:notes notebook:notes cal:cal calendar:cal set:set feed:feed letters:letters diary:diary you:you
+PASS #resetBtn, #b28fr and #freshBtn are still in the page ({"reset":true,"fr":true,"fresh":true})
+PASS Mocha's page: face card ("Giddy today": "Because you came back. He's on his way to Wendell's House.")
+  mocha page {"face":true,"mood":"Giddy today","why":"Because you came back. He's on his way to Wendell's House.","story":true,"loves":5,"goal":true,"shelf":1,"feed":true,"fold":"Still blank pages: pets, hats, paintings, a bike. He'll get there, or he won't. His call."}
+PASS "hear one" tells a saved story ("“leavenworth in December is a snow globe you can walk around in: Christmas lights on… ✨ …and 7 more things!”")
+PASS empty sections fold into one line ("Still blank pages: pets, hats, paintings, a bike. He'll get there, or he won't. His call.")
+PASS the feed keeps its own page (leaf feed), opened from Mocha's page; title "Mocha's photos"
+PASS diary month tabs work (3 tabs, "December" shows 30 pages)
+PASS search works ("mystery": 5 pages, 4 marks)
+PASS a star keeps a page (starred 6 -> 7; the star is 44x44 px)
+PASS "restore a day" still works (a day button asks "tap again to go back to Saturday"; it sits in Mocha's save: true)
+PASS settings in five plain groups: Look and speed · Sound · Text and motion · Talking · Mocha's save
+PASS only ONE row is called Battery saver (1)
+PASS start over sits at the very bottom (start over)
+PASS text size "biggest" scales the book (zoom 1.3) and not the 3D view (zoom 1); saved as fmTx=bb
+PASS calm motion turned on by hand: panel glides stop (0.001s), the game's reduced-motion checks follow (true)
+PASS calm motion "like my phone" follows the phone's own setting (false/false)
+PASS saved settings keep their old keys (autoSend,mic,saver,pace,dots,mind,cam,lookS,lookInv,camFollow,gfx,snd,fmTx,fmCalm)
+PASS the Battery saver choice is the old toggle (SET.saver true, gfx low)
+PASS Letters: envelope cards (2); the red dot shows for an arrived, unread letter (block)
+PASS a tap unfolds a letter and marks it seen (open true, seen 1)
+PASS the calendar no longer marks letters seen (Letters does)
+PASS the dot counts only arrived, unread letters, not mail waiting in his mailbox (none, waiting 1)
+PASS no page errors (0)
+DONE

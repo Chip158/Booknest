@@ -1,0 +1,277 @@
+== contrast day one
+PASS every text colour in the panel, pill, chat and cards is at least 4.5:1 (835 text elements checked, 0 below)
+PASS no page errors (0)
+== contrast two-week
+PASS every text colour in the panel, pill, chat and cards is at least 4.5:1 (1110 text elements checked, 0 below)
+PASS no page errors (0)
+== map 390 day one
+PASS 390x844 (day one): every known place has a name (32 known, 32 labels)
+PASS 390x844 (day one): labels are 10.5 px (10.5 or more)
+PASS 390x844 (day one): no label covers another by more than 3 px (overlaps [])
+PASS 390x844 (day one): no label is cut (none)
+PASS 390x844 (day one): a tap on empty ground does not move him (tap at 103,152, moved 0.00, map open true)
+PASS 390x844 (day one): "Take me there" lands within 6 units of the right door for all 32 known places (max 4)
+PASS 390x844 (day one): never in water or a wall (all clear)
+PASS 390x844 (day one): F2 one-tap places: 5 chips (mocha, cabin, home, bookstore, records), 65x56 px or more, 1 row(s), no scrolling, not on the map
+PASS 390x844 (day one): the "His house" chip takes you to his door (2.4 units) and closes the map
+PASS 390x844 (day one): map redraw (pins) 0 ms median, 0.2 ms max over 40 (under 4 ms); 238 live 4 Hz redraws so far; the ground (once per open) 1.1 ms
+PASS no page errors (0)
+== map 390 two-week
+PASS 390x844 (two-week save): every known place has a name (37 known, 37 labels)
+PASS 390x844 (two-week save): labels are 10.5 px (10.5 or more)
+PASS 390x844 (two-week save): no label covers another by more than 3 px (overlaps [])
+PASS 390x844 (two-week save): no label is cut (none)
+PASS 390x844 (two-week save): a tap on empty ground does not move him (tap at 103,152, moved 0.00, map open true)
+PASS 390x844 (two-week save): "Take me there" lands within 6 units of the right door for all 37 known places (max 4)
+PASS 390x844 (two-week save): never in water or a wall (all clear)
+PASS 390x844 (two-week save): F2 one-tap places: 5 chips (mocha, cabin, home, cafe, bookstore), 65x56 px or more, 1 row(s), no scrolling, not on the map
+PASS 390x844 (two-week save): the "His house" chip takes you to his door (2.4 units) and closes the map
+PASS 390x844 (two-week save): map redraw (pins) 0 ms median, 0.2 ms max over 40 (under 4 ms); 262 live 4 Hz redraws so far; the ground (once per open) 1.4 ms
+PASS no page errors (0)
+== map 844 day one
+PASS 844x390 (day one): every known place has a name (32 known, 32 labels)
+PASS 844x390 (day one): labels are 10.5 px (10.5 or more)
+PASS 844x390 (day one): no label covers another by more than 3 px (overlaps [])
+PASS 844x390 (day one): no label is cut (none)
+PASS 844x390 (day one): a tap on empty ground does not move him (tap at 40,40, moved 0.00, map open true)
+PASS 844x390 (day one): "Take me there" lands within 6 units of the right door for all 32 known places (max 4)
+PASS 844x390 (day one): never in water or a wall (all clear)
+PASS 844x390 (day one): F2 one-tap places: 5 chips (mocha, cabin, home, bookstore, cinema), 77x52 px or more, 2 row(s), no scrolling, not on the map
+PASS 844x390 (day one): the "His house" chip takes you to his door (2.4 units) and closes the map
+PASS 844x390 (day one): map redraw (pins) 0 ms median, 0.2 ms max over 40 (under 4 ms); 228 live 4 Hz redraws so far; the ground (once per open) 1.1 ms
+PASS no page errors (0)
+== map 844 two-week
+PASS 844x390 (two-week save): every known place has a name (37 known, 37 labels)
+PASS 844x390 (two-week save): labels are 10.5 px (10.5 or more)
+PASS 844x390 (two-week save): no label covers another by more than 3 px (overlaps [])
+PASS 844x390 (two-week save): no label is cut (none)
+PASS 844x390 (two-week save): a tap on empty ground does not move him (tap at 40,40, moved 0.00, map open true)
+PASS 844x390 (two-week save): "Take me there" lands within 6 units of the right door for all 37 known places (max 4)
+PASS 844x390 (two-week save): never in water or a wall (all clear)
+PASS 844x390 (two-week save): F2 one-tap places: 5 chips (mocha, cabin, home, cafe, bookstore), 77x52 px or more, 2 row(s), no scrolling, not on the map
+PASS 844x390 (two-week save): the "His house" chip takes you to his door (2.4 units) and closes the map
+PASS 844x390 (two-week save): map redraw (pins) 0 ms median, 0.1 ms max over 40 (under 4 ms); 256 live 4 Hz redraws so far; the ground (once per open) 1.8 ms
+PASS no page errors (0)
+== map 1280 day one
+PASS 1280x760 (day one): every known place has a name (32 known, 32 labels)
+PASS 1280x760 (day one): labels are 14 px (10.5 or more)
+PASS 1280x760 (day one): no label covers another by more than 3 px (overlaps [])
+PASS 1280x760 (day one): no label is cut (none)
+PASS 1280x760 (day one): a tap on empty ground does not move him (tap at 80,40, moved 0.00, map open true)
+PASS 1280x760 (day one): "Take me there" lands within 6 units of the right door for all 32 known places (max 4)
+PASS 1280x760 (day one): never in water or a wall (all clear)
+PASS 1280x760 (day one): F2 one-tap places: 5 chips (mocha, cabin, home, bookstore, cinema), 115x52 px or more, 2 row(s), no scrolling, not on the map
+PASS 1280x760 (day one): the "His house" chip takes you to his door (2.4 units) and closes the map
+PASS 1280x760 (day one): map redraw (pins) 0 ms median, 0.1 ms max over 40 (under 4 ms); 209 live 4 Hz redraws so far; the ground (once per open) 0.9 ms
+PASS no page errors (0)
+== map 1280 two-week
+PASS 1280x760 (two-week save): every known place has a name (37 known, 37 labels)
+PASS 1280x760 (two-week save): labels are 14 px (10.5 or more)
+PASS 1280x760 (two-week save): no label covers another by more than 3 px (overlaps [])
+PASS 1280x760 (two-week save): no label is cut (none)
+PASS 1280x760 (two-week save): a tap on empty ground does not move him (tap at 80,40, moved 0.00, map open true)
+PASS 1280x760 (two-week save): "Take me there" lands within 6 units of the right door for all 37 known places (max 4)
+PASS 1280x760 (two-week save): never in water or a wall (all clear)
+PASS 1280x760 (two-week save): F2 one-tap places: 5 chips (mocha, cabin, home, cafe, bookstore), 115x52 px or more, 2 row(s), no scrolling, not on the map
+PASS 1280x760 (two-week save): the "His house" chip takes you to his door (2.4 units) and closes the map
+PASS 1280x760 (two-week save): map redraw (pins) 0 ms median, 0.2 ms max over 40 (under 4 ms); 234 live 4 Hz redraws so far; the ground (once per open) 2.6 ms
+PASS no page errors (0)
+== moving day
+PASS paint goes to step 2 (on true, step 2, name Sam)
+PASS customize opens Your Look (Moving Day card steps aside: true)
+PASS #mochaPill and #sky are hidden in Your Look (none, none)
+PASS Your Look casts one ray to his head and picks a clear yaw (tries [[0,null]])
+PASS the first-walk auto-open waits while Your Look is open
+PASS done (closing Your Look) goes to step 3 after 400 ms (on true, step 3)
+PASS "Show me": all 3 boxes unblocked on 4 of 5 rays within 4 s (rays [5,4,5], after 3031 ms, {"rays":[5,4,5],"blk":["1:cabinLogs","1:cabinLogs","1:cabinLogs","1:cabinLogs","1:cabinLogs","1:cabinLogs","2:Mesh","2:Mesh","1:cabinLogs"],"you":[40.4,65.8],"mdv":{"sc":570.8,"mn":5,"sep":205,"off":-0.9,"pt":0.5,"d":9.5,"tx":40.1,"tz":68.4},"yaw":2.29,"pitch":0.5,"cam":"moving","pos":[49.25,7.19,60.19]})
+  boxes on screen [[90,556,0.842],[148,521,0.851],[279,442,0.872]] ["translate(88px, 515px) block","translate(147px, 482px) block","translate(280px, 406px) block"]
+PASS bobbing arrows over the closed boxes (block,block,block)
+PASS boxes through one helper mdBoxAt(k): [[-2.2,5.6],[-1.1,5.6],[2,5.6]]
+PASS a tap on the first box unpacks it (box bits 1)
+PASS no page errors (0)
+== words two-week
+PASS "how do i play" gets its own answer 5/5 in person ("there's no winning! watch me, walk around, tap people. the map is in your bag 🗺 you could try fishing off the pier 🎣")
+PASS "help" gets its own answer 5/5 in person ("there's no winning! watch me, walk around, tap people. the map is in your bag 🗺 Rainy Day Books is open till 8pm. you could pop in")
+PASS "i'm bored" gets its own answer 5/5 in person ("Rain City Records is open till 8pm. you could pop in")
+PASS "who are you" gets its own answer 5/5 in person ("i'm mocha! i'm a ghost. a small one. i live at 13 maple row 👻")
+PASS "where am i" gets its own answer 5/5 in person ("rain city! right by Wendell's House, if you want to be exact")
+PASS "where are you" gets its own answer 5/5 in person ("i'm on my way to Wendell's House!")
+PASS "how do i play" gets its own answer 5/5 by text ("there's no winning! watch me, walk around, tap people. the map is in your bag 🗺 the crows by the square love peanuts 🥜")
+PASS "help" gets its own answer 5/5 by text ("there's no winning! watch me, walk around, tap people. the map is in your bag 🗺 Rain City Records is open till 8pm. you could pop in")
+PASS "i'm bored" gets its own answer 5/5 by text ("Rain City Records is open till 8pm. you could pop in")
+PASS "who are you" gets its own answer 5/5 by text ("i'm mocha! i'm a ghost. a small one. i live at 13 maple row 👻")
+PASS "where am i" gets its own answer 5/5 by text ("rain city! right by Wendell's House, if you want to be exact")
+PASS "where are you" gets its own answer 5/5 by text ("reading side by side with Wendell at Wendell's House ✨")
+PASS the bored suggestion is true every time (12/12)
+PASS flPl and flA: ["1 chat","3 chats","1 story","2 stories","a pair of teal headphones","a pair of glasses","a pair of antlers","a red scarf"]
+PASS display words: "a pair of teal headphones at 10:30pm, open 6pm to 11pm · hasn't happened yet" / "on his way home"
+PASS a search of all tabs finds no "1 chats", "1 texts", "-> home", "kept 0" or 24-hour times
+PASS each why-reason is a full sentence (["Because you came back.","Because something small went right.","Because he has everything he needs right now.","He loves reading."])
+PASS status pill in words, wraps instead of cutting ("💭 reading side by side with Wendell", normal, cut false)
+PASS a long status uses two lines, never a cut (height 36 px, line 15 px)
+PASS "your name" is hidden once he knows it
+PASS no page errors (0)
+== words day one
+PASS "how do i play" gets its own answer 5/5 in person ("there's no winning! watch me, walk around, tap people. the map is in your bag 🗺 Rainy Day Books is open till 8pm. you could pop in")
+PASS "help" gets its own answer 5/5 in person ("there's no winning! watch me, walk around, tap people. the map is in your bag 🗺 Rain City Records is open till 8pm. you could pop in")
+PASS "i'm bored" gets its own answer 5/5 in person ("the crows by the square love peanuts 🥜")
+PASS "who are you" gets its own answer 5/5 in person ("i'm mocha! i'm a ghost. a small one. i live at 13 maple row 👻")
+PASS "where am i" gets its own answer 5/5 in person ("rain city! right by Wendell's House, if you want to be exact")
+PASS "where are you" gets its own answer 5/5 in person ("i'm on my way to Wendell's House!")
+PASS "how do i play" gets its own answer 5/5 by text ("there's no winning! watch me, walk around, tap people. the map is in your bag 🗺 you could try fishing off the pier 🎣")
+PASS "help" gets its own answer 5/5 by text ("there's no winning! watch me, walk around, tap people. the map is in your bag 🗺 the crows by the square love peanuts 🥜")
+PASS "i'm bored" gets its own answer 5/5 by text ("you could try fishing off the pier 🎣")
+PASS "who are you" gets its own answer 5/5 by text ("i'm mocha! i'm a ghost. a small one. i live at 13 maple row 👻")
+PASS "where am i" gets its own answer 5/5 by text ("rain city! right by Wendell's House, if you want to be exact")
+PASS "where are you" gets its own answer 5/5 by text ("i'm at Wendell's House! doing the jigsaw at Wendell's ✨")
+PASS the bored suggestion is true every time (12/12)
+PASS flPl and flA: ["1 chat","3 chats","1 story","2 stories","a pair of teal headphones","a pair of glasses","a pair of antlers","a red scarf"]
+PASS display words: "a pair of teal headphones at 10:30pm, open 6pm to 11pm · hasn't happened yet" / "on his way home"
+PASS a search of all tabs finds no "1 chats", "1 texts", "-> home", "kept 0" or 24-hour times
+PASS each why-reason is a full sentence (["Because it is sweater season.","He has never been there before.","He wanted some company.","It was on his plan for today."])
+PASS status pill in words, wraps instead of cutting ("💭 doing the jigsaw at Wendell's", normal, cut false)
+PASS a long status uses two lines, never a cut (height 36 px, line 15 px)
+PASS "your name" is hidden once he knows it
+PASS no page errors (0)
+== tabs two-week
+PASS five tabs, picture over word, 54 px: 📖Diary 72x54 | 👻Mocha 72x54 | 🏘️Town 72x54 | 🎒You 72x54 | ⚙️Settings 72x54
+PASS the book is 78.0% high on the phone, the chat bar hidden (true), tabs at the bottom (true)
+PASS tab diary: opens (tab-diary, leaf diary, 2 items), title "Diary"
+PASS tab mocha: opens (tab-mocha, leaf me, 3 items), title "Mocha"
+PASS tab town: opens (tab-town, leaf cal, 7 items), title "Town"
+PASS tab you: opens (tab-you, leaf you, 21 items), title "You"
+PASS tab settings: opens (tab-set, leaf set, 10 items), title "Settings"
+PASS every sub-page opens from its button: me, notes, cal, people, week, tnews, biz, letters
+PASS openTab aliases and leaf ids: me:me notes:notes notebook:notes cal:cal calendar:cal set:set feed:feed letters:letters diary:diary you:you
+PASS #resetBtn, #b28fr and #freshBtn are still in the page ({"reset":true,"fr":true,"fresh":true})
+PASS Mocha's page: face card ("Giddy today": "Because you came back. He's on his way home.")
+  mocha page {"face":true,"mood":"Giddy today","why":"Because you came back. He's on his way home.","story":true,"loves":5,"goal":true,"shelf":1,"feed":true,"fold":"Still blank pages: pets, hats, paintings, a bike. He'll get there, or he won't. His call."}
+PASS "hear one" tells a saved story ("“leavenworth in December is a snow globe you can walk around in: Christmas lights on… ✨ …and 7 more things!”")
+PASS empty sections fold into one line ("Still blank pages: pets, hats, paintings, a bike. He'll get there, or he won't. His call.")
+PASS the feed keeps its own page (leaf feed), opened from Mocha's page; title "Mocha's photos"
+PASS diary month tabs work (3 tabs, "December" shows 30 pages)
+PASS search works ("rabbit": 1 pages, 1 marks)
+PASS a star keeps a page (starred 6 -> 7; the star is 44x44 px)
+PASS "restore a day" still works (a day button asks "tap again to go back to Saturday"; it sits in Mocha's save: true)
+PASS settings in five plain groups: Look and speed · Sound · Text and motion · Talking · Mocha's save
+PASS only ONE row is called Battery saver (1)
+PASS start over sits at the very bottom (start over)
+PASS text size "biggest" scales the book (zoom 1.3) and not the 3D view (zoom 1); saved as fmTx=bb
+PASS calm motion turned on by hand: panel glides stop (0.001s), the game's reduced-motion checks follow (true)
+PASS calm motion "like my phone" follows the phone's own setting (false/false)
+PASS saved settings keep their old keys (autoSend,mic,saver,pace,dots,mind,cam,lookS,lookInv,camFollow,gfx,snd,fmTx,fmCalm)
+PASS the Battery saver choice is the old toggle (SET.saver true, gfx low)
+PASS every tappable thing in the book is at least 44x44 (0 under: )
+PASS Letters: envelope cards (2); the red dot shows for an arrived, unread letter (block)
+PASS a tap unfolds a letter and marks it seen (open true, seen 1)
+PASS the calendar no longer marks letters seen (Letters does)
+PASS the dot counts only arrived, unread letters, not mail waiting in his mailbox (none, waiting 1)
+PASS no page errors (0)
+== tabs day one
+PASS five tabs, picture over word, 54 px: 📖Diary 72x54 | 👻Mocha 72x54 | 🏘️Town 72x54 | 🎒You 72x54 | ⚙️Settings 72x54
+PASS the book is 78.0% high on the phone, the chat bar hidden (true), tabs at the bottom (true)
+PASS tab diary: opens (tab-diary, leaf diary, 2 items), title "Diary"
+PASS tab mocha: opens (tab-mocha, leaf me, 3 items), title "Mocha"
+PASS tab town: opens (tab-town, leaf cal, 7 items), title "Town"
+PASS tab you: opens (tab-you, leaf you, 21 items), title "You"
+PASS tab settings: opens (tab-set, leaf set, 10 items), title "Settings"
+PASS every sub-page opens from its button: me, notes, cal, people, week, tnews, biz, letters
+PASS openTab aliases and leaf ids: me:me notes:notes notebook:notes cal:cal calendar:cal set:set feed:feed letters:letters diary:diary you:you
+PASS #resetBtn, #b28fr and #freshBtn are still in the page ({"reset":true,"fr":true,"fresh":true})
+PASS Mocha's page: face card ("Cheerful today": "Because it is sweater season. He's on his way to Emerald Public Library.")
+  mocha page {"face":true,"mood":"Cheerful today","why":"Because it is sweater season. He's on his way to Emerald Public Library.","story":false,"loves":0,"goal":true,"shelf":0,"feed":false,"fold":"Still blank pages: pets, decorations, hats, paintings, treasures, hobbies, a bike, a phone. He'll get there, or he won't. His call."}
+PASS empty sections fold into one line ("Still blank pages: pets, decorations, hats, paintings, treasures, hobbies, a bike, a phone. He'll get there, or he won't. His call.")
+PASS diary month tabs work (3 tabs, "December" shows 1 pages)
+FAIL search works ("injust": 0 pages, 0 marks)
+PASS a star keeps a page (starred 0 -> 1; the star is 44x44 px)
+PASS "restore a day" still works (a day button asks "tap again to go back to Saturday"; it sits in Mocha's save: true)
+PASS settings in five plain groups: Look and speed · Sound · Text and motion · Talking · Mocha's save
+PASS only ONE row is called Battery saver (1)
+PASS start over sits at the very bottom (start over)
+PASS text size "biggest" scales the book (zoom 1.3) and not the 3D view (zoom 1); saved as fmTx=bb
+PASS calm motion turned on by hand: panel glides stop (0.001s), the game's reduced-motion checks follow (true)
+PASS calm motion "like my phone" follows the phone's own setting (false/false)
+PASS saved settings keep their old keys (autoSend,mic,saver,pace,dots,mind,cam,lookS,lookInv,camFollow,gfx,snd,fmTx,fmCalm)
+PASS the Battery saver choice is the old toggle (SET.saver true, gfx low)
+PASS every tappable thing in the book is at least 44x44 (0 under: )
+PASS Letters: envelope cards (1); the red dot shows for an arrived, unread letter (block)
+PASS a tap unfolds a letter and marks it seen (open true, seen 1)
+PASS the calendar no longer marks letters seen (Letters does)
+PASS the dot counts only arrived, unread letters, not mail waiting in his mailbox (none, waiting 1)
+PASS no page errors (0)
+== tabs 1280
+PASS five tabs, picture over word, 54 px: 📖Diary 74x54 | 👻Mocha 74x54 | 🏘️Town 74x54 | 🎒You 74x54 | ⚙️Settings 74x54
+PASS tab diary: opens (tab-diary, leaf diary, 2 items), title "Diary"
+FAIL tab mocha: opens (tab-diary, leaf diary, 2 items), title "Diary"
+FAIL tab town: opens (tab-diary, leaf diary, 2 items), title "Diary"
+FAIL tab you: opens (tab-diary, leaf diary, 2 items), title "Diary"
+FAIL tab settings: opens (tab-diary, leaf diary, 2 items), title "Diary"
+FAIL every sub-page opens from its button: me✗, notes✗, cal✗, people✗, week✗, tnews✗, biz✗, letters✗
+PASS openTab aliases and leaf ids: me:me notes:notes notebook:notes cal:cal calendar:cal set:set feed:feed letters:letters diary:diary you:you
+PASS #resetBtn, #b28fr and #freshBtn are still in the page ({"reset":true,"fr":true,"fresh":true})
+PASS Mocha's page: face card ("Giddy today": "Because you came back. He's on his way to Lantern & Wick.")
+  mocha page {"face":true,"mood":"Giddy today","why":"Because you came back. He's on his way to Lantern & Wick.","story":true,"loves":5,"goal":true,"shelf":1,"feed":true,"fold":"Still blank pages: pets, hats, paintings, a bike. He'll get there, or he won't. His call."}
+FAIL "hear one" tells a saved story ("undefined")
+PASS empty sections fold into one line ("Still blank pages: pets, hats, paintings, a bike. He'll get there, or he won't. His call.")
+FAIL the feed keeps its own page (leaf feed), opened from Mocha's page; title "Settings"
+PASS diary month tabs work (3 tabs, "December" shows 30 pages)
+PASS search works ("chipmunk": 1 pages, 1 marks)
+PASS a star keeps a page (starred 6 -> 7; the star is 44x44 px)
+PASS "restore a day" still works (a day button asks "tap again to go back to Saturday"; it sits in Mocha's save: true)
+PASS settings in five plain groups: Look and speed · Sound · Text and motion · Talking · Mocha's save
+PASS only ONE row is called Battery saver (1)
+PASS start over sits at the very bottom (start over)
+PASS text size "biggest" scales the book (zoom 1.3) and not the 3D view (zoom 1); saved as fmTx=bb
+PASS calm motion turned on by hand: panel glides stop (0.001s), the game's reduced-motion checks follow (true)
+PASS calm motion "like my phone" follows the phone's own setting (false/false)
+PASS saved settings keep their old keys (autoSend,mic,saver,pace,dots,mind,cam,lookS,lookInv,camFollow,gfx,snd,fmTx,fmCalm)
+PASS the Battery saver choice is the old toggle (SET.saver true, gfx low)
+PASS Letters: envelope cards (2); the red dot shows for an arrived, unread letter (block)
+PASS a tap unfolds a letter and marks it seen (open true, seen 1)
+PASS the calendar no longer marks letters seen (Letters does)
+PASS the dot counts only arrived, unread letters, not mail waiting in his mailbox (none, waiting 1)
+PASS no page errors (0)
+== small two-week
+PASS the reset arrow has words: "⟲ put it all back"
+PASS the first tap only asks ("tap again: undo every change in this room?"); the room is unchanged (true)
+PASS the second tap puts it all back (moved false; changed back false; asks 1, ran 1)
+PASS "open the sticker book" is a styled 44 px button, not a browser default ([205,44,"none","rgb(255, 250, 242)","999px"])
+PASS "collect" is 67x44 px
+PASS text size "bigger" scales bubbles (1.15) and chat (1.15), never the 3D view (1) or its world labels (1)
+PASS no page errors (0)
+== budget
+before.html {"draws":{"town-overview":95,"main-street":221,"mocha-home":33,"cabin-decor":22,"walker-front":126},"progV":70,"tex":209,"surf":{"prog":70,"tex":217,"draws":125},"own":{"tex":0,"geo":0},"heap":[131000000,131000000,131000000,131000000,131000000,131000000,131000000,131000000],"pv":49,"size":43156,"errs":[]}
+index.html {"draws":{"town-overview":271,"main-street":222,"mocha-home":33,"cabin-decor":22,"walker-front":124},"progV":70,"tex":210,"surf":{"prog":70,"tex":218,"draws":124},"own":{"tex":0,"geo":0},"heap":[131000000,131000000,131000000,131000000,131000000,131000000,131000000,131000000],"pv":68,"size":45070,"errs":[]}
+draw deltas [["town-overview",176],["main-street",1],["mocha-home",0],["cabin-decor",0],["walker-front",-2]]
+FAIL 0 draws added in the town views ([["town-overview",176],["main-street",1],["mocha-home",0],["cabin-decor",0],["walker-front",-2]]; walker-front follows where the walker happens to be, so it varies by +-170 between any two runs of the same build)
+PASS 0 shader programs added (after the views: before 70, now 70; after the book, map, Moving Day and Your Look: before 70, now 70)
+PASS 0 textures, meshes, materials or lights added: the block creates none (0 in its source); 3 rounds of book pages and the map add 0 textures and 0 geometries (the map ground is a 2D canvas off the GPU). Town totals for the record: 209 / 210 (lazy, timing-dependent)
+PASS the one new save field S.you.pv is 68 bytes (12 places at most, counts capped at 999); whole save 43156 -> 45070 bytes
+idle heap growth KB/s: before 0.0 now 0.0
+PASS no page errors ([])
+== saves
+save60.json before {"keys":101,"diary":160,"coins":27,"paint":1,"mail":0,"bonds":13,"you":62,"owned":2,"learned":17,"posts":0} after {"keys":101,"diary":160,"coins":44,"paint":1,"mail":0,"bonds":13,"you":62,"owned":2,"learned":17,"posts":0}
+PASS save60.json: every saved top-level key is still there (none missing)
+PASS save60.json: nothing lost (diary 160->160, paintings 1->1, mail 0->0, bonds 13->13, posts 0->0)
+PASS save60.json: S.you.pv filled by fmFix ({})
+PASS save60.json: no FEEL-3 hook errors ([])
+PASS save60.json: no page errors ([])
+save-v18.json before {"keys":96,"diary":58,"coins":152,"paint":1,"mail":0,"bonds":4,"you":62,"owned":1,"learned":3,"posts":0} after {"keys":100,"diary":69,"coins":172,"paint":1,"mail":2,"bonds":4,"you":62,"owned":1,"learned":3,"posts":0}
+PASS save-v18.json: every saved top-level key is still there (none missing)
+PASS save-v18.json: nothing lost (diary 58->69, paintings 1->1, mail 0->2, bonds 4->4, posts 0->0)
+PASS save-v18.json: S.you.pv filled by fmFix ({})
+PASS save-v18.json: no FEEL-3 hook errors ([])
+PASS save-v18.json: no page errors ([])
+== smoke 9
+}
+errs []
+== smoke 15
+}
+errs []
+== smoke 21
+}
+errs []
+== smoke 1
+}
+errs []
+SUITE DONE

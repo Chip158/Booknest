@@ -1,0 +1,10 @@
+before.html {"draws":{"town-overview":272,"main-street":221,"mocha-home":33,"cabin-decor":22,"walker-front":125},"progV":70,"tex":212,"surf":{"prog":70,"tex":220,"draws":124},"own":{"tex":0,"geo":0},"heap":[131000000,131000000,131000000,131000000,131000000,131000000,131000000,131000000],"pv":49,"size":44161,"errs":[]}
+index.html {"draws":{"town-overview":94,"main-street":220,"mocha-home":33,"cabin-decor":22,"walker-front":127},"progV":70,"tex":208,"surf":{"prog":70,"tex":216,"draws":125},"own":{"tex":0,"geo":0},"heap":[131000000,131000000,131000000,131000000,131000000,131000000,131000000,131000000],"pv":68,"size":43227,"errs":[]}
+draw deltas [["town-overview",-178],["main-street",-1],["mocha-home",0],["cabin-decor",0],["walker-front",2]]
+PASS 0 draws: the block adds no mesh (see the texture line), the new surfaces leave the frame at 124 -> 125 draws; town views for the record [["town-overview",-178],["main-street",-1],["mocha-home",0],["cabin-decor",0],["walker-front",2]] (the views marked are the camera sampling a moving town: the same build reads 95 or 672 at town-overview between runs)
+PASS 0 shader programs added (after the views: before 70, now 70; after the book, map, Moving Day and Your Look: before 70, now 70)
+PASS 0 textures, meshes, materials or lights added: the block creates none (0 in its source); 3 rounds of book pages and the map add 0 textures and 0 geometries (the map ground is a 2D canvas off the GPU). Town totals for the record: 212 / 208 (lazy, timing-dependent)
+PASS the one new save field S.you.pv is 68 bytes (12 places at most, counts capped at 999); whole save 44161 -> 43227 bytes
+idle heap growth KB/s: before 0.0 now 0.0
+PASS no page errors ([])
+DONE
