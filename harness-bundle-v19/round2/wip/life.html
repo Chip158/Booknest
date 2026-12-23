@@ -3105,7 +3105,7 @@ const rmPlain=mt=>mt&&mt.isMeshToonMaterial&&!mt.map&&!mt.transparent&&!mt.emiss
 function rmPendList(p,R){if(p.rmPendG)return p.rmPendG;const L=[];for(const c of R.children){if(c.userData.dyn)continue;if(RMK.pend[c.userData.kind]||(!c.userData.kind&&c.children.some(o=>o.material===B12M.pend)))L.push(c)}p.rmPendG=new Set(L.slice(0,6));return p.rmPendG}
 // LIT parts (vertex colours, MeshBasic) of a subtree -> one mesh in `par` coords
 function rmLitMesh(list,par,mat){if(!list.length)return null;par.updateMatrixWorld(true);_rmI.copy(par.matrixWorld).invert();const P=[],C=[];
-  for(const [o,col] of list){_rmM.multiplyMatrices(_rmI,o.matrixWorld);const g=o.geometry,pa=g.attributes.position,I=g.index,n=I?I.count:pa.count;_rmC.set(col);for(let j=0;j<n;j++){_rmV.fromBufferAttribute(pa,I?I.getX(j):j).applyMatrix4(_rmM);P.push(_rmV.x,_rmV.y,_rmV.z);C.push(_rmC.r,_rmC.g,_rmC.b)}}
+  for(const [o,col] of list){_rmM.multiplyMatrices(_rmI,o.matrixWorld);const g=o.geometry,pa=g.attributes.position,I=g.index,n=I?I.count:pa.count;_rmC.set(col);if(mat===RMW.litM)_rmC.multiplyScalar(.9);for(let j=0;j<n;j++){_rmV.fromBufferAttribute(pa,I?I.getX(j):j).applyMatrix4(_rmM);P.push(_rmV.x,_rmV.y,_rmV.z);C.push(_rmC.r,_rmC.g,_rmC.b)}}
   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(P,3));geo.setAttribute('color',new THREE.Float32BufferAttribute(C,3));geo.computeBoundingSphere();const m=new THREE.Mesh(geo,mat);m.castShadow=m.receiveShadow=false;m.userData.keep=1;m.userData.bk=1;par.add(m);return m}
 // plain toon meshes -> BAKEMI chunk(s) in `par` coords (same shading factor as innerMerge's Batcher)
 function rmToonMesh(list,par,shadow){if(!list.length)return[];par.updateMatrixWorld(true);_rmI.copy(par.matrixWorld).invert();const B=Batcher(Infinity);for(const o of list){_rmM.multiplyMatrices(_rmI,o.matrixWorld);B.addM('vc',o.geometry,o.material.color,_rmM,0,0,null)}
@@ -3113,11 +3113,13 @@ function rmToonMesh(list,par,shadow){if(!list.length)return[];par.updateMatrixWo
 function rmLitMat(p){const A=p.rs;if(A){if(!A.mat){A.mat=new THREE.MeshBasicMaterial({vertexColors:true});A.mat.name='LIT:'+p.id}return A.mat}return RMW.litM}
 // split one subtree into toon / lit / other (others are re-parented as they are)
 function rmSplit(root,toon,lit,other){root.traverse(o=>{if(!(o.isMesh||o.isSprite)||o.isInstancedMesh)return;if(o.material===RMLITP)lit.push([o,o.userData.lc]);else if(o.isMesh&&rmPlain(o.material)&&!Array.isArray(o.material))toon.push(o);else other.push(o)})}
-function rmPrep(p){const R=p.inner;if(!R||p.rmDone)return;p.rmDone=1;R.updateMatrixWorld(true);const pend=rmPendList(p,R);p.pend=[];
+// one hanging lamp -> one merged mesh (1 draw), listed in p.pend in world coords
+function rmPendOne(p,R,g){const toon=[],lit=[],other=[];g.traverse(o=>{if(!(o.isMesh)||o.isInstancedMesh)return;if(o.material===RMLITP)lit.push([o,o.userData.lc]);else if(o.material===B12M.pend&&p.rs)lit.push([o,'#FFF0CC']);else if(rmPlain(o.material))toon.push(o);else other.push(o)});
+   if(p.rs){for(const o of toon)lit.push([o,'#'+o.material.color.getHexString()]);toon.length=0}const ms=rmToonMesh(toon,g,false),lm=rmLitMesh(lit,g,p.rs?RMW.litM:rmLitMat(p));for(const o of toon.concat(lit.map(a=>a[0])))o.parent&&o.parent.remove(o);for(const o of other)o.userData.keep=1;ms.forEach(m=>m.castShadow=false);
+   const B=rmBox(R,g,_rmB);if(B.isEmpty())return;_rmV.set((B.min.x+B.max.x)/2,B.min.y,(B.min.z+B.max.z)/2).applyMatrix4(R.matrixWorld);g.userData.rmPend=1;p.pend.push({o:g,x:+_rmV.x.toFixed(2),y:+_rmV.y.toFixed(2),z:+_rmV.z.toFixed(2)});RMK.n.pend++}
+function rmPrep(p){const R=p.inner;if(!R||p.rmDone)return;p.rmDone=1;R.updateMatrixWorld(true);const pend=rmPendList(p,R);p.pend=p.pend||[];
   // 1. hanging lamps: one merged group each
-  for(const g of pend){const toon=[],lit=[],other=[];g.traverse(o=>{if(!(o.isMesh)||o.isInstancedMesh)return;if(o.material===RMLITP)lit.push([o,o.userData.lc]);else if(o.material===B12M.pend&&p.rs)lit.push([o,'#FFE6B0']);else if(rmPlain(o.material))toon.push(o);else other.push(o)});
-   if(p.rs){for(const o of toon)lit.push([o,'#'+o.material.color.getHexString()]);toon.length=0}const ms=rmToonMesh(toon,g,false),lm=rmLitMesh(lit,g,rmLitMat(p));for(const o of toon.concat(lit.map(a=>a[0])))o.parent&&o.parent.remove(o);for(const o of other)o.userData.keep=1;ms.forEach(m=>m.castShadow=false);
-   const B=rmBox(R,g,_rmB);if(B.isEmpty())continue;_rmV.set((B.min.x+B.max.x)/2,B.min.y,(B.min.z+B.max.z)/2).applyMatrix4(R.matrixWorld);g.userData.rmPend=1;p.pend.push({o:g,x:+_rmV.x.toFixed(2),y:+_rmV.y.toFixed(2),z:+_rmV.z.toFixed(2)});RMK.n.pend++}
+  for(const g of pend)if(!g.userData.rmPend)rmPendOne(p,R,g);
   // 2. side-wall kit and flat art -> one group per side wall (on p.walls, after rsWalls)
   const S={'-1':[],'1':[]};
   for(const c of R.children.slice()){const u=c.userData;if(u.dyn||pend.has(c)||u.rmPend||u.rmWall)continue;const kit=!!RMK.wall[u.kind];
@@ -3126,11 +3128,12 @@ function rmPrep(p){const R=p.inner;if(!R||p.rmDone)return;p.rmDone=1;R.updateMat
   for(const s of [-1,1]){const L=S[s];if(!L.length)continue;const G=new THREE.Group();G.name='rmWall'+(s<0?'L':'R');G.userData.rmWall=s;R.add(G);G.updateMatrixWorld(true);const toon=[],lit=[],other=[];for(const q of L)rmSplit(q,toon,lit,other);for(const [o,c] of lit){o.material=lam(c);toon.push(o)}lit.length=0;
    rmToonMesh(toon,G,false);rmLitMesh(lit,G,rmLitMat(p));for(const o of other){G.attach(o);o.userData.keep=1}for(const q of L)q.parent&&q.parent.remove(q);
    (p.walls||(p.walls=[])).push([G,'x',s]);RMK.n.side++}}
+{const f0=rsHome;rsHome=function(p,grp){const r=f0.apply(this,arguments);try{const L=p.rmPendG;if(L&&grp){p.pend=p.pend||[];grp.updateMatrixWorld(true);for(const g of L)if(g.parent===grp&&!g.userData.rmPend)rmPendOne(p,grp,g)}}catch(e){console.error('LIFE-3 home pend',e)}return r}}
 {const f0=innerMerge;innerMerge=function(p){try{rmPrep(p)}catch(e){console.error('LIFE-3 rmPrep',p&&p.id,e)}return f0.apply(this,arguments)}}
 // LIT merge: window parts -> the room's glass mesh (living-window texture, UVs from each pane's own outline); lamp / side-wall parts held back for rmPrep
-{const f0=rsLitMerge;rsLitMerge=function(root,p,A,host){const W=[];try{root.updateMatrixWorld(true);const pend=host?null:rmPendList(p,root);
-   root.traverse(o=>{if(!o.isMesh||o.material!==RSLITM)return;if(o.userData.win){W.push(o);return}if(host)return;let t=o;while(t.parent&&t.parent!==root)t=t.parent;
-    if(pend.has(t)||(RMK.wall[t.userData.kind]&&rmSideOf(p,root,t,true)))o.material=RMLITP});
+{const f0=rsLitMerge;rsLitMerge=function(root,p,A,host){const W=[];try{root.updateMatrixWorld(true);const pend=host?(p.id==='home'?rmPendList(p,root):null):rmPendList(p,root);
+   root.traverse(o=>{if(!o.isMesh||o.material!==RSLITM)return;if(o.userData.win){W.push(o);return}if(host&&!pend)return;let t=o;while(t.parent&&t.parent!==root)t=t.parent;
+    if(pend.has(t)||!host&&(RMK.wall[t.userData.kind]&&rmSideOf(p,root,t,true)))o.material=RMLITP});
    _rmI.copy(root.matrixWorld).invert();for(const o of W){o.userData.rmM=new THREE.Matrix4().multiplyMatrices(_rmI,o.matrixWorld);o.parent.remove(o)}}catch(e){console.error('LIFE-3 rsLitMerge pre',p&&p.id,e)}
   const r=f0.apply(this,arguments);
   try{if(W.length){const par=root;const P=[],U=[];
@@ -3142,7 +3145,7 @@ function rmPrep(p){const R=p.inner;if(!R||p.rmDone)return;p.rmDone=1;R.updateMat
 // ---------- the dressing kit ----------
 const RMT={};// shared small textures (one per wall style / floor), UVs scaled per surface instead of per-texture repeat
 function rmFaceUV(geo,nx,ny,nz,su,sv){const N=geo.attributes.normal,U=geo.attributes.uv;if(!N||!U)return;for(let i=0;i<N.count;i++)if(N.getX(i)*nx+N.getY(i)*ny+N.getZ(i)*nz>.9)U.setXY(i,U.getX(i)*su,U.getY(i)*sv);U.needsUpdate=true}
-function rmWallMat(st,up){const k='w:'+st+':'+(up||'');if(RMT[k])return RMT[k];const big=rsWallTex(st,8,up),c=document.createElement('canvas');c.width=32;c.height=256;c.getContext('2d').drawImage(big.image,0,0,32,256);big.dispose();
+function rmWallMat(st,up){const k='w:'+st+':'+(up||'');if(RMT[k])return RMT[k];const big=rsWallTex(st,8,up),c=document.createElement('canvas');c.width=32;c.height=256;const g2=c.getContext('2d');g2.drawImage(big.image,0,0,32,256);big.dispose();if(up&&st!=='walnut'){_rmC.set(up).multiplyScalar(.74);g2.fillStyle='#'+_rmC.getHexString();g2.fillRect(0,0,32,107);g2.fillStyle='rgba(30,14,10,.22)';g2.fillRect(0,0,32,5)}
   const t=new THREE.CanvasTexture(c);t.wrapS=THREE.RepeatWrapping;t.anisotropy=TIER.aniso;const m=rsTi(new ToonM({map:t}));m.userData.rsWall=st;return RMT[k]=m}
 function rmWalls(p,st,up){if(!p.walls)return;for(const [mesh,ax,sg] of p.walls.slice(0,3)){const side=ax==='z'?'back':sg<0?'left':'right',fi=side==='back'?4:side==='left'?0:1;if(!Array.isArray(mesh.material))continue;
   const ms=mesh.material.slice();ms[fi]=rmWallMat(typeof st==='string'?st:st[side],up);mesh.material=ms;const n=[[1,0,0],[-1,0,0],0,0,[0,0,1]][fi];rmFaceUV(mesh.geometry,n[0],n[1],n[2],Math.max(1,Math.round((side==='back'?p.w:p.d)/1.2)),p.h/8)}}
@@ -3175,7 +3178,7 @@ function rmPlant(R,x,z,s,c,seed){const g=rsGrp(R,'plant'),r=seeded(seed||3);cyl(
 const rmArt=r=>[[.5,.3,(r()-.5)*.1,(r()-.5)*.1,3+Math.floor(r()*5)],[.25,.18,(r()-.5)*.2,.08,3+Math.floor(r()*5)]];
 // ---------- the plain rooms, dressed (owner's room rules: three layers on every wall, a hero on the door axis, 3-6 lights, one cream surface, 2-3 repeated accents) ----------
 const RMFRUIT=['#C2412C','#E8A050','#7FA84A','#D0683A','#E9C46A'];
-RS.grocery={walls:null,build(p,R,A){const top=p.h,r=seeded(71);{let fm=null;R.traverse(o=>{if(o.isMesh&&o.material===B12M.fridge){if(!fm){fm=B12M.fridge.clone();fm.color.set('#C8DCE6');fm.emissiveIntensity=.1}o.material=fm}})}rmWalls(p,'bead');rmFloor(p,R,'honey');rmDropPend(p,R);rsWainscot(R,p,['back','left','right'],true);rsCrown(R,p,['back','left','right'],INT.ivoryTrim);
+RS.grocery={walls:null,build(p,R,A){const top=p.h,r=seeded(71);{let fm=null;R.traverse(o=>{if(o.isMesh&&o.material===B12M.fridge){if(!fm){fm=B12M.fridge.clone();fm.color.set('#C8DCE6');fm.emissiveIntensity=.1}o.material=fm}})}rmWalls(p,'bead','#DCC6A6');rmFloor(p,R,'honey');rmDropPend(p,R);rsWainscot(R,p,['back','left','right'],true);rsCrown(R,p,['back','left','right'],INT.ivoryTrim);
   for(const x of [-5.5,0,5.5])fxGlobe3(R,A,p,x,-.3,4.3,top);
   {const g=rsGrp(R,'crates');rmCrate(g,-.55,.3,-3.0,.06,RMFRUIT.slice(0,3),r);rmCrate(g,.5,.3,-3.05,-.08,RMFRUIT.slice(2),r);rmCrate(g,0,.72,-3.15,.03,['#C2412C','#D0683A'],r);box(2.3,.08,.9,INT.walnut,0,.31,-3.05,g,false)}
   rsPut(R,'chalk',1.75,.3,-2.6,-.4);rmPlant(R,-3.3,4.6,1,'#3F6F5A',4);rmPlant(R,3.3,4.6,.9,INT.oxblood,6);
@@ -3183,9 +3186,9 @@ RS.grocery={walls:null,build(p,R,A){const top=p.h,r=seeded(71);{let fm=null;R.tr
   rmShelf(R,p,'right',4.8,2.8,2.2,[['jar',['#E9C46A','#C2412C','#F4F1EA']]],13);rsFrame(R,p,'right',4.8,4.2,1.1,.8,[[.5,.35,0,0,7]]);
   rmShelf(R,p,'back',8.4,2.3,3.6,[['crate',RMFRUIT]],14);rmShelf(R,p,'back',8.4,3.2,3.6,[['jar',['#7FA84A','#F4F1EA','#E8A050']]],15);rsFrame(R,p,'back',8.4,4.6,1.6,1.0,[[.9,.55,0,0,3],[.3,.2,.4,.2,7]]);
   for(const u of [-8.2,-.6,2.2])rsFrame(R,p,'back',u,4.2,1.2,.85,rmArt(r));rsFrame(R,p,'right',-1.0,4.4,1.0,.8,rmArt(r))}};
-RS.petstore={walls:null,build(p,R,A){const top=p.h,r=seeded(72);for(const c of R.children)if(c.userData.flat)c.traverse(o=>{if(o.isMesh&&o.material===MAT['#f29fb5'])o.material=lam('#A65A6E');else if(o.isMesh&&o.material===MAT['#fffaf2'])o.material=lam('#E6CDBE')});rmWalls(p,'bead');rmFloor(p,R,'honey',6,'#B8987E');rsWainscot(R,p,['back','left','right'],true);rsCrown(R,p,['back','left','right'],INT.ivoryTrim);
-  rsArchWin(R,A,p,'back',5.3,1.5,4.0,1.1);fxBulb(R,A,p,-5.5,.4,3.7,top);fxBulb(R,A,p,-5.5,2.8,3.7,top);rsLight(A,p,'pets',-.2,1.6,-.6,'#FFE0B0',null,[-.2,-.6,1.1,.45]);
-  rmBasket(R,-1.6,-3.4,4.6,top,3);rmBasket(R,4.4,-.4,4.7,top,4);rmBasket(R,.9,2.8,4.8,top,5);
+RS.petstore={walls:null,build(p,R,A){const top=p.h,r=seeded(72);for(const c of R.children)if(c.userData.flat)c.traverse(o=>{if(o.isMesh&&o.material===MAT['#f29fb5'])o.material=lam('#A65A6E');else if(o.isMesh&&o.material===MAT['#fffaf2'])o.material=lam('#E6CDBE')});else if(!c.userData.dyn)c.traverse(o=>{if(o.isMesh&&o.material===MAT['#fffaf2'])o.material=lam('#E2D2C0')});rmWalls(p,'bead','#C9AF92');rmFloor(p,R,'honey',6,'#B8987E');rsWainscot(R,p,['back','left','right'],true);rsCrown(R,p,['back','left','right'],INT.ivoryTrim);
+  rsArchWin(R,A,p,'back',5.3,1.5,4.0,1.1);fxBulb(R,A,p,-5.5,.4,3.7,top);fxBulb(R,A,p,-5.5,2.8,3.7,top);rsLight(A,p,'pets',-.2,1.6,-.6,'#FFE0B0',null,[-.2,-.6,1.1,.3]);
+  rmBasket(R,-1.6,-3.4,4.6,top,3);rmBasket(R,4.4,-.4,4.7,top,4);rmBasket(R,3.3,1.7,4.8,top,5);
   for(const u of [-5.5,-1.5])rsFrame(R,p,'back',u,3.7,1.1,.8,[[.7,.45,0,0,5],[.2,.12,.15,.05,7]]);rsFrame(R,p,'back',.4,3.4,.8,1.0,rmArt(r));
   rsFrame(R,p,'left',3.9,3.6,1.0,.8,rmArt(r));
   rmShelf(R,p,'right',-2.6,2.9,2.0,[['jar',['#F29FB5','#9FD3C7','#F4F1EA']]],22);rmShelf(R,p,'right',2.2,3.4,2.6,[['ball',['#F29FB5','#F2C14E','#9FD3C7']]],23);rsFrame(R,p,'right',4.6,3.6,.9,.8,rmArt(r));
@@ -3197,14 +3200,14 @@ RS.records={walls:null,build(p,R,A){const top=p.h,r=seeded(73);rmWalls(p,'walnut
   {const g=rsGrp(R,'rug',1);box(1.9,.02,1.6,'#5A3A55',-3.55,.31,2.5,g,false);box(1.6,.022,1.3,'#C9A24A',-3.55,.312,2.5,g,false).scale.y=.5}
   rsPut(R,'gramophone',-3.7,.3,2.15,.6);rsPut(R,'tufted',-3.3,.3,3.15,2.4);fxBanker(R,A,p,-2.0,1.53,-3.35,0);
   rmShelf(R,p,'left',3.4,2.2,1.6,[['rec',['#222222','#E9B949','#C94F4F']]],32)}};
-RS.nursery={walls:null,build(p,R,A){const top=p.h,r=seeded(74);rmWalls(p,'bead');rmFloor(p,R,'honey');rsWainscot(R,p,['back','left','right'],true);rsCrown(R,p,['back','left','right'],INT.ivoryTrim);
+RS.nursery={walls:null,build(p,R,A){const top=p.h,r=seeded(74);rmWalls(p,'bead','#BFC7A0');rmFloor(p,R,'honey');rsWainscot(R,p,['back','left','right'],true);rsCrown(R,p,['back','left','right'],INT.ivoryTrim);
   rsArchWin(R,A,p,'back',1.7,1.6,3.9,1.3);fxSconce(R,A,p,-p.w/2+.36,.6,Math.PI/2,2.7);
   {const g=rsGrp(R,'sillpots');for(let i=0;i<4;i++)b13Pot(g,1.1+i*.4,1.6,-p.d/2+.5,.9,i%2?'fern':0)}
   rmBasket(R,-.8,-1.2,4.4,top,7);rmBasket(R,3.6,-.2,4.4,top,8);rmBasket(R,-4.4,1.0,4.4,top,9);
   rmShelf(R,p,'left',1.8,2.6,2.6,[['pot',['#B0613A','#C9744A','#E7D8C3']]],41);rmShelf(R,p,'left',1.8,3.5,2.6,[['pot',['#C9744A','#6C8EBF']]],42);
   rmShelf(R,p,'right',2.8,2.6,2.4,[['pot',['#B0613A','#E7D8C3']]],43);rsFrame(R,p,'right',.0,3.8,1.2,.9,[[.8,.5,0,0,4],[.2,.3,.25,0,7]]);rsFrame(R,p,'right',2.8,3.9,.9,.7,rmArt(r));
   rmPlant(R,-4.0,-3.35,.8,'#7A6A5A',8)}};
-RS.studio={walls:null,build(p,R,A){const top=p.h,r=seeded(75);rmWalls(p,'bead');rmDropPend(p,R);rsWainscot(R,p,['back','left','right'],true);rsCrown(R,p,['back','left','right'],INT.ivoryTrim);
+RS.studio={walls:null,build(p,R,A){const top=p.h,r=seeded(75);rmWalls(p,'bead','#BCA894');rmDropPend(p,R);rsWainscot(R,p,['back','left','right'],true);rsCrown(R,p,['back','left','right'],INT.ivoryTrim);
   rsArchWin(R,A,p,'back',3.6,1.8,4.4,1.7);for(const x of [-3.3,-1.1,1.1,3.3])fxBulb(R,A,p,x,-1.4,3.9,top);
   for(let i=0;i<7;i++){const z=-3.6+i*1.2,y=i%2?3.0:4.1;rsFrame(R,p,'right',z,y,.75+r()*.2,.6+r()*.2,rmArt(r))}rmShelf(R,p,'right',-.6,2.1,3.0,[['jar',['#E9886B','#3F8F8A','#F2C14E','#6C8EBF','#B05A7A']]],51);
   for(let i=0;i<4;i++)rsFrame(R,p,'left',1.4+i*.85,i%2?3.0:3.9,.6,.7,rmArt(r));rsFrame(R,p,'left',-1.3,4.2,1.0,.75,rmArt(r));
@@ -3216,7 +3219,7 @@ RS.arcade={walls:null,build(p,R,A){const top=p.h,r=seeded(76);rmWalls(p,'dado','
   const pos=(a,b)=>[[.6,.75,0,0,a],[.34,.34,0,.1,b],[.5,.08,0,-.3,6]];rsFrame(R,p,'left',2.3,3.6,.8,1.0,pos(5,7));rsFrame(R,p,'left',3.7,3.6,.8,1.0,pos(4,3));rsFrame(R,p,'left',-3.4,3.4,.8,1.0,pos(3,7));
   rsFrame(R,p,'right',1.6,3.4,.8,1.0,pos(7,5));rsFrame(R,p,'right',3.2,3.4,.8,1.0,pos(4,6));rmShelf(R,p,'right',2.4,2.2,2.6,[['ball',['#F2C14E','#F29FB5','#7FE07A','#3AD1E0']]],61);
   rsFrame(R,p,'back',6.0,3.3,.8,1.0,pos(5,3));rsFrame(R,p,'back',-6.1,3.3,.8,1.0,pos(6,4));for(const u of [-4.6,-2.4,-.2,2.0])rsFrame(R,p,'back',u,4.45,.9,.7,rmArt(r))}};
-RS.evergreen={walls:null,build(p,R,A){const top=p.h,r=seeded(77);rmWalls(p,'plank');rsWainscot(R,p,['back','left','right']);rsCrown(R,p,['back','left','right'],INT.walnut);
+RS.evergreen={walls:null,build(p,R,A){const top=p.h,r=seeded(77);rmWalls(p,'plank','#C8B08E');rsWainscot(R,p,['back','left','right']);rsCrown(R,p,['back','left','right'],INT.walnut);
   {const g=rsGrp(R,'rug',1);const P=rsP();P.B(3.6,.012,2.8,0,.006,0,0);P.B(3.2,.014,2.4,0,.007,0,1);for(let k=0;k<5;k++)P.B(3.2,.016,.1,0,.008,-1+k*.5,2);partsToGroup(P.a,['#6E3528','#C9A27A','#8E4A36'],g);g.position.set(.25,.3,.4)}
   {const [x,z,ry]=wallAt(p,'right',-4.4,.1),g=rsWall(R,'rmtools',x,z,ry);box(2.4,1.6,.04,'#C9A77A',0,2.5,-.02,g,false);for(let k=0;k<6;k++){const xx=-.95+k*.38;box(.04,.04,.1,'#6A6A72',xx,3.1,.03,g,false);
     if(k%3===0){box(.06,.5,.04,INT.timber,xx,2.75,.05,g,false);box(.26,.12,.05,'#6A6A72',xx,3.02,.05,g,false)}else if(k%3===1){box(.36,.12,.02,'#9A9AA6',xx,2.82,.05,g,false);box(.12,.14,.04,INT.timber,xx+.22,2.85,.05,g,false)}else{cyl(.012,.012,.5,'#6A6A72',xx,2.78,.05,g,4);box(.08,.06,.05,INT.oxblood,xx,2.5,.05,g,false)}}
@@ -16290,16 +16293,25 @@ function rmFireBuild(gi){const G=new THREE.Group();G.name='rmHearth';const T=new
 function rmFireTick(){if(typeof CB!=='object'||!CB||!CB.gi)return;if(!RM3.fire)rmFireBuild(CB.gi);else if(RM3.fire.G.parent!==CB.gi)CB.gi.add(RM3.fire.G);const f=RM3.fire,h=new Date().getHours(),lit=(h>=17&&h<23);
   if(f.lit!==lit){f.lit=lit;f.fg.visible=lit;f.ember.scale.set(1,lit?1.4:1,1)}if(lit){const t=performance.now(),s=.9+.2*Math.sin(t*.011)+.06*Math.sin(t*.037);f.fg.scale.set(1,s,1);f.fg.position.y=-.58*(s-1)}}
 // ---------- the 6 Hz job (window only while a room is on; Battery saver 1 Hz) ----------
-function rmTick(){try{const on=!!(IN&&IN.on),now=performance.now();RM3.on=on;if(RM3.dome&&!RM3.kept){RM3.kept=1;INX.keep.add(RM3.dome)}if(RM3.dome){const v=on&&!!RSV.on;if(RM3.dome.visible!==v)RM3.dome.visible=v;if(on&&IN.P)RM3.yaw=IN.P.ry||0}
+function rmTick(){try{const on=!!(IN&&IN.on),now=performance.now();RM3.on=on;rmDiscSync(on);if(!on&&RM3.haloP)rmHaloRestore();if(RM3.dome&&!RM3.kept){RM3.kept=1;INX.keep.add(RM3.dome)}if(RM3.dome){const v=on&&!!RSV.on;if(RM3.dome.visible!==v)RM3.dome.visible=v;if(on&&IN.P)RM3.yaw=IN.P.ry||0}
   if(!on)return;if(SET.saver&&now-RM3.last<1000)return;RM3.last=now;rmWinDraw(now);rmPatchCol();if(IN.pid==='cabin')rmFireTick()}catch(e){RM3.err=String(e&&e.message||e)}}
 try{rmPatchBuild();rmHomeWin();rmDomeBuild();RMW.patchM.color.set('#000000');GOV.every('life3win',6,rmTick)}catch(e){console.error('LIFE-3 boot',e);RM3.err=String(e&&e.message||e)}
-PREWARM.add('rm.glass',()=>RMW.glass.length?RMW.glass[0][1]:(RM3.homeWinM||null));PREWARM.add('rm.patch',()=>RM3.patches.length?RM3.patches[0][1]:null);PREWARM.add('rm.dome',()=>RM3.dome);
+PREWARM.add('rm.glass',()=>RMW.glass.length?RMW.glass[0][1]:(RM3.homeWinM||null));PREWARM.add('rm.patch',()=>RM3.patches.length?RM3.patches[0][1]:null);PREWARM.add('rm.dome',()=>RM3.dome);PREWARM.add('rm.lit',()=>{for(const id in byId){const P=byId[id];if(P&&P.pend&&P.pend.length){let m=null;P.pend[0].o.traverse(o=>{if(!m&&o.isMesh&&o.material===RMW.litM)m=o});if(m)return m}}return null});
+// ---------- side-wall halos hide with their wall; the record-shop roof disc hides from inside the shop ----------
+// rmWall groups (inline block) carry the side-wall kit; the RS halos (A.glows -> A.gi) of sconces and picture lights on that wall follow the group's visibility.
+function rmHaloList(P){if(P.rmHalo!==undefined)return P.rmHalo;const A=P.rs;if(!A||!A.n||!P.walls)return null;const L=[],G=GLOWPTS;
+  for(const w of P.walls){const g=w[0],s=g&&g.userData&&g.userData.rmWall;if(!s)continue;const ix=[],al=[];A.glows.forEach((q,j)=>{const i=A.gi[j];if(i>=0&&i<G.n&&q[0]*s>P.w/2-.9&&q[2]>-P.d/2+.7){ix.push(i);al.push(G.A[i])}});if(ix.length)L.push([g,ix,al,1])}
+  return P.rmHalo=L.length?L:null}
+function rmHaloRestore(){const P=RM3.haloP;RM3.haloP=null;if(!P||!P.rmHalo)return;for(const e of P.rmHalo){if(e[3])continue;e[3]=1;for(let k=0;k<e[1].length;k++)glowSet(e[1][k],e[2][k])}}
+function rmHaloSync(P){if(RM3.haloP&&RM3.haloP!==P)rmHaloRestore();const L=P&&rmHaloList(P);if(!L)return;RM3.haloP=P;for(const e of L){const v=e[0].visible?1:0;if(e[3]!==v){e[3]=v;for(let k=0;k<e[1].length;k++)glowSet(e[1][k],v?e[2][k]:0)}}}
+{const f0=inRoom;inRoom=function(){const r=f0.apply(this,arguments);try{rmHaloSync(IN.P)}catch(e){RM3.err=String(e&&e.message||e)}return r}}
+function rmDiscSync(on){const P=typeof byId==='object'&&byId.records,d=P&&P.spin;if(!d)return;const v=!(on&&IN.pid==='records');if(d.visible!==v)d.visible=v}
 // ---------- hooks (tests) ----------
 {const H=m=>{m.life3=()=>({on:RM3.on,ms:+RM3.ms.toFixed(3),msMax:+RM3.msMax.toFixed(3),n:RMW.n,state:RM3.state,glass:RMW.glass.map(g=>g[0]),homeWin:RM3.homeWin.length,patches:RM3.patches.map(q=>q[0]),patchCol:'#'+RMW.patchM.color.getHexString(),
-   dome:!!(RM3.dome&&RM3.dome.visible),fire:RM3.fire?{lit:RM3.fire.lit,inCab:!!RM3.fire.G.parent}:null,kit:Object.assign({},RMK.n),err:RM3.err});
+   dome:!!(RM3.dome&&RM3.dome.visible),fire:RM3.fire?{lit:RM3.fire.lit,inCab:!!RM3.fire.G.parent}:null,kit:Object.assign({},RMK.n),err:RM3.err,halo:RM3.haloP&&RM3.haloP.rmHalo?RM3.haloP.rmHalo.map(e=>({side:e[0].userData.rmWall,vis:e[0].visible,n:e[1].length,a:e[1].map(i=>+GLOWPTS.A[i].toFixed(2))})):null,disc:byId.records&&byId.records.spin?byId.records.spin.visible:null});
   Object.assign(m.life3,{pend:pid=>{const p=byId[pid];return p&&p.pend?p.pend.map(q=>({x:q.x,y:q.y,z:q.z,kind:q.o.userData.kind||'pend',meshes:q.o.children.filter(o=>o.isMesh).length})):null},
    walls:pid=>{const p=byId[pid];return p&&p.walls?p.walls.map(w=>({name:w[0].name||w[0].type,ax:w[1],sg:w[2],vis:w[0].visible})):null},
-   draw:()=>{rmWinDraw(performance.now());return+RM3.ms.toFixed(3)},tick:()=>{RM3.last=0;rmTick();return RM3.state},patchOn:v=>{for(const q of RM3.patches)q[1].visible=!!v;return v},
+   draw:()=>{rmWinDraw(performance.now());return+RM3.ms.toFixed(3)},tick:()=>{RM3.last=0;rmTick();return RM3.state},haloFlip:()=>{const P=IN.P,L=P&&rmHaloList(P);if(!L)return null;const e=L[0],g=e[0];g.visible=false;rmHaloSync(P);const a=e[1].map(i=>GLOWPTS.A[i]);g.visible=true;rmHaloSync(P);return{hidden:a,shown:e[1].map(i=>GLOWPTS.A[i])}},patchOn:v=>{for(const q of RM3.patches)q[1].visible=!!v;return v},
    png:()=>RMW.cv.toDataURL('image/png'),put:(lx,lz,pid,yaw)=>{const p=byId[pid||IN.pid];if(!p)return null;const q=toWorld(p,lx,lz);YOU.x=q.x;YOU.z=q.z;if(yaw!=null)YOU.yaw=yaw;try{YS.spawn=1}catch(e){}try{tapStop()}catch(e){}return{x:+YOU.x.toFixed(2),z:+YOU.z.toFixed(2)}}})};STYLE.hooks.push(H);try{H(window.__mocha)}catch(e){}}
 // ==== LIFE-3 END ====
 // ====================================================================
