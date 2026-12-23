@@ -1,0 +1,5 @@
+- F12 ways to earn: done. test-F12 8/8 PASS (pay chip, chalk help-wanted, welcome note 19px + way there, reached door in 79 s incl boot, field-notes hints). smoke 15 errs []
+- F11 cabin projects: done. test-F11 9/9 PASS (14 projects 15-120, 3-tap card, 2 merged meshes, draw delta 2, 0 new programs, noticed once, survive reload). smoke 15 errs []
+- F5 notes+gifts: done. test-F5 12/12 PASS (pill/door/candle/mailbox/shelf notes as 19px cards in sender's hand, 24 friends x 2 tiers = 48 distinct gifts, catalog-owned tier-2 items, no repeats, generic notes muted). smoke 15 errs []
+- F10 time together + spare key: done. test-F10 14/14 PASS. smoke 1 + 15 errs []
+- A4 no-shrink + visit wish: done. test-A4 PASS (30-day gap unchanged; weight 0.76->9.76; visit within 2 sim days 20/20, median 5.5h)

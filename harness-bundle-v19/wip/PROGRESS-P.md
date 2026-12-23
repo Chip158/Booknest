@@ -1,0 +1,5 @@
+- F8 diary archive: done. test-F8.js all PASS except count-before-load (test fixed: load first). smoke 15 errs []
+- F13 chapters: done. test-F13.js all PASS (9 chapters/9 titles/50 sentences unique, quiet weeks ok). smoke 15 errs []
+- F6 Today card: done. test-F6.js all PASS (14 distinct days, 6 button kinds land, quiet = 1 line). smoke 15 errs []
+- F18 doodle: done. test-F18.js all PASS (30 distinct, truth 30/30, wall + diary + big + kitchen prompt). smoke 15/1 errs []
+- polish: side-card HUD rule, landscape Today compact, F13 <=6 sentences clamp, restore confirm styling. all 4 tests PASS, smoke 15/21/1 errs []
