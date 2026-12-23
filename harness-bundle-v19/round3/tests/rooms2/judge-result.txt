@@ -1,0 +1,13 @@
+PASS trim: views with a hidden side wall 18 (5 rooms x 5 spots x yaw 0/-.5/+.5); views where trim of a hidden wall is still drawn: after 0 (before 20 of 20: [('bookstore', [1], 21, []), ('bookstore', [1], 21, []), ('bookstore', [1], 21, [])]) []
+FAIL neighbor at 19:00: glow points drawn outside the room rect: after 3 [[0.7, 2.3, 5.2, 0.56, 'pts'], [3.3, 2.3, 5.2, 0.56, 'pts'], [3.05, 3.1, 5.35, 0.8, 'pts']], before 3
+PASS home at 19:00: glow points drawn outside the room rect: after 0 [], before 0
+PASS bedroom window 13 clear / 18 rain / 21 snow / 23 clear: smallest pairwise mean difference of the window crops 10.4 (all [67.0, 73.5, 68.9, 18.4, 10.4, 20.6]); floor patch pixels (diff>=5 vs patch off) [10720, 11076, 11349, 11707]
+PASS grocery 13:00: pixels clipping in red (R>=250) 0.62% (before 1.10%)
+PASS petstore 13:00: pixels clipping in red (R>=250) 1.77% (before 3.46%)
+FAIL longest bare wall in the first phone frame, all 15 rooms: 5.5 units at ('home', 'back') (before worst 5.5); per room home:5.5 neighbor:1.5 cafe:0.25 bookstore:0.25 library:0 thrift:0.25 grocery:0 petstore:0.5 records:0.5 nursery:1 studio:1 arcade:0.75 evergreen:1 lantern:0.25 cabin:0
+PASS room draws (median per room, 3 stand spots): worst 54 at petstore; per room home:33 neighbor:28 cafe:51 bookstore:40 library:31 thrift:30 grocery:26 petstore:54 records:32 nursery:42 studio:37 arcade:32 evergreen:28 lantern:37 cabin:25; single-frame max (81, 'petstore') (shadow refresh frames); before medians home:31 neighbor:28 cafe:62 bookstore:40 library:31 thrift:30 grocery:26 petstore:53 records:31 nursery:42 studio:37 arcade:32 evergreen:38 lantern:37 cabin:24
+PASS shader programs after visiting all rooms: after 67, before 67 (+0); prewarm after 67 -> 67, before 67 -> 67
+PASS texture memory reachable from the scene and all places (estimate, mipmaps counted): after 71.914 MB, before 71.844 MB (+0.070 MB); GPU textures after visiting all rooms 199 vs 195
+PASS window redraw: median 0 ms, max 0.1 ms over 40 draws (128x192 canvas)
+PASS layoutLint after: [] (before [])
+PASS no page errors in the measuring runs: [] []

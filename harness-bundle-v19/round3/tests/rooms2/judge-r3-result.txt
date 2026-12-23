@@ -1,0 +1,22 @@
+PASS honey floor grocery 13:00: floor-pixel saturation 0.574 -> 0.462 (-20%), R-B 0.391 -> 0.291, luminance 0.499 -> 0.505, plank variation (lum sd) 0.099 -> 0.092 (25802 px)
+PASS honey floor grocery 21:00: floor-pixel saturation 0.506 -> 0.429 (-15%), R-B 0.389 -> 0.322, luminance 0.596 -> 0.614, plank variation (lum sd) 0.134 -> 0.133 (25716 px)
+PASS honey floor petstore 13:00: floor-pixel saturation 0.744 -> 0.577 (-22%), R-B 0.434 -> 0.340, luminance 0.366 -> 0.442, plank variation (lum sd) 0.068 -> 0.085 (30075 px)
+PASS honey floor petstore 21:00: floor-pixel saturation 0.618 -> 0.479 (-22%), R-B 0.250 -> 0.204, luminance 0.275 -> 0.329, plank variation (lum sd) 0.042 -> 0.060 (28475 px)
+PASS honey floor records 13:00: floor-pixel saturation 0.544 -> 0.499 (-8%), R-B 0.325 -> 0.240, luminance 0.441 -> 0.374, plank variation (lum sd) 0.089 -> 0.069 (26480 px)
+PASS honey floor records 21:00: floor-pixel saturation 0.531 -> 0.499 (-6%), R-B 0.290 -> 0.221, luminance 0.404 -> 0.341, plank variation (lum sd) 0.059 -> 0.044 (26726 px)
+PASS honey floor nursery 13:00: floor-pixel saturation 0.573 -> 0.418 (-27%), R-B 0.418 -> 0.287, luminance 0.541 -> 0.597, plank variation (lum sd) 0.104 -> 0.156 (29924 px)
+PASS honey floor nursery 21:00: floor-pixel saturation 0.508 -> 0.422 (-17%), R-B 0.326 -> 0.253, luminance 0.525 -> 0.526, plank variation (lum sd) 0.093 -> 0.088 (27442 px)
+FAIL records 13:00 readable: frame mean luminance 69.1 -> 74.8 (+8%), pixels darker than 40/255 41.5% -> 13.2%; poster band (11, 160, 390, 316): mean 50.6 -> 80.7, contrast (sd) 36.0 -> 35.9
+PASS records 21:00 still moody, not washed out: mean luminance 58.8 -> 62.5, dark pixels 49.9% -> 24.2%
+PASS cabin 21:00 fire fills its firebox: fire-lit pixels (warm, not soot-dark) in the opening 14% -> 54% (box (83, 355, 161, 410))
+PASS cabin 21:00 soft light on the hearth and the floor in front: pixels changed by the glow 491 -> 17579
+PASS cabin 13:00 no fire by day (stacked logs, faint ember): flame pixels in the opening 3%
+PASS bedroom window larger on its wall: glass on screen 9460 -> 14388 px (1.52x); sill with one small pot: [7.890000286102294, 2.470000071525574, -6.530000057220459]
+PASS bedroom day patch clearer: patch pixels 7402 -> 11283, mean lift 26.7 -> 42.4 (21:00: 8388 -> 10394)
+PASS starter home still empty on day one (NEST on: before True, after True); back-wall architecture meshes 1, deepest piece 0.04 units off the paper (flat, blocks no lane)
+PASS petstore 13:00 clipping: red>=250 3.16% -> 1.25%, near-white (all>=240) 0.00% -> 0.00%
+PASS grocery 13:00 clipping: red>=250 1.08% -> 0.64%, near-white (all>=240) 0.22% -> 0.22%
+PASS 13:00 hanging lamps per room (count, all parts on the unscaled lit material) unchanged: [('home', 1, True), ('cafe', 5, True), ('records', 3, True), ('bookstore', 3, True), ('library', 4, True), ('market', 5, False), ('thrift', 2, True), ('grocery', 3, True), ('petstore', 5, True), ('cinema', 2, False), ('studio', 4, True), ('phones', 3, False), ('bikes', 3, False), ('station', 3, False), ('arcade', 2, True), ('neighbor', 1, True), ('townhall', 4, True), ('bakery', 2, True), ('threads', 3, True), ('nursery', 3, True), ('evergreen', 4, True), ('lantern', 4, True)] (before identical: True)
+PASS 21:00 hanging lamps per room (count, all parts on the unscaled lit material) unchanged: [('home', 1, True), ('cafe', 5, True), ('records', 3, True), ('bookstore', 3, True), ('library', 4, True), ('market', 5, False), ('thrift', 2, True), ('grocery', 3, True), ('petstore', 5, True), ('cinema', 2, False), ('studio', 4, True), ('phones', 3, False), ('bikes', 3, False), ('station', 3, False), ('arcade', 2, True), ('neighbor', 1, True), ('townhall', 4, True), ('bakery', 2, True), ('threads', 3, True), ('nursery', 3, True), ('evergreen', 4, True), ('lantern', 4, True)] (before identical: True)
+PASS programs at end of 13:00 run: before 67, after 67
+PASS no page errors: [] []
