@@ -3116,14 +3116,14 @@ function rmSplit(root,toon,lit,other){root.traverse(o=>{if(!(o.isMesh||o.isSprit
 function rmPrep(p){const R=p.inner;if(!R||p.rmDone)return;p.rmDone=1;R.updateMatrixWorld(true);const pend=rmPendList(p,R);p.pend=[];
   // 1. hanging lamps: one merged group each
   for(const g of pend){const toon=[],lit=[],other=[];g.traverse(o=>{if(!(o.isMesh)||o.isInstancedMesh)return;if(o.material===RMLITP)lit.push([o,o.userData.lc]);else if(o.material===B12M.pend&&p.rs)lit.push([o,'#FFE6B0']);else if(rmPlain(o.material))toon.push(o);else other.push(o)});
-   const ms=rmToonMesh(toon,g,false),lm=rmLitMesh(lit,g,rmLitMat(p));for(const o of toon.concat(lit.map(a=>a[0])))o.parent&&o.parent.remove(o);for(const o of other)o.userData.keep=1;ms.forEach(m=>m.castShadow=false);
+   if(p.rs){for(const o of toon)lit.push([o,'#'+o.material.color.getHexString()]);toon.length=0}const ms=rmToonMesh(toon,g,false),lm=rmLitMesh(lit,g,rmLitMat(p));for(const o of toon.concat(lit.map(a=>a[0])))o.parent&&o.parent.remove(o);for(const o of other)o.userData.keep=1;ms.forEach(m=>m.castShadow=false);
    const B=rmBox(R,g,_rmB);if(B.isEmpty())continue;_rmV.set((B.min.x+B.max.x)/2,B.min.y,(B.min.z+B.max.z)/2).applyMatrix4(R.matrixWorld);g.userData.rmPend=1;p.pend.push({o:g,x:+_rmV.x.toFixed(2),y:+_rmV.y.toFixed(2),z:+_rmV.z.toFixed(2)});RMK.n.pend++}
   // 2. side-wall kit and flat art -> one group per side wall (on p.walls, after rsWalls)
   const S={'-1':[],'1':[]};
   for(const c of R.children.slice()){const u=c.userData;if(u.dyn||pend.has(c)||u.rmPend||u.rmWall)continue;const kit=!!RMK.wall[u.kind];
    if(u.kind==='wainscot'||u.kind==='crown'){for(const q of c.children.slice()){const s=rmSideOf(p,R,q,true);if(s)S[s].push(q)}continue}
    const s=rmSideOf(p,R,c,kit);if(s)S[s].push(c)}
-  for(const s of [-1,1]){const L=S[s];if(!L.length)continue;const G=new THREE.Group();G.name='rmWall'+(s<0?'L':'R');G.userData.rmWall=s;R.add(G);G.updateMatrixWorld(true);const toon=[],lit=[],other=[];for(const q of L)rmSplit(q,toon,lit,other);
+  for(const s of [-1,1]){const L=S[s];if(!L.length)continue;const G=new THREE.Group();G.name='rmWall'+(s<0?'L':'R');G.userData.rmWall=s;R.add(G);G.updateMatrixWorld(true);const toon=[],lit=[],other=[];for(const q of L)rmSplit(q,toon,lit,other);for(const [o,c] of lit){o.material=lam(c);toon.push(o)}lit.length=0;
    rmToonMesh(toon,G,false);rmLitMesh(lit,G,rmLitMat(p));for(const o of other){G.attach(o);o.userData.keep=1}for(const q of L)q.parent&&q.parent.remove(q);
    (p.walls||(p.walls=[])).push([G,'x',s]);RMK.n.side++}}
 {const f0=innerMerge;innerMerge=function(p){try{rmPrep(p)}catch(e){console.error('LIFE-3 rmPrep',p&&p.id,e)}return f0.apply(this,arguments)}}
@@ -3152,8 +3152,8 @@ function rmFloorMat(k){if(RMT['f:'+k])return RMT['f:'+k];let c=document.createEl
    for(let i=0;i<9;i++){const x=R()*60+2,y=R()*60+2;g.fillStyle=['#F2C14E','#7FE0E8','#F29FB5'][i%3];g.fillRect(x-1.5,y-.5,3,1);g.fillRect(x-.5,y-1.5,1,3)}}
   const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=TIER.aniso;return RMT['f:'+k]=rsTi(new ToonM({map:t}))}
 // the shop's floor slab (box(p.w,.3,p.d) at y .15 in the place group) gets a shared floor texture
-function rmFloor(p,R,k,tile){const grp=R.parent;if(!grp)return;for(const o of grp.children){if(!o.isMesh||Math.abs(o.position.y-.15)>.01)continue;const g=o.geometry;if(!g.boundingBox)g.computeBoundingBox();const b=g.boundingBox;
-  if(Math.abs(b.max.x-b.min.x-p.w)<.05&&Math.abs(b.max.z-b.min.z-p.d)<.05&&Math.abs(b.max.y-b.min.y-.3)<.02){o.material=rmFloorMat(k);rmFaceUV(g,0,1,0,p.w/(tile||6),p.d/(tile||6));return o}}}
+function rmFloor(p,R,k,tile,tint){const grp=R.parent;if(!grp)return;for(const o of grp.children){if(!o.isMesh||Math.abs(o.position.y-.15)>.01)continue;const g=o.geometry;if(!g.boundingBox)g.computeBoundingBox();const b=g.boundingBox;
+  if(Math.abs(b.max.x-b.min.x-p.w)<.05&&Math.abs(b.max.z-b.min.z-p.d)<.05&&Math.abs(b.max.y-b.min.y-.3)<.02){let fm=rmFloorMat(k);if(tint){const kk='f:'+k+':'+tint;fm=RMT[kk]||(RMT[kk]=rsTi(new ToonM({map:fm.map,color:tint})))}o.material=fm;rmFaceUV(g,0,1,0,p.w/(tile||6),p.d/(tile||6));return o}}}
 // drop the layout's plain hanging cones (RS fixtures take their place)
 function rmDropPend(p,R){for(const c of R.children.slice()){if(c.userData.kind||!c.children.some(o=>o.material===B12M.pend))continue;R.remove(c)}for(let i=LIGHTSPOTS.length-1;i>=0;i--){const l=LIGHTSPOTS[i];if(l.pid===p.id&&l.kind==='pendant'&&!l.fx)LIGHTSPOTS.splice(i,1)}}
 // a wall shelf (board + brackets) with small accents on it
@@ -3183,8 +3183,8 @@ RS.grocery={walls:null,build(p,R,A){const top=p.h,r=seeded(71);{let fm=null;R.tr
   rmShelf(R,p,'right',4.8,2.8,2.2,[['jar',['#E9C46A','#C2412C','#F4F1EA']]],13);rsFrame(R,p,'right',4.8,4.2,1.1,.8,[[.5,.35,0,0,7]]);
   rmShelf(R,p,'back',8.4,2.3,3.6,[['crate',RMFRUIT]],14);rmShelf(R,p,'back',8.4,3.2,3.6,[['jar',['#7FA84A','#F4F1EA','#E8A050']]],15);rsFrame(R,p,'back',8.4,4.6,1.6,1.0,[[.9,.55,0,0,3],[.3,.2,.4,.2,7]]);
   for(const u of [-8.2,-.6,2.2])rsFrame(R,p,'back',u,4.2,1.2,.85,rmArt(r));rsFrame(R,p,'right',-1.0,4.4,1.0,.8,rmArt(r))}};
-RS.petstore={walls:null,build(p,R,A){const top=p.h,r=seeded(72);rmWalls(p,'bead');rmFloor(p,R,'honey');rsWainscot(R,p,['back','left','right'],true);rsCrown(R,p,['back','left','right'],INT.ivoryTrim);
-  rsArchWin(R,A,p,'back',5.3,1.5,4.0,1.1);fxBulb(R,A,p,-5.5,.4,3.7,top);fxBulb(R,A,p,-5.5,2.8,3.7,top);rsLight(A,p,'pets',-.2,1.6,-.6,'#FFE0B0',null,[-.2,-.6,1.2,.8]);
+RS.petstore={walls:null,build(p,R,A){const top=p.h,r=seeded(72);for(const c of R.children)if(c.userData.flat)c.traverse(o=>{if(o.isMesh&&o.material===MAT['#f29fb5'])o.material=lam('#A65A6E');else if(o.isMesh&&o.material===MAT['#fffaf2'])o.material=lam('#E6CDBE')});rmWalls(p,'bead');rmFloor(p,R,'honey',6,'#B8987E');rsWainscot(R,p,['back','left','right'],true);rsCrown(R,p,['back','left','right'],INT.ivoryTrim);
+  rsArchWin(R,A,p,'back',5.3,1.5,4.0,1.1);fxBulb(R,A,p,-5.5,.4,3.7,top);fxBulb(R,A,p,-5.5,2.8,3.7,top);rsLight(A,p,'pets',-.2,1.6,-.6,'#FFE0B0',null,[-.2,-.6,1.1,.45]);
   rmBasket(R,-1.6,-3.4,4.6,top,3);rmBasket(R,4.4,-.4,4.7,top,4);rmBasket(R,.9,2.8,4.8,top,5);
   for(const u of [-5.5,-1.5])rsFrame(R,p,'back',u,3.7,1.1,.8,[[.7,.45,0,0,5],[.2,.12,.15,.05,7]]);rsFrame(R,p,'back',.4,3.4,.8,1.0,rmArt(r));
   rsFrame(R,p,'left',3.9,3.6,1.0,.8,rmArt(r));
@@ -3222,7 +3222,7 @@ RS.evergreen={walls:null,build(p,R,A){const top=p.h,r=seeded(77);rmWalls(p,'plan
     if(k%3===0){box(.06,.5,.04,INT.timber,xx,2.75,.05,g,false);box(.26,.12,.05,'#6A6A72',xx,3.02,.05,g,false)}else if(k%3===1){box(.36,.12,.02,'#9A9AA6',xx,2.82,.05,g,false);box(.12,.14,.04,INT.timber,xx+.22,2.85,.05,g,false)}else{cyl(.012,.012,.5,'#6A6A72',xx,2.78,.05,g,4);box(.08,.06,.05,INT.oxblood,xx,2.5,.05,g,false)}}
    for(let k=0;k<4;k++)box(.3,.22,.2,['#C94F4F','#3F6F5A','#E9B949','#6A4A32'][k],-.75+k*.5,1.95,.06,g,false);box(2.4,.06,.28,INT.walnutHi,0,1.82,.1,g,false)}
   rsFrame(R,p,'left',1.2,3.5,1.4,1.0,[[.9,.6,0,0,4],[.3,.2,.3,.15,7]]);rsFrame(R,p,'left',-1.4,3.7,.9,.8,rmArt(r));rmShelf(R,p,'left',-3.6,2.7,2.4,[['jar',['#F4F1EA','#C94F4F','#E9B949']]],71);rsFrame(R,p,'left',4.0,3.6,1.0,.8,rmArt(r));
-  rsFrame(R,p,'right',4.2,3.5,1.1,.85,rmArt(r));rsFrame(R,p,'back',-6.0,4.2,1.4,1.0,[[.9,.6,0,0,5],[.4,.2,0,.25,6]]);rmPlant(R,-8.0,4.8,1,INT.oxblood,10)}};
+  rsFrame(R,p,'right',4.2,3.5,1.1,.85,rmArt(r));rsFrame(R,p,'back',-6.0,4.2,1.4,1.0,[[.9,.6,0,0,5],[.4,.2,0,.25,6]]);rsFrame(R,p,'back',1.1,3.4,1.0,.8,rmArt(r));rmShelf(R,p,'back',1.1,2.3,1.6,[['jar',['#F4F1EA','#C94F4F','#E9B949']]],72);rmPlant(R,-8.0,4.8,1,INT.oxblood,10)}};
 RS.lantern={walls:null,build(p,R,A){const top=p.h,r=seeded(78);rmWalls(p,'dado','#4E3450');rsCrown(R,p,['back','left','right'],INT.plumInk);
   {const g=rsGrp(R,'fairy',1);const n=14,y0=top-1.1;for(let k=0;k<n;k++){const t=k/(n-1),x=-3.3+t*6.6,z=-.2+Math.sin(t*Math.PI*2)*1.6,y=y0-Math.sin(t*Math.PI)*.5;rsL(g,rsg('fbulb',()=>new THREE.SphereGeometry(.06,6,4)),['#FFD98A','#FF8FB8','#7FE0C0'][k%3],x,y,z);if(k%2===0)rsLight(A,p,'fairy',x,y,z,['#FFD98A','#FF8FB8','#7FE0C0'][k%3],[.7,.45],null,'lamp')}}
   rsFrame(R,p,'back',2.6,4.4,.8,.7,rmArt(r));rsFrame(R,p,'back',-2.4,4.4,.7,.6,rmArt(r))}};

@@ -17107,7 +17107,7 @@ const FMW=[
   [/\b(an?) ((?:[a-z]+ ){0,3}(?:headphones|earbuds|glasses|sunglasses|antlers|mittens|gloves|boots|earmuffs|goggles))\b/gi,(m,a,w)=>(a[0]==='A'?'A pair of ':'a pair of ')+w],
   [/(?:💭 )?(?:🚲 )?→ home\b/g,'on his way home'],[/(?:🚲 )?→ (?!home)([A-Z][^·\n]{1,40})/g,'on his way to $1'],[/-> home\b/g,'on his way home'],
   [/·\s*kept 0\b/g,'· hasn\'t happened yet'],[/\bkept 0\b/g,'hasn\'t happened yet'],
-  [/\b(\d{1,2})-(\d{1,2})h\b/g,(m,a,b)=>fmHM(a,0)+' to '+fmHM(b%24,0)],
+  [/\b(\d{1,2})-(\d{1,2})h\b/g,(m,a,b)=>fmHM(a,0)+' to '+fmHM(b%24,0)],[/\b(1[2-9]|2[0-3])-(1[3-9]|2[0-4]) at\b/g,(m,a,b)=>fmHM(a,0).replace(/pm$/,'')+' to '+fmHM(b%24,0)+' at'],
   [/\b([01]?\d|2[0-3]):([0-5]\d)(?!\s?(?:am|pm|a\.m|p\.m|AM|PM|\d|:))/g,(m,h,mm,o,str)=>{h=+h;if(h>=13||h===0||/\b(at|around|from|till|until|by|opens?|closes?|since|comes around|about)\s*$/i.test(str.slice(Math.max(0,o-14),o)))return fmHM(h,mm);return m}]];
 function fmWords(t){let s=String(t);for(const [re,to] of FMW)s=s.replace(re,to);return s}
 // walk the text nodes of a root (panel content, cards) and rewrite only where it changes; skips inputs, scripts, styles and anything marked data-fmraw
@@ -17163,7 +17163,7 @@ function fmStatus(){let s='';try{s=statusText()}catch(e){return''}return fmWords
 #fmLet .fmEnv .lg,#fmLet .fmEnv .lr{margin:8px 0 0 -54px;font-size:14px;color:#3A2420}#fmLet .fmMbx{background:#fffaf2;border-radius:16px;padding:10px 14px;margin:0 0 12px;font-size:14.5px;color:#3A2420}
 #tab-cal .letter{display:none}
 /* the paper map (portrait: full-height sheet; landscape and desktop: map beside a side column) */
-#mapWrap.fmOn{z-index:45;padding:0!important;align-items:stretch;justify-content:stretch;background:rgba(30,20,16,.55)}#mapWrap.fmOn>.mapCard{display:none!important}
+#mapWrap.fmOn{z-index:59;padding:0!important;align-items:stretch;justify-content:stretch;background:rgba(30,20,16,.55)}#mapWrap.fmOn>.mapCard{display:none!important}
 #fmMap{flex:1;display:flex;flex-direction:column;margin:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));background:#F7EBD3;border-radius:24px;box-shadow:0 6px 0 rgba(60,36,24,.35),inset 0 0 0 2px #E7D3AF;overflow:hidden;color:#3A2420;min-height:0}
 #fmMap .fmHd{display:flex;align-items:center;gap:10px;padding:8px 8px 6px 18px;flex:none}#fmMap .fmHd b{font:700 22px/1.1 Georgia,"Iowan Old Style",serif;flex:1}#fmMap .fmHd button{width:44px;height:44px;border-radius:50%;border:0;background:#EAD9B8;font-size:18px;color:#3A2420;cursor:pointer;flex:none}
 #fmMap .fmCh{display:flex;gap:6px;padding:0 10px 8px;flex:none}#fmMap .fmCh button{flex:1 1 0;min-width:0;min-height:56px;border:0;border-radius:16px;background:#fffaf2;color:#3A2420;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font:800 12.5px/1.1 ui-rounded,system-ui,sans-serif;box-shadow:0 2px 0 rgba(60,36,24,.16);cursor:pointer;padding:2px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -17176,6 +17176,8 @@ function fmStatus(){let s='';try{s=statusText()}catch(e){return''}return fmWords
 @media (min-width:900px){#fmMap{max-width:1180px;margin-left:auto;margin-right:auto;width:calc(100% - 40px)}}
 /* white text sits on the deeper ember (--act); #e9886b stays for fills without text */
 .lvl,.lbl.home,#chat button#sendBtn,.tkChip.bye{background:var(--act,#B4482E)!important;border-color:var(--act,#B4482E)!important;color:#fff!important}
+/* the status pill wraps onto a second line instead of cutting */
+#mochaPill{border-radius:22px;align-items:center}#status{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;max-width:min(48vw,230px)!important;line-height:1.25;padding:3px 10px!important;border-radius:12px!important;color:#24605B!important}
 /* Your Look: the top-left pills step aside too */
 body.ylOn #mochaPill,body.ylOn #sky{display:none!important}
 /* Moving Day: the bobbing arrows over closed boxes */
@@ -17186,7 +17188,7 @@ body.ylOn #mochaPill,body.ylOn #sky{display:none!important}
 /* Settings in five groups */
 #tab-set .fmG{font:700 18px/1.25 Georgia,"Iowan Old Style",serif;color:#3A2420;margin:22px 2px 6px;padding-top:4px}#tab-set .fmG:first-child{margin-top:6px}
 #tab-set .fmGb{background:#fffaf2;border-radius:18px;padding:2px 14px;box-shadow:0 1px 0 rgba(60,36,24,.12)}#tab-set .fmGb>.set{border-color:#EFE2C8}#tab-set .fmGb>.set:last-child{border-bottom:0}
-#tab-set .seg button{min-height:44px}#tab-set input.tog{min-width:52px;min-height:32px}#tab-set input[type=range]{min-height:44px}
+#tab-set .seg button{min-height:44px;min-width:44px}#panel input.tog{width:52px;height:44px;border-radius:22px;background-clip:content-box;padding:8px 0;box-sizing:border-box}#panel input.tog:before{top:11px;left:3px}#panel input.tog:checked:before{left:27px}#panel .seg button{min-width:44px;min-height:44px}#panel .up{min-height:44px}#tab-set input[type=range]{min-height:44px}
 #tab-set .fmHid{display:none!important}
 /* text size: the panel's pages, bubbles, chat and cards (never the 3D view) */
 html.fmTb #panel>.tab,html.fmTb #bubble,html.fmTb #bubble2,html.fmTb #bubble3,html.fmTb #chatlog,html.fmTb #msgList,html.fmTb .mdC,html.fmTb #f6card,html.fmTb #b29card,html.fmTb #fmMap .fmCd{zoom:1.15}
@@ -17225,6 +17227,7 @@ function fmActWhy(w){try{const id=String(w[0]||''),tx=String(w[2]||''),k=id.spli
   if(k==='pres')return tx==='he noticed someone watching'?'He noticed someone watching.':'He noticed you were here.';if(k==='mood')return fmDot(tx.replace(/^he's/,'He is'));if(k==='you')return fmDot(tx.replace(/^you /,'You '));if(k==='mind')return fmDot(tx);return fmDot(tx)}catch(e){return String(w&&w[2]||'')}}
 {const w0=whyCard;whyCard=function(kind){const r=w0.apply(this,arguments);try{const el=$('#b29card'),U=el&&el.querySelectorAll('ul');if(U&&U.length>=2){const M=B29M.last||computeMood(),W=G.why&&G.why.length?G.why:[['self',1,'he just felt like it']];
    U[0].querySelectorAll('li').forEach((li,i)=>{const w=M.why[i];li.textContent=fmDot('because '+fmMoodWhy(w?w[0]:li.textContent))});U[1].querySelectorAll('li').forEach((li,i)=>{if(W[i])li.textContent=fmActWhy(W[i])});fmWalk(el)}}catch(e){fmE('why',e)}return r}}
+try{window.__mocha.whyCard=whyCard}catch(e){}
 // ---- status in words; the pill wraps to two lines instead of cutting ("having tea on the moving bo...")
 {const s0=statusText;statusText=function(){const s=s0.apply(this,arguments);try{let t=String(s);
   t=t.replace(/^🚲 → home$/,'🚲 biking home').replace(/^🚲 → (.+)$/,'🚲 biking to $1').replace(/^→ home$/,'on his way home').replace(/^→ (.+)$/,'on his way to $1').replace(/^floating$/,'drifting about');return t}catch(e){return s}}}
@@ -17270,12 +17273,13 @@ function fmFold(host,top){const out=[],isE=p=>p&&p.nodeName==='P'&&p.classList.c
 // ---- the You page: "your name" only while he does not know it yet
 function fmYou(){try{const h=$('#tab-you'),m=S.mem;if(!h||!m||!m.userName)return;for(const x of h.querySelectorAll('h4'))if(/^\s*your name\s*$/i.test(x.textContent)){const n=x.nextElementSibling;if(n&&(n.classList.contains('chip')||n.classList.contains('muted')))n.remove();x.remove();break}}catch(e){fmE('you',e)}}
 // ---- Letters (menus-14): their own page in Town, envelope cards; a tap unfolds one and marks it seen. The red dot counts only letters that arrived and are unread
+try{window.__mocha.calDot=()=>calDot()}catch(e){}
 calDot=function(){try{const n=(S.mail||[]).filter(l=>!l.seen&&l.from!=='me').length,d=$('#calDot');if(d)d.style.display=n?'block':'none';return n}catch(e){return 0}};
 function fmLetters(){const el=$('#tab-letters');if(!el||!S)return;try{const ls=(S.mail||[]).slice().sort((a,b)=>(b.t||0)-(a.t||0)).slice(0,24),mw=(()=>{try{return mailWaiting()}catch(e){return[]}})();
   const dt=t=>{try{return new Date(t).toLocaleDateString([],{month:'short',day:'numeric'})}catch(e){return''}};
   el.innerHTML=`<div id="fmLet"><p class="fmMbx">${mw.length?`🚩 The flag on his mailbox is up: ${mw.length>1?flPl(mw.length,'thing'):'something'} from Mom &amp; Dad. He'll check it himself.`:'📬 His mailbox is empty right now. The mail comes around 10:30am.'}</p>`+
    (ls.length?ls.map(l=>{const me=l.from==='me',nw=!me&&!l.seen;return`<button class="fmEnv${nw?' new':''}" data-fmlt="${esc(l.id)}" aria-expanded="false"><b>${me?'He wrote to '+esc(l.to||'Mom & Dad'):'From '+esc(l.from||'Mom & Dad')}</b><small>${dt(l.t)}${me?' · sent':''}</small>${nw?'<span class="fmNew">new</span>':''}<div class="fmBody">${esc(l.text||'')}${l.card&&TRIPS[l.card.d]?'<br>'+pixCard(l.card.d,l.card.s,l.card.x,false,'lcard',` aria-label="postcard from ${esc(TRIPS[l.card.d].s)}"`):''}${!me&&l.gift?`<div class="lg">${l.wrapped?'🎁 A wrapped present: he\'s saving it for Christmas morning.':'📦 '+esc(l.gift)}</div>`:''}${l.reply?`<div class="lr">✉️ He wrote back: “${esc(l.reply)}”</div>`:''}</div></button>`}).join(''):'<p class="muted">No letters yet. His parents write on holidays, and send a care package now and then.</p>')+'</div>';
-  try{PIX.scan(el)}catch(e){}el.onclick=e=>{const b=e.target.closest('[data-fmlt]');if(!b)return;const o=b.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');if(o){const l=(S.mail||[]).find(x=>String(x.id)===b.dataset.fmlt);if(l&&!l.seen&&l.from!=='me'){l.seen=1;b.classList.remove('new');const nb=b.querySelector('.fmNew');if(nb)nb.remove();try{save()}catch(_){}calDot()}}}}catch(e){fmE('letters',e)}}
+  try{PIX.scan(el)}catch(e){}calDot();el.onclick=e=>{const b=e.target.closest('[data-fmlt]');if(!b)return;const o=b.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');if(o){const l=(S.mail||[]).find(x=>String(x.id)===b.dataset.fmlt);if(l&&!l.seen&&l.from!=='me'){l.seen=1;b.classList.remove('new');const nb=b.querySelector('.fmNew');if(nb)nb.remove();try{save()}catch(_){}calDot()}}}}catch(e){fmE('letters',e)}}
 // the calendar no longer marks letters seen (its letter list is hidden; a link points to Letters)
 function fmCalWrap(f){return function(){const keep=(S.mail||[]).filter(l=>!l.seen&&l.from!=='me');const r=f.apply(this,arguments);try{keep.forEach(l=>l.seen=0);calDot();const h=$('#tab-cal');if(h&&!h.querySelector('#fmToLet')){const n=(S.mail||[]).length;if(n){const b=document.createElement('button');b.id='fmToLet';b.className='chip';b.textContent=`✉️ ${flPl(n,'letter')} in Letters ›`;b.onclick=()=>openTab('letters',true);const mb=[...h.querySelectorAll('h4')].find(x=>/mailbox/.test(x.textContent));(mb&&mb.parentNode===h?mb:h.lastElementChild||h).after(b)}}}catch(e){fmE('cal',e)}return r}}
 {const r0=renderCal;renderCal=fmCalWrap(r0)}
@@ -17296,9 +17300,16 @@ try{fmTabs();TABS.sub('town','letters','✉️ Letters',fmLetters);const sn=$('#
 // the idle re-render (tabIdle) calls renderMe by name: send it through the page's whole chain so the face card, friends and wants stay
 {const R=TABS.R;renderMe=function(){return R.me()}}
 {const r0=TABS.R.cal;if(r0)TABS.R.cal=fmCalWrap(r0)}
+// people: "you ♡♡♡♡ 0/15 stranger 👻 stranger" -> "you haven't met yet · Mocha hasn't either"
+function fmPeople(){try{const h=$('#tab-people');if(!h)return;for(const H of h.querySelectorAll('.pplH')){if(H.dataset.fm)continue;H.dataset.fm=1;const sp=H.querySelectorAll(':scope>span');if(sp.length<2)continue;const yi=sp[0].querySelector('i'),yt=yi?yi.textContent.trim():'',mt=sp[1].textContent.replace('👻','').trim();
+  if(/^stranger$/.test(yt)){sp[0].textContent=mt==='stranger'?'you haven’t met yet · Mocha hasn’t either':'you haven’t met yet';if(mt!=='stranger')sp[1].textContent='👻 Mocha: '+mt;else sp[1].remove()}else if(mt){sp[1].textContent=mt==='stranger'?'👻 Mocha hasn’t met them yet':'👻 Mocha: '+mt}}}catch(e){fmE('ppl',e)}}
+{const r0=TABS.R.people;if(r0)TABS.R.people=()=>{r0();try{fmPeople()}catch(e){}}}
+{const r0=renderPeople;renderPeople=function(){const r=r0.apply(this,arguments);try{fmPeople()}catch(e){}return r}}
 {const r0=TABS.R.tnews;if(r0)TABS.R.tnews=()=>{r0();try{fmNews()}catch(e){}}}
 {const r0=TABS.R.feed;if(r0)TABS.R.feed=()=>{r0();try{const h=$('#tab-feed');if(h&&!h.querySelector('#fmBack')){const b=document.createElement('button');b.id='fmBack';b.textContent='‹ back to Mocha';b.onclick=()=>openTab('me',true);h.prepend(b)}}catch(e){}}}
 try{fmObserve($('#panel'));fmObserve($('#b29card'));fmTitle()}catch(e){fmE('obs0',e)}
+// cards made later (the shop's Today card, F6 Today, notes): attach once they exist
+LIFE.every(()=>{try{if(typeof SHOP==='object'&&SHOP&&SHOP.el)fmObserve(SHOP.el);fmObserve($('#f6card'));fmObserve($('#q5w'))}catch(e){}},5000);
 // ---- Settings in five plain groups (F15). Rows keep their elements and handlers; only their place on the page changes. ONE row is called Battery saver: the picture-quality row (its "Battery saver" choice is the old toggle, same keys)
 const FMSG=[['look','Look and speed'],['sound','Sound'],['text','Text and motion'],['talk','Talking'],['save',"Mocha's save"]];
 function fmSetKind(r){const id=r.id||'',t=(r.textContent||'').slice(0,90),q=s=>r.querySelector(s);
@@ -17312,16 +17323,18 @@ function fmSetGroups(){const host=$('#tab-set');if(!host)return;try{const loose=
   if(!$('#fmTxRow')){const a=document.createElement('div');a.className='set';a.id='fmTxRow';a.style.display='block';a.innerHTML=`<div>Text size<small>Makes the book, his bubbles, the chat and the cards bigger. The town itself stays the same.</small></div><div class="seg">${[['n','normal'],['b','bigger'],['bb','biggest']].map(([v,l])=>`<button data-fmtx="${v}" class="${SET.fmTx===v?'on':''}">${l}</button>`).join('')}</div>`;host.appendChild(a);loose.push(a)}
   if(!$('#fmCalmRow')){const a=document.createElement('div');a.className='set';a.id='fmCalmRow';a.style.display='block';a.innerHTML=`<div>Calm motion<small>No camera sway, bouncing panels, gliding screens or flashing. "Like my phone" follows your phone's own setting${FMRM.matches?' (it is on there)':''}.</small></div><div class="seg">${[['auto','like my phone'],['on','on'],['off','off']].map(([v,l])=>`<button data-fmcalm="${v}" class="${SET.fmCalm===v?'on':''}">${l}</button>`).join('')}</div>`;host.appendChild(a);loose.push(a)}
   if(!$('#fmSaved')){const a=document.createElement('div');a.className='set';a.id='fmSaved';let t='';try{t=ago(+S.lastSeen||Date.now())}catch(e){}a.innerHTML=`<div>Last saved<small>Mocha's life is saved on this device as you play${t?`: ${esc(t)}`:''}. Nothing is lost when you close the page.</small></div>`;host.appendChild(a);loose.push(a)}
-  const B={};for(const [k,n] of FMSG){const h=document.createElement('h3');h.className='fmG';h.textContent=n;const g=document.createElement('div');g.className='fmGb';g.dataset.g=k;B[k]=[h,g]}
+  const B={};for(const [k,n] of FMSG){const g0=host.querySelector(`.fmGb[data-g="${k}"]`);if(g0){B[k]=[g0.previousElementSibling,g0,1];continue}const h=document.createElement('h3');h.className='fmG';h.textContent=n;const g=document.createElement('div');g.className='fmGb';g.dataset.g=k;B[k]=[h,g,0]}
   let fresh=null;for(const r of loose){const k=fmSetKind(r);if(k==='hide'){r.classList.add('fmHid');B.look[1].appendChild(r);continue}if(k==='fresh'){fresh=r;continue}B[k][1].appendChild(r)}
-  if(fresh)B.save[1].appendChild(fresh);// start over sits at the very bottom
-  for(const [k] of FMSG){const [h,g]=B[k];if(!g.children.length)continue;host.appendChild(h);host.appendChild(g)}
+  if(!fresh){const f=$('#freshBtn');if(f&&f.closest('.set'))fresh=f.closest('.set')}if(fresh)B.save[1].appendChild(fresh);// start over sits at the very bottom
+  const sv=$('#fmSaved');if(sv&&sv.parentNode===B.save[1])B.save[1].prepend(sv);
+  for(const [k] of FMSG){const [h,g,old]=B[k];if(old||!g.children.length)continue;host.appendChild(h);host.appendChild(g)}
   // plain words on two rows
   const gx=$('#gfxRow');if(gx){const d=gx.firstElementChild;if(d&&d.firstChild&&d.firstChild.nodeType===3&&/Graphics/.test(d.firstChild.nodeValue))d.firstChild.nodeValue='Picture quality';const sm=d&&d.querySelector('small');if(sm&&!sm.dataset.fm){sm.dataset.fm=1;sm.textContent='Auto picks for this device. Battery saver: a lower frame rate, no shadows, a softer picture, and nothing runs while the page is in the background. High and Ultra: crisper shadows, smoother edges, more leaves and longer views.'}}
   const as=host.querySelector('[data-t="autoSend"]');if(as){const d=as.closest('.set').firstElementChild;if(d&&d.firstChild&&d.firstChild.nodeType===3)d.firstChild.nodeValue='Send when I stop talking'}
   host.querySelectorAll('[data-fmtx]').forEach(b=>b.onclick=()=>{SET.fmTx=b.dataset.fmtx;saveSet();fmApplyText();host.querySelectorAll('[data-fmtx]').forEach(x=>x.classList.toggle('on',x===b))});
   host.querySelectorAll('[data-fmcalm]').forEach(b=>b.onclick=()=>{SET.fmCalm=b.dataset.fmcalm;saveSet();fmApplyCalm();host.querySelectorAll('[data-fmcalm]').forEach(x=>x.classList.toggle('on',x===b))})}catch(e){fmE('set',e)}}
 {const r0=TABS.R.set;TABS.R.set=()=>{if(r0)r0();try{fmSetGroups()}catch(e){}}}
+{const f0=f8SetUI;f8SetUI=async function(){const r=await f0.apply(this,arguments);try{fmSetGroups()}catch(e){}return r}}
 {const r0=renderSet;renderSet=function(){const r=r0.apply(this,arguments);try{fmSetGroups()}catch(e){}return r}}
 try{fmApplyText();fmApplyCalm()}catch(e){fmE('apply',e)}
 // ---- the paper map (menus-1) + F2 one-tap places. Portrait: the piecewise warp KX/FX, KZ/FZ (streets stay straight; read backwards it turns a tap into a world point).
@@ -17435,17 +17448,28 @@ addEventListener('resize',()=>{if(FM.on)setTimeout(()=>{try{fmSize(true)}catch(e
 const FMBOX=[[-2.2,5.6],[-1.1,5.6],[2.0,5.6]];
 function mdBoxAt(k){return FMBOX[k|0]||FMBOX[0]}
 function fmBoxW(k){const b=mdBoxAt(k);return toWorld(byId.cabin,b[0],b[1])}
-try{if(MD&&MD.bx)MD.bx.forEach((g,k)=>{const b=mdBoxAt(k);g.position.set(b[0],.14,b[1])})}catch(e){fmE('box0',e)}
+// on the boards: the box stands on whatever floor the walker would stand on there (the porch deck), never sunk into it
+function fmBoxY(k){try{const w=fmBoxW(k),f=navFloor(w.x,w.z);return isFinite(f)?Math.max(.14,f+.02):.14}catch(e){return .14}}
+try{if(MD&&MD.bx)MD.bx.forEach((g,k)=>{const b=mdBoxAt(k);g.position.set(b[0],fmBoxY(k),b[1])})}catch(e){fmE('box0',e)}
 try{for(let k=0;k<3;k++){const w=fmBoxW(k);FM.glow.push(glowPt(w.x,.7,w.z,'#FFD9A0',1.5,0,0,'fmbox'))}}catch(e){fmE('glow',e)}
 mdTap=function(x,y){const f=S.you.flags;if(!f||!f.moved||(f.box&7)===7||DECO.on)return false;for(let k=0;k<3;k++){if(f.box&(1<<k))continue;const w=fmBoxW(k),q=project(w.x,.6,w.z);if(q.vis&&Math.hypot(q.x-x,q.y-y)<44){mdUnpack(k);return true}}return false};
-mdFly=function(){const p=byId.cabin,a=mdBoxAt(0),b=mdBoxAt(2),w=toWorld(p,(a[0]+b[0])/2,a[1]);CAM.push('moving',{prio:2,tx:w.x,ty:.55,tz:w.z,dist:9.5,pitch:.6,yaw:p.ry,range:[5,16],ease:1.4});clearTimeout(MD.flyT);MD.flyT=setTimeout(()=>CAM.pop('moving'),9000);
-  if(camS.mode==='walk'){const q=toWorld(p,-4.5,7.6);try{tapGo(q.x,q.z,{why:'moving'})}catch(e){}}};
+// the camera picks the clearest of a few views of the porch (rays against the cabin only, so it costs little), and keeps clear of where you will stand (local -4.5, 7.6)
+function fmNear(x,z,r){const L=[],sp=new THREE.Sphere();scene.traverseVisible(o=>{if(!o.isMesh||o===visitor||o.isPoints)return;if(MD.bx.some(g=>{for(let q=o;q;q=q.parent)if(q===g)return true;return false}))return;const m=o.material;if(m&&!Array.isArray(m)&&(m.transparent&&m.opacity<.6||m.depthWrite===false))return;if(!o.geometry)return;if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();sp.copy(o.geometry.boundingSphere).applyMatrix4(o.matrixWorld);if(Math.hypot(sp.center.x-x,sp.center.z-z)<r+sp.radius)L.push(o)});return L}
+function fmMdView(live,fy){const p=byId.cabin,a=mdBoxAt(0),b=mdBoxAt(2),w=toWorld(p,(a[0]+b[0])/2,a[1]),fk=(STYLE.fovAware&&STYLE.fovAware.moving)?1:(STYLE.fovK||1),NL=fmNear(w.x,w.z,18);if(live)visitor.traverse(o=>{if(o.isMesh&&o.visible)NL.push(o)});let best=null;const C=FM.mdCam||(FM.mdCam=camera.clone());C.fov=camera.fov;C.aspect=camera.aspect;C.updateProjectionMatrix();
+  for(const off of [0,.35,-.35,.6,-.6,.9,-.9])for(const pt of [.65,.5,.8])for(const d0 of [9.5,7]){const D=d0*fk,yw=p.ry+off,cx=w.x+Math.sin(yw)*Math.cos(pt)*D,cz=w.z+Math.cos(yw)*Math.cos(pt)*D,cy=.55+Math.sin(pt)*D;let mn=9,tot=0;C.position.set(cx,cy,cz);C.lookAt(w.x,.55+1,w.z);C.updateMatrixWorld();
+    let off2=0,sep=1e9;const yp=fy?FMV2.set(fy[0],1.25,fy[1]).project(C).clone():null;for(let k=0;k<3;k++){const bw=fmBoxW(k);FMV.set(bw.x,MD.bx[k].position.y+.3,bw.z).project(C);if(Math.abs(FMV.x)>.8||Math.abs(FMV.y)>.75||FMV.z>1)off2++;if(yp)sep=Math.min(sep,Math.hypot((FMV.x-yp.x)*innerWidth/2,(FMV.y-yp.y)*innerHeight/2))}if(off2)continue;
+    for(let k=0;k<3;k++){const bw=fmBoxW(k),by=MD.bx[k].position.y;let n=0;for(const [dx,dy,dz] of [[0,.52,0],[-.24,.3,-.2],[.24,.3,-.2],[-.24,.3,.2],[.24,.3,.2]]){FMV.set(cx,cy,cz);FMV2.set(bw.x+dx-cx,dy+by-cy,bw.z+dz-cz);const d=FMV2.length();FMV2.normalize();FMRC.set(FMV,FMV2);FMRC.camera=camera;FMRC.near=.05;FMRC.far=d-.3;let hit=FMRC.intersectObjects(NL,false).length>0;if(!hit&&fy){const ex=bw.x+dx,ey=dy+by,ez=bw.z+dz,ux=ex-cx,uz=ez-cz,L2=ux*ux+uz*uz||1,t=clamp(((fy[0]-cx)*ux+(fy[1]-cz)*uz)/L2,0,1),qx=cx+ux*t-fy[0],qz=cz+uz*t-fy[1],qy=cy+(ey-cy)*t;if(Math.hypot(qx,qz)<.5&&qy<1.95)hit=true}if(!hit)n++}mn=Math.min(mn,n);tot+=n}
+    const sc=mn*100+tot*5-Math.abs(off)*4-Math.abs(pt-.65)*4-(sep<90?150:sep<130?40:0);if(!best||sc>best.sc)best={sc:+sc.toFixed(1),mn,sep:Math.round(sep),off,pt,d:d0,tx:w.x,tz:w.z};if(mn===5&&off===0)break}FM.mdv=best;return best}
+mdFly=function(){const p=byId.cabin;let v=null,fy=null;if(camS.mode==='walk'){const q=toWorld(p,-4.5,7.6);try{tapGo(q.x,q.z,{why:'moving'});const nv=AG.you.nv;fy=nv&&nv.n?[nv.P[(nv.n-1)*2],nv.P[(nv.n-1)*2+1]]:[q.x,q.z]}catch(e){fy=[q.x,q.z]}}else if(visitor&&visitor.visible)fy=[YOU.x,YOU.z];try{v=fmMdView(false,fy)}catch(e){fmE('mdv',e)}FM.mdFy=fy;FM.mdv0=v;const a=mdBoxAt(0),b=mdBoxAt(2),w=toWorld(p,(a[0]+b[0])/2,a[1]);
+  CAM.push('moving',{prio:2,tx:w.x,ty:.55,tz:w.z,dist:v?v.d:9.5,pitch:v?v.pt:.7,yaw:p.ry+(v?v.off:0),range:[5,16],ease:3});clearTimeout(MD.flyT);MD.flyT=setTimeout(()=>CAM.pop('moving'),9000);
+  // once you have stopped walking, look again with you in the picture and ease to the clearest view
+  clearTimeout(FM.mdT);FM.mdT=setTimeout(()=>{try{const e=CAM.top();if(!e||e.owner!=='moving')return;const v0=FM.mdv0,v2=fmMdView(true,[YOU.x,YOU.z]);if(v2&&(!v0||v2.sc>v0.sc+20)&&(v2.off!==e.yaw-p.ry||v2.pt!==e.pitch||v2.d!==e.dist)){e.yaw=p.ry+v2.off;e.pitch=v2.pt;e.dist=v2.d;e.k=0}}catch(err){fmE('mdv2',err)}},1500)};
 {const o0=mdOpen;mdOpen=function(step){const r=o0.apply(this,arguments);try{if(MD)MD.next=0}catch(e){}return r}}
 // Your Look -> back to step 3 (the "customize" button sets MD.next=3 in mdClick); 400 ms after the look closes
 {const c0=lookClose;lookClose=function(){const from=YL.from,r=c0.apply(this,arguments);try{if(r&&from==='moving'&&MD&&MD.next===3){MD.next=0;setTimeout(()=>{try{if(!YL.on&&!MD.on)mdOpen(3)}catch(e){}},400)}}catch(e){fmE('lookC',e)}return r}}
 // Your Look: one ray from the camera to his head on open; if something is in the way, try yaw +.5, -.5, +1
 const FMRC=new THREE.Raycaster(),FMV=new THREE.Vector3(),FMV2=new THREE.Vector3();
-function fmClear(x,y,z,tx,ty,tz,skip){FMV.set(x,y,z);FMV2.set(tx-x,ty-y,tz-z);const d=FMV2.length();FMV2.normalize();FMRC.set(FMV,FMV2);FMRC.far=d-.25;FMRC.near=.05;const H=FMRC.intersectObject(scene,true);
+function fmClear(x,y,z,tx,ty,tz,skip){FMV.set(x,y,z);FMV2.set(tx-x,ty-y,tz-z);const d=FMV2.length();FMV2.normalize();FMRC.set(FMV,FMV2);FMRC.camera=camera;FMRC.far=d-.25;FMRC.near=.05;const H=FMRC.intersectObject(scene,true);
   for(const h of H){const o=h.object;if(!o.isMesh||o.isPoints)continue;let vis=true,sk=false;for(let q=o;q;q=q.parent){if(!q.visible){vis=false;break}if(skip&&skip.includes(q)){sk=true;break}}if(!vis||sk)continue;const m=o.material;if(m&&!Array.isArray(m)&&(m.transparent&&m.opacity<.6||m.depthWrite===false||m.colorWrite===false))continue;return{blk:o.name||o.type,d:h.distance}}return null}
 function fmLookAim(){try{const e=CAM.top();if(!e||e.owner!=='look')return null;const pitch=e.pitch||.3,D=e.dist||4,hx=visitor.position.x,hz=visitor.position.z,hy=visitor.position.y+1.45,ty=visitor.position.y+(e.ty||0);const base=YOU.yaw,res=[];
   for(const off of [0,.5,-.5,1]){const yw=base+off,cx=hx+Math.sin(yw)*Math.cos(pitch)*D,cz=hz+Math.cos(yw)*Math.cos(pitch)*D,cy=Math.max(1.5,ty+Math.sin(pitch)*D);const b=fmClear(cx,cy,cz,hx,hy,hz,[visitor]);res.push([off,b?b.blk:null]);if(!b){e.yaw=yw;FM.look={off,tries:res};return FM.look}}
@@ -17495,6 +17519,10 @@ try{Object.assign(window.__mocha,{fm:{
   tap:(x,y)=>{FM.sel=fmPick(x,y);fmCard();fmPins();const c=FM.el.querySelector('.fmCd');return{sel:FM.sel&&FM.sel.id,name:c.querySelector('.t b').textContent,info:c.querySelector('.t span').textContent,go:!c.querySelector('.go').hidden}},
   go:id=>{const ok=id==='mocha'?fmGoMocha():fmGoPlace(byId[id],'test');return{ok,you:[+YOU.x.toFixed(2),+YOU.z.toFixed(2)],free:youFree(YOU.x,YOU.z),land:walkable(YOU.x,YOU.z),map:mapOpen}},
   redraw:n=>{const t=[];for(let i=0;i<(n||20);i++){const a=performance.now();fmPins();t.push(performance.now()-a)}t.sort((a,b)=>a-b);return{med:+t[t.length>>1].toFixed(3),max:+t[t.length-1].toFixed(3)}},
+  mdView:()=>{const v=fmMdView();return{v,y:MD.bx.map(g=>+g.position.y.toFixed(2)),ny:[0,1,2].map(k=>fmBoxY(k)),near:fmNear(fmBoxW(1).x,fmBoxW(1).z,16).map(o=>o.name).filter(n=>/cabin/i.test(n)).slice(0,12)}},
+  mdScan:()=>{const p=byId.cabin,a=mdBoxAt(0),b=mdBoxAt(2),w=toWorld(p,(a[0]+b[0])/2,a[1]),fk=(STYLE.fovAware&&STYLE.fovAware.moving)?1:(STYLE.fovK||1),NL=fmNear(w.x,w.z,18);visitor.traverse(o=>{if(o.isMesh&&o.visible)NL.push(o)});const R=[];for(const off of [-.9,-.6,-.35,0,.35,.6,.9])for(const pt of [.35,.5,.65,.8,.95,1.1])for(const d0 of [7,9.5]){const D=d0*fk,yw=p.ry+off,cx=w.x+Math.sin(yw)*Math.cos(pt)*D,cz=w.z+Math.cos(yw)*Math.cos(pt)*D,cy=.55+Math.sin(pt)*D;const per=[];for(let k=0;k<3;k++){const bw=fmBoxW(k),by=MD.bx[k].position.y;let n=0;for(const [dx,dy,dz] of [[0,.52,0],[-.24,.3,-.2],[.24,.3,-.2],[-.24,.3,.2],[.24,.3,.2]]){FMV.set(cx,cy,cz);FMV2.set(bw.x+dx-cx,dy+by-cy,bw.z+dz-cz);const d=FMV2.length();FMV2.normalize();FMRC.set(FMV,FMV2);FMRC.far=d-.3;if(!FMRC.intersectObjects(NL,false).length)n++}per.push(n)}R.push([off,pt,d0,per.join(""),Math.min(...per)])}return{fk,you:[YOU.x,YOU.z],top:R.filter(r=>r[4]>=4).slice(0,20),n:R.length,best:R.sort((a,b)=>b[4]-a[4])[0]}},
+  boxRays:()=>{camera.updateMatrixWorld();const c=camera.position,out=[];for(let k=0;k<3;k++){const g=MD.bx[k];if(!g||!g.visible){out.push(null);continue}const w=fmBoxW(k),by=g.position.y;FMV.set(w.x,by+.3,w.z).project(camera);if(Math.abs(FMV.x)>.95||Math.abs(FMV.y)>.95||FMV.z>1){out.push(-1);continue}let n=0;const T=[[0,.52,0],[-.24,.3,-.2],[.24,.3,-.2],[-.24,.3,.2],[.24,.3,.2]];for(const [dx,dy,dz] of T){const b=fmClear(c.x,c.y,c.z,w.x+dx,dy+by,w.z+dz,[g]);if(!b)n++;else{let q=null;for(const o of [visitor,mocha])if(o){}FM.blk=(FM.blk||[]).slice(-8).concat(k+':'+b.blk)}}out.push(n)}return{rays:out,blk:FM.blk,you:[+YOU.x.toFixed(1),+YOU.z.toFixed(1)],mdv:FM.mdv,yaw:+camS.yaw.toFixed(2),pitch:+camS.pitch.toFixed(2),cam:CAM.top()&&CAM.top().owner,pos:[+c.x.toFixed(2),+c.y.toFixed(2),+c.z.toFixed(2)]}},
+  isOpen:id=>isOpen(byId[id]),
   landCheck:()=>({land:walkable(YOU.x,YOU.z),free:youFree(YOU.x,YOU.z),x:YOU.x,z:YOU.z}),
   ground:()=>{const a=performance.now();fmGround();return+(performance.now()-a).toFixed(2)},
   answer:q=>{FM.lastQ=null;const a=localReply(q);return{a,k:FM.lastQ}},text:q=>{FM.lastQ=null;const a=txGeneral(q,{});return{a,k:FM.lastQ}},

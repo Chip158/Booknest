@@ -19,7 +19,7 @@ run(async(p,o,c,ok)=>{const vw=await p.evaluate(()=>innerWidth),vh=await p.evalu
   // every known place: tap its drawing, then "Take me there"
   const far=[],wet=[],res=[];let n=0;
   for(const q of kn){await open();const mm=await p.evaluate(()=>__mocha.fm.map());const g=mm.places.find(x=>x.id===q.id);await p.mouse.click(mm.rect[0]+g.x,mm.rect[1]+g.y);await p.waitForTimeout(120);
-    const sel=await p.evaluate(()=>__mocha.fm.state().sel);if(sel!==q.id){far.push(q.id+'(picked '+sel+')');continue}
+    const sel=await p.evaluate(()=>__mocha.fm.state().sel);if(sel!==q.id){const who=await p.evaluate(([x,y])=>{const e=document.elementFromPoint(x,y);return e?(e.id||e.className||e.nodeName)+'@'+(e.parentElement&&(e.parentElement.id||e.parentElement.className)):'none'},[mm.rect[0]+g.x,mm.rect[1]+g.y]);far.push(q.id+'(picked '+sel+', under the tap: '+who+')');continue}
     const gb=await p.evaluate(()=>{const b=document.querySelector('#fmMap .fmCd .go');const r=b.getBoundingClientRect();return b.hidden?null:[r.left+r.width/2,r.top+r.height/2,r.height]});if(!gb){far.push(q.id+'(no button)');continue}
     await p.mouse.click(gb[0],gb[1]);await p.waitForTimeout(250);
     const r=await p.evaluate(id=>{const M=__mocha,Y=M.YOU||M.you();return{x:Y.x,z:Y.z,map:!!document.querySelector('#mapWrap.fmOn'),free:M.walkable?null:null}},q.id);

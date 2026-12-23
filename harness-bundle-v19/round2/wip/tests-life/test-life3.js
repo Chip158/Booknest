@@ -18,17 +18,17 @@ const boot=async(hour)=>{const o=await open({dir:'/tmp/r2/life',q:file,hour});co
       const wl=new Set(P.walls.slice(0,4).map(w=>w[0]));for(const [mesh,ax,sg] of P.walls.slice(0,3)){if(ax!=='x'||mesh.visible)continue;out.hidden.push(sg);
        P.obj.traverse(o=>{if(!o.isMesh||wl.has(o)||!__T.visible(o))return;const g=o.geometry,pa=g.attributes.position;if(!pa)return;m.multiplyMatrices(inv,o.matrixWorld);
         if(!o.isInstancedMesh){if(!g.boundingBox)g.computeBoundingBox();B.copy(g.boundingBox).applyMatrix4(m);const dx=B.max.x-B.min.x,d0=sg<0?B.min.x-xl:xr-B.max.x;if(dx<.35&&d0>-.05&&d0<.4&&B.min.y>.9&&B.max.y<h)out.flat.push(o.name||o.type)}
-        let n=0;for(let i=0;i<pa.count;i++){v.fromBufferAttribute(pa,i).applyMatrix4(m);const d=sg<0?v.x-xl:xr-v.x;if(d<.04||d>.27)continue;const y=v.y;if((y>1.47&&y<1.62)||(y>4.55&&y<4.67)||(y>h-.34&&y<h-.01))n++}out.bandV+=n})}return out},
+        let n=0;for(let i=0;i<pa.count;i++){v.fromBufferAttribute(pa,i).applyMatrix4(m);const d=sg<0?v.x-xl:xr-v.x;if(d<.04||d>.27||v.z<-P.d/2+.75)continue;const y=v.y;if((y>1.47&&y<1.62)||(y>4.55&&y<4.67)||(y>h-.34&&y<h-.01))n++}out.bandV+=n})}return out},
      // bare wall spans in the current frame: columns every .25 along back/left/right walls at y 2.2/3.2/4.2; a column is bare if every in-frame sample sees the wall first
      bare(pid){const M=__mocha,P=M.byId[pid],cam=M.camera;cam.updateMatrixWorld();if(!P.w)return null;const xl=-P.w/2+.3,xr=P.w/2-.3,zb=-P.d/2+.3,zf=P.d/2-.3,c=Math.cos(P.ry),s=Math.sin(P.ry),ray=new THREE.Raycaster(),v=new THREE.Vector3(),d=new THREE.Vector3(),fy=P.kind==='home'?.4:0;
       const walls=[];if(P.walls){for(const [mesh,ax,sg] of P.walls.slice(0,3)){walls.push([ax==='z'?'back':sg<0?'left':'right',mesh.visible])}}else walls.push(['back',true],['left',true],['right',true]);
       const objs=[];P.obj.traverse(o=>{if(o.isMesh&&__T.visible(o))objs.push(o)});const res={};
-      for(const [side,vis] of walls){if(!vis)continue;const span=side==='back'?[xl,xr]:[zb,zf];let run=0,best=0,cols=0,bareCols=0;
-       for(let u=span[0]+.125;u<span[1];u+=.25){let inF=0,bare=0;for(const y of [2.2,3.2,4.2]){if(y>P.h-.3)continue;const lx=side==='back'?u:side==='left'?xl+.01:xr-.01,lz=side==='back'?zb+.01:u;
-         v.set(P.x+lx*c+lz*s,y+fy,P.z-lx*s+lz*c);const q=v.clone().project(cam);if(Math.abs(q.x)>1||Math.abs(q.y)>1||q.z>1)continue;inF++;d.copy(v).sub(cam.position);const L=d.length();ray.set(cam.position,d.normalize());ray.far=L-.06;ray.near=.05;
+      for(const [side,vis] of walls){if(!vis)continue;const span=side==='back'?[xl,xr]:[zb,zf];let run=0,best=0,cols=0,bareCols=0,bu=null;
+       for(let u=span[0]+.125;u<span[1];u+=.25){let inF=0,bare=0;for(const y of [2.2,3.2,4.2]){if(y>P.h-.3)continue;const lx=side==='back'?u:side==='left'?xl+.004:xr-.004,lz=side==='back'?zb+.004:u;
+         v.set(P.x+lx*c+lz*s,y+fy,P.z-lx*s+lz*c);const q=v.clone().project(cam);if(Math.abs(q.x)>1||Math.abs(q.y)>1||q.z>1)continue;inF++;d.copy(v).sub(cam.position);const L=d.length();ray.set(cam.position,d.normalize());ray.far=L-.009;ray.near=.05;
          const hit=ray.intersectObjects(objs,false).find(h=>h.object.visible&&!(h.object.material&&h.object.material.transparent&&h.object.material.opacity<.5));if(!hit)bare++}
-        if(!inF){run=0;continue}cols++;if(bare===inF){bareCols++;run++;best=Math.max(best,run)}else run=0}
-       res[side]={longest:+(best*.25).toFixed(2),cols,bareCols}}return res},
+        if(!inF){run=0;continue}cols++;if(bare===inF){bareCols++;run++;if(run>best){best=run;bu=u}}else run=0}
+       res[side]={longest:+(best*.25).toFixed(2),cols,bareCols,end:bu==null?null:+bu.toFixed(2)}}return res},
      draws(){const M=__mocha;const a=[];return M.drawCalls()},
      tex(){const M=__mocha,seen=new Map(),add=t=>{if(!t||!t.isTexture||seen.has(t.uuid))return;const im=t.image;if(!im||!im.width)return;const mip=t.generateMipmaps!==false&&t.minFilter!==THREE.LinearFilter&&t.minFilter!==THREE.NearestFilter;seen.set(t.uuid,im.width*im.height*4*(mip?4/3:1))};
       const mat=m=>{if(!m)return;for(const m2 of Array.isArray(m)?m:[m])for(const k of ['map','emissiveMap','gradientMap','alphaMap','normalMap','aoMap','lightMap'])add(m2[k]);if(m.uniforms)for(const k in m.uniforms)add(m.uniforms[k].value)};
@@ -45,14 +45,14 @@ const boot=async(hour)=>{const o=await open({dir:'/tmp/r2/life',q:file,hour});co
  R.prog0=await p.evaluate(()=>({n:__mocha.programs().n,pw:__mocha.prewarm()}));R.tex0=await p.evaluate(()=>__T.tex());
  for(const pid of ROOMS){try{const ok=await p.evaluate(pid=>__T.enter(pid),pid);await p.waitForTimeout(2600);
    const r=await p.evaluate(pid=>{const a=[];for(let i=0;i<1;i++)a.push(__mocha.drawCalls());return{d:a[0],bare:__T.bare(pid),walls:__mocha.inside().walls,l3:__mocha.life3?__mocha.life3().patchCol:null}},pid);
-   const ds=[r.d];for(let i=0;i<3;i++){await p.waitForTimeout(500);ds.push(await p.evaluate(()=>__mocha.drawCalls()))}
+   const ds=[r.d];for(let i=0;i<7;i++){await p.waitForTimeout(300);ds.push(await p.evaluate(()=>__mocha.drawCalls()))}
    await p.screenshot({path:`${W}/m-${tag}-${pid}.png`});
    // two more stand spots for draws
    const P=await p.evaluate(pid=>{const P=__mocha.byId[pid];return{w:P.w||10,d:P.d||10}},pid);
-   for(const [lx,lz] of [[-P.w/2+1.6,-P.d/2+1.8],[P.w/2-1.6,0]]){if(pid==='cabin')break;await p.evaluate(([pid,lx,lz])=>__T.walk(pid,lx,lz),[pid,lx,lz]);await p.waitForTimeout(1200);ds.push(await p.evaluate(()=>__mocha.drawCalls()))}
-   R.rooms[pid]={ok,draws:ds,max:Math.max(...ds),bare:r.bare,walls:r.walls,patch:r.l3};console.log(pid,JSON.stringify(R.rooms[pid]))}catch(e){console.log('ERR room',pid,e.message)}}
+   for(const [lx,lz] of [[-P.w/2+1.6,-P.d/2+1.8],[P.w/2-1.6,0]]){if(pid==='cabin')break;await p.evaluate(([pid,lx,lz])=>__T.walk(pid,lx,lz),[pid,lx,lz]);await p.waitForTimeout(800);for(let i=0;i<4;i++){await p.waitForTimeout(300);ds.push(await p.evaluate(()=>__mocha.drawCalls()))}}
+   const so=ds.slice().sort((x,y)=>x-y);R.rooms[pid]={ok,draws:ds,max:Math.max(...ds),median:so[Math.floor(so.length/2)],bare:r.bare,walls:r.walls,patch:r.l3};console.log(pid,JSON.stringify(R.rooms[pid]))}catch(e){console.log('ERR room',pid,e.message)}}
  for(const pid of TRIM){try{await p.evaluate(pid=>__T.enter(pid),pid);const P=await p.evaluate(pid=>{const P=__mocha.byId[pid];return{w:P.w,d:P.d}},pid);const spots=[[0,1],[-P.w/2+1.3,0],[P.w/2-1.3,0],[-P.w/2+1.5,P.d/2-1.6],[P.w/2-1.5,-P.d/2+1.6]];R.trim[pid]=[];
-   for(const [lx,lz] of spots){await p.evaluate(([pid,lx,lz])=>__T.walk(pid,lx,lz),[pid,lx,lz]);await p.waitForTimeout(900);const t=await p.evaluate(pid=>Object.assign(__T.trim(pid),{you:__mocha.inside().cam.target}),pid);R.trim[pid].push(t)}
+   for(const [lx,lz] of spots){await p.evaluate(([pid,lx,lz])=>__T.walk(pid,lx,lz),[pid,lx,lz]);await p.waitForTimeout(600);for(const off of [0,-.5,.5]){const t=await p.evaluate(([pid,off])=>{const M=__mocha,e=M.inside().cam;const y0=M.cam().yaw;M.cam({yaw:y0+off});M.inside.tick(3,.02);const r=Object.assign(__T.trim(pid),{spot:M.inside().cam.target,yawOff:M.inside().cam.yawOff,walls:M.inside().walls});M.cam({yaw:y0});M.inside.tick(3,.02);return r},[pid,off]);R.trim[pid].push(t)}}
    console.log('trim',pid,JSON.stringify(R.trim[pid]))}catch(e){console.log('ERR trim',pid,e.message)}}
  R.lint=await p.evaluate(()=>__mocha.layoutLint());
  R.prog1=await p.evaluate(()=>({n:__mocha.programs().n,pw:__mocha.prewarm(),lf:(()=>{try{return __mocha.lf()}catch(e){return null}})()}));R.tex1=await p.evaluate(()=>__T.tex());
