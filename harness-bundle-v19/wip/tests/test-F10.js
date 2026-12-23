@@ -2,6 +2,7 @@
 const {open}=require('/home/user/Booknest/ghost-town/tools/test/lib.js');const dir=process.argv[2];
 (async()=>{const ok=[];const A=(c,m)=>ok.push((c?'PASS ':'FAIL ')+m);const o=await open({dir,hour:14});const p=o.p;try{
 await p.waitForFunction(()=>window.__mocha&&__mocha.S,null,{timeout:120000});await p.waitForTimeout(3000);
+await p.evaluate(()=>{try{const M=__mocha;if(M.r16){M.r16.done();M.S.r16=1}}catch(e){}});// INT19: dismiss the F16 opening card (merged build)
 const r1=await p.evaluate(()=>{const M=__mocha;M.S.q19.wl=1;M.setCamMode('walk');const b=M.S.bonds.you||(M.bondAdd('you',0.1),M.S.bonds.you);b.p=100;b.mx=2;const p0=b.p;
   const n20=M.q10Sim(1200,{pin:1});const p20=M.S.bonds.you.p;const nDay=M.q10Sim(7200,{pin:1});const p2=M.S.bonds.you.p;
   // not near: nothing

@@ -15379,7 +15379,7 @@ function r9InView(s,yaw,pitch,dist,tx,ty,tz){const K=STYLE.fovK||1,D=dist*K,cp=M
   dx=tx-cx,dy=ty+1-cy,dz=tz-cz,dl=Math.hypot(dx,dy,dz),fx=dx/dl,fy=dy/dl,fz=dz/dl,rl=Math.hypot(fz,fx)||1,rx=-fz/rl,rz=fx/rl,ux=-rz*fy,uy=rz*fx-rx*fz,uz=rx*fy,
   tv=Math.tan((LENS.fs||46)*Math.PI/360),th=tv*innerWidth/Math.max(1,innerHeight);
   for(let i=0;i<Math.min(2,s.cap||1);i++){const q=seatSlot(s,i);for(const hy of [.15,1.05]){const vx=q.x-cx,vy=(s.y0||0)+(s.h||.6)+hy-cy,vz=q.z-cz,dd=vx*fx+vy*fy+vz*fz;if(dd<1)return false;const X=(vx*rx+vz*rz)/dd,Y=(vx*ux+vy*uy+vz*uz)/dd;if(Math.abs(X)>th*.58||Y>tv*.55||Y<-tv*.85)return false}}return true}
-function r9Frame(s){if(!s||s.tag==='dropin'&&IN.on)return null;const key=STYLE.fovK+':'+(innerWidth>innerHeight?1:0),c=R9.fr[s.id];if(c===null)return null;if(c&&c.key===key)return c;const B=R9F[s.id];if(!B){R9.fr[s.id]=null;return null}
+function r9Frame(s){if(!s||s.tag==='dropin'&&IN.on)return null;const key=STYLE.fovK+':'+(innerWidth>innerHeight?1:0),c=R9.fr[s.id];if(c===null)return null;if(c&&c.key===key)return c;const B=R9F[s.id]||(s.tag&&R9F[s.tag]);if(!B){R9.fr[s.id]=null;return null}
   const f=[Math.sin(s.yaw),Math.cos(s.yaw)],r=[Math.cos(s.yaw),-Math.sin(s.yaw)],P=Math.PI,back=Math.abs(B[0]-P)<P/2,ty=(s.y0||0)+B[5]-.05;let out=null;
   for(const fw of [1,.6,.25]){const tx=s.x+f[0]*B[3]*fw+r[0]*B[4],tz=s.z+f[1]*B[3]*fw+r[1]*B[4];
     for(const dm of [1,.85,.7]){for(const sc of [1,.7,.45,.25,0]){const k0=back?P+(B[0]-P)*sc:B[0]*sc;for(const dk of [0,.15,-.15,.3,-.3]){const yaw=s.yaw+k0+dk,dist=B[2]*dm;
@@ -16873,7 +16873,8 @@ function f6How(){let m='content';try{m=(S.heart&&S.heart.m)||'content'}catch(e){
   if(G.sleep||(G.act&&G.act.fx==='sleep'))return`${ic} Mocha is fast asleep. He'll be glad to see you when he wakes.`;return`${ic} Mocha is ${F6MOOD[m]||m}${where}.`}
 // the things worth doing now: {k (stable id for the no-repeat rule), sp (how special 0..1), so (how soon 0..1), e, x (the line), b (button words), go}
 function f6Cands(now,R){const C=[],h=townHour(),D=new Date(now);const add=o=>{if(o&&o.x&&o.go)C.push(o)};
-  try{const V=S.visYou;if(V&&(V.dn||(Array.isArray(V.mb)&&V.mb.some(m=>Array.isArray(m)&&+m[0]>(+V.l||0))))){const c=byId.cabin;if(c){const [x,z]=f6Front(c,2.5);add({k:'note',sp:.8,so:.8,e:'📬',x:V.dn?'There\'s a note on your cabin door.':'Something is waiting in your mailbox.',b:'walk home and read it',go:()=>f6Walk(x,z),to:{walk:[x,z]}})}}}catch(e){}
+  try{const V=S.visYou,mbN=(S.you&&S.you.home&&S.you.home.mb)|0;if(V&&!V.dn&&mbN>0&&Array.isArray(V.mb)&&V.mb.length&&typeof q5Mail==='function'){add({k:'note',sp:.8,so:.8,e:'📬',x:mbN>1?`${mbN} letters are waiting in your mailbox.`:'A letter is waiting in your mailbox.',b:mbN>1?'read them now':'read it now',go:()=>{try{cabinAct({act:'mail'})}catch(e){q5Mail()}},to:{mail:1}})}
+    else if(V&&(V.dn||(Array.isArray(V.mb)&&V.mb.some(m=>Array.isArray(m)&&+m[0]>(+V.l||0))))){const c=byId.cabin;if(c){const [x,z]=f6Front(c,2.5);add({k:'note',sp:.8,so:.8,e:'📬',x:V.dn?'There\'s a note on your cabin door.':'Something is waiting in your mailbox.',b:'walk home and read it',go:()=>f6Walk(x,z),to:{walk:[x,z]}})}}}catch(e){}
   try{const md=String(D.getMonth()+1).padStart(2,'0')+'-'+String(D.getDate()).padStart(2,'0'),T=new Date(now+864e5),md2=String(T.getMonth()+1).padStart(2,'0')+'-'+String(T.getDate()).padStart(2,'0');
     for(const c of CAST){const B=BIBLE[c.id];if(!B||!B[2])continue;const td=B[2]===md,tm=B[2]===md2;if(!td&&!tm)continue;const nm=String(c.name).split(' ')[0],p=c.id==='wendell'?byId.neighbor:c.k&&byId[c.k.shop];if(!p)continue;const [x,z]=f6Front(p);
       add({k:'bday:'+c.id,sp:td?1:.6,so:td?1:.4,e:'🎂',x:td?`It's ${nm}'s birthday today.`:`It's ${nm}'s birthday tomorrow.`,b:td?`go wish ${nm} a happy birthday`:`go see ${nm} at ${c.id==='wendell'?'home':p.name}`,go:()=>f6Walk(x,z),to:{walk:[x,z]}})}}catch(e){}
@@ -16883,8 +16884,9 @@ function f6Cands(now,R){const C=[],h=townHour(),D=new Date(now);const add=o=>{if
       if(nm)add({k:'wish:'+w.id,sp:.5,so:isOpen(p)?.6:.3,e:'💭',x:`He keeps thinking about the ${nm} at ${p.name}.`,b:`walk to ${p.name}`,go:()=>f6Walk(x,z),to:{walk:[x,z]}})}}}catch(e){}
   try{const L=[];for(const k of KEEPERS){const c=CASTB[k.id],p=byId[k.shop];if(!c||!p||!isOpen(p)||shiftOk(k.id))continue;L.push([k.id,c,p])}const paid=Object.keys((S.you&&S.you.shc)||{}).filter(x=>S.you.shc[x]&&S.you.shc[x][1]===b36Day()).length;
     if(L.length&&paid<3){const [id,c,p]=L[Math.floor(R()*L.length)],nm=String(c.name).split(' ')[0],[x,z]=f6Front(p);add({k:'shift:'+id,sp:.4,so:1,e:'🧺',x:`${nm} could use a hand at ${p.name}.`,b:`walk to ${p.name}`,go:()=>f6Walk(x,z),to:{walk:[x,z]}})}}catch(e){}
-  try{let pr=null;if(typeof f11Next==='function')pr=f11Next();// INTEGRATION (track Q, F11): {n, c} the next small cabin project
-    if(!pr){const lv=(S.you.home&&S.you.home.lv)||1,u=CABUP[lv+1];if(u&&(S.you.coins|0)>=u.c)pr={n:u.n,c:u.c}}if(pr&&pr.n&&(S.you.coins|0)>=(+pr.c||0))add({k:'cabin:'+pr.n,sp:.5,so:.5,e:'🪵',x:`You have enough for the ${pr.n} at your cabin.`,b:'open your cabin',go:()=>{try{openTab('you')}catch(e){}},to:{tab:'you'}})}catch(e){}
+  try{let pr=null;if(typeof f11Next==='function')pr=f11Next(R);// INTEGRATION (track Q, F11): {n, c} the next small cabin project
+    if(pr&&pr.i!=null){const qi=pr.i;add({k:'cabin:'+pr.k,sp:pr.cur?.55:.45,so:.5,e:pr.e,x:pr.x,b:pr.b,go:()=>f11Go(qi),to:{tab:'you'}});pr=null}
+    else if(!pr){const lv=(S.you.home&&S.you.home.lv)||1,u=CABUP[lv+1];if(u&&(S.you.coins|0)>=u.c)pr={n:u.n,c:u.c}}if(pr&&pr.n&&(S.you.coins|0)>=(+pr.c||0))add({k:'cabin:'+pr.n,sp:.5,so:.5,e:'🪵',x:`You have enough for the ${pr.n} at your cabin.`,b:'open your cabin',go:()=>{try{openTab('you')}catch(e){}},to:{tab:'you'}})}catch(e){}
   return C}
 // rank, then keep the first ordering of up to three that no earlier day of the last 14 had
 function f6Pick(C,hist,R){const sc=C.map(c=>({c,s:c.sp*2+c.so+R()*.35})).sort((a,b)=>b.s-a.s).map(o=>o.c),top=sc.slice(0,5),H=new Set(hist.map(a=>a[1]));if(top.length<=1)return top;
@@ -16915,16 +16917,18 @@ function f6Render(r){const el=$('#f6card'),D=new Date();const quiet=!r.L.length&
 function f6Close(){const el=$('#f6card');if(el)el.classList.add('hidden');F6.on=0;try{SHEETS.set('f6',null)}catch(e){}p19Side('f6card',0)}
 document.addEventListener('pointerdown',e=>{if(!F6.on)return;const el=$('#f6card');if(el&&!el.contains(e.target))f6Close()},true);
 // something else is open: a sheet, the panel, a talk, a shop, the map, a minigame, the opening card... (the auto Dispatch is the one exception: Today replaces it)
-function f6Busy(){const d=$('#b29dsp'),dOpen=d&&!d.classList.contains('hidden');try{if(dOpen&&F6.auto){d.classList.add('hidden')}}catch(e){}if(document.body.classList.contains('panelOpen'))return true;try{if(f1Busy())return true}catch(e){}try{if(popBusy())return true}catch(e){}
+function f6Busy(){const d=$('#b29dsp'),dOpen=d&&!d.classList.contains('hidden');try{if(dOpen&&F6.auto){d.classList.add('hidden')}}catch(e){}if(document.body.classList.contains('panelOpen'))return true;try{if(R9.calm||R17.on||R16.on)return true}catch(e){}try{if(f1Busy())return true}catch(e){}try{if(popBusy())return true}catch(e){}
   for(const el of document.querySelectorAll('[role=dialog]')){if(el.id==='f6card')continue;if(el.getClientRects().length&&!el.classList.contains('hidden')&&getComputedStyle(el).visibility!=='hidden')return true}return false}
-function f6Due(away){if(!S||isNew)return false;f6Fix(S);const now=Date.now();if(now-(+S.born||now)<6*36e5)return false;return S.f6.d!==dkey(now)||away>=4*36e5}
+function f6Due(away){if(!S||isNew||S.r16===0)return false;f6Fix(S);const now=Date.now();if(now-(+S.born||now)<6*36e5)return false;return S.f6.d!==dkey(now)||away>=4*36e5}
 function f6Show(o={}){const r=f6Compose(o);f6Render(r);const dk=r.dk;S.f6.d=dk;S.f6.t=Date.now();const key=r.L.map(c=>c.k).join('|');S.f6.h=S.f6.h.filter(a=>a[0]!==dk);S.f6.h.push([dk,key]);S.f6.h=S.f6.h.slice(-14);try{save()}catch(e){}return r}
-function f6Try(away){clearInterval(F6.iv);if(!f6Due(away))return;F6.tries=0;F6.iv=setInterval(()=>{F6.tries++;if(F6.tries>40||!f6Due(away)){clearInterval(F6.iv);F6.auto=0;return}if(document.visibilityState!=='visible')return;if(f6Busy())return;clearInterval(F6.iv);try{f6Show()}catch(e){console.warn('F6',e)}F6.auto=0},3000)}
+function f6Try(away){F6.pend=0;if(!f6Due(away))return;F6.tries=0;F6.away=away;F6.pend=1}
+// the wait for a quiet moment runs on one LIFE timer (paused with the page), not its own interval
+LIFE.every(()=>{if(!F6.pend)return;F6.tries++;if(F6.tries>40||!f6Due(F6.away)){F6.pend=0;F6.auto=0;return}if(document.visibilityState!=='visible')return;if(f6Busy())return;F6.pend=0;try{f6Show()}catch(e){console.warn('F6',e)}F6.auto=0},3000);
 // the boot Dispatch (b29Return's automatic one) waits for Today; the button in the diary still opens it as before
 {const d0=dispatch;dispatch=function(since){const r=d0.apply(this,arguments);if(!F6.q)F6.dsp={t:Date.now(),r};return r}}
 {const b0=b29Return;b29Return=function(){const away=Date.now()-(+(S&&S.presence&&S.presence.l)||Date.now());F6.auto=f6Due(away)?1:0;const r=b0.apply(this,arguments);if(F6.auto){const d=$('#b29dsp');if(d&&!d.classList.contains('hidden'))d.classList.add('hidden')}return r}}
 f6Fix(S);setTimeout(()=>{try{f6Try(isNew?0:Date.now()-(seen0||Date.now()))}catch(e){}},3400);
-LIFE.on('f6',(v,why)=>{if(!v){F6.hid=Date.now();clearInterval(F6.iv);return}const away=F6.hid?Date.now()-F6.hid:0;if(away>=4*36e5||(S&&S.f6&&S.f6.d!==dkey(Date.now())))setTimeout(()=>{try{F6.auto=1;f6Try(Math.max(away,1))}catch(e){}},2400)});
+LIFE.on('f6',(v,why)=>{if(!v){F6.hid=Date.now();F6.pend=0;return}const away=F6.hid?Date.now()-F6.hid:0;if(away>=4*36e5||(S&&S.f6&&S.f6.d!==dkey(Date.now())))setTimeout(()=>{try{F6.auto=1;f6Try(Math.max(away,1))}catch(e){}},2400)});
 Object.assign(window.__mocha,{f6:{F6,compose:o=>{const r=f6Compose(o||{});return{how:r.how,away:r.away,L:r.L.map(c=>({k:c.k,x:c.x,b:c.b,to:c.to})),n:r.C.length}},show:o=>{const r=f6Show(o||{});return r.L.map(c=>c.k)},close:f6Close,
   open:()=>!!F6.on,busy:()=>f6Busy(),due:a=>f6Due(a||0),hist:()=>S.f6.h.slice(),tap:i=>{const b=document.querySelectorAll('#f6card .f6go')[i|0];if(!b)return null;const c=F6.last.L[i|0];b.click();return c&&c.to},
   fakeWant:()=>{const k=KEEPERS.find(q=>byId[q.shop]&&isOpen(byId[q.shop]))||KEEPERS[0],it=catItem('pno');if(!it)return null;S.wants=(S.wants||[]).filter(w=>w.id!=='it:pno');S.wants.push({id:'it:pno',w:3,s:1,n:Date.now(),l:Date.now(),why:'test',c:it.price,p:k.shop});return k.shop},
@@ -17052,6 +17056,25 @@ Object.assign(window.__mocha,{f18:{F18,S:F18S.map(s=>s[0]),make:(dk,t,o)=>{const
   spot:dz=>{try{const H=byId.home,q=toWorld(H,F18W[0],F18W[2]+(dz||3.5));YOU.x=q.x;YOU.z=q.z;YOU.yaw=H.ry+Math.PI;return{x:q.x,z:q.z}}catch(e){return String(e)}},
   near:()=>{try{const H=byId.home,q=toWorld(H,F18W[0],F18W[2]);return{x:q.x,z:q.z}}catch(e){return null}}}});
 // ==== P19-END ====
+// ==== INT19 (v19 integration glue between tracks P, Q and R; new code only, hooks in through wrappers of hoisted functions) ====
+// Today (P F6) x little jobs at the cabin (Q F11): f11Next(R) -> {i,k,n,c,e,x,b,cur} one project worth doing now (one in progress first, else a random affordable one, seeded by the day)
+const INT19X={wood:'stack firewood by the chimney',lant:'hang a lantern by the steps',gate:'mend the gate',bulb:'plant bulbs along the fence',mail:'paint the mailbox red',feed:'put up a bird feeder',boot:'build a boot rack',barl:'set up a rain barrel',rug:'lay a rug by the door',lite:'string lights out to the fire pit',tres:'put up a trellis',ston:'lay stepping stones to the gate',bnch:'build a bench Mocha can sit on',chim:'hang a wind chime'};
+function f11Next(R){try{if(typeof Q11==='undefined'||!S||!S.q19||!S.you)return null;const c=S.you.coins|0,cur=Q11G.cur;
+  if(cur>=0&&Q11[cur]&&!q11Has(Q11[cur][0])){const P=Q11[cur];return{i:cur,k:P[0],n:P[1],c:0,cur:1,e:P[5],x:`You're partway through a little job at your cabin: ${INT19X[P[0]]||P[1]}.`,b:'pick it back up'}}
+  const L=[];Q11.forEach((P,i)=>{if(!q11Has(P[0])&&c>=P[2])L.push(i)});if(!L.length)return null;const i=L[Math.min(L.length-1,Math.floor((R?R():Math.random())*L.length))],P=Q11[i];
+  return{i,k:P[0],n:P[1],c:P[2],e:P[5],x:`A little job for your cabin: ${INT19X[P[0]]||P[1]}, ${P[2]} 🪙.`,b:'see it with your cabin jobs'}}catch(e){return null}}
+// the button opens the you tab at the cabin jobs and points at that one (a job in progress opens its card again; nothing is paid from here)
+function f11Go(i){try{openTab('you')}catch(e){}setTimeout(()=>{try{q11Section();if(Q11G.cur===i){q11Start(i);return}const b=document.querySelector('#q11sec button[data-q="'+(i|0)+'"]');if(!b)return;
+  const sec=$('#q11sec'),sc=()=>{try{(sec||b).scrollIntoView({block:'start'})}catch(e){}};sc();setTimeout(sc,350);b.classList.add('int19f');setTimeout(()=>b.classList.remove('int19f'),2800);try{b.focus({preventScroll:true})}catch(e){}}catch(e){}},150)}
+{const st=document.createElement('style');st.textContent='.q11g button.int19f{outline:3px solid #c9962f;outline-offset:2px;animation:int19p .9s ease-in-out 3}@keyframes int19p{50%{transform:scale(1.04)}}@media (prefers-reduced-motion:reduce){.q11g button.int19f{animation:none}}';document.head.appendChild(st)}
+// Sit a while (R F9) x the cabin bench (Q F11): its hand-chosen frame, looked up by tag (the bench's seat id depends on when it was built)
+R9F.q11bench=[1.65,.26,5,.35,0,0];// from the gate side, level with him: his profile on the bench, the street and the lit houses beyond (clear of the porch roof, the fence posts and the mailbox; r9Clear-checked portrait + landscape)
+// a note card (Q F5) never opens on top of Today (P F6): Today steps aside, the note is what you asked for
+{const o0=q5Open;q5Open=function(n){try{if(n&&n.text&&F6.on)f6Close()}catch(e){}return o0.apply(this,arguments)}}
+// time together (Q F10) x sit a while (R F9): sitting quietly a while close by him (he is on the next seat, or on yours) counts as sitting with him
+{const n0=q10Near;q10Near=function(){const w=n0.apply(this,arguments);try{if(w&&w<2&&R9.calm&&YOU.seat&&Math.hypot(YOU.x-G.x,YOU.z-G.z)<3.5)return 2}catch(e){}return w}}
+try{Object.assign(window.__mocha,{int19:{f11Next:()=>f11Next(),f11Go,X:INT19X,acct:()=>{const raw=ENC.encode(JSON.stringify({state:JSON.stringify(S),t:Date.now()})).length,r=remoteState();return{raw,sent:r==null?null:ENC.encode(JSON.stringify({state:r,t:Date.now()})).length,max:DOC_MAX}}}})}catch(e){}
+// ==== INT19-END ====
 // ====================================================================
 //  W3 WINTER MARKET LOOK POLISH (Nov 7 pm), toward the owner's s5 picture: trodden lavender snow on the plaza, paths and lawns (PATCH 'g', December
 //  only: 1 program), a glowing fir-green town tree (foliage on its own night-lit 'fol' clone of BAKEMI), lit stall interiors ('glow' clone: back

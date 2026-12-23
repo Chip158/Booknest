@@ -1,6 +1,6 @@
 // F9: sit a while. composed frames for every seat (no wall or roof in front), controls back in < 200 ms on a touch (touch eaten), nothing twice in 5 minutes
 const {open}=require('/home/user/Booknest/ghost-town/tools/test/lib.js');const dir=process.argv[2]||'/tmp/v19/trackR',shots=process.argv[3]||'';
-(async()=>{const W=+(process.env.W||390),HH=+(process.env.HH||844);const o=await open({dir,hour:+(process.env.H||15),w:W,h:HH,touch:W<700});const p=o.p;let fail=0;const ok=(c,m,x)=>{console.log((c?'PASS ':'FAIL ')+m,x!==undefined?JSON.stringify(x):'');if(!c)fail++};
+(async()=>{const W=+(process.env.W||390),HH=+(process.env.HH||844);const o=await open({dir,hour:+(process.env.H||15),w:W,h:HH,touch:W<700||HH<500});const p=o.p;let fail=0;const ok=(c,m,x)=>{console.log((c?'PASS ':'FAIL ')+m,x!==undefined?JSON.stringify(x):'');if(!c)fail++};
 await p.waitForFunction(()=>window.__mocha&&window.__mocha.S,null,{timeout:120000});await p.waitForTimeout(2500);
 await p.evaluate(()=>{const m=__mocha;try{m.r16.done()}catch(e){}m.setCamMode('walk');m.r9.out()});await p.waitForTimeout(1000);
 // frames: every seat outdoors gets one; each is checked with real raycasts from the camera to both slots (head and chest height)
