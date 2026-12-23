@@ -1,5 +1,5 @@
 # BUILD-PERF: room for better graphics, same picture
-File: b/perf/index.html (md5 621706482e5bbfb15c90f67255a3ab52). One block, `/* ==== V19 PERF ==== */`, plus 17 one-line edits outside it. `apply.py` rebuilds the file from base + `pf1.js` (the block) + `edits.py` (the one-line edits).
+File: /tmp/claude-0/s/506499491324/scratchpad/b/perf/index.html (md5 621706482e5bbfb15c90f67255a3ab52). One block, `/* ==== V19 PERF ==== */`, plus 17 one-line edits outside it. `apply.py` rebuilds the file from base + `pf1.js` (the block) + `edits.py` (the one-line edits).
 
 ## Draw calls, triangles, programs (PHONE tier, 390x844)
 Average of 8 directions per place, with the worst direction beside it. The shadow column is one redraw of the shadow map. "Both" = main + shadow in a frame that redraws the map. Save: 30-day save, 22 December.
