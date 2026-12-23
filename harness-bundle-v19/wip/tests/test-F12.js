@@ -5,9 +5,9 @@ await p.waitForFunction(()=>window.__mocha&&__mocha.S,null,{timeout:120000});con
 const s0=await p.evaluate(()=>({coins:__mocha.S.you.coins,shc:Object.keys(__mocha.S.you.shc||{}).length,near:__mocha.q12Near3(),chalk:__mocha.q12Near3().map(x=>__mocha.chalkLine(x)),chips:__mocha.chips('juniper')}));
 console.log(JSON.stringify(s0));A(s0.shc===0,'new player has no shifts');A(s0.chalk.every(c=>/help wanted! 8 to 20 coins/.test(c)),'chalk boards near the cabin say help wanted + pay');
 A(s0.chips.some(l=>/^Need a hand\? 8–20 🪙$/.test(l)),'talk chip shows the pay before starting');
-await p.evaluate(()=>{__mocha.S.you.coins=0});
+await p.evaluate(()=>{__mocha.S.you.coins=0;const g=document.querySelector('.r16go');if(g)g.click()});// merged build: tap through track R's opening card first
 // welcome note: keep the page "present" with a tiny input every few seconds
-let card=null;for(let i=0;i<20&&!card;i++){await p.mouse.move(5+i,5);await p.waitForTimeout(3000);card=await p.evaluate(()=>{const c=document.querySelector('#q5w.on .q5c');return c?{t:c.querySelector('.q5t').textContent,fs:parseFloat(getComputedStyle(c.querySelector('.q5t')).fontSize),btn:[...c.querySelectorAll('button')].map(b=>b.textContent)}:null})}
+let card=null;for(let i=0;i<20&&!card;i++){await p.mouse.move(5+i,5);await p.waitForTimeout(3000);await p.evaluate(()=>{const g=document.querySelector('#r16.on .r16go,.r16go');if(g&&g.offsetParent)g.click()});card=await p.evaluate(()=>{const c=document.querySelector('#q5w.on .q5c');return c?{t:c.querySelector('.q5t').textContent,fs:parseFloat(getComputedStyle(c.querySelector('.q5t')).fontSize),btn:[...c.querySelectorAll('button')].map(b=>b.textContent)}:null})}
 console.log('card',JSON.stringify(card),'after',Date.now()-t0);A(card&&/8 to 20 coins/.test(card.t),'welcome note names the pay');A(card&&card.fs>=15,'note text >=15px ('+(card&&card.fs)+')');A(card&&card.btn.includes('show me the way'),'welcome has a way-there button');
 await p.screenshot({path:'/tmp/v19/trackQ/f12-welcome.png'});
 await p.evaluate(()=>{[...document.querySelectorAll('#q5w button')].find(b=>b.textContent==='show me the way').click()});

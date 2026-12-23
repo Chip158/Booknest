@@ -15394,7 +15394,7 @@ function r9Enter(){const Y=YOU.seat;if(!Y)return false;const s=Y.s,fr=IN.on?null
 function r9Exit(why){if(!R9.calm)return false;R9.calm=0;document.body.classList.add('r9back');document.body.classList.remove('r9calm');R9.backT=performance.now()+250;CAM.pop('sitwhile');R9.wait=why==='touch'?20000:6000;R9.inT=performance.now();r9Cap(null);try{audApply()}catch(e){}R9.lastExit=why;return true}
 {const st0=youStand;youStand=function(){r9Exit('stand');return st0.apply(this,arguments)}}
 // the music steps back (and the beds come up a little) while sitting a while
-{const a0=audApply;audApply=function(){const r=a0.apply(this,arguments);try{if(R9.calm&&AUD.c&&AUD.bus){const t=AUD.c.currentTime;AUD.bus.music.gain.setTargetAtTime(AUD.bus.music.gain.value*.45,t,1.2);AUD.bus.amb.gain.setTargetAtTime(Math.min(1,AUD.bus.amb.gain.value*1.3+.05),t,1.2)}}catch(e){}return r}}
+{const a0=audApply;audApply=function(){const r=a0.apply(this,arguments);try{if(R9.calm&&AUD.c&&AUD.bus){const t=AUD.c.currentTime,sd=sndDefaults(),h=hourAt(Date.now());AUD.bus.music.gain.setTargetAtTime(sd.mu/100*(sd.quiet&&(h>=22||h<7)?.5:1)*.4,t,1.2);AUD.bus.amb.gain.setTargetAtTime(Math.min(1,sd.am/100*(WEATHER.kind==='snow'?.5:1)*1.3+.04),t,1.2)}}catch(e){}return r}}
 // any touch, click, wheel or key: everything comes back at once; while calm the touch itself is eaten (it does not stand you up or walk you off)
 function r9In(e){R9.inT=performance.now();if(R16.on&&e.type!=='keydown')return;if(!R9.calm){if(R9.swId!==null&&performance.now()<R9.swT&&(e.type==='pointerup'||e.type==='click'||e.type==='touchend'||e.type==='pointercancel')){e.stopImmediatePropagation();if(e.cancelable)e.preventDefault()}return}
   r9Exit('touch');if(e.type==='keydown'||e.type==='wheel')return;R9.swId=e.pointerId!=null?e.pointerId:-1;R9.swT=performance.now()+700;e.stopImmediatePropagation();if(e.cancelable)e.preventDefault()}
@@ -15440,12 +15440,12 @@ function r9CamChip(on){let b=R9.chip;if(!b){b=R9.chip=document.createElement('bu
   if(b._on!==on){b._on=on;b.classList.toggle('on',on)}}
 // 10 Hz while nothing is happening, every frame while calm, a bird is here or snow is falling
 function r9Tick(dt){const now=performance.now(),seated=!!YOU.seat&&camS.mode==='walk';if(R9.backT&&now>R9.backT){R9.backT=0;document.body.classList.remove('r9back')}
-  r9BirdStep(dt);r9PuffStep(dt);
+  r9BirdStep(dt);r9PuffStep(dt);if(R17.on&&!R17.busy&&now-R17.t0<1800)r17Layout();
   if(!seated){if(R9.calm)r9Exit('stand');R9.sitT=0;r9CamChip(false);return}
   if(!R9.sitT){R9.sitT=now;R9.wait=2600;R9.inT=Math.max(R9.inT,now-1)}
   const busy=r9Busy();if(R9.calm){if(busy||TG.on){r9Exit('busy');return}r9Happen(now+R9.skew);R9.frames++;r9CamChip(false);return}
   r9CamChip(!busy);if(!busy&&!TG.on&&now-R9.inT>R9.wait)r9Enter()}
-GOV.every('r9',10,r9Tick,()=>R9.calm||(R9.bird&&R9.bird.on)||(R9.puff&&R9.puff.on));
+GOV.every('r9',10,r9Tick,()=>R9.calm||R17.on||(R9.bird&&R9.bird.on)||(R9.puff&&R9.puff.on));
 // ==== F17 (v19): the postcard camera. From the you tab and the sit view: a clean viewfinder (no interface), 4 frames, 3 gentle looks, a pose, a shutter.
 // The picture alone is drawn at 2x the screen's drawing resolution into its own render targets (the scene materials and the current post quad, so no new program), goes to the album, and can be saved or shared. ====
 const R17={on:0,fr:'post',look:0,pose:0,rect:null,el:null,res:null,url:null,blob:null,n:0,mo:0,moT:0,a:null,b:null,last:null,px:null};
@@ -15459,18 +15459,19 @@ function r17Rect(){const W=innerWidth,H=innerHeight,I=HUD.ins(),land=W>H&&H<560,
   let cy=top+ah/2,cx=W/2;try{camera.updateMatrixWorld();let q=null;if(camS.mode==='walk'&&visitor.visible)q=project(YOU.x,navFloor(YOU.x,YOU.z)+(YOU.seat?.9:1.1),YOU.z);else if(mocha.visible){mocha.getWorldPosition(R9.v);q=project(R9.v.x,R9.v.y+.8,R9.v.z)}if(q&&q.vis){cy=q.y+h*.08;cx=q.x}}catch(e){}
   cy=Math.min(top+ah-h/2,Math.max(top+h/2,cy));cx=Math.min(W-rr-w/2,Math.max(side+w/2,cx));return{x:Math.round(cx-w/2),y:Math.round(cy-h/2),w:Math.round(w),h:Math.round(h)}}
 function r17Layout(){if(!R17.on)return;const r=R17.rect=r17Rect(),f=R17.el.querySelector('.r17frame');Object.assign(f.style,{left:r.x+'px',top:r.y+'px',width:r.w+'px',height:r.h+'px'});f.className='r17frame '+R17.fr;
+  const W=innerWidth,H=innerHeight,dm=R17.el.querySelectorAll('.r17dim'),bx=[[0,0,W,r.y],[0,r.y+r.h,W,H-r.y-r.h],[0,r.y,r.x,r.h],[r.x+r.w,r.y,W-r.x-r.w,r.h]];dm.forEach((d,i)=>{const b=bx[i];d.style.cssText=`left:${b[0]}px;top:${b[1]}px;width:${Math.max(0,b[2])}px;height:${Math.max(0,b[3])}px`});
   R17.el.querySelectorAll('[data-fr]').forEach(b=>b.classList.toggle('on',b.dataset.fr===R17.fr));R17.el.querySelectorAll('[data-lk]').forEach(b=>b.classList.toggle('on',+b.dataset.lk===R17.look));
   const p=R17POSE[R17.pose],pb=R17.el.querySelector('.r17pose');pb.textContent=p.i;pb.setAttribute('aria-label','pose: '+p.n);R17.el.querySelector('.r17pn').textContent=p.n;cv.style.filter=R17LK[R17.look].m?`url(#r17f${R17.look})`:''}
 function r17Build(){if(R17.el)return R17.el;r17Svg();const el=R17.el=document.createElement('div');el.id='r17';el.className='hidden';el.setAttribute('role','dialog');el.setAttribute('aria-label','postcard camera');
-  el.innerHTML=`<div class="r17frame"></div><div class="r17top"><button class="r17x" data-x="1" aria-label="close the camera">✕</button><div class="r17chips">${Object.keys(R17FR).map(k=>`<button data-fr="${k}">${R17FR[k].n}</button>`).join('')}</div></div>
+  el.innerHTML=`<i class="r17dim"></i><i class="r17dim"></i><i class="r17dim"></i><i class="r17dim"></i><div class="r17frame"></div><div class="r17top"><button class="r17x" data-x="1" aria-label="close the camera">✕</button><div class="r17chips">${Object.keys(R17FR).map(k=>`<button data-fr="${k}">${R17FR[k].n}</button>`).join('')}</div></div>
   <div class="r17bot"><div class="r17chips r17lk">${R17LK.map((L,i)=>`<button data-lk="${i}">${L.n}</button>`).join('')}</div><div class="r17row"><button class="r17side r17pose" data-pose="1" aria-label="pose">🧍</button><button class="r17shut" data-shut="1" aria-label="take the picture"><i></i></button><span class="r17side r17pn" aria-hidden="true"></span></div></div><div class="r17flash"></div>`;
   el.addEventListener('click',r17Click);el.addEventListener('pointerdown',e=>e.stopPropagation());document.body.appendChild(el);addEventListener('resize',()=>{if(R17.on)r17Layout()});return el}
 function r17Click(e){const b=e.target.closest('button');if(!b)return;e.stopPropagation();if(b.dataset.x)return r17Close();if(b.dataset.fr){R17.fr=b.dataset.fr;r17Layout();try{sfx('tap')}catch(_){}return}
   if(b.dataset.lk!=null){R17.look=+b.dataset.lk;r17Layout();try{sfx('tap')}catch(_){}return}if(b.dataset.pose){R17.pose=(R17.pose+1)%R17POSE.length;r17Pose();r17Layout();return}if(b.dataset.shut)r17Shutter()}
 function r17Pose(){const p=R17POSE[R17.pose];if(Y18.g&&Y18.g.r17)Y18.g=null;if(p.g){youGesture(p.g,0,{r17:1});if(p.g==='wave')try{youExpr('happy',30)}catch(e){}}}
 function r17Open(from){if(R17.on||camS.mode==='trip')return false;try{if(typeof r9Exit==='function')r9Exit('camera')}catch(e){}try{if(!panel.classList.contains('hidden'))panelOpen(false)}catch(e){}try{if(YL.on)lookClose()}catch(e){}
-  const el=r17Build();R17.on=1;R17.from=from||'';el.classList.remove('hidden');document.body.classList.add('r17on');SHEETS.set('r17','look');r17Layout();setTimeout(r17Layout,60);r17Mocha();return true}
-function r17Close(){if(!R17.on)return false;R17.on=0;R17.el.classList.add('hidden');document.body.classList.remove('r17on');SHEETS.set('r17',null);cv.style.filter='';if(Y18.g&&Y18.g.r17)Y18.g=null;R9.inT=performance.now();R9.wait=8000;return true}
+  const el=r17Build();R17.on=1;R17.t0=performance.now();R17.from=from||'';el.classList.remove('hidden');document.body.classList.add('r17on');SHEETS.set('r17','look');r17Layout();setTimeout(r17Layout,60);r17Mocha();return true}
+function r17Close(){if(!R17.on)return false;R17.on=0;R17.el.classList.add('hidden');document.body.classList.remove('r17on');SHEETS.set('r17',null);cv.style.filter='';if(R17.a){R17.a.dispose();R17.b.dispose();R17.a=R17.b=null}R17.px=null;R17.canvas=null;if(Y18.g&&Y18.g.r17)Y18.g=null;R9.inT=performance.now();R9.wait=8000;return true}
 // Mocha may notice and pose or photobomb, his own choice (his sociability and how he feels about you); at most once every 3 minutes
 const R17MO={pose:['ooh, a picture? hold on, this is my good side ✨','wait wait, let me float properly','*holds very, very still*'],bomb:['boo! 👻 (sorry. not sorry)','is this a postcard? put me on the postcard','👻✌️']};
 function r17Mocha(){const now=Date.now();if(now-R17.moT<180e3||!mocha.visible||G.sleep||G.mode==='trip')return null;mocha.getWorldPosition(R9.v);const q=project(R9.v.x,R9.v.y+.8,R9.v.z),r=R17.rect;if(!q.vis||!r||q.x<r.x||q.x>r.x+r.w||q.y<r.y||q.y>r.y+r.h)return null;
@@ -15544,8 +15545,9 @@ body.r17on :is(#top,#toast,#chatwrap,#dock,#joy,#near,#edge,#zoom,.hudS,.hudMore
 #r9cam.on{display:block}
 .cabC .r4up{font-size:13px;line-height:1.45;color:#5a4a3a;background:#FFF8EC;border-radius:12px;padding:8px 11px;margin:8px 0;box-shadow:0 0 0 1px rgba(201,160,106,.55)}
 #r17{position:fixed;inset:0;z-index:70;touch-action:none;-webkit-user-select:none;user-select:none}#r17.hidden{display:none}
-#r17 .r17frame{position:fixed;border-radius:4px;box-shadow:0 0 0 2px rgba(255,248,236,.95),0 0 0 200vmax rgba(28,22,18,.5);pointer-events:none;transition:left .25s,top .25s,width .25s,height .25s}
-#r17 .r17frame.pol{border-radius:2px;box-shadow:0 0 0 2px rgba(255,248,236,.95),0 0 0 14px rgba(251,246,236,.5),0 0 0 200vmax rgba(28,22,18,.5)}
+#r17 .r17dim{position:fixed;display:block;background:rgba(28,22,18,.5);pointer-events:none}
+#r17 .r17frame{position:fixed;border-radius:4px;box-shadow:0 0 0 2px rgba(255,248,236,.95);pointer-events:none}
+#r17 .r17frame.pol{border-radius:2px;box-shadow:0 0 0 2px rgba(255,248,236,.95),0 0 0 12px rgba(251,246,236,.45)}
 #r17 .r17frame.post:after{content:'';position:absolute;inset:3%;border:1.5px dashed rgba(255,248,236,.55);border-radius:2px}
 #r17 button{min-height:44px;min-width:44px;border:0;cursor:pointer;touch-action:manipulation;font:700 14px ui-rounded,system-ui,sans-serif}
 .r17top{position:fixed;left:0;right:0;top:0;padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));display:flex;gap:8px;align-items:center}
@@ -15573,7 +15575,7 @@ span.r17pn{background:none;color:#FFF8EC;font:italic 600 14px Georgia,serif;widt
 #r16 p{margin:0;font-size:15px;line-height:1.45}
 #r16 .r16go{align-self:flex-end;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:#3A2A20;color:#FFF8EC;font:700 15px ui-rounded,system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
 @media (orientation:landscape) and (max-height:559px){#r16{justify-content:flex-end}#r16 .r16card{margin-bottom:0}.r17bot{left:auto;top:calc(56px + env(safe-area-inset-top));width:150px;padding:0 max(10px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) 0;justify-content:center;gap:8px}.r17lk{flex:none;display:grid;grid-template-columns:1fr 1fr;overflow:visible}.r17lk>:first-child,.r17lk>:last-child{margin:0}.r17lk button{padding:0 6px;font-size:13px!important;white-space:normal;line-height:1.1}.r17row{padding:0;justify-content:space-around}span.r17pn{display:none}}
-@media (prefers-reduced-motion:reduce){body.r9calm :is(#top,#toast,#chatwrap,#dock,#joy,#near,#edge,#zoom,.hudS,.hudMore,.hudPop,#r9cam){transition:opacity .3s!important}#r9cap{transition:none}#r16 .r16card{animation:none}.r17flash.go{animation:none}#r17 .r17frame{transition:none}}
+@media (prefers-reduced-motion:reduce){body.r9calm :is(#top,#toast,#chatwrap,#dock,#joy,#near,#edge,#zoom,.hudS,.hudMore,.hudPop,#r9cam){transition:opacity .3s!important}#r9cap{transition:none}#r16 .r16card{animation:none}.r17flash.go{animation:none}#r17 .r17dim{transition:none}}
 </style>`);
 // ---- R hooks for tests ----
 Object.assign(window.__mocha,{r4:()=>({...R4,tg:TG.r4|0,line:r4UpLine()}),r4tap:(id,i)=>{if(camS.mode!=='walk')setCamMode('walk');const s=SEATS[id],q=seatSlot(s,i|0);return tapGo(q.x,q.z,{seat:{s,i:i|0},why:'seat'})},
