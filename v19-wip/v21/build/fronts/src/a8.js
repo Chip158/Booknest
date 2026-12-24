@@ -1,5 +1,5 @@
 // ---- 14 Fern & Moss: sage boards under a mossy roof, ivy, a watering can that drips, the glasshouse beside it
-V21.front.nursery=(p,grp)=>{K.job='fronts';const U=FR_,{Z,W}=U.size(p),B='#A2B892',G='#2F5F4A',C='#F2ECDA',h=6.95,LF='#5E8A4E',POT=['#B9654A','#C8744A','#D8C3A0','#6C8EA8'];
+V21.front.nursery=(p,grp)=>{K.job='fronts';const U=FR_,{Z,W}=U.size(p),B='#C2D3AA',G='#2F5F4A',C='#F2ECDA',h=6.95,LF='#5E8A4E',POT=['#B9654A','#C8744A','#D8C3A0','#6C8EA8'];
  U.body(p,'board',B,h,[['open',-3.5,.6,3.9,2.7],['open',3.5,.6,3.9,2.7],['open',0,0,1.86,3.4]],{right:[[-2,2.2,1.2,1.7,':main'],[2,2.2,1.2,1.7,':main']],back:[[-3,2.2,1.2,1.7,':main'],[3,2.2,1.2,1.7,':main']],fc:C});
  K.roof('hip',12.04,9.04,2.5,{y:h+.02,c:'#6E8A5A',over:.75,fas:C,pipe:0,sag:.05});K.chimney(3.4,h+.8,-1.6,1.6,{w:.7});
  // ivy up the corner and over the door

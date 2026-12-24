@@ -14,7 +14,7 @@ E.append(("const dUV=st=>DATL.cell('d:'+st,'door',DATL.memo['d:'+st]?null:drawDo
 E.append(("evergreen:[{kind:'double',style:'pine',w:3.2}]","evergreen:[{kind:'double',style:'hearth',w:3.2}]"))
 E.append(("library:[{kind:'double',style:'fogwell',w:3.2","library:[{kind:'double',style:'libglass',w:3.2"))
 # 6 the blackboard stands clear of the windows, half a step further out
-E.append(("cx=lx+(back?-1:1)*(s.w/2+1.15),cz=lz+1.05;for(const k of [0,1])","FF=V21.front[p.id],cx=lx+(back?-1:1)*(s.w/2+(FF?.95:1.15)),cz=lz+(FF?1.55:1.05);cy=FF?.80:.56,cs=FF?1.12:1;for(const k of [0,1])"))
+E.append(("cx=lx+(back?-1:1)*(s.w/2+1.15),cz=lz+1.05;for(const k of [0,1])","FF=V21.front[p.id],cx=lx+(back?-1:1)*(s.w/2+(FF?.95:1.15)),cz=lz+(FF?1.55:1.05);cy=FF?.80:.56,cs=FF?1.12:1;{const q=toWorld(p,cx,cz);V21.circ.push([q.x,q.z,.40,'board'])}for(const k of [0,1])"))
 E.append(("n2.position.set(cx,.56,cz+(k?-.2:.2));n2.rotation.set(k?.22:-.22,k?Math.PI:0,0);n2.scale.set(.78,1.12,.05);","n2.position.set(cx,cy,cz+(k?-.2:.2));n2.rotation.set(k?.22:-.22,k?Math.PI:0,0);n2.scale.set(.78*cs,1.12*cs,.05);"))
 # 7 the OPEN plank hangs in the glass, smaller
 E.append(("else nd.position.set(L0.sg*L0.lw*.5,L0.lh*.66,TH/2+.03);nd.scale.set(.62,.25,.03);","else nd.position.set(L0.sg*L0.lw*.5,L0.lh*(V21.front[p.id]&&s.kind!=='double'?.675:V21.front[p.id]?.70:.66),TH/2+.03);nd.scale.set(.62,.25,.03);"))
@@ -26,10 +26,11 @@ E.append(("x=D.wx+D.nx*1.25+tx*(D.w/2+1.6),z=D.wz+D.nz*1.25+tz*(D.w/2+1.6),ry=",
 E.append(("    for(const s of [-.45,.45]){box(.06,.62,.06,'#3a4a5a',s,.31,-.3,g,false);","    if(FF){K.at({x,z,ry});for(const s of [-.42,.42])K.tube(FRO.rc[p.id]||'#2F5A4C',[[s,.0,-.34],[s,.56,-.34],[s,.74,-.22],[s,.80,0],[s,.74,.22],[s,.56,.34],[s,.0,.34]],.035,6)}else for(const s of [-.45,.45]){box(.06,.62,.06,'#3a4a5a',s,.31,-.3,g,false);"))
 E.append(("box(1.0,.05,.05,'#3a4a5a',0,.12,0,g,false);\n    RACKS.push(","if(!FF)box(1.0,.05,.05,'#3a4a5a',0,.12,0,g,false);\n    RACKS.push("))
 # 10 hay on four fronts only, clear of rack and board; the pumpkins stand at the corner of the window
-E.append(("const q=LW(f,f.pk,0,f.d/2+.9);kStack(","const FF=V21.front[f.id];const q=LW(f,FF?f.w/2-1.0:f.pk,0,f.d/2+(FF?1.25:.9));kStack("))
-E.append(("if(W.hay){const h=LW(f,-f.pk*1.4,0,f.d/2+1.0);","if(W.hay&&(!FF||['bookstore','grocery','evergreen','threads'].includes(f.id))){const h=LW(f,FF?f.w/2-2.5:-f.pk*1.4,0,f.d/2+(FF?1.35:1.0));"))
+E.append(("const q=LW(f,f.pk,0,f.d/2+.9);kStack(","const FF=V21.front[f.id];const q=LW(f,FF?f.w/2-1.0:f.pk,0,f.d/2+(FF?1.25:.9));if(FF)FRO.col(q[0],q[2],.42,.42);kStack("))
+E.append(("if(W.hay){const h=LW(f,-f.pk*1.4,0,f.d/2+1.0);","if(W.hay&&(!FF||['grocery','evergreen','threads'].includes(f.id))){const h=LW(f,FF?f.w/2-2.5:-f.pk*1.4,0,f.d/2+(FF?1.35:1.0));if(FF)FRO.col(h[0],h[2],Math.abs(Math.sin(f.ry))>.5?.3:.55,Math.abs(Math.sin(f.ry))>.5?.55:.3);"))
 E.append(("  return{im,add(x,y,z,ry=0,sx=1,sy=sx,sz=sx,col,rx=0,rz=0){if(n>=max)return;","  return{im,n:()=>n,add(x,y,z,ry=0,sx=1,sy=sx,sz=sx,col,rx=0,rz=0){if(n>=max)return;"))
 E.append(("    diSync(L.ii);if(d.plank&&P===d.plank.nd.parent)diSync(d.plank.ii);","    if(d.wrO)FRO.wrSync(d);diSync(L.ii);if(d.plank&&P===d.plank.nd.parent)diSync(d.plank.ii);"))
+E.append(("DR=dRng('B27S:fronts');DRS.fronts=0;","DR=dRng('B27S:fronts');DRS.fronts=0;if(!boot)FRO.col();"))
 # 11 the cinema: the old board on the roof is gone, its picture hangs on the marquee
 E.append(("  const mq=document.createElement('canvas');mq.width=512;mq.height=96;const mt=new THREE.CanvasTexture(mq);p.marquee={c:mq,t:mt};\n","  if(V21.front.cinema)return;const mq=document.createElement('canvas');mq.width=512;mq.height=96;const mt=new THREE.CanvasTexture(mq);p.marquee={c:mq,t:mt};\n"))
 E.append(("function cinema(p,grp){shop(p,grp);","function cinema(p,grp){if(V21.front.cinema){const c=document.createElement('canvas');c.width=1024;c.height=256;const t=new THREE.CanvasTexture(c);t.anisotropy=TIER.aniso;p.marquee={c,t,m:new THREE.MeshBasicMaterial({map:t}),v21:1};FRO.marq(c.getContext('2d'),1024,256,FRO.film())}shop(p,grp);"))
@@ -39,7 +40,7 @@ E.append(("  if(p.id==='phones'){const ex=","  if(p.id==='phones'&&!FR){const ex
 E.append(("  if(p.id==='bikes'){const ex=","  if(p.id==='bikes'&&!FR){const ex="))
 E.append(("function grocery(p,grp){shop(p,grp);const BX=","function grocery(p,grp){shop(p,grp);if(V21.front.grocery)return;const BX="))
 # 13 the swags over Lantern Square hang on hooks above the new name bands
-E.append(("[[-33,5.8,41.2],[-38.6,4.75,42.35,0]],[[-25,5.8,41],[-20.4,4.75,42.35,0]],[[-25,5.8,41],[-18.15,4.75,37.6,Math.PI/2]],[[-22.5,5.8,25.2],[-18.15,4.75,32.4,Math.PI/2]]]","[[-33,5.8,41.2],[-39.4,5.78,42.35,0]],[[-25,5.8,41],[-20.4,5.78,42.35,0]],[[-25,5.8,41],[-18.15,5.80,38.2,Math.PI/2]],[[-22.5,5.8,25.2],[-18.15,5.80,31.8,Math.PI/2]]]"))
+E.append(("[[-33,5.8,41.2],[-38.6,4.75,42.35,0]],[[-25,5.8,41],[-20.4,4.75,42.35,0]],[[-25,5.8,41],[-18.15,4.75,37.6,Math.PI/2]],[[-22.5,5.8,25.2],[-18.15,4.75,32.4,Math.PI/2]]]","[[-33,5.8,41.2],[-39.4,6.72,42.35,0]],[[-25,5.8,41],[-20.4,6.72,42.35,0]],[[-25,5.8,41],[-18.15,6.72,38.2,Math.PI/2]],[[-22.5,5.8,25.2],[-18.15,6.72,31.8,Math.PI/2]]]"))
 E.append(("  for(const s of [-1,1]){const z=s*.2;for(const sx of [-1,1])box(.12,y1-y0+.12,.1,'#fff6e6',X+sx","  for(const s of V21.front[p.id]?[1]:[-1,1]){const z=s*.2;for(const sx of [-1,1])box(.12,y1-y0+.12,.1,'#fff6e6',X+sx"))
 E.append(("  const aw=box(w+.7,.06,1.0,'#e9886b',X,Y(y1+.4),-.6,H);","  if(V21.front[p.id]){bake(H);H.traverse(o=>{if(o.isMesh)o.castShadow=false});return}const aw=box(w+.7,.06,1.0,'#e9886b',X,Y(y1+.4),-.6,H);"))
 E.append(("   b13LeanTo(p);artPlane","   V21.front.nursery?FRO.glasshouse(p):b13LeanTo(p);artPlane"))
@@ -53,3 +54,10 @@ E.append(("const i=poolAddM(o.matrix,Q[0],0,'px:'+p.id);","const i=poolAddM(o.ma
 # 17 trivia night does not stand before the café door: the round table moves to the lawn on the café's west side
 E.append(("chair(g,-30+Math.sin(a)*1.6,7.4+Math.cos(a)*1.1,a+Math.PI)}cyl(.6,.6,.06,'#EFE3D6',-30,.78,7.4,g,12);cyl(.06,.06,.75,'#3A3A44',-30,.38,7.4,g,6);box(.9,1.1,.06,'#2F3F3A',-27.6,1.1,6.6,g,false);box(.06,1.3,.4,'#6E412E',-27.6,.65,6.8,g,false)","chair(g,-39+Math.sin(a)*1.6,7.4+Math.cos(a)*1.1,a+Math.PI)}cyl(.6,.6,.06,'#EFE3D6',-39,.78,7.4,g,12);cyl(.06,.06,.75,'#3A3A44',-39,.38,7.4,g,6);box(.9,1.1,.06,'#2F3F3A',-41.6,1.1,8.2,g,false);box(.06,1.3,.4,'#6E412E',-41.6,.65,8.4,g,false)"))
 E.append(("p:'square',at:[-30,7.6],where:'the Drizzle & Bean patio'","p:'square',at:[-39,7.6],where:'the Drizzle & Bean patio'"))
+# 18 the note "back at one" hangs below the hours on the new doors
+E.append(("N.nd.position.set(L0.sg*L0.lw*.5,L0.lh*.48,.08)","N.nd.position.set(L0.sg*L0.lw*.5,L0.lh*(V21.front[N.pid]&&d.kind!=='double'?.25:.48),.08)"))
+# 19 the doors of the new fronts are never left out: beyond 60 units one looked into a white hole at the end of Main Street
+E.append(("if(far){if(d.vis){d.vis=false;for(const L of d.leaves)diShow(L.ii,false);","if(far){const FF=!d.back&&(V21.front[d.pid]||d.pid==='library');if(d.vis!==0&&(d.vis||FF)){d.vis=0;for(const L of d.leaves)diShow(L.ii,!!FF);"))
+E.append(("d.ang=d.tgt;d.vel=0;d.top=topT;d.topV=0;continue}","d.ang=d.tgt;d.vel=0;d.top=topT;d.topV=0;if(FF&&Math.abs(d.ang-d.posed)>.0005)doorPose(d);continue}"))
+# 20 every door piece has a colour of its own from the start (white), so that the blackboards can stand in their shop's light after dark (block B); no second program
+E.append(("im.count=0;im.name='doors';scene.add(im);","im.count=0;im.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(N*3).fill(1),3);im.name='doors';scene.add(im);"))

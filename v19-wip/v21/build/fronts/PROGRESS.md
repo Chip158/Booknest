@@ -8,3 +8,12 @@
 # CRITIC (fresh critic; src before my work: src-bak-critic/)
 - 00:20 walked everywhere with real touches (crit/rt.js, grid.sh, walk1.sh, back.sh, win.sh; sheets crit/r/*.png). Worst: names cut (phones, arcade, station, library, bikes), wreath over OPEN, boards sunk .2 in the pavement, snow lines through letters and between Evergreen's logs, bare back and side walls everywhere, thrift too dark, library's back wall turned the wrong way, too many green-white awnings.
 - crit/e1.py e2.py e3.py = my edits to src (already applied). New src/a985.js = the other three walls. FRO.soft: things behind glass go to the goods batch (no shadow, gone beyond 45).
+- Second critic, 07:10 to 08:20 UTC on Dec 24, in this order:
+- (second critic) src builds, index.html whole.
+- new: record name on the board was one letter (fixed), 'back at' note below the hours, cinema wall without flecks, pets now sea-blue and nursery pale (three sage houses before), library: reading room of books over the door, bolder paler net.
+- town people stop at a window for 3 to 6 s and look in (b1.js, tested with Odalie at the record shop); thrift windows fuller; painted words on the grocery whole again (wear 0 meant .6); swags over the square hang higher than the names.
+- real walking: blackboards, pumpkins, hay and library pillars were air (now solid: V21.circ 'board', COLX 'fr' of the season); red floor of the cinema carries the feet (V21.floor); hay no longer inside the book cart.
+- after 23:00 every shop keeps one night light, the station stays lit, the last two lanterns burn till morning, somebody reads late over books and thrift (all was black before).
+- library: glass and net hung across the open doorway (cut out now); painted drips on the studio's front; all 18 looked at upright and lying, day, dusk, 23:30.
+- doors of the new fronts were left out beyond 60 units: a white hole at the end of Main Street (fixed, ed.py 19).
+- critic finished: blackboards lit after dark (ed.py 20, no extra program), marquee text not cut; checks passed on the final file (crit/r/check.log); BA-fronts.png, BEST.png, RESULT.md renewed. Final index.html = src/mk.sh of this folder. tp/ is only a test copy with the new people inside: never merge it.

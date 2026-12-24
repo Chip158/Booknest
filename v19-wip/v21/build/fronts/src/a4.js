@@ -1,5 +1,5 @@
 // ---- 5 Wag & Whisker: mint boards with a round top, a great paw, a second door for small visitors
-V21.front.petstore=(p,grp)=>{K.job='fronts';const U=FR_,{Z,W}=U.size(p),B='#A9C6AC',R='#A04058',C='#F4E8D0',h=7.5;
+V21.front.petstore=(p,grp)=>{K.job='fronts';const U=FR_,{Z,W}=U.size(p),B='#9AC4CE',R='#A04058',C='#F4E8D0',h=7.5;
  U.body(p,'board',B,h,[['open',-4.55,.6,4.3,2.7],['open',4.75,.6,3.9,2.7],['open',0,0,1.86,3.4]],{side:[[-2.4,2.2,1.2,1.7,':main'],[2.4,2.2,1.2,1.7,':main']],back:[[-4,2.4,1.2,1.7,':main'],[4,2.4,1.2,1.7,':main']],fc:C});
  U.round(-W,W,h,2.45,Z,'board',B,C,{n:16});K.roof('gable',14.6,10.0,1.9,{y:h,dir:'z',c:'#4F6A5E',wall:['board',B],fas:C,over:.05,pipe:0});
  U.sc(0,7.72,Z+.09,2.25,()=>K.SHAPES.paw(C));for(const s of [-1,1])U.flat(s*4.9,6.1,1.25,1.3,Z,'petstore:up',{fc:C,cur:'#E8B9A4'});

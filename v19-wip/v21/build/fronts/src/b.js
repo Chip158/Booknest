@@ -1,8 +1,9 @@
 (async()=>{// what the fronts do: their own light, small movements, small sounds, the blackboards
 {const TI={cafe:[1,.80,.50],records:[1,.74,.60],bookstore:[1,.84,.55],cinema:[1,.78,.54],petstore:[.88,.98,.94],phones:[.84,.93,1],thrift:[1,.80,.58],grocery:[1,.92,.74],studio:[.96,.98,.94],bikes:[1,.86,.58],arcade:[.88,.74,1],bakery:[1,.77,.45],threads:[1,.86,.70],nursery:[.88,1,.72],evergreen:[1,.74,.46],lantern:[1,.80,.44],library:[1,.90,.56],station:[1,.84,.58]},SC=[[1,.45,.75],[.35,.9,1],[1,.88,.5]];
  const f=wltEval;wltEval=function(s,h,now){f(s,h,now);const t=TI[s.pid];if(!t||WLT.force[s.key]!=null)return;const r=s.room,p=byId[s.pid];
-  if(r==='main'||r==='sec'){if(isOpen(p,h))s.tc=t;else if(r==='main'){if(s.tl===.4){s.tl=.58;s.tc=t}if(s.pid==='bakery'&&h>=4.5&&h<p.hours[0]){s.tl=.5;s.tc=[1,.58,.22]}}}
-  else if(s.pid==='lantern'&&r[0]==='l'){s.tc=TI.lantern;s.tl=h>=14&&h<23.2?1:0}
+  if(r==='main'||r==='sec'){if(isOpen(p,h))s.tc=t;else if(r==='main'){if(s.tl===.4){s.tl=.58;s.tc=t}else if(s.tl===0&&(h>=23||h<p.hours[0])){s.tl=s.pid==='station'?.62:s.pid==='cinema'&&(h>=23||h<.6)?.5:s.pid==='phones'?.30:.27;s.tc=t}/* one night light stays on in every shop; the station waits for the first train */if(s.pid==='bakery'&&h>=4.5&&h<p.hours[0]){s.tl=.5;s.tc=[1,.58,.22]}}}
+  else if(s.pid==='lantern'&&r[0]==='l'){s.tc=TI.lantern;s.tl=(h>=14&&h<23.2)||r==='l5'||r==='l6'?1:0}/* the last two burn till morning */
+  else if(r==='up'&&s.tl===0&&(s.pid==='bookstore'||s.pid==='thrift')&&(h>=22||h<1.2)){s.tl=.75;s.tc=t}// somebody reads late
   else if(s.pid==='arcade'&&r[0]==='s'){s.tc=SC[+r[1]];s.tl=isOpen(p,h)?1:.12;s.fl=isOpen(p,h)?1:0;s.occ=1}
   else if(r==='fire'){s.tc=[1,.62,.26];s.tl=h>=8.5&&h<20?1:0;s.fl=3;s.occ=1}};
  // the twelve lanterns: each has its own moment as the daylight goes, a few seconds apart, and a match is struck
@@ -31,7 +32,7 @@
   evergreen:'M50 14l14 18h-8l12 16h-9l13 16H28l13-16h-9l12-16h-8zM50 64v10',lantern:'M38 34h24l5 32H33zM34 34l16-14 16 14zM44 20a6 6 0 0 1 12 0M50 42c7 8 6 14 0 18-6-4-7-10 0-18M32 70h36',market:'M20 46c10-16 32-18 46-4l14-10v28L66 50c-14 14-36 12-46-4zM32 42h.1M44 38c4 6 4 12 0 16'};
  const HF="'Marker Felt','Chalkboard SE','Bradley Hand','Comic Sans MS',ui-rounded,cursive",help=()=>{const L=[];try{for(const pid in CHALK)if(byId[pid]&&q12Wanted(pid,Date.now()))L.push(pid);L.sort((a,b)=>(q12New()?q12Near3().includes(b)-q12Near3().includes(a):0)||hstr(dkey(Date.now())+a)-hstr(dkey(Date.now())+b))}catch(e){}return L.slice(0,2)};
  const words=pid=>{const h=townHour();let sg=null;try{sg=econSign(pid)}catch(e){}if(sg&&!/NEW LOOK|HELP/.test(sg[0]))return[sg[0],sg[1],'#F2C96A'];if(help().includes(pid))return['help wanted',`${SHPAY[1]} to ${SHPAY[3]} coins, ask inside`,'#F2C96A'];
-  if(pid==='cinema')return['tonight, 8 pm',FRO.film()||'a good film','#F29A8A'];if(pid==='bakery'&&h>=11.5)return h<14?['today','last loaves!','#F2C96A']:['today','sold out. thank you!','#F29A8A'];if(pid==='records')try{const r=shopSrc('records').rec;const n=r&&(r[1]||r.name||r.t);if(n)return['on the needle',n,'#F29A8A']}catch(e){}
+  if(pid==='cinema')return['tonight, 8 pm',FRO.film()||'a good film','#F29A8A'];if(pid==='bakery'&&h>=11.5)return h<14?['today','last loaves!','#F2C96A']:['today','sold out. thank you!','#F29A8A'];if(pid==='records')try{const r=shopSrc('records').rec,q=RECORDS.find(x=>x.id===r||x[0]===r),n=q&&(q.name||q.title||q[1]);if(n)return['on the needle',n,'#F29A8A']}catch(e){}
   if(pid==='station'){try{return['next train',fmtH(hourAt(nextTrain(Date.now()))),'#F2C96A']}catch(e){}}
   const B=CHALK[pid],r=seeded(hstr(dkey(Date.now())+pid)),S2=CHALK_S[SEASON_KEY]||CHALK_S.fall;return['today',r()<.25?S2[Math.floor(r()*S2.length)]:B[Math.floor(r()*B.length)],'#F2C96A']};
  chalkDraw=function(pid){const [t,l,c]=words(pid);return DATL.cell('ch:'+pid,'chalk',(g,W0,H0)=>{g.save();g.scale(W0/100,H0/144);g.fillStyle='#8A5F3C';g.fillRect(0,0,100,144);g.fillStyle='#A8764A';g.fillRect(0,0,100,2);g.fillRect(0,0,2,144);g.fillStyle='#2B3733';g.fillRect(7,7,86,130);const r=seeded(hstr(pid));for(let i=0;i<10;i++){g.fillStyle=`rgba(255,255,255,${.02+r()*.03})`;g.beginPath();g.ellipse(14+r()*72,14+r()*112,6+r()*18,3+r()*7,r()*3,0,7);g.fill()}
@@ -41,6 +42,15 @@
  for(const pid in CHALK)if(DATL.memo['ch:'+pid])try{chalkDraw(pid)}catch(e){console.warn('chalk',pid,e)}
  // the last loaves, the next train: looked at again twice an hour
  let ck=0;V21.night.push(()=>{if(++ck<600)return;ck=0;for(const pid of ['bakery','station','records'])if(DATL.memo['ch:'+pid])try{chalkDraw(pid)}catch(e){}});
- setMarquee(null)}
+ setMarquee(null)
+ // people of the town stop at a window for a few seconds and look in: only where he can see it, one of them at a time per shop, and never twice within six minutes for the same person
+ {const FS=PLACES.filter(p=>V21.front[p.id]&&p.id!=='arcade'),gz=new Map(),busy=new Map();let gt=0;
+  const at=(p,x,z)=>{const c=Math.cos(p.ry||0),s=Math.sin(p.ry||0),dx=x-p.x,dz=z-p.z;return[dx*c-dz*s,dx*s+dz*c-p.d/2]};
+  V21.tick.push(dt=>{if(IN.on)return;for(const [T,g] of gz){const n=T.n,v=T.a&&T.a.nv;if((g.t-=dt)<=0||!n.walk||!v||!(v.hold>0)){gz.delete(T);continue}n.ry+=Math.atan2(Math.sin(g.ry-n.ry),Math.cos(g.ry-n.ry))*Math.min(1,dt*4)}
+   if((gt-=dt)>0)return;gt=.5;const now=Date.now();for(const T of TOWN.set){const n=T.n,a=T.a,v=a&&a.nv;if(!n.walk||!v||!v.n||v.hold>0||v.gr||gz.has(T)||now<(n.gzT||0))continue;const dx=n.x-camS.tx,dz=n.z-camS.tz;if(dx*dx+dz*dz>900)continue;
+    for(const p of FS){const q=at(p,n.x,n.z);if(q[1]<.6||q[1]>5.5||Math.abs(q[0])>p.w/2-.8||Math.abs(q[0])<1.5)continue;if(now<(busy.get(p.id)||0))break;n.gzT=now+(Math.random()<.55?36e4:4e4);if(n.gzT-now<5e4)break;const s=3+Math.random()*3;v.hold=s;busy.set(p.id,now+s*1e3+4e3);gz.set(T,{t:s,ry:(p.ry||0)+Math.PI});break}}})} // the blackboards stand in the light of their shop: after dark the chalk can be read while the shop is open
+ {const im=DIM.im,L=[];
+  for(const d of DOORS)if(d.chalk.length&&V21.front[d.pid])L.push([d,-1]);V21.night.push(k=>{for(const q of L){const v=isOpen(q[0].p)?1+1.5*k:1+.5*k;if(Math.abs(v-q[1])<.03)continue;q[1]=v;for(const i of q[0].chalk)if(i>=0){const a=im.instanceColor.array;a[i*3]=v;a[i*3+1]=v*.94;a[i*3+2]=v*.84;im.instanceColor.needsUpdate=true}}})}
+}
 
 })

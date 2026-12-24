@@ -115,3 +115,21 @@ ed("c.fillText('MOBILE',53,H*.88)}),2.5,4.4,zb+.02,0,g);","c.fillText('MOBILE',5
 ed("artPlane(p,1.3,1.3,inClock,0,4.6,zb+.02,0,g)","artPlane(p,1.3,1.3,inClock,0,4.6,zb+.17,0,g)")
 ed("[['ORDER DESK',17],['custom pieces, made here',10]])),-1.6,4.4,zb+.02,0,g);","[['ORDER DESK',17],['custom pieces, made here',10]])),-1.6,4.05,zb+.05,0,g);")
 ed("  for(const y of [.24,.5,.9])P.B(w+.02,.035,.84,0,y,0,1);for(const x of [-.66,0,.66])P.B(.035,.66,.84,x*w/2,.47,0,1);P.B(.02,.66,.85,-.56*w/2,.47,0,2);P.B(.02,.66,.85,.56*w/2,.47,0,2);","  for(const y of [.24,.42])P.B(w-.02,.022,.012,0,y,.412,1);for(const x of [-.66,-.22,.22,.66]){P.B(.022,.38,.012,x*w/2,.34,.412,1);P.B(.022,.40,.012,x*w/2,.92,-.195,1)}P.B(w-.46,.022,.012,0,1.0,-.195,1);P.B(.36,.32,.13,-w*.27,.84,-.10,1,.12,-.3);P.B(.32,.28,.12,w*.29,.82,-.10,2,-.2,-.3);")
+ed("for(const [x,z] of [[.6,1.6],[5.4,1.6]])for(const s of [-1,1]){const q=new THREE.Group();g.add(q);cyl(.3,.3,.9,'#2f4f55',x+s*1.9,.75,z,q,10)}}},","inLib(p)}},")
+ed("['table',.6,1.6,3,1.6,{h:1.25,col:'#5a3a2a'}],['table',5.4,1.6,3,1.6,{h:1.25,col:'#5a3a2a'}]","['table',.6,1.6,3,1.6,{h:.8,col:'#7a5238'}],['table',5.4,1.6,3,1.6,{h:.8,col:'#7a5238'}]")
+ed("<(q.off?.75:.6))return true}return false}","<(q.off?.95:.8))return true}return false}")
+
+# ---- the cinema: slim cores under the plush seats, a low wall instead of a curtain nobody could look over, the projector up under the ceiling (block A: inCine)
+ed("box(1.2,.5,1,seatM,x,y+.55,z,row);box(1.2,1,.25,backM,x,y+1,z+.5,row)","box(1.0,.36,.8,seatM,x,y+.5,z,row);box(1.0,.8,.1,backM,x,y+1,z+.46,row)")
+ed("box(7.2,2.6,.12,cur,s*5.1,1.6,2.0,pt);for(let k=0;k<6;k++)box(.1,2.5,.18,'#6a2638',s*(1.9+k*1.25),1.6,2.0,pt,false)}box(17.4,.4,.2,'#5a2a3a',0,3.1,2.0,pt);","box(7.2,1.1,.12,cur,s*5.1,.85,2.0,pt)}")
+ed("box(1.2,.6,.8,'#2a2a33',0,3.6,2.0,pj);cyl(.16,.16,.2,'#fff6c8',0,3.6,1.53,pj,10).rotation.x=Math.PI/2;","")
+ed("const a=V3(0,3.6,1.5),b=V3(0,5.4,zb+.3)","const a=V3(0,4.9,.95),b=V3(0,5.4,zb+.3)")
+ed("box(.9,1.0,.8,B12M.glass,-7.3,2.03,4.6,pc,false);for(let k=0;k<8;k++){const q=new THREE.Mesh(SPH,lam('#ffe08a'));q.scale.setScalar(.12);q.position.set(-7.3+rand(-.3,.3),1.65+rand(0,.4),4.6+rand(-.25,.25));pc.add(q)}","box(.86,.70,.70,B12M.glass,-7.3,1.84,4.5,pc,false);")
+# ---- the Evergreen: the workshop wall in quiet wood (tools hang on it: inTools)
+ed("box(x1-x0,3.4,.16,'#c9a77a',(x0+x1)/2,2.0,-3.0,q)","box(x1-x0,3.4,.16,'#8F7656',(x0+x1)/2,2.0,-3.0,q)")
+
+# ---- the bakery and the station had bare side walls
+ed("RS.bakery={walls:null,build(p,R,A){","RS.bakery={walls:null,build(p,R,A){for(const [u,y,w,h] of [[-1.5,3.35,1.5,1.12],[.35,3.55,.95,1.15],[1.9,3.3,1.3,.98]])rsFrame(R,p,'right',u,y,w,h,[]);")
+# ---- the phone shop: a wider way between the two tables
+ed("['table',1.5,.9,2.0,1.0,{h:1.0,col:'#c9a77a'}]],pend:[[-1.9,-.8],[1.5,.9],[2.5,-2.7]]","['table',2.0,.9,2.0,1.0,{h:1.0,col:'#c9a77a'}]],pend:[[-1.9,-.8],[2.0,.9],[2.5,-2.7]]")
+ed("[[-1.9,-.8,2.2,4],[1.5,.9,2.0,3]].forEach(([x,z,w,n],ti)","[[-1.9,-.8,2.2,4],[2.0,.9,2.0,3]].forEach(([x,z,w,n],ti)")

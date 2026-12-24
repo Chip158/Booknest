@@ -1,45 +1,51 @@
-# RESULT job `market`: the market outside
+# RESULT job `market`: the market outside (after the critic, Dec 24)
 
-File: `S/v21/build/market/index.html` (from `base2.html`). Pictures: `BA-market.png` (12 pictures, before above, after below: snow corner, fall street, fall fish, spring flowers, dusk street, rain corner) and `BA-market-all.png` (every card camera in all five weathers, before left, after right). Single pictures in `before/` and `after/`.
+File: `S/v21/build/market/index.html` (from `base2.html`, md5 in `work/final2.md5`), built by `python3 src/inj.py` from `src/a1..a5.js`, `b.js`, `edits.py`.
+Pictures: `BEST.png` (five for the owner, new people in), `BA-market.png` (12, before above, after below), `BA-market-all.png` (seven card cameras, five weathers, before left, after right).
+All "after" pictures show my copy **merged with today's `gum` and `inside` and the new people** (`crit/np.sh` makes that test copy). They are not in `index.html`.
 
-## What stands there now
-- **Sign corner:** two green posts with red caps, cream panel FARMERS MARKET, the open steel frame turned 24 degrees, PUBLIC / MARKET and the clock with 40 bulbs. All letters, the clock numbers and MEET THE GROWERS are built from bent strips, not from a font: iPhones have no Impact, and they would have looked different there. The clock shows the real time (turned once a minute).
-- **Arcade:** five bays, each readable in one phone picture with the whole sign: Hot Chowder (four stools you can sit on, steaming pot, menu), Gus's Fish (36 whole salmon in three rows, 10 crabs, oysters, clams, lemons, scale, cards), the roll-up door (crates, hand truck with a lost glove, a cat asleep on a bench), Pyramid Produce (six pyramids, twelve blocks of colour), Rainy Day Flowers (16 buckets, about 45 bunches). Behind them a soft painted look into the depth. Clay floor with 64 different name tiles. Canopy with bulbs, rafters, enamel lamps, globes.
-- **Above and around:** stucco floor with red-brown sash windows, cornice with teeth, green roof sign, seasonal flower boxes (daffodils and tulips, geraniums, asters and small pumpkins, firs), a fir garland and a wreath on the clock in winter, worn brick street with two crossings, eight steps into the water, rails, timber blocks, bench, telescope, gulls, pigeons on the panel, some hours a heron on the lowest dry step.
-- **Penny**, the bronze pig, with a rain hat. Button: "Rub Penny for luck" (gold shine, low bong), then "Drop a coin" which asks first and puts 1 coin into `S.town.fund`. Telescope works too.
-- **Night:** letters wake one after the other with two flickers (seen), red on the brick and in the sky; stalls under striped cloth from 18:00 ("Back at 8. So are the fish."); lamps, counter and signs stay lit until 21:00, sign and clock all night. **Rain:** none under the roof, his hood comes down there, a row of drops falls off the edge.
-- Mocha: four new things he does by himself (bows to Penny, reads tiles, waits out the rain under the sign, counts waves). Nothing touches his will.
+## What the critic changed, worst first
+1. **The big sign.** The feet of MARKET were cut off by the panel, the clock stood on C and T, "MARKE T" had a hole. Now: raised .6, letters bolder and closer, clock 10 percent smaller and beside them. The whole sign with the clock fits into one phone picture from across the street. Letters have square ends (T was too narrow, A lower than E) and kerning.
+2. **Nobody was there.** The hall had people, the arcade outside none: `inside` never used the places. Now 12 townspeople come by timetable (block B, wrap of `tPlan`): they choose fruit and flowers, look at the fish, sit on the stools with a chowder, until 20:30. Different every day. A stool with somebody on it is taken.
+3. **Evening.** Everything was grey and three stalls were under cloth from 18:00. Now the lamps warm goods, posts, ceiling and floor, the cream panel is floodlit, and the stalls stay open to look at until 21:00. Cloth 21:00 to 7:36.
+4. **Camera under the roof.** It showed the roof cut open and a flower box in the air. Now it stays out of the arcade: walking along the stalls gives an oblique picture of the whole front.
+5. **Penny** looked like a bear. New model: round body, long gold snout, short legs, ears that fall forward.
+6. **Found by real touches:** her button only came at 1.9 (now 2.6); from a stool he stood up *inside* the counter (now to the back, and the stalls are solid inside); he got stuck in the nook beside the arch (two crates close it).
+7. Each stall now says over the edge what it sells (FRESH FISH, COME IN IT IS DRY, FRUIT AND GREENS, FLOWERS); that band was empty. The winter garland hangs above the words.
+8. Upper windows: four different rooms and roller blinds (all had the same dark "vase"). Crossing bars no longer like birch bark. Ice no longer white in the sun. Record board moved off the post, where it hid the opening hours. The two halves of the A-board meet at the top. The hose no longer floats.
+9. **Water end:** the boxes to sit on looked like suitcases, now driftwood logs. New: a compass in the slabs, a handrail down the middle of the steps, crab pots with buoys. The strip of lawn between terrace and arcade is paved.
+10. The tree in the lens at the photo spot (-46.6, 12.4) is gone (`treeNo`). `V21.arrive.market` now shows the postcard view.
 
-## Numbers
-| | Card | Measured |
-|---|---|---|
-| Market corner, winter 13:00 | 150 draws, 240 k | **111 / 237 k** (base 99 / 215 k) |
-| Market corner, fall / rainy night | | 109 / 238 k, 105 / 169 k |
-| Main Street looking west | 215 / 320 k | 120 / 186 k |
-| Shader programs | none new | 83 winter, 76 fall, same as base |
-| Halos / pools added | 16 / 10 | 13 / 7 (counted against base) |
-| Start, processor time (5 pairs) | +50 ms | **+15 ms** (2 111 -> 2 126). Another 290 ms of painting and goods run afterwards in small steps, longest 49 ms here |
-| Sign rows | 256 | 194 |
-| Price cards | 8 | 8 |
+## Numbers (`tools/meas.js`, lowest of two)
+| | Card | Now | base2 |
+|---|---|---|---|
+| Market corner, winter 13:00 | 150 / 240 k | **111 / 240 k** | 99 / 215 k |
+| fall 13:00 | | **109 / 242 k** | 95 / 215 k |
+| rainy night 20:00 | | 106 / 179 k | 94 / 146 k |
+| Main Street looking west, winter | 215 / 320 k | 121 / 187 k | 120 / 157 k |
+| Merged with gum, inside, new people (fall) | | 114 / 263 k | |
+| Shader programs | none new | 83 / 76 / 77 | 83 / 77 / 77 |
+| Halos, pools added | 16 / 10 | 13 / 7 | |
+| Start, processor time (5 pairs) | +50 ms | **+52 ms** (2 085 -> 2 137, busy machine), plus 185 ms in small steps afterwards, longest 39 | |
+| Sign rows, price cards | 256, 8 | 194, 8 | |
 
 ## Not met, honestly
-1. **Triangles of the job itself: about 71 k in winter, card says 45 k.** The view budget is met because the goods of a bay are one small mesh, throw no shadow and end at 45 units. The café view rose from 292 k to between 302 and 312 k (winter): the camera stands under our canopy there.
-2. **Code: 84 KB, limit 60 KB** (about 6 KB of it comments).
-3. Bulbs do not swing in the wind (they are baked), and nothing drips off the ice.
-4. The close card cameras `fishbay` and `flowers` (z -2.4) still cut the stall signs at the edges. From the game's own camera every stall sign is whole.
-5. The bricks lie in straight courses like the real street, not in arches.
-6. The steps are low (the drop to the water is only .53): four are dry, the rest is under water. The card camera for the steps is half filled by Captain Barnaby.
-7. Snow on the sign and the pig's hat is modelled for the whole winter, also when it does not snow.
-8. Speed was counted here, not felt on a phone. Fonts like Marker Felt were not seen on this machine (menu and record board show a serif here).
-9. The buttons for Penny and the telescope appear in the phone layout only; the desktop layout uses the old prompt, which does not know `V21.act` (kit).
+1. Triangles of the job itself 74 k, card says 45 k. The corner view is at its limit (one of two runs jumped to 253 / 255 k, the known shadow jump). About 45 k of it is the hall seen through the open door.
+2. **Code 95 KB, limit 60 KB.**
+3. The close card cameras `fishbay` and `flowers` (z -2.4) still cut the stall signs at the edges. The game's own camera shows them whole.
+4. In portrait, close to the arcade, the top of PUBLIC is out of the picture: it is 9 high. It is whole from the middle of the street on.
+5. Bulbs do not swing, nothing drips off the ice. Bricks lie straight, not in arches. Snow on the sign is modelled for the whole winter.
+6. Stools do not stop him (kit rule).
+7. Fonts for the small boards show as a serif on this machine; not seen on a phone. Speed was counted, never felt on a phone.
+8. The desktop layout does not know `V21.act` (kit): no button for Penny or the telescope there.
 
-## Checks
-`check.sh` on this very file (`work/check.txt`): syntax clean, no `__ev`, smoke at 1, 9, 15, 21 without errors, three saves load with no key missing and nothing owned lost, phone tour without errors. Clock compared at 16:37. Real collisions (`walk.js`): fish, fruit, flowers, counter, pig and posts stop or turn him, the hall door, the passage and the steps are open. The real camera stays under the roof on foot; in the follow view roof and sign fade.
+## Checks on this very file (`work/check2.txt`)
+Syntax clean, no `__ev`, smoke at 1, 9, 15, 21 without errors, three saves load with no key missing and nothing owned lost, phone tour without errors. The small differences in the month-old saves (diary, toTell, recent) are the same with base2; one run also showed `wearing 3>2` and `wants 12>11`, not seen again in two more. Collisions: `crit/walk2.js`. Real touches: `crit/touch.js`, `touch2.js`. Follow view with Mocha: `crit/fol.js`.
 
 ## For the merge and the other jobs
-- Old lines changed: `market()`, the five awning boxes in `flBuild`, `marigoldLay` and the row `muertos:market`. Everything else is in the two blocks.
-- **Trial merge with today's `gum` and `inside`: no conflicts, starts clean.** The arch, the gum behind the pig, Gus behind the ice and Reed in front of it fit.
-- `gum`: when `V21.build.gumwall` exists, I leave out my stand-in passage, my upper floor over it (x -51 to -46.4) and one globe. The west wall at x -51 is yours and is plain brick towards the promenade: it could use an old painted advert.
-- `inside`: places are in `V21.at.ice`, `throw`, `pig`, `arcade` (ten points). `V21.arrive.market` is set for `play`.
-- `fronts`: the hours post stands half behind my crates at x -36.2; I moved the market's chalk board to the street side.
-- `V21.mk` holds the parts; `src/inj.py` builds the file from `src/a1..a5.js`, `b.js`, `edits.py`.
+- Old lines changed: `market()`, the five awning boxes in `flBuild`, `marigoldLay`, the row `muertos:market`. Nothing else outside the two blocks. Today's `gum` and `inside` merge without conflict.
+- `inside`, `play`: I wrap `tPlan` and `tWhere` for wren, chip, luma, dale, birch, tabitha, marigold, pippin, otis, kip, willa, bea (none of the people `inside` times). New places `mkfr1/2 mkfl1/2 mkfi1/2 mkst0..3 mkpg` in `TSP`.
+- `fronts`: the A-boards of **all** shops have both halves leaning the same way (chalk nodes, second one needs `rotation.x=-.22`); I corrected only the market's.
+- `landmarks`: the dark blue railing posts of the promenade (z above -5.5) do not match the green rails here, and one stands before him in the view from the west.
+- `streets`: the lower quarter of the postcard view is bare lawn (x -52 to -36, z 5.5 to 12). It is the best place in town for a low flower bed or a paved photo spot; keep it below .5 high.
+- `inside`: while `gum` exists, the west wall belongs to `gum`.

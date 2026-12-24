@@ -20,3 +20,24 @@
 - landscape walk ok. Flower boxes on the covered way's right wall belong to the market's stand-in shell (polWall), gone once V21.build.market exists. Now final BA, checks, RESULT.
 - BA-gum.png made (12 pictures). Running final check.sh, meas, cmp.
 - found by looking: portrait burned out, north posters sunk in the gum: both fixed. FINAL file md5 in w/final.md5; repeating check.sh + BA.
+- [finisher 07:12] machine restarted, quiet. index.html md5 = w/final.md5. Re-running check.sh, then measures on the quiet machine.
+- [finisher] check.sh ok again (w/chk5.log). Looking at: programs 84 vs 83 in one meas run; interests.rides dropped from an old save in 2 of 4 runs (base2 0 of 3).
+- [finisher] both questions closed: programs same set as base2 (83, sometimes 84 in both); interests: base2 keeps only 40, drops the weakest too (2 of 9 runs, gum 3 of 9).
+- [finisher] cpu.js quiet: start 2078 -> 2138 ms (+60). FOUND with new people copy (ts): close-up window see-through (market peeled with its back wall windows). Fixing.
+- [finisher] src/b1.js: market peel box ends at z -21.6 (behind my wall): windows, posters, doors stay when the market steps aside. ts.sh = copy with new people; look.js = real camera at places.
+- [finisher] second heart/star stamp had a crease across it (read as lips): now a thumb print.
+- [finisher] GUM.see: gum meshes not drawn where walls hide them (block B, b1.js). seen.js = proof with a positive control.
+- [finisher] heart ok (f/h1.png), gum rule final. Final file md5 in w/final.md5; running check.sh, sixty, gumtest, cmp, BA again.
+- [finisher] check.sh, sixty (60 pieces, 2 saves), gumtest at night, cmp trees ok; BA-gum.png retaken from the final file.
+- [finisher] bra.js needs a view name before x z yaw (argument 5 is skipped); numbers taken without it were from another place.
+- [finisher] GUM.shut: the market hall is not drawn from between the walls (hall.js = proof). Final file again in w/final.md5; last check.sh.
+- [finisher] threshold stones at the promenade (green seam gone). FINAL file, md5 in w/final.md5; last check.sh + BA.
+- [finisher] DONE: check.sh, saves, budgets, BA-gum.png, RESULT.md all from the final file (md5 in w/final.md5).
+- [critic 08:34] read START, KIT, PLAN, BRIEF, RESULT; looked at BA, mock, kit. Now walking there myself.
+- [critic] FOUND worst: GUM.see was defined twice (a3 for the lids, b1 for the hide rule); the lids' want() threw every frame, so flPeels stopped: NO building, tree or arch stepped aside anywhere in town (FL.err was set, silently). Fixing: lids use GUM.fol. New check: FL.err must be empty.
+- [critic] painter: greys down, colours up, a third of the pieces pulled down, wet shine, 560 strands, dark old gum instead of brick between the pieces (w/gc.png; before cr/gc-old.png). Next: lumps/letters rounder, ceiling, inside of the arch, sign up.
+- [critic] near-plane rule (block B): between the walls the lens cuts nothing away any more (ceiling, arch, bricks stay); ceilings from the wall sheet; inner side of the arch wall; sign over the arch, box office in full view; peel 'gumarch' gone.
+- [critic] camera goes 0.13 flatter in the covered way (ctlOcc), so it fits under the arch: view straight in and out, no swinging. Brick gutter instead of a grey strip.
+- [critic] src/tm.sh = market's finished copy + mine + new people (tm/). Found there: a sign over the arch would hide behind the market's canopy. Sign now small and high in the arch crown, cream on pink; box office still shows under it.
+- [critic] round enamel sign 'Bubble GUM Alley' on the left foot of the arch (visible under the market's canopy), marquee .14 lower so its name shows from the box office, last beam gone, ducts end before the marquee, curtains in the bridge windows.
+- [critic] near rule also for painted things (V2N) unless somebody stands in between: arch and sign stay whole. Words on the walls bigger and brighter. Checked in the merged copy tm/ in both phone directions.

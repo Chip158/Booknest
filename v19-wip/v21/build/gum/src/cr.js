@@ -1,0 +1,20 @@
+// node cr.js DIR hour date OUT steps... : critic's walker. real touches. env W H DSF WX(weather) 
+// steps: 'at x,z,yaw' 'F 3' 'B 3' 'L 2' 'R 2' (stick, seconds) 'drag dx,dy' 'P name' 'W s' 'tap sel' 'ev code' 'press x,y,ms' 'cam x,y,z|tx,ty,tz' (free) 'free' (give the camera back)
+const {open}=require('/tmp/claude-0/s/506499491324/scratchpad/h/lib');const fs=require('fs');(async()=>{const S='/tmp/claude-0/s/506499491324/scratchpad';const [dir,hour,date,out,...ST]=process.argv.slice(2);const save=process.env.SAVE==='0'?null:JSON.parse(fs.readFileSync(process.env.SAVE||S+'/wt-feat/harness-bundle-v19/round2/tests/feel3/save14.json','utf8'));
+const W=+process.env.W||390,H=+process.env.H||844;const o=await open({dir,hour:+hour,date,w:W,h:H,save,touch:true,dsf:+process.env.DSF||2});const p=o.p,ev=x=>p.evaluate(q=>{try{return window.__ev(q)}catch(e){return 'ERR '+e.message}},x);await p.waitForFunction(()=>window.__mocha&&window.__mocha.S&&window.__ev('BOOT.shown||0')>0,null,{timeout:120000});await p.waitForTimeout(2000);
+await ev("F6.on&&f6Close();F6.pend=0;panelOpen(false);setCamMode('walk')");if(process.env.WX)await ev("window.__mocha.weather('"+process.env.WX+"')");await p.waitForFunction(()=>window.__ev('typeof GUM==\"undefined\"||GUM.on===1'),null,{timeout:40000}).catch(()=>console.log('no GUM.on'));
+const c=await p.context().newCDPSession(p),T=(t,q)=>c.send('Input.dispatchTouchEvent',{type:t,touchPoints:q});const jx=70,jy=H-110;
+const st=async n=>console.log(n,await ev("JSON.stringify({you:[+YOU.x.toFixed(2),+YOU.z.toFixed(2)],cam:camera.position.toArray().map(v=>+v.toFixed(2)),yaw:+camS.yaw.toFixed(2),pit:+camS.pitch.toFixed(2),on:FLX.L.filter(q=>q.on).map(q=>q.id),near:$('#near').style.display!=='none'?$('#near').textContent:''})"));
+for(const s of ST){const i=s.indexOf(' '),k=i<0?s:s.slice(0,i),v=i<0?'':s.slice(i+1);
+if(k==='at'){const [x,z,yaw]=v.split(',').map(Number);await ev(`(()=>{YOU.x=${x};YOU.z=${z};YOU.yaw=${yaw}+Math.PI;const M=window.__mocha;M.you(${x},${z});M.cam({yaw:${yaw},tx:${x},tz:${z},pitch:.3,dist:7});M.cam.tick&&M.cam.tick(80,.05);return 1})()`);await p.waitForTimeout(1800)}
+else if(k==='W')await p.waitForTimeout(v*1000);
+else if(k==='P'){await p.screenshot({path:out+v+'.png',timeout:120000});await st('P '+v)}
+else if(k==='tap')await p.tap(v,{timeout:4000}).catch(e=>console.log('no tap',v,e.message.slice(0,80)));
+else if(k==='ev')console.log('ev',await ev(v));
+else if(k==='press'){const [x,y,ms]=v.split(',').map(Number);await T('touchStart',[{x,y,id:1}]);await p.waitForTimeout(ms||100);await T('touchEnd',[]);await p.waitForTimeout(500)}
+else if(k==='slide'){const [x,y,x2,y2,ms]=v.split(',').map(Number);await T('touchStart',[{x,y,id:1}]);for(let j=1;j<=10;j++){await T('touchMove',[{x:x+(x2-x)*j/10,y:y+(y2-y)*j/10,id:1}]);await p.waitForTimeout((ms||600)/10)}await T('touchEnd',[]);await p.waitForTimeout(500)}
+else if(k==='drag'){const [dx,dy]=v.split(',').map(Number),x0=W*.72,y0=H*.45;await T('touchStart',[{x:x0,y:y0,id:2}]);for(let j=1;j<=8;j++){await T('touchMove',[{x:x0+dx*j/8,y:y0+(dy||0)*j/8,id:2}]);await p.waitForTimeout(50)}await T('touchEnd',[]);await p.waitForTimeout(700)}
+else if(k==='cam'){const [a,b]=v.split('|').map(q=>q.split(',').map(Number));const dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2],ho=Math.hypot(dx,dz);const di=Math.hypot(ho,dy);await ev(`(()=>{if(!CAM.critic){CAM.critic=1}CAM.push('critic',{prio:99,tx:${b[0]},ty:${b[1]},tz:${b[2]},dist:${di},yaw:${Math.atan2(-dx,-dz)},pitch:${Math.atan2(-dy,ho)},lock:true});return 1})()`);await p.waitForTimeout(1800)}
+else if(k==='free'){await ev("CAM.pop('critic')");await p.waitForTimeout(900)}
+else{const a={F:0,B:Math.PI,R:Math.PI/2,L:-Math.PI/2}[k];if(a==null){console.log('?',s);continue}await T('touchStart',[{x:jx,y:jy,id:1}]);for(let j=1;j<=6;j++){await T('touchMove',[{x:jx+Math.sin(a)*9*j,y:jy-Math.cos(a)*9*j,id:1}]);await p.waitForTimeout(40)}await p.waitForTimeout(v*1000);await T('touchEnd',[]);await p.waitForTimeout(400);await st(s)}}
+console.log('errs',o.errs.length,o.errs.slice(0,3).join('\n'));await o.close();process.exit(0)})().catch(e=>{console.log('FAIL',e.message.slice(0,300));process.exit(1)})
