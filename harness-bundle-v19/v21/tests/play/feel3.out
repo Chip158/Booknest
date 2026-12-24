@@ -1,0 +1,67 @@
+ {"ok":true,"you":[40.55,52.05],"g":[40,44],"mode":"idle","act":null,"cm":"person"}
+snap /tmp/v21/play/shots/rough-0.png
+ sent
+snap /tmp/v21/play/shots/rough-1.png
+snap /tmp/v21/play/shots/rough-2.png
+ {"bub":"that sounds really heavy, Sam. do you want to tell ›","cf":{"t":1798000216925,"k":"sit"},"body":"sigh","mode":"travel","act":"admiring the lamp walls","timer":-0.1}
+ {"t":22,"mode":"travel","act":"admiring the lamp walls","v21c":false,"d":12.5,"timer":-0.1,"bub":"that sounds really heavy, Sam. do you want to tell ›"}
+snap /tmp/v21/play/shots/rough-w00.png
+ {"t":29,"mode":"travel","act":"admiring the lamp walls","v21c":false,"d":41.4,"timer":-0.1,"bub":"me, or just sit for a bit?"}
+snap /tmp/v21/play/shots/rough-w01.png
+ {"t":36,"mode":"travel","act":"admiring the lamp walls","v21c":false,"d":48.6,"timer":-0.1,"bub":""}
+snap /tmp/v21/play/shots/rough-w02.png
+ {"t":43,"mode":"travel","act":"admiring the lamp walls","v21c":false,"d":64.8,"timer":-0.1,"bub":""}
+snap /tmp/v21/play/shots/rough-w03.png
+ {"t":50,"mode":"travel","act":"admiring the lamp walls","v21c":false,"d":83.5,"timer":-0.1,"bub":""}
+snap /tmp/v21/play/shots/rough-w04.png
+ {"t":57,"mode":"travel","act":"admiring the lamp walls","v21c":false,"d":101.7,"timer":-0.1,"bub":""}
+snap /tmp/v21/play/shots/rough-w05.png
+ {"t":64,"mode":"activity","act":"admiring the lamp walls","v21c":false,"d":92.7,"timer":187.1,"bub":"okay!"}
+snap /tmp/v21/play/shots/rough-w06.png
+ {"t":72,"mode":"activity","act":"admiring the lamp walls","v21c":false,"d":92.7,"timer":183.5,"bub":""}
+snap /tmp/v21/play/shots/rough-w07.png
+ {"t":79,"mode":"activity","act":"admiring the lamp walls","v21c":false,"d":92.7,"timer":179.9,"bub":""}
+snap /tmp/v21/play/shots/rough-w08.png
+ {"t":86,"mode":"activity","act":"admiring the lamp walls","v21c":false,"d":92.7,"timer":176.2,"bub":""}
+snap /tmp/v21/play/shots/rough-w09.png
+ {"t":93,"mode":"activity","act":"admiring the lamp walls","v21c":false,"d":92.7,"timer":172.5,"bub":""}
+snap /tmp/v21/play/shots/rough-w10.png
+ {"t":100,"mode":"activity","act":"admiring the lamp walls","v21c":false,"d":92.7,"timer":168.9,"bub":""}
+snap /tmp/v21/play/shots/rough-w11.png
+ {"t":107,"mode":"activity","act":"admiring the lamp walls","v21c":false,"d":92.7,"timer":165.2,"bub":""}
+snap /tmp/v21/play/shots/rough-w12.png
+ {"t":114,"mode":"activity","act":"admiring the lamp walls","v21c":false,"d":92.7,"timer":161.3,"bub":""}
+snap /tmp/v21/play/shots/rough-w13.png
+ {"t":121,"mode":"activity","act":"admiring the lamp walls","v21c":false,"d":92.7,"timer":157.7,"bub":""}
+snap /tmp/v21/play/shots/rough-w14.png
+ {"t":128,"mode":"activity","act":"admiring the lamp walls","v21c":false,"d":92.7,"timer":154.1,"bub":""}
+snap /tmp/v21/play/shots/rough-w15.png
+ {"t":135,"mode":"activity","act":"admiring the lamp walls","v21c":false,"d":92.7,"timer":150.6,"bub":"small step. well. small float"}
+snap /tmp/v21/play/shots/rough-w16.png
+ {"t":142,"mode":"activity","act":"admiring the lamp walls","v21c":false,"d":92.7,"timer":147.2,"bub":""}
+snap /tmp/v21/play/shots/rough-w17.png
+ {"t":149,"mode":"activity","act":"admiring the lamp walls","v21c":false,"d":92.7,"timer":143.7,"bub":""}
+snap /tmp/v21/play/shots/rough-w18.png
+ {"t":156,"mode":"activity","act":"admiring the lamp walls","v21c":false,"d":92.7,"timer":140.1,"bub":""}
+snap /tmp/v21/play/shots/rough-w19.png
+ {"t":163,"mode":"activity","act":"admiring the lamp walls","v21c":false,"d":92.7,"timer":136.6,"bub":""}
+snap /tmp/v21/play/shots/rough-w20.png
+ {"t":170,"mode":"activity","act":"admiring the lamp walls","v21c":false,"d":92.7,"timer":133.1,"bub":""}
+snap /tmp/v21/play/shots/rough-w21.png
+ {"t":177,"mode":"activity","act":"admiring the lamp walls","v21c":false,"d":92.7,"timer":129.4,"bub":""}
+snap /tmp/v21/play/shots/rough-w22.png
+ {"t":184,"mode":"activity","act":"admiring the lamp walls","v21c":false,"d":92.7,"timer":125.9,"bub":""}
+snap /tmp/v21/play/shots/rough-w23.png
+ {"t":191,"mode":"activity","act":"admiring the lamp walls","v21c":false,"d":92.7,"timer":122.4,"bub":""}
+snap /tmp/v21/play/shots/rough-w24.png
+ {"t":198,"mode":"activity","act":"admiring the lamp walls","v21c":false,"d":92.7,"timer":118.9,"bub":""}
+snap /tmp/v21/play/shots/rough-w25.png
+ {"t":204,"mode":"activity","act":"admiring the lamp walls","v21c":false,"d":92.7,"timer":115.5,"bub":""}
+snap /tmp/v21/play/shots/rough-w26.png
+ {"t":211,"mode":"activity","act":"admiring the lamp walls","v21c":false,"d":92.7,"timer":112,"bub":"saving up for a cruiser with a basket… 0/130 🪙"}
+snap /tmp/v21/play/shots/rough-w27.png
+ {"t":219,"mode":"activity","act":"admiring the lamp walls","v21c":false,"d":92.7,"timer":108.5,"bub":""}
+snap /tmp/v21/play/shots/rough-w28.png
+ {"t":226,"mode":"activity","act":"admiring the lamp walls","v21c":false,"d":92.7,"timer":105,"bub":""}
+snap /tmp/v21/play/shots/rough-w29.png
+errs []

@@ -1,0 +1,1 @@
+module.exports=[{js:()=>JSON.stringify({p:B41.pud[0],p5:B41.pud[5],n:Object.keys(B41.pud).length,th:byId.townhall&&[byId.townhall.x,byId.townhall.z,byId.townhall.h],hp:toWorld(byId.home,5,12.6),bird:typeof R9==='object'&&R9.bird?Object.keys(R9.bird):0,duck:byId.park.ducks[0].position})}];

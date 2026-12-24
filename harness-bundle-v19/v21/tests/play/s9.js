@@ -1,0 +1,2 @@
+module.exports=[{js:"V21.arrive.market={you:[-43.5,3.6],cam:[-41.5,2.6,12.5],look:[-38,5,-10]};fmGoPlace(byId.market,'card');'go'",wait:1500},
+{js:"(()=>{const v=visitor.position.clone().project(camera);let op=[];visitor.traverse(o=>{if(o.material&&o.material.opacity<1)op.push(o.material.opacity)});return JSON.stringify({vis:visitor.visible,pos:visitor.position,scr:[v.x,v.y,v.z],you:[YOU.x,YOU.z],cam:camera.position,arv:V21P.arv&&V21P.arv.t,op:op.slice(0,4)})})()",snap:'/tmp/v21/play/shots/dbg.png'}];

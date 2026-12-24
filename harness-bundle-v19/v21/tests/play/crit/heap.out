@@ -1,0 +1,9 @@
+base2 20 s after the start 85.4 MB heap 106.3 MB buffers {"prog":83,"geo":288,"tex":210,"canv":3}
+base2 65 s after the start 87.1 MB heap 110.0 MB buffers {"prog":83,"geo":305,"tex":213,"canv":3}
+errs []
+builder 20 s after the start 85.7 MB heap 108.8 MB buffers {"prog":83,"geo":323,"tex":227,"canv":3}
+builder after 3 rounds of arrivals, rides, gifts, bags, talk 88.8 MB heap 110.1 MB buffers {"prog":83,"geo":460,"tex":280,"canv":3}
+errs []
+play 20 s after the start 83.8 MB heap 108.0 MB buffers {"prog":83,"geo":39,"tex":27,"canv":3}
+play after 3 rounds of arrivals, rides, gifts, bags, talk 89.4 MB heap 109.2 MB buffers {"prog":83,"geo":353,"tex":220,"canv":3}
+errs []

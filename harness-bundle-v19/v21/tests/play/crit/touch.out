@@ -1,0 +1,21 @@
+tree [316, 234] [["tree",1.5]]
+lamp [195, 162] [["lamp",1.300000000745058]]
+bell [198, 359] [["bell",0.6999999992549419]]
+puddle not in the picture [502.60710491808305, 455.98021906434855, True]
+bench not in the picture [762.0633826167476, 415.28842156785396, True]
+fountain not in the picture [784.3721458262302, 453.0298895923062, True]
+duck not in the picture [724.8843504253546, 572.5906761453518, True]
+mailbox [263, 463] [["mailbox",0.5]]
+clock not in the picture [74.97403908040633, -383.4644292526837, True]
+needle not in the picture [-3300.686319818231, 159.62928963799945, True]
+lighthouse not in the picture [4237.566886605117, -1075.4138448775002, True]
+troll not in the picture [544.1904934652023, 307.36098486434787, True]
+station not in the picture [550.5118045217274, 135.4872872583587, True]
+pumpkin not in the picture [1444.971516178881, 467.53820327691574, True]
+chimes not in the picture [-97.34368534294263, 257.5486093106224, True]
+bikes [335, 379] [["bikes",0.7999999998137355]]
+wheel not in the picture [621.9187452465686, -224.88794095842766, True]
+ferry nospot
+cat none
+answered 5 0
+errs []

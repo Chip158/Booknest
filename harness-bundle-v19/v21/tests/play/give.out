@@ -1,0 +1,15 @@
+ items
+DONE home {"act":"checking the mail","g":[45.836805615407776,54.465142605950405]}
+ in
+ {"IN":1,"pid":"home","see":false,"d":2.199999999999996}
+ {"open":true,"id":"mocha"}
+snap /tmp/v21/play/shots/give-0.png
+ {"ok":true,"id":"mocha","code":"pie","r":"liked","where":"drawer","tag":null,"first":true,"say":"a marionberry pie! thank you!! i'll find the perfect spot for it"}
+snap /tmp/v21/play/shots/give-1.png
+snap /tmp/v21/play/shots/give-2.png
+snap /tmp/v21/play/shots/give-3.png
+snap /tmp/v21/play/shots/give-4.png
+snap /tmp/v21/play/shots/give-5.png
+ {"held":true,"t":5.360000000000003,"eat":true,"r":"liked","mine":[{"c":"pie","v":0,"t":1798002229293,"f":"gift","w":"drawer","by":"Sam","r":"liked"}]}
+snap /tmp/v21/play/shots/give-6.png
+errs []

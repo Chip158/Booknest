@@ -1,0 +1,7 @@
+1 {"xp":0,"coins":150,"you":120,"diary":1,"keys":104,"mode":"activity","act":"sleeping on his blanket nest","mainShown":true} errs []
+9 {"xp":0,"coins":150,"you":120,"diary":1,"keys":104,"mode":"idle","act":null,"mainShown":true} errs []
+15 {"xp":0,"coins":150,"you":120,"diary":1,"keys":104,"mode":"travel","mainShown":true} errs []
+21 {"xp":0,"coins":150,"you":120,"diary":1,"keys":104,"mode":"travel","act":"getting popcorn","mainShown":true} errs []
+saves/save14.json missing keys [] shrunk [] owned 0 -> 0 lost 0 diary 73 -> 74 not found 0 xp 571 581 disc 2 2 you 940 940 | 0 mocha-dev,mocha-seattle-v1,mocha-you,mocha-gfx,mocha-tab errs 0
+saves/save60.json missing keys [] shrunk [ 'f8q 2>0' ] owned 2 -> 4 lost 0 diary 160 -> 160 not found 2 xp 2357 2367 disc 2 2 you 900 908 | 0 mocha-dev,mocha-seattle-v1,mocha-you,mocha-gfx,mocha-tab errs 0
+saves/save-v18.json missing keys [] shrunk [ 'mbox 1>0' ] owned 1 -> 1 lost 0 diary 58 -> 124 not found 0 xp 458 1087 disc 2 2 you 891 908 | 0 mocha-dev,mocha-seattle-v1,mocha-you,mocha-gfx,mocha-tab errs 0

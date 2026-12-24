@@ -1,0 +1,14 @@
+ {"q":{"i":9,"x":-86.90524866593617,"y":3.3287912893411757,"z":13.399999999999999},"act":"p21wheel"}
+snap /tmp/v21/play/shots/ride-0.png
+ ride {"k":"wheel","t":0,"top":0,"shot":0,"pt":0,"pn":13257,"gi":10,"a0":0.4429840000000005,"lowY":3.0422189516865963}
+snap /tmp/v21/play/shots/ride-1.png
+ {"t":3.8567999999999603}
+snap /tmp/v21/play/shots/ride-2.png
+ {"t":12.756799999999929,"top":0}
+snap /tmp/v21/play/shots/ride-3.png
+DONE top 44.3
+snap /tmp/v21/play/shots/ride-top.png
+snap /tmp/v21/play/shots/ride-print.png
+ {"on":true,"t":48.534700000000385,"album":1}
+snap /tmp/v21/play/shots/ride-4.png
+errs []

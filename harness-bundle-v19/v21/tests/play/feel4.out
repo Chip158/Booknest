@@ -1,0 +1,17 @@
+/tmp/v21/play/tests/feel4.js:5
+for(let i=0;i<1;i++)st.push({js:"(window.__go||!(Math.hypot(G.x-YOU.x,G.z-YOU.z)<22&&(G.mode==="activity"||G.mode==="idle")))?'':(window.__go=1,$('#say').value='i had a rough day',$('#chat').requestSubmit(),'SENT '+JSON.stringify({mode:G.mode,act:G.act&&G.act.doing,t:G.timer}))",wait:1500,log:0});
+                                                                                                ^^^^^^^^
+
+SyntaxError: Unexpected identifier 'activity'
+    at wrapSafe (node:internal/modules/cjs/loader:1713:18)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1755:20)
+    at Module._compile (/opt/pw-code-cache/preload.js:53:33)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at require (node:internal/modules/helpers:147:16)
+    at /tmp/v21/play/tests/run.js:4:13
+
+Node.js v22.24.0

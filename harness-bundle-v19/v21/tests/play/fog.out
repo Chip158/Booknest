@@ -1,0 +1,16 @@
+ x
+ {"IN":0,"pid":null,"sleep":false,"arm":0,"own":null,"want":0,"k":0}
+snap /tmp/v21/play/shots/fog-1.png
+ {"k":0,"fog":{"on":0,"end":0,"tap":0}}
+snap /tmp/v21/play/shots/fog-2.png
+ {"k":0,"cover":0,"end":0,"ft":0}
+snap /tmp/v21/play/shots/fog-3.png
+ {"k":0}
+ FULL {"k":0,"cover":0,"end":0}
+snap /tmp/v21/play/shots/fog-3b.png
+ wipe
+snap /tmp/v21/play/shots/fog-4.png
+ {"k":0,"fog":{"on":0,"end":0,"tap":0},"want":0}
+snap /tmp/v21/play/shots/fog-5.png
+ {"k":0,"want":0,"fd":""}
+errs []

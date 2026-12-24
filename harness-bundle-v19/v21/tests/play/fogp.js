@@ -1,0 +1,1 @@
+module.exports=[{js:"WEATHER.kind='rain';WEATHER.t=1e7;setCamMode('follow');'x'",wait:5000},{js:"JSON.stringify({glass:SET.glass,saver:SET.saver,tier:TIER.n,IN:IN.on,ph:IN.ph,cm:camS.mode,gm:G.mode,deco:DECO.on,wdl:wdL.on,arm:wdL.arm,sleep:G.sleep,own:CAM.cur&&CAM.cur.owner,wx:WEATHER.kind,m:new Date().getMonth()})"}];

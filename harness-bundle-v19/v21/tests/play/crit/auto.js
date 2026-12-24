@@ -1,0 +1,8 @@
+// nothing the player does here touches his plan: every input runs with his plan read before and after (no frame in between)
+const {T,mine}=require('./talk2.js');
+const js=`(()=>{const T=${JSON.stringify(T.concat(mine))};const P=()=>JSON.stringify([G.mode,G.timer,G.act&&G.act.doing,G.act&&G.act.fx,G.target,G.route&&G.route.length,G.navFor?1:0,G.ride,G.sleep,G.thinking,S.goal,S.needs,S.interests]);const bad=[];let n=0;const t=(name,f)=>{const a=P();try{f()}catch(e){bad.push(name+' ERR '+e.message)}n++;if(P()!==a)bad.push(name)};
+YOU.x=G.x+3;YOU.z=G.z;for(const s of T){t('say '+s,()=>localReply(s));t('text '+s,()=>txGeneral(s,{}));t('typed text '+s,()=>{if(p21Dis(s))sendText(s,'bar')})}
+t('go to him',()=>fmGoMocha());for(const id of ['needle','wheel','ferry','home','market','cafe','park'])t('go '+id,()=>fmGoPlace(byId[id]));t('arrival ends',()=>p21ArvEnd(true));for(const k of ['needle','wheel','ferry'])t('ride '+k,()=>{p21RideStart(k);p21RideEnd('done')});
+t('give (picture)',()=>p21Give('pie',0,{r:'loved'}));t('eat',()=>p21Eat('pie'));t('photo',()=>youEmote('photo'));t('say bar',()=>{p21SayBar(1);p21SayBar(0)});t('wipe',()=>p21Wipe());for(const A of P21T)t('touch '+A.id,()=>{const L=A.pts();if(L&&L.length)A.act(L[0],0)});for(const id of CAST.filter(c=>c.kind!=='pet').map(c=>c.id))t('ask '+id,()=>['first','about','story','new','mocha'].forEach(i=>npcReply(id,i,{})));
+const e=document.getElementById('p21help');if(e)e.remove();V21P.ask=null;return n+' inputs, touched his plan: '+bad.length+' '+bad.join(' | ')+' err '+V21P.err})()`;
+require('fs').writeFileSync(__dirname+'/_auto.json',JSON.stringify([{js},{errs:1}]));
