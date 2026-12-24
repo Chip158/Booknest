@@ -6,10 +6,10 @@
 const V21P={err:0,v:new THREE.Vector3(),w:new THREE.Vector3(),q:new THREE.Vector3(),arv:null,cf:null,body:null,ride:null,fog:{on:0,end:0,tap:0},seen:{},used:{},tapMs:[],oopT:0,ask:null};
 function p21E(e,w){if(V21P.err++<8)console.error('V21 play',w||'',e)}
 // S.p21: one short save field. d day key, u hashes of lines said today (cap 160), fd fog day, ft first fog tap done, cd catalog day, cq catalog news waiting, sp story part per neighbour
-function p21Fix(s){s=s||S;if(!s||typeof s!=='object')return s;let P=s.p21;if(!P||typeof P!=='object'||Array.isArray(P))P={};const o={d:typeof P.d==='string'?P.d.slice(0,10):'',u:Array.isArray(P.u)?P.u.filter(x=>typeof x==='number').slice(-160):[],fd:typeof P.fd==='string'?P.fd.slice(0,10):'',ft:P.ft?1:0,
-  cd:typeof P.cd==='string'?P.cd.slice(0,10):'',cq:Array.isArray(P.cq)?P.cq.filter(x=>typeof x==='string').map(x=>x.slice(0,60)).slice(-6):[],sp:{},ab:{}};
+function p21Fix(s){s=s||S;if(!s||typeof s!=='object')return s;let P=s.p21;if(!P||typeof P!=='object'||Array.isArray(P))P={};const str=v=>typeof v==='string'||typeof v==='number'?String(v).slice(0,10):'';const o={d:str(P.d),u:Array.isArray(P.u)?P.u.filter(x=>typeof x==='number').slice(-160):[],fd:str(P.fd),ft:P.ft?1:0,
+  cd:str(P.cd),cq:Array.isArray(P.cq)?P.cq.filter(x=>typeof x==='string').map(x=>x.slice(0,60)).slice(-6):[],sp:{},ab:{}};
   if(P.sp&&typeof P.sp==='object')for(const k in P.sp)if(CASTB[k])o.sp[k]=Math.max(0,Math.min(9,P.sp[k]|0));if(P.ab&&typeof P.ab==='object')for(const k in P.ab)if(CASTB[k])o.ab[k]=Math.max(0,Math.min(9,P.ab[k]|0));s.p21=o;return s}
-function p21S(){if(!S.p21||!Array.isArray(S.p21.u))p21Fix(S);const P=S.p21,d=dkey(Date.now());if(P.d!==d){P.d=d;P.u.length=0}return P}
+function p21S(){if(!S.p21||!Array.isArray(S.p21.u))p21Fix(S);const P=S.p21,d=String(dkey(Date.now()));if(P.d!==d){P.d=d;P.u.length=0}return P}
 function p21H(s){let h=7;s=String(s);for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return h}
 // a line not said yet today (falls back to the least recent); {n} = your name
 function p21Pick(L){const P=p21S(),me=p21Name();L=(L||[]).filter(Boolean);if(!L.length)return'';const f=L.filter(s=>!P.u.includes(p21H(s)));const s=(f.length?f:L)[Math.floor(Math.random()*(f.length||L.length))];P.u.push(p21H(s));if(P.u.length>160)P.u.shift();return s.replace(/\{n\}/g,me)}
@@ -26,7 +26,7 @@ p21Fix(S);
   const P=p21S(),d=P.d;if(!F.on){if(P.fd===d)return 0;P.fd=d;F.on=1;F.end=0;F.t0=Date.now()}
   if(F.end&&Date.now()>F.end){F.on=0;return 0}return 1}}
 // clear in the middle, thick only along the rim (top band a little deeper, where his drawings go)
-{const d0=wdFDens;wdFDens=function(x,y){if(wdF.force)return d0.apply(this,arguments);x+=wdF.ox;const por=innerHeight>innerWidth,ex=por?.12:.09,et=por?.15:.2,eb=por?.08:.12;
+{const d0=wdFDens;wdFDens=function(x,y){if(wdF.force)return d0.apply(this,arguments);x+=wdF.ox;const por=innerHeight>innerWidth,ex=por?.085:.07,et=por?.11:.16,eb=por?.06:.09;
   const e=Math.min(x/ex,(1-x)/ex,y/et,(1-y)/eb),u=wdE(1.25-e*.9);return u*(.9+.06*Math.sin(x*9+y*5)+.04*Math.sin(y*17-x*6+1))}}
 {const t0=wdFTick;wdFTick=function(dt){const r=t0.apply(this,arguments);try{const F=V21P.fog,W=wdF,now=Date.now();if(!F.on||wdF.force)return r;
    if(W.k>=1&&!F.end)F.end=now+6e4+Math.random()*3e4;
@@ -93,7 +93,7 @@ function p21Go(spec,name){if(!spec)return false;const A=P21AV,[yx,yz]=spec.you,c
   if(spec.snd)setTimeout(()=>{try{sfx(spec.snd,{x:(c[0]+l[0])/2,z:(c[2]+l[2])/2,g:.7})}catch(e){}},250);
   if(spec.p){let ok=false;try{POP.front=spec.p;ok=popName(spec.p,undefined,true)}catch(e){}if(!ok&&name)p21Card(name,spec.sub||'')}else if(name)p21Card(name,spec.sub||'');return true}
 // the name card: small paper on the lower third, 2 s
-function p21Card(t,sub){let el=document.getElementById('p21card');if(!el){el=document.createElement('div');el.id='p21card';el.setAttribute('role','status');document.body.appendChild(el)}el.innerHTML=`<b>${esc(t)}</b>${sub?`<small>${esc(sub)}</small>`:''}`;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2100)}
+function p21Card(t,sub){let el=document.getElementById('p21card');if(!el){el=document.createElement('div');el.id='p21card';el.setAttribute('role','status');document.body.appendChild(el)}el.innerHTML=`<b>${esc(t)}</b>${sub?`<small>${esc(sub)}</small>`:''}`;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),Math.max(2100,String(t).length*70))}
 function p21ArvEnd(fast){const a=V21P.arv;if(!a||a.end)return;a.end=1;a.rel=fast?.25:.6;a.rt=0;YOU.x=a.yx;YOU.z=a.yz}
 addEventListener('pointerdown',e=>{if(V21P.arv&&!V21P.arv.end&&V21P.arv.t>.15)p21ArvEnd(true)},true);
 // camera layer: just before the bend centre is taken from the camera (fsBend) the picture is set; it lets go over .6 s into the normal camera
@@ -126,7 +126,7 @@ function p21Body(k,o){o=o||{};const B=V21P.body=Object.assign({k,t:0,dur:o.dur||
 // 10.2 HE REALLY ANSWERS. A feelings layer before anything else, in person (localReply) and by text (txGeneral). Six or more lines each, never the same one twice
 // in a day; in person the body answers too. "come and sit" is his own candidate (musCands slot), made likelier by the userBias term 'v21care' for eight minutes.
 const P21F=[
- ['rough',/\b(rough|bad|awful|terrible|horrible|hard|long|crappy|sucky|crummy|lousy|tough|stressful|shitty|worst) (day|week|night|morning|time)\b|\bi'?m (so |really |kinda |a bit |pretty )?(sad|down|upset|depressed|blue|miserable|crying|not ok|not okay|not great|having a hard time)\b|\bfeel(ing)? (so |really )?(sad|down|bad|awful|low|blue|terrible|crappy)\b|\bi cried\b|\bnot (doing )?(so )?(ok|okay|good|well)\b|\beverything sucks\b|\bbad news\b/,
+ ['rough',/\b(rough|bad|awful|terrible|horrible|hard|long|crappy|sucky|crummy|lousy|tough|stressful|shitty|worst) (day|week|night|morning|time)\b|\bi'?m (so |really |kinda |a bit |pretty )?(sad|down|upset|depressed|blue|miserable|crying|not ok|not okay|not great|having a hard time)\b|\bfeel(ing)? (so |really )?(sad|down|bad|awful|low|blue|terrible|crappy)\b|\bi cried\b|\bnot (doing )?(so |too )?(ok|okay|good|great|well)\b|\b(today|work|school|class|this week|it|the day) (was|is|has been|went) (so |really |super )?(long|awful|bad|hard|rough|terrible|exhausting|horrible|the worst)\b|^ugh\b|\beverything sucks\b|\bbad news\b/,
   ['oh no. come here. i\'m not going anywhere 💛','that sounds really heavy, {n}. do you want to tell me, or just sit for a bit?','oh, {n}. i\'m sorry. rough days are allowed. we can make the rest of it soft','i wish i could take the hard part and fold it up small for you','you don\'t have to be okay right now. i\'ll float right here','that\'s a lot. i\'m glad you came to tell me. want some tea?','hey. you did the day. that counts. come sit with me','i\'m listening. ghosts are very good listeners. we have nowhere else to be'],
   {g:'sigh',lean:.12,near:.7,emo:'heart',care:'sit'}],
  ['tired',/\b(i'?m|i am|feel(ing)?|so|really|super|kinda) (so |really |super |very )?(tired|exhausted|sleepy|worn out|drained|wiped|beat|knackered)\b|\bno energy\b|\bneed (a )?nap\b|\bcan'?t sleep\b/,
@@ -166,7 +166,7 @@ const P21F=[
   ['why don\'t ghosts lie? you can see right through them','what do you call a ghost\'s mom and dad? transparents','why did the ghost go to the party? for the boos. i don\'t drink boos. tea though','what room does a ghost never need? the living room','i tried to write a joke about rain. it was a little drippy','why was the ghost so good at football? he was always open… okay that one\'s for wendell'],
   {g:'hum'}],
  ['plans',/\b(your|any) plans\b|\bwhat are you (going|gonna) (to )?do\b|\bwhat('s| is) (your plan|next)\b|\bwhat about tomorrow\b/,null,{g:'look'}],
- ['come',/\bcome (here|over|closer|sit|with me|find me|see me|to me)\b|\bsit (with|next to|by) me\b|\bstay with me\b|\b(can i|give me|i need) a hug\b|\bhug me\b/,
+ ['come',/\bcome (here|over|closer|sit|with me|find me|see me|to me)\b|\bsit (with|next to|by) me\b|\bstay with me\b|\b(can i (have|get)|give me|i need|i want) a hug\b|\bhug me\b|^hug\b/,
   ['coming! well, floating!','i\'m on my way. save me the good side','okay! hold on, i\'ll come over when i can','yes please. i like being near you','hug incoming. it\'s a bit cold, sorry, ghost hugs are like that','i\'ll come. give me a moment, i\'m in the middle of something tiny'],
   {g:'wave',near:.9,care:'sit'}],
  ['today',/\bwhat (did|have) you (do|done|been up to)( today)?\b|\bhow was your day\b|\bhow('s| is) your day\b|\bwhat('d| did) you get up to\b/,null,{g:'hum'}],
@@ -192,13 +192,13 @@ function p21Feel(raw){const m=String(raw||'').toLowerCase().trim();if(!m)return 
 function p21Unknown(raw){const m=String(raw||'').toLowerCase();if(/\?\s*$/.test(m))return p21Pick(['hmm, that one floated right past me. can you ask it a different way?','i don\'t know that one! what do you think?','that\'s a big question for a small ghost. is it about the town, or about you?','i\'m not sure i understand. is it a happy thing or a hard thing?','ooh, i don\'t know. ask me again with smaller words? ghost brain']);
   return p21Pick(['i didn\'t quite catch that, {n}. is it a good thing or a hard thing?','hmm! say more? i want to get it right','i\'m not sure what you mean, but i\'m listening. what happened?','that went a little over my sheet. tell me again?','oh! i don\'t know that word. is it something you like?'])}
 // in person: feelings first, then the old brain; "that's so interesting" and friends are replaced by an honest "i didn't get that"
-{const l0=localReply;localReply=function(raw){try{const f=p21Feel(raw);if(f){p21Answer(f);return f.t}}catch(e){p21E(e,'feel')}let r=l0.apply(this,arguments);
+{const l0=localReply;localReply=function(raw){try{const f=p21Feel(raw);if(f){if(G.sleep||G.act&&(G.act.fx==='sleep'||/\bnap/.test(G.act.doing||''))){if(f.b&&f.b.care)V21P.cf={t:Date.now(),k:f.b.care};return p21Pick(['mm… *sleepy mumble* …you okay? …i\'ll come find you when i wake up…','zz… {n}? …hold on… five more minutes, then i\'m there…','*half asleep* …sounds hard… come sit… zz…'])}p21Answer(f,raw);return f.t}}catch(e){p21E(e,'feel')}let r=l0.apply(this,arguments);
   try{if(/what's your name\?/.test(r))r=r.replace(/hi!! i'm mocha 👻 what's your name\?/,`${p21Name()}!! hiii 👻`);if(/^(mhm! tell me more|that's so interesting|\*nods ghostily\*|hehe, you're funny)$/.test(r))r=p21Unknown(raw);
    else if(/maybe i'll float over there sometime|i'll see how i feel$/.test(r)){const w=p21Who(String(raw).toLowerCase());if(w)r=w}}catch(e){p21E(e,'feel2')}return r}}
 // by text: the same layer, no body (he is not there)
-{const t0=txGeneral;txGeneral=function(raw,info){try{const f=p21Feel(raw);if(f&&f.k!=='hi'&&f.k!=='come'){if(f.b&&f.b.care)V21P.cf={t:Date.now(),k:f.b.care,far:1};return f.t+(f.k==='rough'||f.k==='lonely'?' come by if you can? i\'ll be around':'')}if(f&&f.k==='come')return pick(['i would if i could float through phones! come find me? 👻','you come to me! i\'ll put the kettle on']);}catch(e){p21E(e,'tx')}return t0.apply(this,arguments)}}
+{const t0=txGeneral;txGeneral=function(raw,info){try{const f=p21Feel(raw);if(f&&f.k!=='hi'&&f.k!=='come'){if(f.b&&f.b.care)V21P.cf={t:Date.now(),k:f.b.care,far:1};return f.t+(f.k==='rough'||f.k==='lonely'?(/[.!?~💛]$/.test(f.t)?' ':'. ')+'come by if you can? i\'ll be around':'')}if(f&&f.k==='come')return pick(['i would if i could float through phones! come find me? 👻','you come to me! i\'ll put the kettle on']);}catch(e){p21E(e,'tx')}return t0.apply(this,arguments)}}
 // the body answer, and the nudge for his own "come and sit"
-function p21Answer(f){const b=f.b||{};const near=camS.mode==='walk'&&Math.hypot(YOU.x-G.x,YOU.z-G.z)<14&&mocha.visible&&!G.sleep;if(near||IN.see('mocha'))p21Body(b.g||'nod',{lean:b.lean||0,near:near?(b.near||0):0,emo:b.emo,dur:b.near?4.5:3,turn:4});
+function p21Answer(f,raw){const b=f.b||{};try{const v=V21P.v.set(G.x,G.y+1,G.z).project(camera),on=mocha.visible&&v.z<1&&Math.abs(v.x)<.9&&Math.abs(v.y)<.9;if(!on)setTimeout(()=>p21Card(`“${f.t}”`,`Mocha${IN.on?'':(()=>{try{const p=placeOf(G.x,G.z);return p&&inBuilding(p,G.x,G.z)?', from inside':''}catch(e){return''}})()}, to “${String(raw||'').slice(0,40)}”`),700)}catch(e){}const near=camS.mode==='walk'&&Math.hypot(YOU.x-G.x,YOU.z-G.z)<14&&mocha.visible&&!G.sleep;if(near||IN.see('mocha'))p21Body(b.g||'nod',{lean:b.lean||0,near:near?(b.near||0):0,emo:b.emo,dur:b.near?4.5:3,turn:4});
   if(b.care){V21P.cf={t:Date.now(),k:b.care};p21Listen()}V21P.lastFeel={k:f.k,t:Date.now()}}
 // he stops to listen: like the dark of a power cut (wdPlans), what he is doing ends in a few seconds and he thinks again with his own localChoose.
 // Only his timer is shortened (never G.act, G.target or G.mode), at most once in eight minutes, never asleep, riding, on a trip, hanging out, at work or already with you
@@ -207,7 +207,7 @@ function p21Listen(){try{const a=G.act,now=Date.now();if(now-(V21P.lt||0)<48e4||
 ubAdd('v21care',(a,c)=>{const f=V21P.cf,at=(c&&c.at)||Date.now();return f&&a&&a.v21c&&at-f.t>=0&&at-f.t<48e4?1.1:0});
 // his own ways to be there for you (several, as he would think of several): sit beside you on the bench, bring two cups of tea, just float close. hw = how much he cares (his weight)
 function p21CareCands(at){const f=V21P.cf,o=[];if(!f||Math.abs(at-Date.now())>6e4||at-f.t>48e4||f.far||G.mode==='trip'||G.sleep||camS.mode!=='walk'||Math.hypot(G.x-YOU.x,G.z-YOU.z)>30)return o;
-  if(G.act&&G.act.v21c)return o;const me=p21Name(),tea=f.k==='tea',hw=tea?9:10;
+  if(G.act&&G.act.v21c)return o;const me=p21Name(),tea=f.k==='tea',hw=tea?12:14;
   if(YOU.seat){const Y=YOU.seat,s=Y.s,j=1-Y.i;if(s.cap>=2&&!s.occ[j]&&s.tag!=='deck'){const q=seatSlot(s,j),base={p:s.p,tags:['people','cozy'],need:{social:30},hw,fx:'benchjoin',seat:s.id,slot:j,at:[q.x,q.z],face:{x:q.x+Math.sin(q.yaw)*6,z:q.z+Math.cos(q.yaw)*6},v21c:1};
     o.push(Object.assign({},base,{doing:'sitting with my visitor',lines:[`${me} told me about a rough day. I sat down beside them. We didn't fix anything. We just sat, and it helped.`]}),
      Object.assign({},base,{doing:'sitting with my visitor over a cup of tea',lines:[`${me} had a hard day, so I brought two cups of tea and sat down next to them. We held the cups and watched the street.`]}),
@@ -414,7 +414,7 @@ function p21Clean(s){s=String(s||'');s=s.replace(/\s*\((?:[^()]*\b(?:keeper|tell
 // carries it off to his shelf. Food can be eaten on any bench, halved with him if he sits beside you. Draws: the held thing only (1 to 3), while it is held.
 function p21Bag(code,v,said,kp,where,pid){let el=document.getElementById('p21bag');if(el)el.remove();el=document.createElement('div');el.id='p21bag';el.setAttribute('role','status');
   const it=catItem(code)||{},food=it.cat==='food',nm=it.name||nameOf(code),mine=where==='pockets';
-  el.innerHTML=`<div class="bg"><i class="bk"></i>${thImg(code,v,'it')}<i class="fr"></i></div><div class="tx"><b>${esc(nm)}</b>${said&&kp?`<q>${esc(kp)}: “${esc(said)}”</q>`:''}<div class="ch">${mine&&food?'<button data-q="eat">Eat it now</button>':''}<button data-q="keep">Keep it</button>${mine&&giftOk('mocha',code,v)!=='item'?'<button data-q="mocha">It\'s for Mocha</button>':''}</div></div>`;
+  el.innerHTML=`<div class="bg"><i class="bk"></i>${thImg(code,v,'it')}<i class="fr"></i></div><div class="tx"><b>${esc(nm)}</b>${said&&kp?`<span class="q">${esc(kp)}: “${esc(said)}”</span>`:''}<div class="ch">${mine&&food?'<button data-q="eat">Eat it now</button>':''}<button data-q="keep">Keep it</button>${mine&&giftOk('mocha',code,v)!=='item'?'<button data-q="mocha">It\'s for Mocha</button>':''}</div></div>`;
   document.body.appendChild(el);try{thFill(el)}catch(e){}const src=document.querySelector('#ish .ishT'),r=src&&src.getBoundingClientRect(),im=el.querySelector('.it');
   if(im&&r&&r.width){const b=el.querySelector('.bg').getBoundingClientRect();im.style.setProperty('--fx',(r.left+r.width/2-(b.left+b.width/2))+'px');im.style.setProperty('--fy',(r.top+r.height/2-(b.top+b.height*.35))+'px')}
   requestAnimationFrame(()=>el.classList.add('on'));const close=()=>{el.classList.remove('on');setTimeout(()=>el.remove(),300)};let t=setTimeout(close,9000);
@@ -438,16 +438,16 @@ function p21EatAct(){if(!YOU.seat)return null;const e=stk(S.you.pk).find(x=>x.n>
 // the give, felt: the real thing in his hands for a few seconds
 const P21G={g:null,t:0,ph:0,code:'',r:'',eat:0};
 function p21Give(code,v,g){try{const it=catItem(code);if(P21G.g){catFree(P21G.g);P21G.g=null}
-  let grp=null;try{if(it&&typeof catMerge==='function'){const s=Math.min(1.1,.36/Math.max(.05,it.w||.3,it.d||.3),.36/Math.max(.05,it.h||.3));grp=catMerge([{code,v:v|0,x:0,y:0,z:0,ry:0,s}]);grp.name='p21held';grp.visible=false;scene.add(grp)}}catch(e){grp=null}
+  let grp=null;try{if(it&&typeof catMerge==='function'){const s=Math.min(1.6,.58/Math.max(.05,it.w||.3,it.d||.3),.5/Math.max(.05,it.h||.3));grp=catMerge([{code,v:v|0,x:0,y:0,z:0,ry:0,s}]);grp.name='p21held';grp.visible=false;scene.add(grp)}}catch(e){grp=null}
   P21G.g=grp;P21G.t=0;P21G.code=code;P21G.r=g&&g.r||'liked';P21G.eat=it&&it.cat==='food'&&(P21G.r!=='polite');P21G.done=0;
   try{youGesture('inspect',1.6)}catch(e){}p21Body('',{turn:6,near:.9,dur:6,lean:.08});try{sfx('gift',{x:G.x,z:G.z})}catch(e){}
   setTimeout(()=>{try{sfx('breath',{x:G.x,z:G.z,g:.6})}catch(e){}p21Body('nod',{turn:5,near:.9,dur:5,lean:.1})},1500);// he sniffs it
   setTimeout(()=>{const r=P21G.r;p21Body(r==='treasured'?'twirl':r==='loved'?'hop':r==='liked'?'hum':'sigh',{turn:3.5,near:.6,dur:3.5,emo:r==='polite'?'dots':'heart'});if(r==='treasured')setTimeout(()=>p21Body('hop',{turn:2,near:.5,dur:2}),1000)},2700);
   }catch(e){p21E(e,'give')}}
-{const g0=giveTo;giveTo=function(id,code,v,o){const r=g0.apply(this,arguments);try{if(r&&r.ok&&id==='mocha'&&!(o&&o.quiet)&&(mocha.visible||IN.see('mocha')))setTimeout(()=>p21Give(code,v,r),30)}catch(e){p21E(e,'give2')}return r}}
+{const g0=giveTo;giveTo=function(id,code,v,o){const r=g0.apply(this,arguments);try{const it=catItem(code);if(r&&r.ok&&id==='mocha'&&it&&it.cat==='food'&&r.r!=='polite'){const nm=String(it.name).toLowerCase();r.say=r.r==='treasured'?`the ${nm}!! *sniff* oh, it's still warm. i'm eating it right now, all of it 🥹`:r.r==='loved'?`*sniff sniff* a ${nm}! can i eat it right now? i'm eating it right now 💛`:`a ${nm}! thank you!! *sniff* …one bite. okay, three bites`}}catch(e){}try{if(r&&r.ok&&id==='mocha'&&!(o&&o.quiet)&&(mocha.visible||IN.see('mocha')))setTimeout(()=>p21Give(code,v,r),30)}catch(e){p21E(e,'give2')}return r}}
 // the held thing rides in front of his hands; food goes in three bites, a thing floats off toward home
 {const u0=updateMocha;updateMocha=function(dt,t){const r=u0.apply(this,arguments);const H=P21G;if(H.g){try{H.t+=dt;const g=H.g,yw=G.yaw+body.rotation.y,fx=Math.sin(yw),fz=Math.cos(yw),sc=growScale();
-   const up=H.t<.9?H.t/.9:1;g.visible=mocha.visible;g.position.set(mocha.position.x+fx*.62*sc,mocha.position.y+(.12+.08*Math.sin(H.t*2.2))*sc,mocha.position.z+fz*.62*sc);g.rotation.y=yw;
+   const up=H.t<.9?H.t/.9:1;g.visible=mocha.visible;g.position.set(mocha.position.x+fx*.72*sc,mocha.position.y+(.22+.06*Math.sin(H.t*2.2))*sc,mocha.position.z+fz*.72*sc);g.rotation.y=yw;
    if(H.t<.9)g.position.lerp(V21P.q.set(YOU.x+fx*-.4,navFloor(YOU.x,YOU.z)+1.25,YOU.z+fz*-.4),1-up);// from your hands to his
    if(H.eat&&H.t>4.2){const k=Math.max(0,1-(H.t-4.2)/1.6),b=Math.floor((H.t-4.2)/.55);g.scale.setScalar(Math.max(.05,k));if(b!==H.ph){H.ph=b;try{sfx('chop',{x:G.x,z:G.z,g:.45});moWisp(g.position.x,g.position.y,g.position.z,.7);moWisp(g.position.x+.1,g.position.y-.05,g.position.z,.5)}catch(e){}}}
    else if(!H.eat&&H.t>4.6){const k=Math.min(1,(H.t-4.6)/1.4);g.position.y+=k*1.2;g.scale.setScalar(Math.max(.05,1-k))}
@@ -476,7 +476,7 @@ function p21RideBtn(on){let b=P21R.el;if(!b){b=P21R.el=document.createElement('b
 // the camera of the ride; set where the arrival layer is set, before the bend centre is read
 {const b0=fsBend;fsBend=function(){const R=P21R.on;if(R)try{const n=performance.now(),dt=Math.min(.1,(n-R.pn)/1000);R.pn=n;R.t+=dt;const C=camera,v=P21R.v,l=P21R.l;visitor.visible=false;if(JOY&&Math.hypot(JOY.x,JOY.y)>.3&&R.t>1.5)p21RideEnd('stick');
    if(R.k==='wheel'){const w=byId.wheel,g=w.gond[R.gi];g.getWorldPosition(v);const turned=Math.abs(w.wheel.rotation.x-R.a0),top=Math.sin(turned/2);// 0 at the bottom, 1 at the top
-     const hold=R.top&&R.t-R.top<4;C.position.set(v.x+1.4,v.y-.55,v.z);const yaw=R.t*.05;l.set(v.x+20*Math.cos(yaw*.5),v.y-6-top*6,v.z+8*Math.sin(yaw*.4));if(!hold)R.lk=(R.lk||l.clone()).lerp(l,Math.min(1,dt*2));C.lookAt(R.lk||l);
+     const hold=R.top&&R.t-R.top<4;C.position.set(v.x+.6,v.y-.35,v.z+2.6);l.set(-28+Math.sin(R.t*.05)*14,1+top*2,10+Math.sin(R.t*.03)*18);if(!hold)R.lk=(R.lk||l.clone()).lerp(l,Math.min(1,dt*2));C.lookAt(R.lk||l);
      if(!R.top&&top>.985){R.top=R.t;p21Shot('wheel')}if(turned>6.2||R.t>95)p21RideEnd('done')}
    else if(R.k==='needle'){const up=Math.min(1,R.t/8),e=up*up*(3-2*up),y=2+(NEL.yt+.3-2)*e;if(R.t<8.2){C.position.set(NEL.cx+.4,y,NEL.cz+.4);l.set(NEL.cx+30,y-4-6*e,NEL.cz+22)}
      else{const a=(R.t-8.2)*.22+.6,r=4.4;C.position.set(NEL.cx+Math.cos(a)*r,NEL.yt+.4,NEL.cz+Math.sin(a)*r);l.set(NEL.cx+Math.cos(a)*40,NEL.yt-14,NEL.cz+Math.sin(a)*40);
@@ -484,7 +484,7 @@ function p21RideBtn(on){let b=P21R.el;if(!b){b=P21R.el=document.createElement('b
       if(!R.shot&&R.t>14){R.shot=1;p21Shot('needle')}}C.lookAt(l);if(R.t>8.2+2*Math.PI/.22)p21RideEnd('done')}
    else if(R.k==='ferry'){ferry.updateMatrixWorld();C.position.copy(ferry.localToWorld(v.set(1.6,3.5,-5.8)));l.set(-40,4,10);C.lookAt(l);const ph=ferryPh();if(!R.shot&&ph>.48&&ph<.55){R.shot=1;p21Shot('ferry')}if(R.t>6&&ph<.08&&R.t>60||R.t>100)p21RideEnd('done')}
    skyDome.position.copy(C.position)}catch(e){p21E(e,'ride');P21R.on=null}return b0.apply(this,arguments)}}
-V21.act.push({id:'p21wheel',near:(x,z)=>{if(P21R.on)return 0;const w=byId.wheel;if(Math.hypot(x-w.x,z-w.z)>18)return 0;const q=p21Low();const d=Math.hypot(x-q.x,z-q.z);return d<4.2?d+.05:0},label:'🎡 Ride the wheel',run:()=>p21RideStart('wheel')},
+V21.act.push({id:'p21wheel',near:(x,z)=>{if(P21R.on)return 0;const w=byId.wheel,d=Math.hypot(x-w.x,z-w.z);return d<6.5?d+.05:0},label:'🎡 Ride the wheel',run:()=>p21RideStart('wheel')},
  {id:'p21needle',near:(x,z)=>{if(P21R.on)return 0;const d=Math.hypot(x-NEL.dx,z-NEL.dz);return d<3.6?d+.05:0},label:'🗼 Go up the Needle',run:()=>p21RideStart('needle')},
  {id:'p21ferry',near:(x,z)=>{if(P21R.on)return 0;const d=Math.hypot(x-(FERRY.dockX+8),z-FERRY.dockZ);return d<6?d+.05:0},label:()=>{const ph=ferryPh();return ph<.08||ph>.97?'⛴ Stand at the rail':`⛴ The ferry is back in ${Math.round((1-ph)*FERRY.period)} s`},run:()=>{const ph=ferryPh();if(ph<.08||ph>.97)p21RideStart('ferry');else toast('⛴ she\'s out on the water. wait here, she comes back every minute and a half')}});
 // ---------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -533,7 +533,7 @@ p21Ans('lighthouse',3,0,()=>[[byId.lighthouse.x,byId.lighthouse.z]],q=>{sfx('fog
 // 13 the troll: a stony rumble, the ground shivers a moment
 p21Ans('troll',3,0,()=>[[byId.troll.x,byId.troll.z]],q=>{sfx('creakG',{x:q[0],z:q[1],g:.5,k:.6});V21P.shake=performance.now()},q=>[q[0],2.2,q[1]]);
 // 14 the station bell
-p21Ans('station',3,0,()=>[[byId.station.x,byId.station.z]],q=>{sfx('crossing',{x:q[0],z:q[1],g:.4})},q=>[q[0],4,q[1]]);
+p21Ans('station',4.5,0,()=>[[byId.station.x,byId.station.z]],q=>{sfx('crossing',{x:q[0],z:q[1],g:.4})},q=>[q[0],4,q[1]]);
 // 15 the pumpkins in Hollis' patch: a hollow knock
 p21Ans('pumpkin',2.4,0,()=>[TSP.patch],q=>{sfx('knock',{x:q[0],z:q[1],g:.4,k:.7})},q=>[q[0],.5,q[1]]);
 // 16 Wendell's porch chimes
@@ -549,7 +549,7 @@ function p21TapWorld(sx,sy){const t0=performance.now();const R=ray.ray,o=R.origi
   // people first: a tap near Mocha or anyone shown keeps its old meaning
   const near=(x,y,z)=>{P.set(x,y,z).project(camera);return P.z<1&&Math.hypot((P.x*.5+.5)*innerWidth-sx,(-P.y*.5+.5)*innerHeight-sy)<56};if(mocha.visible&&near(G.x,G.y+.6,G.z))return false;for(const cc of CAST)if(cc.kind!=='pet'&&tkVis(cc)){cc.obj.getWorldPosition(P21TV.c);if(P21TV.c.distanceTo(c)<30&&near(P21TV.c.x,P21TV.c.y+1,P21TV.c.z))return false}
   for(const A of P21T){if(!A.r)continue;let L;try{L=A.pts()}catch(e){continue}if(!L)continue;for(let i=0;i<L.length;i++){const q=L[i];let p;try{p=A.pt(q)}catch(e){p=null}if(!p)continue;
-    const dx=p[0]-o.x,dy=p[1]-o.y,dz=p[2]-o.z,along=dx*d.x+dy*d.y+dz*d.z;if(along<.5||along>36)continue;const px=dx-d.x*along,py=dy-d.y*along,pz=dz-d.z*along,off=Math.sqrt(px*px+py*py+pz*pz);
+    const dx=p[0]-o.x,dy=p[1]-o.y,dz=p[2]-o.z,along=dx*d.x+dy*d.y+dz*d.z;if(along<.5||along>(A.r>=3?70:36))continue;const px=dx-d.x*along,py=dy-d.y*along,pz=dz-d.z*along,off=Math.sqrt(px*px+py*py+pz*pz);
     if(off<A.r&&off/A.r+along*.004<bd){bd=off/A.r+along*.004;best=[A,q,i]}}}
   // the water: where the ray meets the sea west of the promenade
   if(!best&&d.y<-.02){const tg=-o.y/d.y,x=o.x+d.x*tg,z=o.z+d.z*tg;if(x<-63&&tg<40&&!walkable(x,z)){sfx('splash',{x,z,g:.35});p21Puffs(x,.2,z,6,.6);V21P.tapMs.push(['water',performance.now()-t0]);return true}}
@@ -562,13 +562,13 @@ function p21TapWorld(sx,sy){const t0=performance.now();const R=ray.ray,o=R.origi
 .p21ask{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translate(-50%,12px);z-index:60;min-width:240px;max-width:86vw;padding:14px 16px 12px;background:#FFF6E6;color:#3A2A22;border:1px solid #D9C2A0;border-radius:14px;box-shadow:0 4px 0 rgba(58,42,34,.18);font:600 15px/1.35 ui-rounded,system-ui,sans-serif;opacity:0;transition:opacity .22s,transform .22s}
 .p21ask.on{opacity:1;transform:translate(-50%,0)}.p21ask p{margin:0 0 10px}.p21ask div{display:flex;gap:8px;justify-content:flex-end}.p21ask button{font:700 14px ui-rounded,system-ui,sans-serif;padding:10px 14px;min-height:44px;border-radius:11px;border:1px solid #CDB48E;background:#fff;color:#3A2A22}.p21ask button.y{background:#B4482E;border-color:#8E3522;color:#fff}
 #p21card{position:fixed;left:50%;top:calc(62% - 20px);transform:translate(-50%,-8px) rotate(-1.2deg);z-index:30;pointer-events:none;padding:9px 18px 8px;background:#FFF6E6;color:#3A2A22;border:1px solid #D9C2A0;border-radius:10px;box-shadow:0 3px 0 rgba(58,42,34,.16);text-align:center;opacity:0;transition:opacity .35s,transform .35s;max-width:80vw}
-#p21card.on{opacity:1;transform:translate(-50%,0) rotate(-1.2deg)}#p21card b{display:block;font:700 18px/1.2 Georgia,"Times New Roman",serif}#p21card small{display:block;margin-top:2px;font:600 12px/1.3 ui-rounded,system-ui,sans-serif;color:#7a6656}
+#p21card.on{opacity:1;transform:translate(-50%,0) rotate(-1.2deg)}#p21card b{display:block;max-width:300px;font:700 17px/1.25 Georgia,"Times New Roman",serif}#p21card small{display:block;margin-top:2px;font:600 12px/1.3 ui-rounded,system-ui,sans-serif;color:#7a6656}
 #p21bag{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,16px);z-index:61;display:flex;gap:12px;align-items:center;padding:12px 14px;width:min(360px,92vw);box-sizing:border-box;background:#FFF6E6;color:#3A2A22;border:1px solid #D9C2A0;border-radius:14px;box-shadow:0 4px 0 rgba(58,42,34,.18);opacity:0;transition:opacity .25s,transform .25s;font:600 14px/1.3 ui-rounded,system-ui,sans-serif}
 #p21bag.on{opacity:1;transform:translate(-50%,0)}#p21bag .bg{position:relative;flex:0 0 64px;height:70px}#p21bag .bk,#p21bag .fr{position:absolute;left:6px;right:6px;bottom:0;border-radius:3px 3px 6px 6px}
 #p21bag .bk{top:18px;background:#C9A26E}#p21bag .fr{top:30px;background:linear-gradient(#D9B27C,#C79A62);clip-path:polygon(0 0,18% 9%,36% 0,54% 9%,72% 0,90% 9%,100% 0,100% 100%,0 100%);z-index:2}
 #p21bag .it{position:absolute;left:12px;top:6px;width:40px;height:40px;z-index:1;animation:p21hop .75s cubic-bezier(.3,.7,.4,1) both}#p21bag .it.emo{font-size:32px;line-height:40px;text-align:center}
 @keyframes p21hop{0%{transform:translate(var(--fx,0),var(--fy,-60px)) scale(1.2)}55%{transform:translate(calc(var(--fx,0)*.3),-46px) scale(1)}100%{transform:translate(0,10px) scale(.95)}}
-#p21bag .tx{flex:1;min-width:0}#p21bag .tx b{display:block;font-size:15px}#p21bag q{display:block;margin:3px 0 0;color:#6a5646;font:italic 600 13px/1.3 Georgia,serif}#p21bag .ch{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#p21bag .tx{flex:1;min-width:0}#p21bag .tx b{display:block;font-size:15px}#p21bag .q{display:block;margin:3px 0 0;color:#6a5646;font:italic 600 13px/1.3 Georgia,serif}#p21bag .ch{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 #p21bag .ch button{font:700 13px ui-rounded,system-ui,sans-serif;padding:8px 11px;min-height:40px;border-radius:10px;border:1px solid #CDB48E;background:#fff;color:#3A2A22}
 .p21mine{background:#E3F0DA!important;color:#2E5A2A!important}
 #p21print{position:fixed;left:50%;top:46%;transform:translate(-50%,-50%) rotate(2deg) scale(.86);z-index:62;pointer-events:none;padding:8px 8px 22px;background:#fffaf2;box-shadow:0 8px 24px rgba(0,0,0,.28);border-radius:4px;opacity:0;transition:opacity .3s,transform .35s}

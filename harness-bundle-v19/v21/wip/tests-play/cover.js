@@ -1,0 +1,1 @@
+module.exports=[{js:"(()=>{const k0=wdF.k,l0=wdF.lv;wdF.k=1;wdF.lv=1;let n=0,m=0;for(let y=0;y<innerHeight;y+=8)for(let x=0;x<innerWidth;x+=8){m++;if(wdFAt(x,y)>.3)n++}wdF.k=k0;wdF.lv=l0;return 'cover at full '+(n/m).toFixed(3)})()"}];

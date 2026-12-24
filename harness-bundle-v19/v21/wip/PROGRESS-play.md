@@ -8,3 +8,5 @@
 - b5 buy bag/coins/keeper line/eat-keep-for Mocha; give with the real thing in his hands; bench eat.
 - b6 rides (wheel, needle, ferry) + photo countdown/flash/print. b7 20 world answers. b8 css.
 - arrivals tuned on screen twice (tests/tune*.png).
+- 07:xx (Dec 24) resumed after the limit: rebuilt, syntax ok. Wheel ride camera fixed (town in view at the top), feelings regexes widened (58/60), talk/npc dumps, taps 16/19 under 1 ms, smoke/saves/tour clean, programs 83 = base, BA-play.png and proof sheets, RESULT.md.
+- not reached: fog palm-wipe by script, Needle/ferry ride pictures.

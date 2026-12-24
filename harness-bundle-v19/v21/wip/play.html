@@ -21538,7 +21538,7 @@ STYLE.skyHooks.push(()=>{if(!F2U.on)return;const e=$('#sky'),t=e.textContent,P=t
 function flDoorName(q){const n=q.id==='cabin'?'your cabin':String(q.name).replace(/^the /i,'');return n.replace(/^Mocha's House$/i,"Mocha's house")}
 function flPrompt(){const nr=$('#near'),now=performance.now();if(now<(POP.prT||0)){nr.style.display=POP.pl?'block':'none';return}POP.prT=now+125;const Q=F2Q,L=Q.L;L.length=0;const add=(k,t,a)=>L.push([k,t,a]);
   const tp=talkPill();if(tp)add('talk',tp,null);const ip=inPill(),pk=ip?INX.pillK:null,pp=INX.pillP;if(pk==='out')add('in',ip,'out');
-  if(YOU.seat)add('stand','🧍 Stand up',null);{const q=YOU.seat&&typeof p21EatAct==='function'?p21EatAct():null;if(q)add('v21',q.label,q)}if(KNOCK.el&&KNOCK.d&&HUD.S.knock&&HUD.S.knock.on)add('knock',KNOCK.el.textContent,KNOCK.d);
+  if(YOU.seat)add('stand','🧍 Stand up',null);{const q=typeof p21Pre==='function'?p21Pre(now):null;if(q)add('v21',typeof q.label==='function'?q.label():q.label,q)}if(KNOCK.el&&KNOCK.d&&HUD.S.knock&&HUD.S.knock.on)add('knock',KNOCK.el.textContent,KNOCK.d);
   if(!IN.on&&!TG.on&&!YOU.seat){inEnt();let bp=null,bd=2.8;for(const q of INX.ENT){const d=inDoorOf(q.id);if(!d)continue;const dd=Math.hypot(YOU.x-d.wx,YOU.z-d.wz);if(dd<bd&&((d.wx-YOU.x)*Math.sin(YOU.yaw)+(d.wz-YOU.z)*Math.cos(YOU.yaw))>-.4&&(d.cab||!doorLocked(d))){bd=dd;bp=[q,d]}}if(bp)add('enter','🚪 Enter '+flDoorName(bp[0]),bp)}
   if(!TG.on&&!YOU.seat){if(!POP.sT||now>POP.sT){POP.sT=now+250;POP.sc=null;let bs=null,bi=-1,bd=1.9;for(const s of SEATS){const sp=s.p&&byId[s.p],inb=!!(sp&&sp.w&&INX.set&&INX.set.has(s.p)&&inBuilding(sp,s.x,s.z));if(IN.on?s.p!==IN.pid||!inb:inb)continue;if(Math.hypot(YOU.x-s.x,YOU.z-s.z)>bd+2.5)continue;for(let i=0;i<s.cap;i++){if(s.occ[i])continue;const q=seatSlot(s,i),d2=Math.hypot(YOU.x-q.x,YOU.z-q.z);if(d2<bd){bd=d2;bs=s;bi=i}}}POP.sc=bs?[bs,bi]:null}
     if(POP.sc&&!POP.sc[0].occ[POP.sc[1]])add('sit','🪑 Sit',POP.sc)}
@@ -25752,14 +25752,14 @@ STYLE.hooks.push(m=>Object.assign(m,{K,V21,v21:()=>({sgn:SGN.used(),full:SGN.ful
 // makes likelier; every body answer is drawn on top of what he is doing (moV habits, a lean, a turn) and changes nothing he plans.
 const V21P={err:0,v:new THREE.Vector3(),w:new THREE.Vector3(),q:new THREE.Vector3(),arv:null,cf:null,body:null,ride:null,fog:{on:0,end:0,tap:0},seen:{},used:{},tapMs:[],oopT:0,ask:null};
 function p21E(e,w){if(V21P.err++<8)console.error('V21 play',w||'',e)}
-// S.p21: one short save field. d day key, u hashes of lines said today (cap 160), fd fog day, ft first fog tap done, cd catalog day, cq catalog news waiting, sp story part per neighbour
-function p21Fix(s){s=s||S;if(!s||typeof s!=='object')return s;let P=s.p21;if(!P||typeof P!=='object'||Array.isArray(P))P={};const str=v=>typeof v==='string'||typeof v==='number'?String(v).slice(0,10):'';const o={d:str(P.d),u:Array.isArray(P.u)?P.u.filter(x=>typeof x==='number').slice(-160):[],fd:str(P.fd),ft:P.ft?1:0,
+// S.p21: one short save field. d day key, u hashes of lines said today (cap 200), fd fog day, ft first fog tap done, cd catalog day, cq catalog news waiting, sp story part per neighbour
+function p21Fix(s){s=s||S;if(!s||typeof s!=='object')return s;let P=s.p21;if(!P||typeof P!=='object'||Array.isArray(P))P={};const str=v=>typeof v==='string'||typeof v==='number'?String(v).slice(0,10):'';const o={d:str(P.d),u:Array.isArray(P.u)?P.u.filter(x=>typeof x==='number').slice(-200):[],fd:str(P.fd),ft:P.ft?1:0,
   cd:str(P.cd),cq:Array.isArray(P.cq)?P.cq.filter(x=>typeof x==='string').map(x=>x.slice(0,60)).slice(-6):[],sp:{},ab:{}};
   if(P.sp&&typeof P.sp==='object')for(const k in P.sp)if(CASTB[k])o.sp[k]=Math.max(0,Math.min(9,P.sp[k]|0));if(P.ab&&typeof P.ab==='object')for(const k in P.ab)if(CASTB[k])o.ab[k]=Math.max(0,Math.min(9,P.ab[k]|0));s.p21=o;return s}
 function p21S(){if(!S.p21||!Array.isArray(S.p21.u))p21Fix(S);const P=S.p21,d=String(dkey(Date.now()));if(P.d!==d){P.d=d;P.u.length=0}return P}
 function p21H(s){let h=7;s=String(s);for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return h}
 // a line not said yet today (falls back to the least recent); {n} = your name
-function p21Pick(L){const P=p21S(),me=p21Name();L=(L||[]).filter(Boolean);if(!L.length)return'';const f=L.filter(s=>!P.u.includes(p21H(s)));const s=(f.length?f:L)[Math.floor(Math.random()*(f.length||L.length))];P.u.push(p21H(s));if(P.u.length>160)P.u.shift();return s.replace(/\{n\}/g,me)}
+function p21Pick(L){const P=p21S(),U=P.u;L=(L||[]).filter(Boolean);if(!L.length)return'';let f=L.filter(s=>!U.includes(p21H(s))),s;if(f.length)s=f[Math.floor(Math.random()*f.length)];else{let bi=1e9;for(const x of L){const i=U.lastIndexOf(p21H(x));if(i<bi){bi=i;s=x}}U.splice(bi,1)}U.push(p21H(s));if(U.length>200)U.shift();return s.replace(/\{n\}/g,p21Name())}
 // one name, never asked again
 function p21Name(){return(S.you&&S.you.name)||(S.mem&&S.mem.userName)||'friend'}
 // anything that covers the town: a card, the talk box, a sheet, the map, the Today card, the first card
@@ -25773,7 +25773,7 @@ p21Fix(S);
   const P=p21S(),d=P.d;if(!F.on){if(P.fd===d)return 0;P.fd=d;F.on=1;F.end=0;F.t0=Date.now()}
   if(F.end&&Date.now()>F.end){F.on=0;return 0}return 1}}
 // clear in the middle, thick only along the rim (top band a little deeper, where his drawings go)
-{const d0=wdFDens;wdFDens=function(x,y){if(wdF.force)return d0.apply(this,arguments);x+=wdF.ox;const por=innerHeight>innerWidth,ex=por?.085:.07,et=por?.11:.16,eb=por?.06:.09;
+{const d0=wdFDens;wdFDens=function(x,y){if(wdF.force)return d0.apply(this,arguments);x+=wdF.ox;const por=innerHeight>innerWidth,ex=por?.07:.055,et=por?.1:.14,eb=por?.045:.07;
   const e=Math.min(x/ex,(1-x)/ex,y/et,(1-y)/eb),u=wdE(1.25-e*.9);return u*(.9+.06*Math.sin(x*9+y*5)+.04*Math.sin(y*17-x*6+1))}}
 {const t0=wdFTick;wdFTick=function(dt){const r=t0.apply(this,arguments);try{const F=V21P.fog,W=wdF,now=Date.now();if(!F.on||wdF.force)return r;
    if(W.k>=1&&!F.end)F.end=now+6e4+Math.random()*3e4;
@@ -25783,9 +25783,14 @@ p21Fix(S);
 function p21FogTap(){try{const v=V21P.v.set(G.x,G.y+.9,G.z).project(camera),x=(v.x*.5+.5)*innerWidth,y=(-v.y*.5+.5)*innerHeight,top=Math.min(innerHeight*.08,y-80);
   [0,1,2].forEach(i=>setTimeout(()=>{try{const s=wdFStroke(innerWidth*.5+(i-1)*26,Math.max(26,top)+(i%2)*6,9,'mo');s.p.push(s.p[0]+.3,s.p[1]);s.n=2;wdF.dirty=1;sfx('tok',{g:.35,k:1.25+i*.05})}catch(e){}},500+i*260));
   setTimeout(()=>{try{moSign('!')}catch(e){}},1400)}catch(e){p21E(e,'fogtap')}}
-// a palm wipe: one long stroke across most of the glass
-{const a0=wdFAsk;wdFAsk=function(now){try{const F=wdF,s=F.sess[F.sess.length-1];if(s&&s.by==='you'&&s.n>3){let x0=1e9,x1=-1e9;for(let i=0;i<s.n;i++){const x=s.p[i*2]*2;if(x<x0)x0=x;if(x>x1)x1=x}
-   if(s.L>innerWidth*.62&&x1-x0>innerWidth*.48){V21P.fog.end=Date.now();F.k=Math.min(F.k,.3);F.S.length=0;F.dirty=1;sfx('swish',{g:.5});F.due=0;return}}}catch(e){p21E(e,'wipe')}return a0.apply(this,arguments)}}
+// a palm wipe clears it: one long quick stroke sideways that touches the mist anywhere (it may start in the clear middle), or a few short rubs to and fro.
+// Slow curly lines stay drawings. Only listens; the finger still draws or looks around as before
+const P21WP={id:-1};
+addEventListener('pointerdown',e=>{const F=wdF,W=P21WP;W.id=-1;if(!F.on||F.k<.35||e.target!==cv||camS.mode!=='follow'||e.button>0)return;W.id=e.pointerId;W.t=performance.now();W.x=W.x0=W.x1=e.clientX;W.y0=W.y1=W.y=e.clientY;W.L=0;W.tn=0;W.d=0;W.a=e.clientX;W.fog=wdFAt(e.clientX,e.clientY)>.3?1:0},true);
+addEventListener('pointermove',e=>{const W=P21WP;if(e.pointerId!==W.id)return;const x=e.clientX,y=e.clientY,dx=x-W.x;W.L+=Math.hypot(dx,y-W.y);W.x=x;W.y=y;if(x<W.x0)W.x0=x;if(x>W.x1)W.x1=x;if(y<W.y0)W.y0=y;if(y>W.y1)W.y1=y;if(wdFAt(x,y)>.3)W.fog=1;
+  if(Math.abs(x-W.a)>innerWidth*.13){const d=x>W.a?1:-1;if(W.d&&d!==W.d)W.tn++;W.d=d;W.a=x}else if(W.d&&(x-W.a)*W.d>0)W.a=x},true);
+addEventListener('pointerup',e=>{const W=P21WP;if(e.pointerId!==W.id)return;W.id=-1;const t=performance.now()-W.t,w=W.x1-W.x0,h=W.y1-W.y0;if(W.fog&&(w>innerWidth*.4&&h<w*.75&&W.L<w*1.35&&t<1500||W.tn>1&&W.L>innerWidth*.8&&t<3200))p21Wipe()},true);
+function p21Wipe(){const F=wdF;V21P.fog.end=Date.now();F.k=Math.min(F.k,.42);F.S.length=0;F.sess.length=0;F.dirty=1;F.due=0;F.job=null;F.ck=0;try{sfx('swish',{g:.5})}catch(e){}}
 // ---------------------------------------------------------------------------------------------------------------------------------------------------------------
 // 10.5 ONE HONEST BUTTON: a person within 2.2 counts even when you do not face him; anything that costs coins asks first; no "(over his shoulder)";
 // within one room you speak, you do not text; the catalog news goes into the book quietly, once a day; his words go in the talk card OR a bubble, not both.
@@ -25811,20 +25816,20 @@ function p21Run(a){if(a&&a.cost&&!a.p21ok){p21AskCard(`${typeof a.label==='funct
 // 10.1 EVERY ARRIVAL IS A PICTURE. V21.arrive[id] = {you:[x,z],cam:[x,y,z],look:[x,y,z],snd} (or KIT's {from,to}); jobs fill it, this table is the stand-in.
 // For 2.4 s a camera layer holds the picture (the name card and one sound of the place), you walk the last three steps, then the normal camera takes over.
 // A finger ends it at once. Only the camera and your own walker move: nothing of his.
-const P21ARR={market:{cam:[-33,2.6,8],look:[-35,5,-12],top:15,snd:'gull'},gumwall:{cam:[-52,2.3,-24.3],look:[-36,1.6,-24.8],snd:'plip'},
- needle:{cam:[1,2.6,-12],look:[7,20,-70],top:51,snd:'elevator'},wheel:{cam:[-52,2.8,40],look:[-84,13,14],top:32,snd:'chime1'},ferry:{cam:[-60,3,53.5],look:[-92,3,45],top:7,snd:'ferry'},
+const P21ARR={market:{cam:[-36,2.8,17],look:[-35,6,-12],top:17,fov:60,snd:'gull'},gumwall:{cam:[-52,2.3,-24.3],look:[-36,1.6,-24.8],snd:'plip'},
+ needle:{you:[8.6,-58],cam:[12,2.2,-47.5],look:[6,21,-72],top:47,snd:'elevator'},wheel:{cam:[-52,2.8,40],look:[-84,13,14],top:32,snd:'chime1'},ferry:{cam:[-60,3,53.5],look:[-92,3,45],top:7,snd:'ferry'},
  lighthouse:{cam:[-46,2.8,-76],look:[-64,10,-104],top:29,snd:'foghorn'},troll:{cam:[98,2.4,-42],look:[122,3,-46.5],top:6,snd:'creak'},hill:{cam:[-48,15,-117],look:[8,10,-70],snd:'chickadee'},
- conservatory:{cam:[107,2.6,64],look:[122,4,82],top:11,snd:'plip'},park:{cam:[74,2.8,34],look:[96,1.5,20],snd:'bubbles'},square:{cam:[-19,3,20],look:[-31,2.5,35],snd:'chime'},
- station:{cam:[112,2.6,3],look:[140,6,-1],snd:'chime4'},library:{cam:[27.5,2.4,1],look:[26,5.5,-17],snd:'page'},home:{cam:[44,2.6,68],look:[40,4.5,48],snd:'creak'}};
+ conservatory:{cam:[107,2.6,64],look:[122,4,82],top:11,snd:'plip'},park:{cam:[74,2.8,34],look:[96,1.5,20],top:9,snd:'bubbles'},square:{cam:[-19,3,20],look:[-31,2.5,35],top:9,fov:60,snd:'chime'},
+ station:{cam:[112,2.6,3],look:[140,6,-1],top:15,snd:'chime4'},library:{cam:[27.5,2.4,1],look:[26,5.5,-17],top:13,fov:62,snd:'page'},home:{cam:[44,2.6,68],look:[40,4.5,48],top:15,fov:64,snd:'creak'}};
 const P21AV={c0:new THREE.Vector3(),c1:new THREE.Vector3(),l0:new THREE.Vector3(),l1:new THREE.Vector3(),cp:new THREE.Vector3(),lp:new THREE.Vector3(),m:new THREE.Vector3()};
 function p21Spec(p){const id=p.id,a=V21.arrive[id];let r=null;
   if(a&&a.you&&a.cam&&a.look)r={you:a.you.slice(0,2),cam:a.cam.slice(0,3),look:a.look.slice(0,3),snd:a.snd||null,top:a.top};
   else if(a&&a.from&&a.to){const t=a.to,f=a.from,d=Math.hypot(t[0]-f[0],t[2]-f[2])||1,u=Math.min(4.5,d*.45);r={you:a.you||[f[0]+(t[0]-f[0])/d*u,f[2]+(t[2]-f[2])/d*u],cam:f.slice(0,3),look:t.slice(0,3),snd:a.snd||null}}
   else if(P21ARR[id]){r=JSON.parse(JSON.stringify(P21ARR[id]));r.you=r.you||[r.cam[0],r.cam[2]]}
   else{const d=fmDoor(p);if(d){const sx=-d.nz,sz=d.nx;r={you:[d.wx+d.nx*3.2,d.wz+d.nz*3.2],cam:[d.wx+d.nx*14+sx*1.2,2.3,d.wz+d.nz*14+sz*1.2],look:[d.wx,4.0,d.wz],snd:'bell',shop:1}}}
-  if(!r)return null;if(Array.isArray(r.snd))r.snd=r.snd[0];
+  if(!r)return null;if(Array.isArray(r.snd))r.snd=r.snd[0];if(r.top==null)r.top=P21ARR[id]&&P21ARR[id].top!=null?P21ARR[id].top:r.shop?(p.h||7)+1.5:null;if(r.fov==null)r.fov=a&&a.fov||(P21ARR[id]&&P21ARR[id].fov)||(p.interior?62:0);// a shop's whole sign fits
   // you stand on the line from the camera to the place, so the picture always has you in its lower middle
-  {const c=r.cam,l=r.look,dx=l[0]-c[0],dz=l[2]-c[2],L=Math.hypot(dx,dz)||1,ux=dx/L,uz=dz/L,inF=()=>{const vx=r.you[0]-c[0],vz=r.you[1]-c[2],d=Math.hypot(vx,vz)||1;return(vx*ux+vz*uz)/d>.985&&d>4.5&&d<12};
+  {const c=r.cam,l=r.look,dx=l[0]-c[0],dz=l[2]-c[2],L=Math.hypot(dx,dz)||1,ux=dx/L,uz=dz/L,inF=()=>{const vx=r.you[0]-c[0],vz=r.you[1]-c[2],d=Math.hypot(vx,vz)||1;return(vx*ux+vz*uz)/d>.995&&d>4.5&&d<12};
    if(!inF()||!(walkable(r.you[0],r.you[1])&&youFree(r.you[0],r.you[1])))for(const w of[8,7,9,6.5,10,6,11,5.5,12]){const x=c[0]+ux*w,z=c[2]+uz*w;if(walkable(x,z)&&youFree(x,z)&&!inFoot(x,z,.3)){r.you=[x,z];break}}}
   // the spot must be free ground: else the nearest free point on the line from the camera
   let [x,z]=r.you;if(!(walkable(x,z)&&youFree(x,z))){let ok=null;for(let k=1;k<=12&&!ok;k++)for(const s of[1,-1]){const u=x+(r.cam[0]-x)*k/14*s,v=z+(r.cam[2]-z)*k/14*s;if(walkable(u,v)&&youFree(u,v)){ok=[u,v];break}}if(!ok)ok=fmLand(x,z);if(ok){r.you=ok;r.moved=1}}
@@ -25834,17 +25839,21 @@ function p21Go(spec,name){if(!spec)return false;const A=P21AV,[yx,yz]=spec.you,c
   let sx=yx-Math.sin(yaw)*2.1,sz=yz-Math.cos(yaw)*2.1;if(!(walkable(sx,sz)&&youFree(sx,sz))){sx=yx;sz=yz}
   YOU.x=sx;YOU.z=sz;YOU.yaw=yaw;try{visitor.rotation.y=yaw}catch(e){}camS.tx=YOU.x;camS.tz=YOU.z;try{CTL.h=yaw+Math.PI}catch(e){}
   A.c0.set(c[0],c[1],c[2]);A.l0.set(l[0],l[1],l[2]);
-  // framing: your feet at the bottom of the picture and the top of the place in it; if both cannot fit, the place wins and you stand lower
-  if(spec.top!=null){const hv=(camera.fov||60)*Math.PI/360*.86,w=Math.max(1.5,Math.hypot(yx-c[0],yz-c[2])),fe=Math.atan2(navFloor(yx,yz)-c[1],w),D=Math.max(2,Math.hypot(l[0]-c[0],l[2]-c[2])),tp=Math.atan2(spec.top-c[1],D);
-   let p=fe+hv;if(tp>p+hv)p=tp-hv;A.l0.y=c[1]+Math.tan(p)*D}V21P.arv={tk:spec.track||null,ok:spec.moved?0:1,t:0,dur:spec.dur||2.4,sx,sz,yx,yz,yaw,name:name||'',k:1,end:0,snd:spec.snd,mo:spec.mo||0};
+  // framing: your feet near the bottom of the picture and the top of the place near its top. A tall place gets a wider lens; you always stay whole
+  let fv=0;if(spec.top!=null){const f0=camera.fov||46,Q=Math.PI/180,w=Math.max(1.5,Math.hypot(yx-c[0],yz-c[2])),fe=Math.atan2(navFloor(yx,yz)-c[1],w),D=Math.max(2,Math.hypot(l[0]-c[0],l[2]-c[2])),tp=Math.atan2(spec.top-c[1],D);
+   fv=Math.max(f0,innerWidth>innerHeight?0:spec.fov||0,Math.min(innerWidth>innerHeight?58:84,(tp-fe)*1.14/Q));const hv=fv*Q/2,p=Math.min(fe+hv*.84,Math.max(tp-hv*.9,fe+hv*.62));A.l0.y=c[1]+Math.tan(p)*D}
+  camS.yaw=yaw+Math.PI;camS.pitch=.3;
+  if(V21P.arv&&V21P.arv.f0){camera.fov=V21P.arv.f0;camera.updateProjectionMatrix()}V21P.arv={tk:spec.track||null,f0:fv?camera.fov:0,fv,ok:spec.moved?0:1,t:0,dur:spec.dur||2.4,sx,sz,yx,yz,yaw,name:name||'',pid:spec.p?spec.p.id:'',k:1,end:0,snd:spec.snd,mo:spec.mo||0};
   if(spec.snd)setTimeout(()=>{try{sfx(spec.snd,{x:(c[0]+l[0])/2,z:(c[2]+l[2])/2,g:.7})}catch(e){}},250);
   if(spec.p){let ok=false;try{POP.front=spec.p;ok=popName(spec.p,undefined,true)}catch(e){}if(!ok&&name)p21Card(name,spec.sub||'')}else if(name)p21Card(name,spec.sub||'');return true}
+// while the picture holds, no other place's name takes the banner
+{const n0=ncShow;ncShow=function(t,s,key){const a=V21P.arv;if(a&&!a.end&&a.pid&&key!==a.pid)return false;return n0.apply(this,arguments)}}
 // the name card: small paper on the lower third, 2 s
-function p21Card(t,sub){let el=document.getElementById('p21card');if(!el){el=document.createElement('div');el.id='p21card';el.setAttribute('role','status');document.body.appendChild(el)}el.innerHTML=`<b>${esc(t)}</b>${sub?`<small>${esc(sub)}</small>`:''}`;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),Math.max(2100,String(t).length*70))}
+function p21Card(t,sub,hi){let el=document.getElementById('p21card');if(!el){el=document.createElement('div');el.id='p21card';el.setAttribute('role','status');document.body.appendChild(el)}el.innerHTML=`<b>${esc(t)}</b>${sub?`<small>${esc(sub)}</small>`:''}`;el.classList.remove('on');el.classList.toggle('hi',!!hi);void el.offsetWidth;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),Math.max(2100,String(t).length*70))}
 function p21ArvEnd(fast){const a=V21P.arv;if(!a||a.end)return;a.end=1;a.rel=fast?.25:.6;a.rt=0;YOU.x=a.yx;YOU.z=a.yz}
 addEventListener('pointerdown',e=>{if(V21P.arv&&!V21P.arv.end&&V21P.arv.t>.15)p21ArvEnd(true)},true);
 // camera layer: just before the bend centre is taken from the camera (fsBend) the picture is set; it lets go over .6 s into the normal camera
-{const b0=fsBend;fsBend=function(){try{const a=V21P.arv;if(a){const A=P21AV,n=performance.now(),dt=Math.min(.25,Math.max(0,(n-(a.pn||n))/1000));a.pn=n;a.t+=dt;let k=1;if(a.end){a.rt+=dt;k=1-wdE(a.rt/a.rel);if(k<=0){V21P.arv=null;k=0}}else if(a.t>=a.dur)p21ArvEnd(false);
+{const b0=fsBend;fsBend=function(){try{const a=V21P.arv;if(a){const A=P21AV,n=performance.now(),dt=Math.min(.25,Math.max(0,(n-(a.pn||n))/1000));a.pn=n;a.t+=dt;let k=1;if(a.end){a.rt+=dt;k=1-wdE(a.rt/a.rel);if(k<=0){V21P.arv=null;k=0}}if(a.f0){camera.fov=a.f0+(a.fv-a.f0)*k;camera.updateProjectionMatrix()}if(!a.end&&a.t>=a.dur)p21ArvEnd(false);
    if(V21P.arv&&k>0){A.cp.copy(camera.position);camera.getWorldDirection(A.m);A.lp.copy(camera.position).addScaledVector(A.m,20);
     if(a.tk)try{a.tk(A.l0)}catch(e){}const dr=Math.min(1,a.t/2.2),c0=A.c0;A.c1.set(c0.x,c0.y,c0.z);A.c1.x+=(A.l0.x-c0.x)*.035*dr;A.c1.z+=(A.l0.z-c0.z)*.035*dr;// a slow push in
     camera.position.lerpVectors(A.cp,A.c1,k);A.l1.lerpVectors(A.lp,A.l0,k);camera.lookAt(A.l1);skyDome.position.copy(camera.position)}}}catch(e){p21E(e,'arv cam');V21P.arv=null}return b0.apply(this,arguments)}}
@@ -25872,30 +25881,79 @@ function p21Body(k,o){o=o||{};const B=V21P.body=Object.assign({k,t:0,dur:o.dur||
 // ---------------------------------------------------------------------------------------------------------------------------------------------------------------
 // 10.2 HE REALLY ANSWERS. A feelings layer before anything else, in person (localReply) and by text (txGeneral). Six or more lines each, never the same one twice
 // in a day; in person the body answers too. "come and sit" is his own candidate (musCands slot), made likelier by the userBias term 'v21care' for eight minutes.
+const P21NZ=[[/[’‘`]/g,"'"],[/\bgo{3,}d\b/g,'good'],[/\bfe{3,}l/g,'feel'],[/\bsle{3,}p/g,'sleep'],[/([a-z])\1{2,}/g,'$1'],[/\b(iam|im|i m|i am)\b/g,"i'm"],[/\bive\b/g,"i've"],[/\b(dont|do not)\b/g,"don't"],[/\b(cant|cannot|can not)\b/g,"can't"],[/\bwanna\b/g,'want to'],[/\bti(re|er|r)d\b|\btyred\b/g,'tired'],[/\bex(h)?a?u?(s|sh|hs)?a?u?sted\b/g,'exhausted'],[/\blon(e?ley|ly|elly)\b/g,'lonely'],[/\bdepres+(ed|d)\b/g,'depressed'],[/\banx?(ios|ous|ius|cious)\b/g,'anxious'],[/\bstre?s+e?d\b/g,'stressed'],[/\bs(ui|u)(ci|si)(de|dal)\b/g,'suici$3'],[/\bharm+ing\b/g,'harming'],[/\btod(ya|ay|ai)\b/g,'today'],[/\bsic\b|\bsik\b/g,'sick'],[/\bru+f+\b|\brouhg\b/g,'rough'],[/\boverwelmed\b/g,'overwhelmed'],[/\bhorible\b/g,'horrible'],[/\bteh\b/g,'the'],[/\brly\b/g,'really']];
+const P21FL=/\b(just|honestly|really|very|super|so+|kinda|kind of|a bit|a little|pretty|actually|still|always|totally|extremely|feeling|like|rn|today|right now|tbh|mocha|lately)\b/g;
+function p21Norm(raw){let m=' '+String(raw||'').toLowerCase().trim();for(const [a,b] of P21NZ)m=m.replace(a,b);return m.trim()}
+function p21Thin(m){return m.replace(P21FL,' ').replace(/\s{2,}/g,' ').trim()}
+// somebody in real trouble: no jokes, no pet name, no diary, no mumbling in his sleep. A warm plain answer, and a real person to turn to
+const P21DS=/\bkill(ing)? my ?self\b|\bkms\b|\bend(ing)? (my (own )?life|it all)\b|\btak(e|ing) my (own )?life\b|\bsuicid|\bwant(ed)? to die\b|\bwish i (was|were) (dead|never born)\b|\bdon't want to (be here|be alive|live|exist|wake up)\b|\bbetter off (without me|dead)\b|\bno (reason|point) (to|in) (live|living|be here|going on)\b|\bnothing to live for\b|\bcan't (go on|do this anymore|take (it|this) (anymore|any more))\b|\b(hurt|hurting|cut|cutting|harm|harming) my ?self\b|\bself ?-?harm\b|\bgive up on life\b|\boverdos|\b(nobody|no ?one) would (miss me|care|notice)\b|\bfeel(ing)? (like )?dying\b|\bdisappear forever\b/;
+const P21DV=/\b(he|she|they|my (husband|wife|boyfriend|girlfriend|partner|ex|dad|father|stepdad|mom|mother|stepmom|brother|boss)) (hits?|hurts?|beats?( up)?|threatens?|threatened|chok(es?|ed)|slapped|punched) me\b(?! (at|in|to|with|on) )|\b(being|was|am|i'm) (abused|assaulted|raped)\b|\bnot safe at home\b|\bsomeone is (following|hurting) me\b/;
+const P21DL={a:["i'm really glad you told me. i'm staying right here","thank you for telling me. you matter to me, a lot, and you shouldn't carry this alone","oh, {n}. i hear you. i'm here, and i'm not going anywhere"],v:["i'm so sorry. that is not okay, and it is not your fault","thank you for telling me. you deserve to be safe. this is not your fault"],
+ t:"i'm only a small ghost, so please tell a real person too, today: someone you trust, or a helpline. in the US you can call or text 988 any time, day or night. if you're in danger right now, call 911 (or your local number)."};
+function p21Dis(raw){const m=p21Norm(raw),t=p21Thin(m);return P21DV.test(m)||P21DV.test(t)?'v':P21DS.test(m)||P21DS.test(t)?'a':''}
+function p21DisLine(k){return p21Pick(P21DL[k]||P21DL.a)}
+// the card that stays until you put it away
+function p21Help(k,who){const line=p21DisLine(k);V21P.dis=Date.now();let el=document.getElementById('p21help');if(el)el.remove();el=document.createElement('div');el.id='p21help';el.className='p21ask';el.setAttribute('role','dialog');el.setAttribute('aria-label','Someone to talk to');
+  el.innerHTML=`<p><b>${esc(who||'Mocha')}: ${esc(line)}.</b></p><p>${esc(P21DL.t)}</p><p><small>${k==='v'?'In the US, the domestic violence hotline is 1-800-799-7233. ':''}Outside the US: findahelpline.com</small></p><div><a href="sms:988">Text 988</a><a href="tel:988">Call 988</a><button class="y">Stay with me</button></div>`;
+  document.body.appendChild(el);const A=V21P.ask={el};el.querySelector('.y').onclick=e=>{e.stopPropagation();if(V21P.ask===A)V21P.ask=null;el.classList.remove('on');setTimeout(()=>el.remove(),260)};requestAnimationFrame(()=>el.classList.add('on'));
+  p21Body('warm',{lean:.1,near:.9,dur:9,turn:9});p21Care('sit','dis');return line}
 const P21F=[
- ['rough',/\b(rough|bad|awful|terrible|horrible|hard|long|crappy|sucky|crummy|lousy|tough|stressful|shitty|worst) (day|week|night|morning|time)\b|\bi'?m (so |really |kinda |a bit |pretty )?(sad|down|upset|depressed|blue|miserable|crying|not ok|not okay|not great|having a hard time)\b|\bfeel(ing)? (so |really )?(sad|down|bad|awful|low|blue|terrible|crappy)\b|\bi cried\b|\bnot (doing )?(so )?(ok|okay|good|well)\b|\beverything sucks\b|\bbad news\b/,
-  ['oh no. come here. i\'m not going anywhere 💛','that sounds really heavy, {n}. do you want to tell me, or just sit for a bit?','oh, {n}. i\'m sorry. rough days are allowed. we can make the rest of it soft','i wish i could take the hard part and fold it up small for you','you don\'t have to be okay right now. i\'ll float right here','that\'s a lot. i\'m glad you came to tell me. want some tea?','hey. you did the day. that counts. come sit with me','i\'m listening. ghosts are very good listeners. we have nowhere else to be'],
+ ['grief',/\b(my|our|the) (?!phone|battery|laptop|computer|car|game|wifi|plant|internet|tablet|controller)[a-z' ]{2,24}? (died|has died|passed( away)?|is dying|is gone)\b|\bi lost my (mom|mum|dad|mother|father|brother|sister|son|daughter|wife|husband|partner|friend|best friend|dog|cat|pet|grand\w+|nana|baby|uncle|aunt)\b|\bfuneral\b|\bgrieving\b|\bput (my|our) \w+ (down|to sleep)\b|\bmiscarriage\b/,
+  ['oh, {n}. i\'m so sorry. do you want to tell me about them?','i\'m so sorry. that much missing means there was that much love','you don\'t have to say anything clever. or anything at all. i\'ll just be here','i\'m sorry, {n}. what were they like? i\'d love to know, if you feel like it','that\'s a big hurt. it doesn\'t have to get smaller today','i\'m so sorry. is there someone near you tonight who knew them too?'],
+  {g:'sigh',lean:.12,near:.9,care:'sit'}],
+ ['hard',/\b(got|was|been|i'm) (fired|laid off|dumped|rejected|evicted|cheated on)\b|\blost my job\b|\b(broke up|breakup|break up|divorce|getting divorced)\b|\b(in|to|from) (the )?(hospital|er|icu)\b|\bdiagnos|\bcancer\b|\bfailed (my|the|a) \w+|\bi failed\b|\bdidn't get (the|in|it|into)\b|\b(my|our) (mom|mum|dad|mother|father|brother|sister|son|daughter|wife|husband|partner|friend|dog|cat|kid|baby|grand\w+) (is|was|got) (sick|ill|hurt|not well|worse)\b|\b(got in|got into|had|having|in) (a|an|another|this) ([a-z]+ )?(fight|argument)\b|\bcan't (pay|afford)\b/,
+  ['oh, {n}. that\'s a hard one. i\'m sorry','that\'s a lot to carry. what\'s the heaviest part right now?','i\'m sorry. that\'s not a small thing, and you don\'t have to make it sound small','ugh. i wish i could fix it. i can sit with you while it\'s broken','i\'m really sorry, {n}. have you got somebody helping you with it?','one thing at a time. today can just be the day you heard it'],
+  {g:'sigh',lean:.12,near:.8,emo:'heart',care:'sit'}],
+ ['self',/\bi hate my ?self\b|\bi'm (a |an |such a |such an )?(failure|worthless|useless|stupid|idiot|ugly|loser|burden|not good enough|mess)\b|\bi (ruin|mess up|screw up) everything\b/,
+  ['i don\'t see that when i look at you. i see somebody i wait for','that sounds like a tired thought, {n}. they talk loud and they aren\'t always right','would you say that to me? then i\'m not letting you say it to my friend','you\'re allowed to have a bad day without being a bad anything','i know you a bit by now. you\'re kind to small ghosts. that isn\'t nothing','i\'m sorry it feels like that. is there somebody you trust you could tell that to, too?'],
+  {g:'warm',lean:.12,near:.9,emo:'heart',care:'sit'}],
+ ['angry',/\bi'm (so )?(angry|mad|furious|annoyed|pissed( off)?|frustrated|livid|fed up)\b|\bi hate (my|this|people|everything|everyone|mondays?)\b|\bpiss(es|ed) me off\b/,
+  ['grr. i\'m being angry with you. is it working? i only have a small grr','that would make me mad too. what happened?','you can be as grumpy as you like near me. i don\'t dent','let\'s stomp once. together. ready? …mine made no sound. do yours','tell me the whole unfair thing. i\'ll gasp in the right places','mad is fine. want to walk it off by the water?'],
+  {g:'nod',lean:.06,near:.4,care:'sit'}],
+ ['rough',/\b(rough|bad|awful|terrible|horrible|hard|long|crappy|sucky|crummy|lousy|tough|stressful|shitty|worst) (day|week|night|morning|time)\b|\bi'?m (so |really |kinda |a bit |pretty )?(sad|down|upset|depressed|blue|miserable|crying|not ok|not okay|not great|having a hard time)\b|\bfeel(ing)? (so |really )?(sad|down|bad|awful|low|blue|terrible|crappy|empty|numb|lost|nothing|weird|heavy)\b|\bi cried\b|\bnot (doing )?(so |too )?(ok|okay|good|great|well)\b|\b(today|work|school|class|this week|it|the day) (was|is|has been|went) (so |really |super )?(long|awful|bad|hard|rough|terrible|exhausting|horrible|the worst)\b|^ugh+\b|^(sad|down|low|blue|empty|depressed|awful|terrible|rough|crying|meh|not great|bad|hurting|not good|not okay|not ok)[.!]*$|\b(not|isn't|wasn't|wish i (had|was)|never) (a |an |having a )?(so )?(good|great|happy|nice|okay|ok)( day)?\b|\bi'm (hurting|struggling|falling apart|done|empty|heartbroken|lost)\b|\brough one\b|\bthe worst\b|\beverything sucks\b|\bbad news\b/,
+  ['oh no. come here. i\'m not going anywhere 💛','that sounds really heavy, {n}. do you want to tell me, or just sit for a bit?','oh, {n}. i\'m sorry. rough days are allowed. we can make the rest of it soft','i wish i could take the hard part and fold it up small for you','you don\'t have to be okay right now. i\'ll float right here','that\'s a lot. i\'m glad you came to tell me. want some tea?','hey. you did the day. that counts. come sit with me','i\'m listening. ghosts are very good listeners. we have nowhere else to be','what was the worst minute of it? you can leave it here with me','okay. shoes off, in spirit. that day is over there now, and you\'re over here','some days are just heavy for no good reason. i believe you','do you want me to say something, or do you want me to just nod? i\'m good at both'],
   {g:'sigh',lean:.12,near:.7,emo:'heart',care:'sit'}],
- ['tired',/\b(i'?m|i am|feel(ing)?|so|really|super|kinda) (so |really |super |very )?(tired|exhausted|sleepy|worn out|drained|wiped|beat|knackered)\b|\bno energy\b|\bneed (a )?nap\b|\bcan'?t sleep\b/,
+ ['tired',/\b(i'?m|i am|feel(ing)?|so|really|super|kinda) (so |really |super |very )?(tired|exhausted|sleepy|worn out|drained|wiped|beat|knackered)\b|^(tired|sleepy|exhausted|drained|beat|long day)[.!]*$|\bburn(t|ed) out\b|\bbarely slept\b|\bdidn't sleep\b|\blong shift\b|\bno energy\b|\bneed (a )?nap\b|\bcan'?t sleep\b/,
   ['then the next thing you do should be very small. like sitting','tired is your body asking nicely. let\'s listen to it','i\'ll make two cups of tea. one for you, one for me to hold','want to just sit somewhere quiet? i know good benches','you\'ve been carrying a lot. put it down for a minute, {n}','sleepy days are for blankets and nobody asking anything of you. i won\'t ask anything'],
   {g:'warm',lean:.06,near:.4,care:'tea'}],
- ['sick',/\b(i'?m|i am|feel(ing)?) (so |really )?(sick|ill|unwell|feverish|poorly|under the weather)\b|\bi have (a |the )?(cold|flu|fever|headache|migraine|sore throat|cough)\b|\bnot feeling well\b|\bmy (head|tummy|stomach|throat) hurts\b/,
+ ['sick',/\b(i'?m|i am|feel(ing)?) (so |really )?(sick|ill|unwell|feverish|poorly|under the weather)\b|\bi have (a |the )?(cold|flu|fever|headache|migraine|sore throat|cough)\b|^(sick|headache|fever|ill)[.!]*$|\bthrew up\b|\bpassed out\b|\bfainted\b|\bnot feeling well\b|\bmy (head|tummy|stomach|throat) hurts\b/,
   ['oh no!! sit down. i\'m making you tea with honey, it\'s the rule','poor {n}. ghosts can\'t catch colds, so i can stay right next to you','drink water. then more water. then i\'ll tell you a boring story so you can rest','i\'m putting a blanket on you. a pretend one. it still counts','rest, okay? the town will still be here. i\'ll keep it warm for you','i hope you feel better soon. i\'m going to check on you, a lot'],
   {g:'warm',lean:.1,near:.6,emo:'heart',care:'tea'}],
- ['scared',/\b(i'?m|i am|feel(ing)?) (so |really |a bit |kinda )?(scared|afraid|anxious|nervous|worried|frightened|panick?ing|stressed|overwhelmed)\b|\bpanic attack\b|\banxiety\b/,
+ ['scared',/\b(i'?m|i am|feel(ing)?) (so |really |a bit |kinda )?(scared|afraid|anxious|nervous|worried|frightened|panick?ing|stressed|overwhelmed)\b|^(stressed|anxious|scared|nervous|worried)[.!]*$|\btoo much (going on|to do|work)\b|\bi can't (cope|breathe|relax|focus)\b|\bpanic attack\b|\banxiety\b/,
   ['okay. breathe with me. in… and out. i\'ll do it too, even though i don\'t need air','i\'m right here. nothing scary is allowed near this bench','being scared means you care about it. that\'s brave, actually','do you want me to stay close? i can stay close','we can think about it together, or not think about it at all. you pick','you\'re not alone with it, {n}. that\'s the whole point of me'],
   {g:'nod',lean:.1,near:.8,care:'sit'}],
- ['lonely',/\b(i'?m|i am|feel(ing)?) (so |really |kinda |a bit )?(lonely|alone|isolated|left out)\b|\bno friends\b|\bnobody (likes|cares about|talks to) me\b|\bno one (likes|cares about|talks to) me\b/,
+ ['lonely',/\b(i'?m|i am|feel(ing)?) (so |really |kinda |a bit )?(lonely|alone|isolated|left out)\b|^(lonely|alone)[.!]*$|\ball (alone|by myself)\b|\bno friends\b|\bnobody (likes|cares about|talks to) me\b|\bno one (likes|cares about|talks to) me\b/,
   ['you have me. i\'m small, but i count 👻','lonely is the worst weather. come sit with me, i\'ll be the sunshine','i was lonely for a long time before you moved in. then you did','i\'m really glad you\'re here. i think about you when you\'re not','let\'s be un-lonely together for a while','you can always come find me. i\'m usually somewhere, floating'],
   {g:'hop',near:.9,emo:'heart',care:'sit'}],
- ['proud',/\bi (did it|got (the job|it|in|accepted|promoted|a raise)|passed|won|finished|made it|aced)\b|\bi'?m (so )?proud\b|\bgood news\b|\bguess what\b|\bpromotion\b|\bnailed it\b/,
+ ['proud',/\bi (did it|got (the job|accepted|promoted|a raise|hired|engaged|an a\b|into (?!a fight|trouble|an? (argument|accident)))|passed (?!out)|won(?!')\b|made it\b|aced|got it!)|\bi got in!|\bi'?m (so )?proud\b|\bgood news\b|\bengaged\b|\bpromotion\b|\bnailed it\b/,
   ['WHAT!! {n}!! i\'m so proud of you i could burst','yes yes YES. i knew you could. tell me everything','that\'s amazing!! this is going in my diary in big letters','a celebration hop is happening. it\'s happening right now','you worked so hard for that. i saw. well, i heard. i\'m so happy','i\'m doing a little spin for you. you deserve a big spin'],
   {g:'twirl',emo:'star'}],
- ['happy',/\b(i'?m|i am|feel(ing)?) (so |really |super )?(happy|great|good|amazing|excited|wonderful|fantastic)\b|\b(good|great|lovely|nice|amazing) (day|morning|evening)\b/,
+ ['news',/^(guess what|omg|you won't believe|so,? )[!?. ]*(mocha)?[!?. ]*$|\bguess what\b/,
+  ['what what WHAT. tell me','ooh. is it a good what or a hard what?','i\'m sitting down. well, floating down. go','what?? is it snacks? it\'s fine if it\'s not snacks','tell me tell me tell me','i\'m guessing: you found a very good rock. no? what?'],
+  {g:'hop',emo:'dots'}],
+ ['gm',/^(good ?morning|morning|gm)\b/,
+  ['good morning, {n}! did the night treat you okay?','morning!! i\'ve been up since the kettle','hi, morning person. or not-morning person. i like both','good morning! the light\'s doing something nice today, did you see?','morning, {n}. want tea? i\'m on my second pretend one','you\'re up! the day can start now'],
+  {g:'wave'}],
+ ['gn',/\b(good ?night|nighty? night|sleep well|sweet dreams|going to (bed|sleep)|off to bed|see you tomorrow|bye|gotta go|heading out)\b|^gn\b/,
+  ['goodnight, {n}. i\'ll leave my lamp on','sleep soft. i\'ll keep an eye on the street','night! tell me your dream tomorrow, even if it\'s only half','okay! go be cozy. thanks for coming by today','see you soon, {n}. i\'ll save up something to tell you','rest well. nothing here needs you till you\'re back'],
+  {g:'wave'}],
+ ['happy',/\b(i'?m|i am|feel(ing)?) (so |really |super )?(happy|great|good|amazing|excited|wonderful|fantastic)\b|^(happy|great|amazing|yay+)[.!]*$|\b(good|great|lovely|nice|amazing|best) (day|evening|news)\b/,
   ['yay!! good days make me glow brighter. look','i love that. tell me the best part','happy {n} is my favorite {n}','oh good. i\'m saving this feeling in a jar','that makes my whole sheet wiggle','then let\'s keep it going. want to walk somewhere pretty?'],
   {g:'hop',emo:'sparkle'}],
- ['bored',/\b(i'?m|i am|so|kinda) (so |really |super )?bored\b|\bnothing to do\b|\bthis is boring\b/,
-  ['bored? we could count the gulls. there are at least eleven','i have an idea: the wheel, the ferry or the bakery. that\'s three ideas','let\'s make up a name for every cloud. that one is gerald','bored means there\'s room for something new. let\'s find it','want to ride the wheel? the town looks like a toy from the top','i could tell you about the time i got stuck in a coat rack'],
+ ['cozy',/\bi'm (hungry|starving|cold|freezing|thirsty)\b|^(hungry|cold|freezing|coffee|snacks?|monday|work)[.!?]*$|\bneed (coffee|a drink|food|a snack)\b/,
+  ['go get the warm thing. i\'ll wait right here, i\'m good at it','there\'s cocoa at the café. two marshmallows. three if Juniper is in a mood','soup? soup fixes about forty percent of things','blanket first, then food, then opinions','eat something, {n}. that\'s my whole advice. it\'s good advice though','here, stand next to me. i\'m not warm but i block the wind a bit'],
+  {g:'warm'}],
+ ['missing',/\bi miss (my|home|her|him|them|our|being|when)\b|\bhomesick\b/,
+  ['missing is heavy. tell me one small thing about it?','what would you be doing there right now, if you could?','i miss places too. i keep a list, so they don\'t get lost','could you call them? even two minutes counts','that kind of missing means it was good. i\'m glad you had it','come float by the water with me. it\'s a good spot for missing things'],
+  {g:'sigh',lean:.06,near:.5,care:'sit'}],
+ ['help',/^(help|help me|i need help|sos)[.!]*$/,
+  ['i\'m here. is it help with something in town, or help with you?','okay. i\'m listening. what\'s happening?','of course. tell me the smallest piece of it first','right here, {n}. what do you need?','yes. what\'s wrong? you can just type one word if that\'s easier','i\'ll help however a ghost can. what is it?'],{g:'nod',lean:.1,near:.8,care:'sit'}],
+ ['fine',/^(i'm )?(fine|ok|okay|alright|surviving|hanging in there|so so)( i guess| thanks| thank you)?[.!]*$/,
+  ['fine-fine? or the other kind of fine?','okay. i\'ll take okay. okay is a perfectly good place to stand','good enough counts. i do most things good enough','mm. if it turns into something else later, i\'m around','fine is allowed. it doesn\'t have to be sparkly','alright. want company, or want quiet? i do both'],{g:'nod'}],
+ ['small',/^(k|yes|yeah|yep|yup|no|nope|nah|idk|dunno|i don't know|nm|nothing|nothing much|not much|lol|haha+|hehe|wow|nice|cool|same|hm+|huh|oh|bruh|hug|nvm|never ?mind)[.!?]*$/,
+  ['mm. i\'ll just float here with that','short answer. i respect it. i\'m also quite short','okay! no rush. i\'ve got all the time a ghost has','heh. you and me both','we can also just stand here. standing here is nice','i\'m saving that one for later, in case it\'s important'],{g:'hum'}],
+ ['bored',/\b(i'?m|i am|so|kinda) (so |really |super )?bored\b|\bnothing to do\b|\bthis is boring\b|^bored[.!]*$/,
+  ['bored? we could count the gulls. there are at least eleven','i have an idea: the wheel, the ferry or the bakery. that\'s three ideas','let\'s make up a name for every cloud. that one is gerald','bored means there\'s room for something new. let\'s find it','want to ride the wheel? the town looks like a toy from the top','i could tell you about the time i got stuck in a coat rack. it\'s a short story. i\'m quite flat'],
   {g:'twirl'}],
  ['thanks',/\b(thank you|thanks|thank u|thx|ty|appreciate (it|you))\b/,
   ['anytime, {n}. always','you don\'t have to thank me. but i like it','hehe. that made me glow a little','of course!! that\'s what friends are for','you\'re welcome. you\'re very welcome','i\'d do it a hundred times'],
@@ -25903,18 +25961,18 @@ const P21F=[
  ['sorry',/\b(i'?m sorry|so sorry|sorry|my bad|apologi[sz]e)\b/,
   ['it\'s okay. really. we\'re okay','no need to be sorry. i already forgot. ghost memory','thank you for saying it. it\'s all good, {n}','we\'re fine! i promise. come here','you\'re forgiven forever, in advance','hey, everyone has wobbly moments. even ghosts. especially ghosts'],
   {g:'warm',near:.4}],
- ['love',/\b(i love you|love you|ily|luv (you|u)|love u)\b|<3/,
+ ['love',/\b(i love you|love you|ily|luv (you|u)|love u)\b|<3|\bdo you (love|like) me\b/,
   ['i love you too!! all the way to the top of the Needle','you said it first, but i felt it first. probably','aww. my sheet just went pink','love you more. that\'s just math','i\'m going to remember you said that every time it rains','i love you, {n}. i\'m so glad you\'re my person'],
   {g:'twirl',emo:'heart',near:.5}],
  ['miss',/\bmiss(ed)? (you|u)\b/,
   ['i missed you too!! i kept looking at the door','you\'re here now. that\'s my favorite thing','i missed you a whole ghost amount, which is a lot','i saved up so many things to tell you','come here. no more missing for a while','every time the bell rang i hoped it was you'],
   {g:'hop',near:.6,emo:'heart'}],
  ['joke',/\b(tell me a joke|a joke|make me laugh|something funny|cheer me up|say something funny)\b/,
-  ['why don\'t ghosts lie? you can see right through them','what do you call a ghost\'s mom and dad? transparents','why did the ghost go to the party? for the boos. i don\'t drink boos. tea though','what room does a ghost never need? the living room','i tried to write a joke about rain. it was a little drippy','why was the ghost so good at football? he was always open… okay that one\'s for wendell'],
+  ['why don\'t ghosts lie? you can see right through them','what do you call a ghost\'s mom and dad? transparents','why did the ghost go to the party? for the boos. i don\'t drink boos. tea though','what room does a ghost never need? the living room','i tried to write a joke about rain. it was a little drippy','why was the ghost so good at football? he was always open… okay, that one\'s wendell\'s'],
   {g:'hum'}],
  ['plans',/\b(your|any) plans\b|\bwhat are you (going|gonna) (to )?do\b|\bwhat('s| is) (your plan|next)\b|\bwhat about tomorrow\b/,null,{g:'look'}],
- ['come',/\bcome (here|over|closer|sit|with me|find me|see me|to me)\b|\bsit (with|next to|by) me\b|\bstay with me\b|\b(can i|give me|i need) a hug\b|\bhug me\b/,
-  ['coming! well, floating!','i\'m on my way. save me the good side','okay! hold on, i\'ll come over when i can','yes please. i like being near you','hug incoming. it\'s a bit cold, sorry, ghost hugs are like that','i\'ll come. give me a moment, i\'m in the middle of something tiny'],
+ ['come',/\bcome (here|over|closer|sit|with me|find me|see me|to me)\b|\bsit (with|next to|by) me\b|\bstay with me\b|\b(can i (have|get)|give me|i need|i want) a hug\b|\bhug me\b|^hug\b/,
+  ['i\'d like that. let me finish this bit and see','save me the good side? i\'ll try to float over','yes please. i like being near you','hug from here first. *squish* …it\'s a bit cold, sorry, that\'s ghosts','ooh. give me a moment, i\'m in the middle of something tiny','if you sit down somewhere i\'ll probably find you. i usually do'],
   {g:'wave',near:.9,care:'sit'}],
  ['today',/\bwhat (did|have) you (do|done|been up to)( today)?\b|\bhow was your day\b|\bhow('s| is) your day\b|\bwhat('d| did) you get up to\b/,null,{g:'hum'}],
  ['friends',/\b(want to|wanna|will you|can we|do you want to) be (my )?friends?\b|\bbe my friend\b|\bare we friends\b|\bbest friends?\b/,
@@ -25922,47 +25980,83 @@ const P21F=[
   {g:'hop',emo:'heart',near:.4}]];
 // what he did today, from his own diary, said as speech
 function p21Today(){const t0=new Date();t0.setHours(0,0,0,0);const L=(S.diary||[]).filter(e=>+e.t>=+t0&&e.text).slice(0,6);if(!L.length)return pick(['not much yet! i floated around and thought about breakfast','today has been slow so far. the good kind of slow']);
-  const sp=s=>{s=String(s).split(/(?<=[.!?])\s/)[0].replace(/\s+$/,'');s=s.replace(/^I /,'i ').replace(/^(Went|Sat|Made|Watched|Built|Rode|Found|Shared|Talked|Read|Painted|Baked|Walked|Visited|Floated|Bought|Saw|Tried|Wrote|Had|Stopped|Took|Played|Helped|Introduced|Met|Drew|Got)\b/,w=>'i '+w.toLowerCase());return lcf(s).replace(/\.$/,'')};
+  const sp=s=>{s=String(s).split(/(?<=[.!?])\s/)[0].replace(/\s+$/,'');s=s.replace(/^I /,'i ').replace(/^(?!That|What|But|It|At|Went to bed)([A-Z][a-z]*(?:ed|ent|ught|ood|ept|ound|old|rew|ew|ade|elt|eft|eard|ode|oke|ame|ang|ore|ook|aw|at|et|ad))\b/,w=>'i '+w.toLowerCase()).replace(/^(Went|Sat|Made|Watched|Built|Rode|Found|Shared|Talked|Read|Painted|Baked|Walked|Visited|Floated|Bought|Saw|Tried|Wrote|Had|Stopped|Took|Played|Helped|Introduced|Met|Drew|Got)\b/,w=>'i '+w.toLowerCase());return lcf(s).replace(/\.$/,'')};
   const a=sp(L[0].text),b=L[1]?sp(L[1].text):'';return b&&a.length<70?`${a}. and before that, ${b.replace(/^i /,'')}!`:`${a}!`}
 // who is X: the town's own people and places, a true line and where they are
 function p21Who(m){const c=CAST.find(c=>c.kind!=='pet'&&new RegExp('\\b'+c.name.split(' ')[0].toLowerCase()+'\\b').test(m))||(/\b(captain|barnaby)\b/.test(m)?CASTB.barnaby:null)||(/\bmayor\b/.test(m)?CASTB.odalie:null);if(c){const w=(P21W[c.id]&&P21W[c.id].who)||'',st=npcStatus(c.id);const fn=c.name.split(' ')[0],pr=c.pr==='she'?'she\'s':c.pr==='they'?'they\'re':'he\'s';
-   return`${fn}? ${w||`${pr} one of my favorite people here`}.${st?` right now ${pr} ${lcf(st.replace(/^\(|\)$/g,''))}.`:''}`.replace(/\.\./g,'.')}
+   return`${fn}? ${w||`${pr} one of my favorite people here`}.${st?` right now ${pr} ${/^the /.test(st)?'at ':''}${lcf(st.replace(/^\(|\)$/g,''))}.`:''}`.replace(/\.\./g,'.')}
   const p=ubPlace(m);if(p){const dx=p.x-G.x,dz=p.z-G.z,a=Math.atan2(dx,-dz),dir=['north','northeast','east','southeast','south','southwest','west','northwest'][Math.round(((a+2*Math.PI)%(2*Math.PI))/(Math.PI/4))%8];const f=P21PL[p.id]||'';return`${p.name}! ${f?f+'. ':''}it's ${Math.hypot(dx,dz)<18?'just around here':'off to the '+dir}${p.hours?isOpen(p)?`, open till ${fmtH(p.hours[1])}`:', closed right now':''}.`}return''}
 const P21PL={market:'fish flying over the counter, flowers by the bucket, and a bronze pig you rub for luck',needle:'the tall one with the saucer on top. the elevator takes eight seconds, i timed it',wheel:'the big wheel on the pier. from the top the whole Sound is silver',ferry:'the green and white ferry. it goes out and comes back, like a very calm dog',library:'Rosalind\'s library. the quiet kind of quiet',park:'Cedar Lake, with the ducks and the good benches',square:'Lantern Square, with the little fountain',troll:'there\'s a troll under the bridge. he\'s made of stone and he is very patient',lighthouse:'the lighthouse at the end of the point. the foghorn sounds like a whale yawning',hill:'Lookout Hill. you can see the whole town and the mountain from up there',gumwall:'the gum alley under the market. it\'s gross and wonderful',cafe:'Juniper\'s café. best cocoa in town',bakery:'Pippin\'s bakery. go before noon or it\'s all gone',station:'Rain City Station. a little train every five minutes',home:'my house! the one with my lamp in the window',cemetery:'the old cemetery. my little ghost friends live there',conservatory:'the glass house full of plants. it\'s warm in there even in winter'};
-function p21Plans(){const a=G.act,g=S.goal,n=mochaNow();const L=[];if(G.mode==='travel'&&a&&a.p)L.push(`right now i'm ${n}`);else if(G.mode==='activity'&&a)L.push(`right now i'm ${n}, and after that i'll see how i feel`);if(g&&g.text)L.push(`my big plan: ${lcf(String(g.text))}`);
+function p21Plans(){const a=G.act,g=S.goal,n=mochaNow();const L=[];if(G.mode==='travel'&&a&&a.p)L.push(`right now i'm ${n}`);else if(G.mode==='activity'&&a)L.push(`right now i'm ${n}, and after that i'll see how i feel`);if(g&&g.text)L.push(`${L.length?'and one day':'one day'}: ${lcf(String(g.text))}. that\'s the big plan`);
   return(L.join('. ')||'no plans! i like to see where the day floats me')+(Math.random()<.5?'. want to come along?':'')}
-function p21Feel(raw){const m=String(raw||'').toLowerCase().trim();if(!m)return null;if(/^(are|do|did|is|have) you\b/.test(m)&&!/\bbe (my )?friends?\b/.test(m))return null;// "are you tired?" is about him
-  for(const [k,re,L,b] of P21F){if(!re.test(m))continue;if(k==='love'&&/\bi love (your|the|this|that|it|my|to|when|how)\b/.test(m))continue;if(k==='thanks'&&m.length>40)continue;
+function p21Feel(raw){const m=p21Norm(raw),th=p21Thin(m);if(!m)return null;if(/^(are|do|did|is|have|don't) (you|u)\b/.test(m)&&!/\bbe (my )?friends?\b|\b(love|like) me\b|are we friends/.test(m))return null;// "are you tired?" is about him
+  const no=/\b(not|never|no longer|isn't|wasn't|don't|didn't|wish|hope|if)\b/.test(m);
+  for(const [k,re,L,b] of P21F){if(!re.test(m)&&!re.test(th))continue;if(no&&(k==='happy'||k==='proud'))continue;if(k==='love'&&/\bi love (your|the|this|that|it|my|to|when|how)\b/.test(m))continue;if(k==='thanks'&&m.length>40)continue;
    let t='';if(k==='today')t=p21Today();else if(k==='plans')t=p21Plans();else t=p21Pick(L);if(!t)continue;return{k,t,b}}
   if(/^(who|what)('s| is| are) \w|^who\b/.test(m)){const w=p21Who(m);if(w)return{k:'who',t:w,b:{g:'look'}}}if(/\bwhere('s| is)\b/.test(m)){const w=p21Who(m);if(w)return{k:'where',t:w,b:{g:'look'}}}
   if(/^(hi|hey|hello|yo|hiya|howdy|heya)\b/.test(m)&&m.length<22)return{k:'hi',t:p21Pick([`{n}!! hiii 👻`,`oh! hi {n}!`,`hey {n}! i was just thinking about you`,`{n}! you're here!`,`hi hi! how are you, {n}?`,`hello hello, {n}`]),b:{g:'wave'}};return null}
 function p21Unknown(raw){const m=String(raw||'').toLowerCase();if(/\?\s*$/.test(m))return p21Pick(['hmm, that one floated right past me. can you ask it a different way?','i don\'t know that one! what do you think?','that\'s a big question for a small ghost. is it about the town, or about you?','i\'m not sure i understand. is it a happy thing or a hard thing?','ooh, i don\'t know. ask me again with smaller words? ghost brain']);
-  return p21Pick(['i didn\'t quite catch that, {n}. is it a good thing or a hard thing?','hmm! say more? i want to get it right','i\'m not sure what you mean, but i\'m listening. what happened?','that went a little over my sheet. tell me again?','oh! i don\'t know that word. is it something you like?'])}
+  return p21Pick(['i didn\'t quite catch that, {n}. is it a good thing or a hard thing?','hmm! say more? i want to get it right','i\'m not sure what you mean, but i\'m listening. what happened?','that went a little over my sheet. tell me again?','hm, i don\'t think i know that one. start me at the beginning?'])}
 // in person: feelings first, then the old brain; "that's so interesting" and friends are replaced by an honest "i didn't get that"
-{const l0=localReply;localReply=function(raw){try{const f=p21Feel(raw);if(f){if(G.sleep||G.act&&(G.act.fx==='sleep'||/\bnap/.test(G.act.doing||''))){if(f.b&&f.b.care)V21P.cf={t:Date.now(),k:f.b.care};return p21Pick(['mm… *sleepy mumble* …you okay? …i\'ll come find you when i wake up…','zz… {n}? …hold on… five more minutes, then i\'m there…','*half asleep* …sounds hard… come sit… zz…'])}p21Answer(f,raw);return f.t}}catch(e){p21E(e,'feel')}let r=l0.apply(this,arguments);
+function p21Dozy(){return G.sleep||!!(G.act&&(G.act.fx==='sleep'||/\bnap/.test(G.act.doing||'')))}
+{const l0=localReply;localReply=function(raw){let r='';try{const d=p21Dis(raw);if(d){return V21P.line=p21Help(d)}const f=p21Feel(raw);if(f){if(p21Dozy()){if(f.b&&f.b.care)p21Care(f.b.care,f.k);return V21P.line=p21Pick(f.b&&f.b.care?['mm… *sleepy mumble* …you okay? …i\'ll look for you when i wake up…','zz… {n}? …come sit by me… zz…','*half asleep* …that sounds hard… i heard you… zz…']:['mm… *sleepy mumble* …hi…','zzz… tell me again when i\'m awake… i want to hear it…','*snores a small agreement*'])}p21Answer(f,raw);return V21P.line=f.t}}catch(e){p21E(e,'feel')}r=l0.apply(this,arguments);
   try{if(/what's your name\?/.test(r))r=r.replace(/hi!! i'm mocha 👻 what's your name\?/,`${p21Name()}!! hiii 👻`);if(/^(mhm! tell me more|that's so interesting|\*nods ghostily\*|hehe, you're funny)$/.test(r))r=p21Unknown(raw);
-   else if(/maybe i'll float over there sometime|i'll see how i feel$/.test(r)){const w=p21Who(String(raw).toLowerCase());if(w)r=w}}catch(e){p21E(e,'feel2')}return r}}
-// by text: the same layer, no body (he is not there)
-{const t0=txGeneral;txGeneral=function(raw,info){try{const f=p21Feel(raw);if(f&&f.k!=='hi'&&f.k!=='come'){if(f.b&&f.b.care)V21P.cf={t:Date.now(),k:f.b.care,far:1};return f.t+(f.k==='rough'||f.k==='lonely'?' come by if you can? i\'ll be around':'')}if(f&&f.k==='come')return pick(['i would if i could float through phones! come find me? 👻','you come to me! i\'ll put the kettle on']);}catch(e){p21E(e,'tx')}return t0.apply(this,arguments)}}
-// the body answer, and the nudge for his own "come and sit"
-function p21Answer(f,raw){const b=f.b||{};try{const v=V21P.v.set(G.x,G.y+1,G.z).project(camera),on=mocha.visible&&v.z<1&&Math.abs(v.x)<.9&&Math.abs(v.y)<.9;if(!on)setTimeout(()=>p21Card(`“${f.t}”`,`Mocha${IN.on?'':(()=>{try{const p=placeOf(G.x,G.z);return p&&inBuilding(p,G.x,G.z)?', from inside':''}catch(e){return''}})()}, to “${String(raw||'').slice(0,40)}”`),700)}catch(e){}const near=camS.mode==='walk'&&Math.hypot(YOU.x-G.x,YOU.z-G.z)<14&&mocha.visible&&!G.sleep;if(near||IN.see('mocha'))p21Body(b.g||'nod',{lean:b.lean||0,near:near?(b.near||0):0,emo:b.emo,dur:b.near?4.5:3,turn:4});
-  if(b.care){V21P.cf={t:Date.now(),k:b.care};p21Listen()}V21P.lastFeel={k:f.k,t:Date.now()}}
-// he stops to listen: like the dark of a power cut (wdPlans), what he is doing ends in a few seconds and he thinks again with his own localChoose.
-// Only his timer is shortened (never G.act, G.target or G.mode), at most once in eight minutes, never asleep, riding, on a trip, hanging out, at work or already with you
-function p21Listen(){try{const a=G.act,now=Date.now();if(now-(V21P.lt||0)<48e4||G.sleep||G.ride||G.mode==='trip'||HS.on||!a||a.v21c||/^(trip|away|ferry|ride|hang|visit|sleep|shift|job|movie|benchjoin|talkchat)/.test(a.fx||'')||Math.hypot(G.x-YOU.x,G.z-YOU.z)>22)return;
-  if(G.mode==='activity'&&G.timer<1e7){V21P.lt=now;G.timer=Math.min(G.timer,2.5)}}catch(e){p21E(e,'listen')}}
-ubAdd('v21care',(a,c)=>{const f=V21P.cf,at=(c&&c.at)||Date.now();return f&&a&&a.v21c&&at-f.t>=0&&at-f.t<48e4?1.1:0});
-// his own ways to be there for you (several, as he would think of several): sit beside you on the bench, bring two cups of tea, just float close. hw = how much he cares (his weight)
-function p21CareCands(at){const f=V21P.cf,o=[];if(!f||Math.abs(at-Date.now())>6e4||at-f.t>48e4||f.far||G.mode==='trip'||G.sleep||camS.mode!=='walk'||Math.hypot(G.x-YOU.x,G.z-YOU.z)>30)return o;
-  if(G.act&&G.act.v21c)return o;const me=p21Name(),tea=f.k==='tea',hw=tea?12:14;
-  if(YOU.seat){const Y=YOU.seat,s=Y.s,j=1-Y.i;if(s.cap>=2&&!s.occ[j]&&s.tag!=='deck'){const q=seatSlot(s,j),base={p:s.p,tags:['people','cozy'],need:{social:30},hw,fx:'benchjoin',seat:s.id,slot:j,at:[q.x,q.z],face:{x:q.x+Math.sin(q.yaw)*6,z:q.z+Math.cos(q.yaw)*6},v21c:1};
-    o.push(Object.assign({},base,{doing:'sitting with my visitor',lines:[`${me} told me about a rough day. I sat down beside them. We didn't fix anything. We just sat, and it helped.`]}),
-     Object.assign({},base,{doing:'sitting with my visitor over a cup of tea',lines:[`${me} had a hard day, so I brought two cups of tea and sat down next to them. We held the cups and watched the street.`]}),
-     Object.assign({},base,{doing:'sitting close to my visitor, humming',lines:[`Sat next to ${me} and hummed the song with no words. It's the one for hard days.`]}))}}
-  if(!o.length){const a=Math.atan2(G.x-YOU.x,G.z-YOU.z),x=YOU.x+Math.sin(a)*1.5,z=YOU.z+Math.cos(a)*1.5,base={p:nearPlace(YOU.x,YOU.z),at:[x,z],tags:['people','cozy'],need:{social:26},hw,face:{x:YOU.x,z:YOU.z},v21c:1};
-   o.push(Object.assign({},base,{doing:'keeping you company',lines:[`${me} needed someone close today. I floated over and stayed. That's the whole story, and it's a good one.`]}),Object.assign({},base,{doing:'keeping you company with a cup of tea',lines:[`${me} was tired, so I made tea and floated over. We didn't say much. The tea did the talking.`]}))}
+   else if(/maybe i'll float over there sometime|i'll see how i feel$/.test(r)){const w=p21Who(String(raw).toLowerCase());if(w)r=w}}catch(e){p21E(e,'feel2')}return V21P.line=r}}
+// by text: the same layer without the "right here" lines (he is not there), and no body
+const P21NEAR=/right here|come (here|sit|float)|next to|stay close|\bsit\b|sitting|bench|happening right|spin for you|look$|squish|from here|stand|blanket on you|stomp|walk|float (here|over)|side\?/;
+{const t0=txGeneral;txGeneral=function(raw,info){try{const f=p21Feel(raw);if(f&&f.k==='come')return pick(['i would if i could float through phones! come find me? 👻','you come to me! i\'ll put the kettle on']);
+  if(f&&f.k!=='hi'){let t=f.t;for(let i=0;i<9&&P21NEAR.test(t);i++){const g=p21Feel(raw);if(!g)break;t=g.t}if(f.b&&f.b.care)p21Care(f.b.care,f.k,1);return t+(/^(rough|lonely|grief|hard)$/.test(f.k)?(/[.!?~💛]$/.test(t)?' ':'. ')+'come by if you like. i\'ll be around':'')}}catch(e){p21E(e,'tx')}return t0.apply(this,arguments)}}
+// real trouble is answered at once and in plain words, whichever way it was typed: a text (even while he sleeps), his talk card (even while he sleeps), his Claude mind, a neighbour
+{const s0=sendText;sendText=function(t){const d=p21Dis(t);if(d&&S.phone&&String(t||'').trim()){try{txAdd('me',String(t).trim().slice(0,280),Date.now(),{});const l=p21Help(d);setTimeout(()=>{try{txAdd('him',l,Date.now(),{});txAdd('him',P21DL.t,Date.now()+1,{});txRefresh();save()}catch(e){p21E(e,'txdis')}},1100);txRefresh();return true}catch(e){p21E(e,'txd')}}return s0.apply(this,arguments)}}
+{const s0=talkSubmit;talkSubmit=function(){const t=TKI.value.trim();if(TK.open&&TK.id==='mocha'&&(G.sleep||MIND.asleep())&&t){const d=p21Dis(t);if(d){clearTimeout(sendTimer);TKI.value='';tkSay(p21Help(d),{you:t,src:'mocha'});return null}const f=p21Feel(t);if(f&&f.b&&f.b.care){clearTimeout(sendTimer);TKI.value='';tkSay(localReply(t),{you:t,src:'sleep'});return null}}return s0.apply(this,arguments)}}
+{const m0=mindChat;mindChat=async function(t){const d=p21Dis(t);if(d){return{reply:V21P.line=p21Help(d)}}try{const f=!p21Dozy()&&p21Feel(t);if(f)p21Answer(f,t,1)}catch(e){p21E(e,'mind')}const r=await m0.apply(this,arguments);if(r&&r.reply)V21P.line=String(r.reply).slice(0,280);return r}}
+{const m0=mindText;mindText=async function(p){if((p||[]).some(m=>p21Dis(m.text)))return[{text:p21DisLine('a')},{text:P21DL.t}];return m0.apply(this,arguments)}}
+// neighbours hear it too: a kind plain line without their jokes and habits
+const P21NL={sad:['oh, {n}. i\'m sorry. sit as long as you like, nobody\'s rushing you','that sounds heavy. thank you for telling me','i\'ve had days like that. they do end. not politely, but they end','you came out anyway. that counts for something','do you want to talk, or do you want something warm? either is fine','i\'m sorry, {n}. does Mocha know? he\'d want to'],glad:['oh, that\'s wonderful, {n}! you\'ve made my day too','well done, you. really','good news travels fast here. may i tell people?','i\'m so happy for you, {n}. does Mocha know yet?']};
+{const n0=npcTyped;npcTyped=async function(id,text){try{const c=CASTB[id];if(c&&c.kind!=='pet'){const d=p21Dis(text),nm=c.name.split(' ')[0];if(d){const t=p21Help(d,nm);return{text:t,raw:t,src:'p21',intent:'care'}}
+   const f=p21Feel(text),g=f&&(/^(proud|happy)$/.test(f.k)?'glad':f.b&&f.b.care&&f.k!=='come'?'sad':'');if(g){const t=p21Pick(P21NL[g]);return{text:t,raw:t,src:'p21',intent:'care'}}}}catch(e){p21E(e,'npct')}return n0.apply(this,arguments)}}
+// his diary does not quote somebody's worst moment
+{const a0=addEntry;addEntry=function(k,t){if(V21P.dis&&Date.now()-V21P.dis<9e4&&/^Talked with .* today\. They said/.test(String(t)))return null;return a0.apply(this,arguments)}}
+// the body answer, at once, whatever he is doing: drawn over it, nothing of his plan is touched
+function p21Answer(f,raw,quiet){const b=f.b||{},walk=camS.mode==='walk',d=Math.hypot(YOU.x-G.x,YOU.z-G.z);
+  if(!quiet&&!TK.open)try{const v=V21P.v.set(G.x,G.y+1,G.z).project(camera),on=mocha.visible&&v.z<1&&Math.abs(v.x)<.9&&Math.abs(v.y)<.9;if(!on){if(walk&&d<14&&d>1.2&&!IN.on&&mocha.visible&&!P21R.on)V21P.ly={t:0,dr:CTL.jx+CTL.jy};else{const p=placeOf(G.x,G.z),ins=!IN.on&&p&&inBuilding(p,G.x,G.z);setTimeout(()=>p21Card(`“${f.t}”`,`Mocha${ins?', from inside':''}, to “${String(raw||'').slice(0,40)}”`,1),300)}}}catch(e){}
+  if(mocha.visible&&(!walk||d<14)||IN.see('mocha')){const c=!!b.care;p21Body(b.g||'nod',{lean:b.lean||0,near:walk?(b.near||0):0,emo:b.emo,dur:c?9:b.near?4.5:3,turn:c?9:4})}
+  if(b.care)p21Care(b.care,f.k);V21P.lastFeel={k:f.k,t:Date.now()}}
+// "come and be with you" goes on offer: for six minutes it is one of the things he can choose the next time he thinks. What he is doing now is not cut short, he may well choose
+// something else, and once he has come it is done. w = what you said, so his diary tells it right
+function p21Care(k,w,far){V21P.cf={t:Date.now(),k,w:w||'',far:far?1:0,done:0,n:0,nx:Date.now()+32e3};V21P.hush=Date.now()+8e3}
+ubAdd('v21care',(a,c)=>{const f=V21P.cf,at=(c&&c.at)||Date.now();return f&&a&&a.v21c&&at-f.t>=0&&at-f.t<36e4?1.1:0});
+// how much it pulls at him: his own warmth and how well he knows you; a very tired or hungry ghost looks after himself first
+function p21Pull(){const n=S.needs||{},tr=S.traits||{};return Math.max(1,15+5*(+tr.sociability||.5)+1.1*tierOf(bondOf('you'))-(n.energy<22?9:0)-(n.snack<18?7:0))}
+function p21CareCands(at){const f=V21P.cf,o=[];if(!f||Math.abs(at-Date.now())>6e4||at-f.t>36e4||f.done||G.mode==='trip'||G.sleep||camS.mode!=='walk'||P21R.on||G.act&&G.act.v21c||Math.hypot(G.x-YOU.x,G.z-YOU.z)>70)return o;
+  if(IN.on&&!IN.see('mocha'))return o;const me=p21Name(),ask=f.w==='come',tea=f.k==='tea',hw=p21Pull()*(f.far?.8:1);// a text pulls a little less than your voice
+  const why=ask?`${me} asked me to come and sit, so I did.`:tea?`${me} was worn out today.`:f.w==='dis'?`${me} told me something true today.`:`${me} was having a hard day.`,add=(b,doing,l)=>o.push(Object.assign({},b,{doing,lines:[why+' '+l]}));
+  if(YOU.seat){const Y=YOU.seat,s=Y.s,j=1-Y.i;if(s.cap>=2&&!s.occ[j]&&s.tag!=='deck'){const q=seatSlot(s,j),b={p:s.p,tags:['people','cozy'],need:{social:30},hw,fx:'benchjoin',seat:s.id,slot:j,at:[q.x,q.z],face:{x:q.x+Math.sin(q.yaw)*6,z:q.z+Math.cos(q.yaw)*6},v21c:1};
+    add(b,'sitting with my visitor','We didn\'t fix anything. We just sat, and it was better than not sitting.');add(b,'sitting with my visitor over a cup of tea','I brought two cups of tea. Mine is only for holding, but I held it well.');add(b,'sitting close to my visitor, humming','I hummed the one with no words. It\'s for days like that.')}}
+  if(!o.length){const a=Math.atan2(G.x-YOU.x,G.z-YOU.z),b={p:nearPlace(YOU.x,YOU.z),at:[YOU.x+Math.sin(a)*1.5,YOU.z+Math.cos(a)*1.5],tags:['people','cozy'],need:{social:26},hw,face:{x:YOU.x,z:YOU.z},v21c:1};
+   add(b,'keeping my visitor company','I floated over and stayed. That\'s the whole story, and it\'s a good one.');add(b,'keeping my visitor company, kettle and all','I made tea and floated over. We didn\'t say much. The tea did the talking.')}
   return o}
 {const m0=musCands;musCands=function(at){let r=null;try{r=m0.apply(this,arguments)}catch(e){r=null}try{const c=p21CareCands(at);if(c.length){r=r?r.slice():[];c.forEach(a=>r.push(a))}}catch(e){p21E(e,'care')}return r}}
+// he has come: something fitting to say instead of a thought about pigeons, one diary line, and the offer is closed
+const P21HI=['there. hi. i\'m here','scoot over a little? …perfect','you don\'t have to talk. i brought the quiet kind of company','i came as soon as i was done. how is it now?','side by side. that\'s better already'];
+{const b0=benchArrive;benchArrive=function(a){if(!a||!a.v21c)return b0.apply(this,arguments);const keep=BENCH_THOUGHTS.splice(0),e0=addEntry;BENCH_THOUGHTS.push(V21P.line=p21Pick(P21HI));addEntry=function(){return null};try{return b0.apply(this,arguments)}finally{addEntry=e0;BENCH_THOUGHTS.length=0;BENCH_THOUGHTS.push(...keep)}}}
+// while he cannot come yet he looks up now and then: a glance, and at most two small words
+const P21CK=['i keep looking over at you. still here','almost done here. are you okay?','*little wave* i haven\'t forgotten','you\'re doing fine, {n}. just so you know'];
+{const u0=updateMocha;updateMocha=function(){const r=u0.apply(this,arguments),f=V21P.cf;if(f&&!f.done){const now=Date.now(),a=G.act;if(now-f.t>36e4)V21P.cf=null;else if(a&&a.v21c){if(G.mode==='activity'){f.done=1;V21P.hush=now+45e3;try{if(a.fx!=='benchjoin')p21Tell(p21Pick(P21HI),3.6);p21Body('warm',{turn:8,dur:8,lean:.05,emo:'heart'})}catch(e){p21E(e,'came')}}}
+   else if(now>f.nx&&f.n<2&&G.mode==='activity'&&!TK.open&&bubbleT<=0&&mocha.visible&&!p21Dozy()&&camS.mode==='walk'&&Math.hypot(G.x-YOU.x,G.z-YOU.z)<12){f.n++;f.nx=now+7e4;V21P.hush=now+5e3;try{p21Body('look',{turn:4,dur:4,lean:.05,near:.3});p21Tell(p21Pick(P21CK),3.4)}catch(e){p21E(e,'glance')}}}return r}}
+// for a few seconds after a hard sentence, and while he sits with you, only what he says to you: no weather, no shopping plans, no old news
+function p21Tell(t,d){V21P.line=t;say(t,d)}
+{const s0=say;say=function(t,dur,think){if(V21P.hush&&Date.now()<V21P.hush&&t!==V21P.line&&!/^…/.test(String(t)))return;return s0.apply(this,arguments)}}
+{const f0=f1Tell;f1Tell=function(now,pre){if(V21P.hush&&Date.now()<V21P.hush&&!pre)return'';return f0.apply(this,arguments)}}
+// sitting down you had no way to speak to him (the talk card makes you stand up): a small button opens the say-bar, with your own line above it
+const P21SB={el:null,on:0,op:0,at:0};
+function p21SayBar(on){P21SB.op=on?1:0;document.body.classList.toggle('chatOpen',!!on);document.body.classList.toggle('p21say',!!on);if(P21SB.el)P21SB.el.textContent=on?'✕':'💬 Talk';if(on)setTimeout(()=>{try{$('#say').focus()}catch(e){}},50);else try{$('#say').blur()}catch(e){}}
+function p21SayTick(){const now=performance.now();if(now<P21SB.at)return;P21SB.at=now+300;const w=!!YOU.seat&&camS.mode==='walk'&&!TK.open&&!P21R.on&&!V21P.arv&&(mocha.visible||IN.see('mocha'))&&G.mode!=='trip'&&Math.hypot(G.x-YOU.x,G.z-YOU.z)<11.5&&!p21BusyBar();if(P21SB.op&&document.body.classList.contains('r9calm')&&document.activeElement!==$('#say'))p21SayBar(0);if(!w&&P21SB.op&&document.activeElement!==$('#say'))p21SayBar(0);if(w===!!P21SB.on)return;P21SB.on=w?1:0;
+  let b=P21SB.el;if(!b){if(!w)return;b=P21SB.el=document.createElement('button');b.id='p21talk';b.textContent='💬 Talk';b.setAttribute('aria-label','Talk to Mocha');b.onclick=e=>{e.stopPropagation();p21SayBar(!P21SB.op)};document.body.appendChild(b)}b.classList.toggle('on',w)}
+function p21BusyBar(){const c=document.body.classList;return c.contains('panelOpen')||c.contains('msgOpen')||c.contains('flfan')||c.contains('ylOn')||c.contains('decoOn')}
+{const u0=updateYou;updateYou=function(dt){const r=u0.apply(this,arguments);p21SayTick();const L=V21P.ly;if(L){// you spoke to him and he is out of the picture: the camera turns to him, softly; your finger ends it
+   L.t+=dt;if(L.t>2.2||camS.mode!=='walk'||L.dr!==CTL.jx+CTL.jy)V21P.ly=null;else{const w=Math.atan2(YOU.x-G.x,YOU.z-G.z)+.16,d=Math.atan2(Math.sin(w-camS.yaw),Math.cos(w-camS.yaw)),k=Math.min(1,dt*2.6);camS.yaw+=d*k;CTL.h=camS.yaw}}return r}}
+addEventListener('pointerdown',e=>{if(e.target&&e.target.id==='c')V21P.ly=null},true);
 // ---------------------------------------------------------------------------------------------------------------------------------------------------------------
 // 10.3 THE NEIGHBOURS SPEAK THEIR OWN WORDS. Per person: who (what Mocha says of them), h first hello, a three "about me" steps, d small daily lines, w weather
 // ({wx} = the weather in a word), m about Mocha, n about a neighbour [id,line], s a running story in parts. Their voice pass (tkVoice) still runs over every line.
@@ -26205,7 +26299,7 @@ function p21Odd(it){const c=it&&it.cat;return c==='food'?'brave':c==='clo'?'bold
 // 10.7 RIDE WITH HIM. Wheel (one turn, a stop of the camera at the top for a photo), Needle (eight seconds up, then round the deck; his house pointed out),
 // Ferry (stand at the rail for one crossing, there and back). Only you ride: the camera and your walker; the machines turn as they always do.
 // He comes along if he wants: "wanna come?" sets the existing wish (hangAsk) and the userBias term 'v21ride' leans his own wheel/needle/ferry acts; a no has a counter-offer.
-const P21R={on:null,v:new THREE.Vector3(),w:new THREE.Vector3(),l:new THREE.Vector3(),el:null};
+const P21R={on:null,v:new THREE.Vector3(),w:new THREE.Vector3(),l:new THREE.Vector3(),n:new THREE.Vector3(1,0,0),el:null,sk:'',wait:0,nr:12,dk:6};
 function p21Low(){const w=byId.wheel;let bi=0,by=1e9;w.gond.forEach((g,i)=>{g.getWorldPosition(P21R.v);if(P21R.v.y<by){by=P21R.v.y;bi=i}});w.gond[bi].getWorldPosition(P21R.w);return{i:bi,x:P21R.w.x,y:P21R.w.y,z:P21R.w.z}}
 function p21RideAsk(k){const d=Math.hypot(G.x-YOU.x,G.z-YOU.z);if(!(mocha.visible&&G.mode!=='trip'&&!G.sleep&&d<22))return;const pl={wheel:'the wheel',needle:'the Needle',ferry:'the ferry'}[k];
   p21Card(`“wanna come?”`,`you ask Mocha about ${pl}`);S.mem.hangAsk={t:Date.now()};V21P.rideAsk={k,t:Date.now()};
@@ -26213,33 +26307,66 @@ function p21RideAsk(k){const d=Math.hypot(G.x-YOU.x,G.z-YOU.z);if(!(mocha.visibl
   setTimeout(()=>{p21Body(tired||busy||scared?'sigh':'hop',{turn:2.5,dur:2.5});if(tired||busy||scared)say(p21Pick(tired?[`i'm a bit sleepy for ${pl}. wave to me from up there? then cocoa after`,`not today, i'm so tired. but i'll watch you from here! bench after?`]:busy?[`i'm in the middle of something! go, go, tell me everything after`,`ooh, next time? i'll wave. save me a story`]:[`my sheet gets wobbly up high. i'll wave from down here! ferry next time?`]),4);
    else say(p21Pick([`ooh! save me a spot, i'll float over if i can 👻`,`yes!! well, maybe! go ahead, i'll catch up`,`${pl}? okay! if i can get there in time`]),3.8)},900)}
 ubAdd('v21ride',(a,c)=>{const q=V21P.rideAsk,at=(c&&c.at)||Date.now();if(!q||!a||at-q.t<0||at-q.t>3e5)return 0;return(q.k==='wheel'&&a.fx==='ride')||(q.k==='ferry'&&a.fx==='ferry')||(q.k==='needle'&&a.p==='needle')?.7:0});
-function p21RideStart(k){if(P21R.on||IN.on)return;const R=P21R.on={k,t:0,top:0,shot:0,pt:0,pn:performance.now()};if(k==='wheel'){const q=p21Low();R.gi=q.i;R.a0=byId.wheel.wheel.rotation.x;R.lowY=q.y}
-  if(k==='ferry'){R.ph0=ferryPh()}p21RideAsk(k);p21RideBtn(true);try{sfx(k==='wheel'?'creakG':k==='needle'?'elevator':'ferry',{x:YOU.x,z:YOU.z,g:.6})}catch(e){}tapStop&&tapStop();return R}
-function p21RideEnd(why){const R=P21R.on;if(!R)return;P21R.on=null;p21RideBtn(false);try{visitor.visible=true}catch(e){}
-  const pl={wheel:'the Waterfront Wheel',needle:'the Sky Needle',ferry:'the ferry'}[R.k];if(why!=='cancel'&&R.t>8){const near=Math.hypot(G.x-YOU.x,G.z-YOU.z)<40&&G.mode!=='trip';
-   if(near||(G.ride&&G.ride.startsWith(R.k)))try{addEntry('Friends',R.k==='wheel'?`${p21Name()} rode the wheel today. I could see them up there, a little dot at the top. I waved until my arm was tired.`:R.k==='needle'?`${p21Name()} went up the Needle. I hope they found my house from up there. It's the one with the lamp.`:`${p21Name()} stood at the rail of the ferry, there and back. I waved from the shore. The ferry tooted. I think it was for me.`,'',Date.now())}catch(e){}
-   toast(`📸 ${pl}: in your album`)}}
-function p21RideBtn(on){let b=P21R.el;if(!b){b=P21R.el=document.createElement('button');b.id='p21ride';b.textContent='Step off';b.onclick=e=>{e.stopPropagation();p21RideEnd('cancel')};document.body.appendChild(b)}b.classList.toggle('on',!!on)}
+function p21RideStart(k){if(P21R.on||IN.on)return;if(V21P.arv)p21ArvEnd(true);const R=P21R.on={k,t:0,top:0,shot:0,pt:0,a:0,pn:performance.now()};P21R.wait=0;try{if(YOU.seat)youStand()}catch(e){}
+  if(k==='wheel'){const q=p21Low(),w=byId.wheel;R.gi=q.i;R.a0=w.wheel.rotation.x;w.wheel.updateWorldMatrix(true,false);P21R.n.set(1,0,0).transformDirection(w.wheel.matrixWorld);P21R.n.y=0;P21R.n.normalize();if(P21R.n.x<0)P21R.n.negate();R.lk=0}
+  p21RideAsk(k);p21RideBtn(k);try{sfx(k==='wheel'?'creakG':k==='needle'?'elevator':'ferry',{x:YOU.x,z:YOU.z,g:.6})}catch(e){}try{tapStop()}catch(e){}JOY.x=JOY.y=0;return R}
+function p21RideEnd(why){const R=P21R.on;if(!R)return;P21R.on=null;p21RideBtn('');try{visitor.visible=camS.mode==='walk';YOU.moving=0;CTL.h=camS.yaw}catch(e){}
+  const pl={wheel:'the Waterfront Wheel',needle:'the Sky Needle',ferry:'the ferry'}[R.k];if(why!=='cancel'&&R.t>8){const near=Math.hypot(G.x-YOU.x,G.z-YOU.z)<40&&G.mode!=='trip'&&!G.sleep;
+   if(near||(G.ride&&String(G.ride).startsWith(R.k)))try{addEntry('Friends',R.k==='wheel'?`${p21Name()} rode the wheel today. I could see them up there, a little dot at the top. I waved until my arm was tired.`:R.k==='needle'?`${p21Name()} went up the Needle. I hope they found my house from up there. It's the one with the lamp.`:`${p21Name()} stood at the rail of the ferry, there and back. I waved from the shore. The ferry tooted. I think it was for me.`,'',Date.now())}catch(e){}}
+  if(R.shot)toast(`📸 ${pl}: in your album`)}
+function p21RideBtn(k){let b=P21R.el;if(!b){b=P21R.el=document.createElement('button');b.id='p21ride';b.onclick=e=>{e.stopPropagation();p21RideEnd('cancel')};document.body.appendChild(b)}b.textContent=k==='needle'?'Go back down':k==='ferry'?'Back to the dock':'Step off';b.classList.toggle('on',!!k);document.body.classList.toggle('p21on',!!k);if(k)try{$('#near').style.display='none'}catch(e){}}
+// no card, note or job offer walks into a ride
+{const b0=popBusy;popBusy=function(){return!!P21R.on||b0.apply(this,arguments)}}
+// a ride ends by itself when something else takes the screen: his room, the map's "Take me there", watch mode, a talk
+function p21RideOff(){return IN.on||camS.mode!=='walk'||TK.open}
+{const f0=fmTele;fmTele=function(){if(P21R.on)p21RideEnd('cancel');P21R.wait=0;return f0.apply(this,arguments)}}
 // the camera of the ride; set where the arrival layer is set, before the bend centre is read
-{const b0=fsBend;fsBend=function(){const R=P21R.on;if(R)try{const n=performance.now(),dt=Math.min(.1,(n-R.pn)/1000);R.pn=n;R.t+=dt;const C=camera,v=P21R.v,l=P21R.l;visitor.visible=false;if(JOY&&Math.hypot(JOY.x,JOY.y)>.3&&R.t>1.5)p21RideEnd('stick');
-   if(R.k==='wheel'){const w=byId.wheel,g=w.gond[R.gi];g.getWorldPosition(v);const turned=Math.abs(w.wheel.rotation.x-R.a0),top=Math.sin(turned/2);// 0 at the bottom, 1 at the top
-     const hold=R.top&&R.t-R.top<4;C.position.set(v.x+1.4,v.y-.55,v.z);const yaw=R.t*.05;l.set(v.x+20*Math.cos(yaw*.5),v.y-6-top*6,v.z+8*Math.sin(yaw*.4));if(!hold)R.lk=(R.lk||l.clone()).lerp(l,Math.min(1,dt*2));C.lookAt(R.lk||l);
-     if(!R.top&&top>.985){R.top=R.t;p21Shot('wheel')}if(turned>6.2||R.t>95)p21RideEnd('done')}
-   else if(R.k==='needle'){const up=Math.min(1,R.t/8),e=up*up*(3-2*up),y=2+(NEL.yt+.3-2)*e;if(R.t<8.2){C.position.set(NEL.cx+.4,y,NEL.cz+.4);l.set(NEL.cx+30,y-4-6*e,NEL.cz+22)}
-     else{const a=(R.t-8.2)*.22+.6,r=4.4;C.position.set(NEL.cx+Math.cos(a)*r,NEL.yt+.4,NEL.cz+Math.sin(a)*r);l.set(NEL.cx+Math.cos(a)*40,NEL.yt-14,NEL.cz+Math.sin(a)*40);
-      const h=byId.home,ha=Math.atan2(h.z-NEL.cz,h.x-NEL.cx),da=Math.atan2(Math.sin(ha-a),Math.cos(ha-a));if(!R.pt&&Math.abs(da)<.25){R.pt=1;p21Card('There\'s his house!','the little one with the lamp in the window');if(G.y>30)p21Body('look',{dur:2})}
-      if(!R.shot&&R.t>14){R.shot=1;p21Shot('needle')}}C.lookAt(l);if(R.t>8.2+2*Math.PI/.22)p21RideEnd('done')}
-   else if(R.k==='ferry'){ferry.updateMatrixWorld();C.position.copy(ferry.localToWorld(v.set(1.6,3.5,-5.8)));l.set(-40,4,10);C.lookAt(l);const ph=ferryPh();if(!R.shot&&ph>.48&&ph<.55){R.shot=1;p21Shot('ferry')}if(R.t>6&&ph<.08&&R.t>60||R.t>100)p21RideEnd('done')}
-   skyDome.position.copy(C.position)}catch(e){p21E(e,'ride');P21R.on=null}return b0.apply(this,arguments)}}
-V21.act.push({id:'p21wheel',near:(x,z)=>{if(P21R.on)return 0;const w=byId.wheel,d=Math.hypot(x-w.x,z-w.z);return d<6.5?d+.05:0},label:'🎡 Ride the wheel',run:()=>p21RideStart('wheel')},
- {id:'p21needle',near:(x,z)=>{if(P21R.on)return 0;const d=Math.hypot(x-NEL.dx,z-NEL.dz);return d<3.6?d+.05:0},label:'🗼 Go up the Needle',run:()=>p21RideStart('needle')},
- {id:'p21ferry',near:(x,z)=>{if(P21R.on)return 0;const d=Math.hypot(x-(FERRY.dockX+8),z-FERRY.dockZ);return d<6?d+.05:0},label:()=>{const ph=ferryPh();return ph<.08||ph>.97?'⛴ Stand at the rail':`⛴ The ferry is back in ${Math.round((1-ph)*FERRY.period)} s`},run:()=>{const ph=ferryPh();if(ph<.08||ph>.97)p21RideStart('ferry');else toast('⛴ she\'s out on the water. wait here, she comes back every minute and a half')}});
+{const b0=fsBend;fsBend=function(){const R=P21R.on;if(R)try{const n=performance.now(),dt=Math.min(.25,Math.max(0,(n-R.pn)/1000));R.pn=n;R.t+=dt;const C=camera,v=P21R.v,l=P21R.l;
+   if(p21RideOff()||(R.t>1.5&&Math.abs(CTL.jx)+Math.abs(CTL.jy)>.5)){p21RideEnd('cancel');return b0.apply(this,arguments)}
+   visitor.visible=false;
+   if(R.k==='wheel'){const w=byId.wheel,g=w.gond[R.gi],N=P21R.n;g.getWorldPosition(v);const turned=Math.abs(w.wheel.rotation.x-R.a0),top=Math.max(0,Math.sin(Math.min(Math.PI,turned/2)));// 0 at the bottom, 1 at the top
+     const hold=R.top&&R.t-R.top<4,o=5.2-3.4*wdE(top*1.6);// low down you lean out past the legs of the wheel, high up you sit in the cabin
+     C.position.set(v.x+N.x*o,v.y-.2+(1-top)*.5,v.z+N.z*o);l.set(-28+Math.sin(R.t*.05)*14,1+top*2,10+Math.sin(R.t*.03)*18);if(!R.lk){R.lk=1;P21R.w.copy(l)}else if(!hold)P21R.w.lerp(l,Math.min(1,dt*2));C.lookAt(P21R.w);
+     p21Clear(R,.6*top);
+     if(!R.top&&top>.985){R.top=R.t;R.shot=1;p21Shot('wheel')}if(turned>6.2||R.t>110)p21RideEnd('done')}
+   else if(R.k==='needle'){// up the outside of the shaft with the Sound in front of you, then once along the deck: the wheel, the streets, his house, the mountain
+     const up=Math.min(1,R.t/8),e=up*up*(3-2*up),s=Math.min(1,Math.max(0,(R.t-10)/26)),a=2.42-2.02*(s*s*(3-2*s)),r=P21R.nr;
+     const y=2.4+(NEL.yt+1.6-2.4)*e;C.position.set(NEL.cx+Math.cos(a)*r,y,NEL.cz+Math.sin(a)*r);l.set(C.position.x+Math.cos(a)*40,y-1.5-10.5*e,C.position.z+Math.sin(a)*40);C.lookAt(l);
+     p21Clear(R,.9*e);
+     if(!R.shot&&R.t>9){R.shot=1;p21Shot('needle')}
+     if(!R.pt&&s>.3){const h=byId.home,ha=Math.atan2(h.z-C.position.z,h.x-C.position.x);if(a<ha+.03){R.pt=1;p21Card('There\'s his house!','behind the trees, with the lamp in the window',1)}}
+     if(R.t>39)p21RideEnd('done')}
+   else if(R.k==='ferry'){// you, at the north rail of the sun deck: the wheel and the town get small, then the open Sound, then home again
+     const ph=ferryPh(),F=ferry.position,big=FERRY.dockX<-98,q=ph>.9?0:ph<.5?wdE((ph-.27)/.2):1-wdE((ph-.6)/.17),far=Math.min(1,Math.max(0,(FERRY.dockX-F.x)/110)),a0=-.62+.47*far,a=a0+(-Math.PI+.6-a0)*q,cx=Math.cos(a),cz=Math.sin(a),dk=F.y+4.6;
+     visitor.visible=true;visitor.position.set(F.x+(big?3.4:1.9),dk,F.z-(big?2.75:1.4));visitor.rotation.y=Math.atan2(cx,cz)+Math.sin(R.t*.3)*.15;
+     C.position.set(visitor.position.x-cx*4.4-cz*.45,dk+2.9+Math.sin(R.t*.9)*.04,visitor.position.z-cz*4.4+cx*.45);l.set(C.position.x+cx*20,dk+1.2,C.position.z+cz*20);C.lookAt(l);
+     if(!R.shot&&ph>.17&&ph<.3){R.shot=1;p21Shot('ferry')}
+     if(!R.pt&&ph>.47&&ph<.6){R.pt=1;p21Card('Out on the Sound','all water and quiet',1)}
+     if(R.t>45&&(ph<.09||ph>.985)||R.t>110)p21RideEnd('done')}
+   skyDome.position.copy(C.position)}catch(e){p21E(e,'ride');P21R.on=null;p21RideBtn('')}return b0.apply(this,arguments)}}
+// clear air up high (the game sets the fog anew every frame; this only pushes it back while you ride)
+function p21Clear(R,k){const F=scene.fog;if(F&&F.far!==R.ff&&WEATHER.kind!=='fog'){F.near*=1+k;F.far*=1+k;R.ff=F.far}}
+// "wait for her": you asked to go aboard while she was out; she comes in, you are still on the dock, you go aboard
+// the end of the dock, wherever it is: the first free planks east of where she lies
+function p21DockX(){if(P21R.dx==null){P21R.dx=FERRY.dockX+8;for(let x=FERRY.dockX+1;x<FERRY.dockX+36;x+=.5)if(walkable(x,FERRY.dockZ)&&youFree(x,FERRY.dockZ)){P21R.dx=x+5;break}}return P21R.dx}
+function p21AtDock(){return Math.hypot(YOU.x-p21DockX(),YOU.z-FERRY.dockZ)<P21R.dk}
+function p21FerryIn(){const ph=ferryPh();return ph<.08||ph>.985}
+{const u0=updateYou;updateYou=function(){if(P21R.wait){if(P21R.on||IN.on||camS.mode!=='walk'||!p21AtDock())P21R.wait=0;else if(!TK.open&&p21FerryIn())p21RideStart('ferry')}return u0.apply(this,arguments)}}
+// the big button, before "Sit": the bite on the bench, or the ride you stand at. A bench far above your head (the Needle's deck) is not a place to sit from down here
+const p21High=s=>(s.y0||0)>navFloor(YOU.x,YOU.z)+2.5;
+function p21Pre(now){if(YOU.seat)return p21EatAct();if(IN.on||P21R.on)return null;for(let i=0;i<SEATS.length;i++){const s=SEATS[i];if((s.y0||0)>2.5&&Math.abs(s.x-YOU.x)<4.5&&Math.abs(s.z-YOU.z)<4.5&&p21High(s)){POP.sc=null;POP.sT=now+300;break}}
+  P21R.sk='';const A=v21Act(YOU.x,YOU.z);if(!A||!/^p21(wheel|needle|ferry)$/.test(A.id))return null;P21R.sk=A.id;return A}
+function p21Sk(id){if(P21R.sk!==id)return false;P21R.sk='';return true}
+{const s0=youSit;youSit=function(s){if(s&&!IN.on&&p21High(s))return false;return s0.apply(this,arguments)}}
+V21.act.push({id:'p21wheel',near:(x,z)=>{if(P21R.on||p21Sk('p21wheel'))return 0;const w=byId.wheel,d=Math.hypot(x-w.x,z-w.z);return d<6.5?d+.05:0},label:'🎡 Ride the wheel',run:()=>p21RideStart('wheel')},
+ {id:'p21needle',near:(x,z)=>{if(P21R.on||p21Sk('p21needle'))return 0;const d=Math.hypot(x-NEL.dx,z-NEL.dz);return d<3.6?d+.05:0},label:'🗼 Go up the Needle',run:()=>p21RideStart('needle')},
+ {id:'p21ferry',near:(x,z)=>{if(P21R.on||p21Sk('p21ferry'))return 0;const d=Math.hypot(x-p21DockX(),z-FERRY.dockZ);return d<P21R.dk?d+.05:0},label:()=>p21FerryIn()?'⛴ Stand at the rail':`⛴ ${P21R.wait?'Boarding':'Wait for the ferry:'} ${P21R.wait?'in ':''}${Math.round((1-ferryPh())*FERRY.period)} s`,run:()=>{if(p21FerryIn())p21RideStart('ferry');else if(P21R.wait){P21R.wait=0;toast('okay, maybe later')}else{P21R.wait=1;toast('⛴ she\'s out on the water. stay on the dock and you\'ll step aboard when she\'s in')}}});
 // ---------------------------------------------------------------------------------------------------------------------------------------------------------------
 // 10.8 THE PHOTO: he turns to the lens, 3-2-1, a flash, the print for two seconds. Also the photos at the top of a ride.
 function p21Print(pid){const url=pid&&PHOTOS[pid];if(!url)return;let el=document.getElementById('p21print');if(el)el.remove();el=document.createElement('div');el.id='p21print';el.innerHTML=`<img alt="your photo" src="${url}">`;document.body.appendChild(el);
   requestAnimationFrame(()=>el.classList.add('on'));setTimeout(()=>el.classList.remove('on'),2100);setTimeout(()=>el.remove(),2500)}
 function p21Flash(){let f=document.getElementById('p21flash');if(!f){f=document.createElement('div');f.id='p21flash';document.body.appendChild(f)}f.classList.remove('on');void f.offsetWidth;f.classList.add('on');try{sfx('shutter',{g:.7})}catch(e){}}
-function p21Shot(k){setTimeout(()=>{p21Flash();const t0=toast;toast=function(){};let pid=null;try{pid=youPhoto()}finally{toast=t0}if(pid)p21Print(pid)},k==='wheel'?600:200)}
+function p21Shot(k){setTimeout(()=>{if(!P21R.on||P21R.on.k!==k)return;p21Flash();const t0=toast,p0=placeOf;let pid=null;toast=function(){};placeOf=()=>byId[k]||null;try{pid=youPhoto()}finally{toast=t0;placeOf=p0}if(pid)p21Print(pid)},k==='wheel'?600:200)}
 {const e0=youEmote;youEmote=function(n){if(n!=='photo'||V21P.cd)return e0.apply(this,arguments);try{if(camS.mode==='walk'){const c=camera.position;YOU.yaw=Math.atan2(c.x-YOU.x,c.z-YOU.z);visitor.rotation.y=YOU.yaw}}catch(e){}
   let el=document.getElementById('p21cd');if(!el){el=document.createElement('div');el.id='p21cd';el.setAttribute('aria-live','polite');document.body.appendChild(el)}V21P.cd=1;const st=[3,2,1];
   st.forEach((n,i)=>setTimeout(()=>{el.textContent=n;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');try{sfx('tok',{g:.4,k:1.3})}catch(e){}if(camS.mode==='walk'){const c=camera.position;YOU.yaw=Math.atan2(c.x-YOU.x,c.z-YOU.z)}},i*650));
@@ -26280,7 +26407,7 @@ p21Ans('lighthouse',3,0,()=>[[byId.lighthouse.x,byId.lighthouse.z]],q=>{sfx('fog
 // 13 the troll: a stony rumble, the ground shivers a moment
 p21Ans('troll',3,0,()=>[[byId.troll.x,byId.troll.z]],q=>{sfx('creakG',{x:q[0],z:q[1],g:.5,k:.6});V21P.shake=performance.now()},q=>[q[0],2.2,q[1]]);
 // 14 the station bell
-p21Ans('station',3,0,()=>[[byId.station.x,byId.station.z]],q=>{sfx('crossing',{x:q[0],z:q[1],g:.4})},q=>[q[0],4,q[1]]);
+p21Ans('station',4.5,0,()=>[[byId.station.x,byId.station.z]],q=>{sfx('crossing',{x:q[0],z:q[1],g:.4})},q=>[q[0],4,q[1]]);
 // 15 the pumpkins in Hollis' patch: a hollow knock
 p21Ans('pumpkin',2.4,0,()=>[TSP.patch],q=>{sfx('knock',{x:q[0],z:q[1],g:.4,k:.7})},q=>[q[0],.5,q[1]]);
 // 16 Wendell's porch chimes
@@ -26296,34 +26423,38 @@ function p21TapWorld(sx,sy){const t0=performance.now();const R=ray.ray,o=R.origi
   // people first: a tap near Mocha or anyone shown keeps its old meaning
   const near=(x,y,z)=>{P.set(x,y,z).project(camera);return P.z<1&&Math.hypot((P.x*.5+.5)*innerWidth-sx,(-P.y*.5+.5)*innerHeight-sy)<56};if(mocha.visible&&near(G.x,G.y+.6,G.z))return false;for(const cc of CAST)if(cc.kind!=='pet'&&tkVis(cc)){cc.obj.getWorldPosition(P21TV.c);if(P21TV.c.distanceTo(c)<30&&near(P21TV.c.x,P21TV.c.y+1,P21TV.c.z))return false}
   for(const A of P21T){if(!A.r)continue;let L;try{L=A.pts()}catch(e){continue}if(!L)continue;for(let i=0;i<L.length;i++){const q=L[i];let p;try{p=A.pt(q)}catch(e){p=null}if(!p)continue;
-    const dx=p[0]-o.x,dy=p[1]-o.y,dz=p[2]-o.z,along=dx*d.x+dy*d.y+dz*d.z;if(along<.5||along>36)continue;const px=dx-d.x*along,py=dy-d.y*along,pz=dz-d.z*along,off=Math.sqrt(px*px+py*py+pz*pz);
+    const dx=p[0]-o.x,dy=p[1]-o.y,dz=p[2]-o.z,along=dx*d.x+dy*d.y+dz*d.z;if(along<.5||along>(A.r>=3?70:36))continue;const px=dx-d.x*along,py=dy-d.y*along,pz=dz-d.z*along,off=Math.sqrt(px*px+py*py+pz*pz);
     if(off<A.r&&off/A.r+along*.004<bd){bd=off/A.r+along*.004;best=[A,q,i]}}}
   // the water: where the ray meets the sea west of the promenade
   if(!best&&d.y<-.02){const tg=-o.y/d.y,x=o.x+d.x*tg,z=o.z+d.z*tg;if(x<-63&&tg<40&&!walkable(x,z)){sfx('splash',{x,z,g:.35});p21Puffs(x,.2,z,6,.6);V21P.tapMs.push(['water',performance.now()-t0]);return true}}
   if(!best)return false;const [A,q,i]=best;try{A.act(q,i)}catch(e){p21E(e,'ans '+A.id)}V21P.tapMs.push([A.id,performance.now()-t0]);if(V21P.tapMs.length>60)V21P.tapMs.shift();return A.pass?'pass':true}
-{const t0=tap;tap=function(x,y,jog){try{if(!IN.on&&!jog&&!P21R.on&&!V21P.arv){ndc.set(x/innerWidth*2-1,-(y/innerHeight)*2+1);ray.setFromCamera(ndc,camera);const r=p21TapWorld(x,y);if(r===true)return}}catch(e){p21E(e,'tap')}return t0.apply(this,arguments)}}
+{const t0=tap;tap=function(x,y,jog){if(P21R.on)return;try{if(!IN.on&&!jog&&!P21R.on&&!V21P.arv){ndc.set(x/innerWidth*2-1,-(y/innerHeight)*2+1);ray.setFromCamera(ndc,camera);const r=p21TapWorld(x,y);if(r===true)return}}catch(e){p21E(e,'tap')}return t0.apply(this,arguments)}}
 // the troll's shiver: a few frames of a small shake of the camera
 {const b0=fsBend;fsBend=function(){try{const s=V21P.shake;if(s){const k=(performance.now()-s)/300;if(k>1)V21P.shake=0;else{const a=(1-k)*.06;camera.position.x+=Math.sin(performance.now()*.09)*a;camera.position.y+=Math.cos(performance.now()*.13)*a}}}catch(e){}return b0.apply(this,arguments)}}
 // the small paper pieces of play (one style sheet): ask card, name card, bag, print, countdown, flash, the ride button
 {const st=document.createElement('style');st.textContent=`
 .p21ask{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translate(-50%,12px);z-index:60;min-width:240px;max-width:86vw;padding:14px 16px 12px;background:#FFF6E6;color:#3A2A22;border:1px solid #D9C2A0;border-radius:14px;box-shadow:0 4px 0 rgba(58,42,34,.18);font:600 15px/1.35 ui-rounded,system-ui,sans-serif;opacity:0;transition:opacity .22s,transform .22s}
-.p21ask.on{opacity:1;transform:translate(-50%,0)}.p21ask p{margin:0 0 10px}.p21ask div{display:flex;gap:8px;justify-content:flex-end}.p21ask button{font:700 14px ui-rounded,system-ui,sans-serif;padding:10px 14px;min-height:44px;border-radius:11px;border:1px solid #CDB48E;background:#fff;color:#3A2A22}.p21ask button.y{background:#B4482E;border-color:#8E3522;color:#fff}
+.p21ask.on{opacity:1;transform:translate(-50%,0)}.p21ask p{margin:0 0 10px}.p21ask div{display:flex;gap:8px;justify-content:flex-end}.p21ask button{font:700 14px ui-rounded,system-ui,sans-serif;padding:10px 14px;min-height:44px;border-radius:11px;border:1px solid #CDB48E;background:#fff;color:#3A2A22}#p21help{width:min(350px,92vw);box-sizing:border-box;bottom:auto;top:calc(84px + env(safe-area-inset-top))}#p21help p{font-weight:500}#p21help small{font-size:13px;color:#5d4a3c}#p21help div{flex-wrap:wrap}.p21ask a{display:inline-flex;align-items:center;font:700 14px ui-rounded,system-ui,sans-serif;padding:0 14px;min-height:44px;border-radius:11px;border:1px solid #CDB48E;background:#fff;color:#3A2A22;text-decoration:none}.p21ask button.y{background:#B4482E;border-color:#8E3522;color:#fff}
 #p21card{position:fixed;left:50%;top:calc(62% - 20px);transform:translate(-50%,-8px) rotate(-1.2deg);z-index:30;pointer-events:none;padding:9px 18px 8px;background:#FFF6E6;color:#3A2A22;border:1px solid #D9C2A0;border-radius:10px;box-shadow:0 3px 0 rgba(58,42,34,.16);text-align:center;opacity:0;transition:opacity .35s,transform .35s;max-width:80vw}
-#p21card.on{opacity:1;transform:translate(-50%,0) rotate(-1.2deg)}#p21card b{display:block;max-width:300px;font:700 17px/1.25 Georgia,"Times New Roman",serif}#p21card small{display:block;margin-top:2px;font:600 12px/1.3 ui-rounded,system-ui,sans-serif;color:#7a6656}
+#p21card.on{opacity:1;transform:translate(-50%,0) rotate(-1.2deg)}#p21card b{display:block;max-width:300px;font:700 17px/1.25 Georgia,"Times New Roman",serif}#p21card small{display:block;margin-top:2px;font:600 13px/1.3 ui-rounded,system-ui,sans-serif;color:#6a5646}
 #p21bag{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,16px);z-index:61;display:flex;gap:12px;align-items:center;padding:12px 14px;width:min(360px,92vw);box-sizing:border-box;background:#FFF6E6;color:#3A2A22;border:1px solid #D9C2A0;border-radius:14px;box-shadow:0 4px 0 rgba(58,42,34,.18);opacity:0;transition:opacity .25s,transform .25s;font:600 14px/1.3 ui-rounded,system-ui,sans-serif}
 #p21bag.on{opacity:1;transform:translate(-50%,0)}#p21bag .bg{position:relative;flex:0 0 64px;height:70px}#p21bag .bk,#p21bag .fr{position:absolute;left:6px;right:6px;bottom:0;border-radius:3px 3px 6px 6px}
 #p21bag .bk{top:18px;background:#C9A26E}#p21bag .fr{top:30px;background:linear-gradient(#D9B27C,#C79A62);clip-path:polygon(0 0,18% 9%,36% 0,54% 9%,72% 0,90% 9%,100% 0,100% 100%,0 100%);z-index:2}
 #p21bag .it{position:absolute;left:12px;top:6px;width:40px;height:40px;z-index:1;animation:p21hop .75s cubic-bezier(.3,.7,.4,1) both}#p21bag .it.emo{font-size:32px;line-height:40px;text-align:center}
 @keyframes p21hop{0%{transform:translate(var(--fx,0),var(--fy,-60px)) scale(1.2)}55%{transform:translate(calc(var(--fx,0)*.3),-46px) scale(1)}100%{transform:translate(0,10px) scale(.95)}}
 #p21bag .tx{flex:1;min-width:0}#p21bag .tx b{display:block;font-size:15px}#p21bag .q{display:block;margin:3px 0 0;color:#6a5646;font:italic 600 13px/1.3 Georgia,serif}#p21bag .ch{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-#p21bag .ch button{font:700 13px ui-rounded,system-ui,sans-serif;padding:8px 11px;min-height:40px;border-radius:10px;border:1px solid #CDB48E;background:#fff;color:#3A2A22}
+#p21bag .ch button{font:700 13px ui-rounded,system-ui,sans-serif;padding:8px 12px;min-height:44px;border-radius:10px;border:1px solid #CDB48E;background:#fff;color:#3A2A22}
 .p21mine{background:#E3F0DA!important;color:#2E5A2A!important}
 #p21print{position:fixed;left:50%;top:46%;transform:translate(-50%,-50%) rotate(2deg) scale(.86);z-index:62;pointer-events:none;padding:8px 8px 22px;background:#fffaf2;box-shadow:0 8px 24px rgba(0,0,0,.28);border-radius:4px;opacity:0;transition:opacity .3s,transform .35s}
 #p21print.on{opacity:1;transform:translate(-50%,-50%) rotate(-2deg) scale(1)}#p21print img{display:block;width:min(62vw,300px);height:auto;border-radius:2px}
 #p21cd{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%) scale(.6);z-index:62;pointer-events:none;font:800 84px/1 ui-rounded,system-ui,sans-serif;color:#fff;text-shadow:0 3px 0 rgba(58,42,34,.45);opacity:0}
 #p21cd.on{animation:p21cd .6s ease-out both}@keyframes p21cd{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}30%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
 #p21flash{position:fixed;inset:0;z-index:63;pointer-events:none;background:#fff;opacity:0}#p21flash.on{animation:p21fl .45s ease-out both}@keyframes p21fl{0%{opacity:.85}100%{opacity:0}}
-#p21ride{position:fixed;right:16px;bottom:calc(170px + env(safe-area-inset-bottom));z-index:31;display:none;font:700 15px ui-rounded,system-ui,sans-serif;padding:12px 16px;min-height:48px;border-radius:24px;border:1px solid #CDB48E;background:#FFF6E6;color:#3A2A22;box-shadow:0 3px 0 rgba(58,42,34,.16)}#p21ride.on{display:block}
+#p21talk{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:calc(max(12px,env(safe-area-inset-bottom)) + 196px);z-index:31;display:none;font:700 15px ui-rounded,system-ui,sans-serif;padding:0 18px;min-height:46px;border-radius:24px;border:0;background:#FFF8EC;color:#3A2A22;box-shadow:0 0 0 2px #E3C08E,0 4px 0 rgba(58,36,32,.22)}#p21talk.on{display:block}body.r9calm #p21talk{opacity:0;pointer-events:none}
+body.walk.p21say #chatwrap{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 252px)!important;z-index:32}@media (orientation:landscape) and (max-height:520px){#p21talk{bottom:auto;top:calc(76px + env(safe-area-inset-top))}body.walk.p21say #chatwrap{bottom:max(10px,env(safe-area-inset-bottom))!important}}
+#p21ride{position:fixed;right:16px;bottom:calc(28px + env(safe-area-inset-bottom));z-index:31;display:none;font:700 15px ui-rounded,system-ui,sans-serif;padding:12px 16px;min-height:48px;border-radius:24px;border:1px solid #CDB48E;background:#FFF6E6;color:#3A2A22;box-shadow:0 3px 0 rgba(58,42,34,.16)}#p21ride.on{display:block}
+#p21card.hi{top:calc(120px + env(safe-area-inset-top))}
+body.p21on #joy,body.p21on #near,body.p21on #zoom,body.p21on #emoteBtn,body.p21on #flSat,body.p21on #flDots,body.p21on #edge,body.p21on #labels,body.p21on .cabChip{display:none!important}
 @media (prefers-reduced-motion:reduce){#p21bag .it{animation:none}#p21cd.on{animation:none;opacity:1}}`;document.head.appendChild(st)}
 try{window.__mocha.play=()=>({arv:V21P.arv&&{t:V21P.arv.t,name:V21P.arv.name},fog:Object.assign({},V21P.fog,{k:wdF.k}),cf:V21P.cf,ride:P21R.on&&{k:P21R.on.k,t:P21R.on.t},tap:V21P.tapMs.slice(-30),err:V21P.err,p21:S.p21})}catch(e){}
 // ==== V21 PLAY B END ====
