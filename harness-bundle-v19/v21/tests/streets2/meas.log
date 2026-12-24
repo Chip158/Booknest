@@ -1,0 +1,20 @@
+t0 boot 3833 main-mid-west 123/179k  main-mid-east 132/205k  market-corner 98/219k  cafe 121/276k  fog-street 113/154k  mocha-gate 174/239k  square 84/175k  promenade 58/125k  needle 57/117k  alley 84/175k  lookout 60/100k
+{"glow":373,"pool":141,"sign":{"cells":42,"strips":9,"keys":61},"prog":77,"tex":245,"geo":365,"tier":"phone"} errs 0 
+t1 boot 3614 main-mid-west 121/181k  main-mid-east 130/205k  market-corner 98/221k  cafe 121/278k  fog-street 115/154k  mocha-gate 174/239k  square 82/177k  promenade 58/127k  needle 57/117k  alley 84/175k  lookout 66/100k
+{"glow":373,"pool":141,"sign":{"cells":42,"strips":9,"keys":61},"prog":77,"tex":250,"geo":377,"tier":"phone"} errs 0 
+t0 boot 3506 main-mid-west 120/179k  main-mid-east 130/203k  market-corner 98/219k  cafe 121/276k  fog-street 113/154k  mocha-gate 174/239k  square 82/175k  promenade 59/125k  needle 57/117k  alley 84/175k  lookout 60/100k
+{"glow":373,"pool":141,"sign":{"cells":42,"strips":9,"keys":61},"prog":77,"tex":245,"geo":362,"tier":"phone"} errs 0 
+t1 boot 2913 main-mid-west 124/183k  main-mid-east 127/202k  market-corner 98/221k  cafe 122/278k  fog-street 113/154k  mocha-gate 175/239k  square 83/177k  promenade 60/127k  needle 57/117k  alley 84/175k  lookout 62/100k
+{"glow":373,"pool":141,"sign":{"cells":42,"strips":9,"keys":61},"prog":77,"tex":253,"geo":376,"tier":"phone"} errs 0 
+town0 fall boot 2919 main-mid-west 124/301k  main-mid-east 115/241k  market-corner 113/281k  cafe 131/286k  fog-street 116/252k  mocha-gate 163/285k  square 87/203k  promenade 70/180k  needle 65/136k  alley 95/298k  lookout 70/119k
+{"glow":371,"pool":163,"sign":{"cells":14,"strips":9,"keys":23},"prog":77,"tex":134,"geo":481,"tier":"phone"} errs 0 
+town1 fall boot 3737 main-mid-west 126/304k  main-mid-east 117/243k  market-corner 113/283k  cafe 133/289k  fog-street 117/252k  mocha-gate 164/285k  square 158/343k  promenade 68/182k  needle 65/136k  alley 97/298k  lookout 71/119k
+{"glow":371,"pool":163,"sign":{"cells":14,"strips":9,"keys":23},"prog":77,"tex":134,"geo":469,"tier":"phone"} errs 0 
+town0 fall boot 3242 main-mid-west 125/302k  main-mid-east 113/241k  market-corner 114/291k  cafe 131/286k  fog-street 116/252k  mocha-gate 163/285k  square 90/212k  promenade 70/180k  needle 65/136k  alley 95/298k  lookout 73/119k
+{"glow":371,"pool":163,"sign":{"cells":14,"strips":9,"keys":23},"prog":76,"tex":132,"geo":484,"tier":"phone"} errs 0 
+town1 fall boot 3412 main-mid-west 122/304k  main-mid-east 116/243k  market-corner 113/283k  cafe 132/288k  fog-street 113/252k  mocha-gate 164/285k  square 89/206k  promenade 68/182k  needle 65/136k  alley 93/298k  lookout 69/119k
+{"glow":371,"pool":163,"sign":{"cells":14,"strips":9,"keys":23},"prog":77,"tex":132,"geo":483,"tier":"phone"} errs 0 
+town0 winter boot 3527 main-mid-west 123/284k  main-mid-east 116/242k  market-corner 116/281k  cafe 143/314k  fog-street 115/256k  mocha-gate 172/282k  square 199/365k  promenade 72/189k  needle 70/155k  alley 93/305k  lookout 76/133k
+{"glow":446,"pool":170,"sign":{"cells":15,"strips":15,"keys":30},"prog":81,"tex":124,"geo":519,"tier":"phone"} errs 0 
+town1 winter boot 3558 main-mid-west 121/286k  main-mid-east 117/242k  market-corner 117/283k  cafe 143/316k  fog-street 113/256k  mocha-gate 185/286k  square 203/367k  promenade 71/191k  needle 71/155k  alley 92/305k  lookout 68/133k
+{"glow":446,"pool":170,"sign":{"cells":15,"strips":15,"keys":30},"prog":81,"tex":121,"geo":500,"tier":"phone"} errs 0 

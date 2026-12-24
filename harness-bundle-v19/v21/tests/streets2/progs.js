@@ -1,0 +1,1 @@
+JSON.stringify([renderer.info.programs.length,renderer.info.programs.filter(p=>/Basic/.test(p.name)).map(p=>p.cacheKey.length+':'+p.usedTimes+':'+[...p.cacheKey].reduce((h,c)=>(h*31+c.charCodeAt(0))|0,7))])

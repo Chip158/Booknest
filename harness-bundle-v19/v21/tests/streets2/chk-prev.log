@@ -1,0 +1,77 @@
+{"err":0,"nav":["station:back"],"floor":[0.2,0.2,0.2,0],"free":["centre true","lead-in true","feet true","gap SE true","gap SW false","trivia true","stones true","bed E false","bed S false","bed W false","border false"],"top":0.483}
+errs 0 
+{"err":0,"nav":["station:back"],"floor":[0.2,0.2,0.2,0],"free":["centre true","lead-in true","feet true","gap SE true","gap SW false","trivia true","stones true","bed E false","bed S false","bed W false","border false"],"top":0.397}
+errs 0 
+{"err":0,"nav":["station:back"],"floor":[0.2,0.2,0.2,0],"free":["centre true","lead-in true","feet true","gap SE true","gap SW false","trivia true","stones true","bed E false","bed S false","bed W false","border false"],"top":0.381}
+errs 0 
+cr 127/303k
+mc 114/293k
+{"glow":371,"pool":163,"prog":77} errs 0 
+cr 119/264k
+{"glow":372,"pool":163,"prog":77} errs 0 
+cr 127/312k
+eval snow
+road 72/211k
+back 193/392k
+{"glow":446,"pool":170,"prog":81} errs 0 
+== trees (cmp t0 t1)
+errs 0 
+errs 0 
+trees 285 285 gone [] new []
+{"t":0,"prog":52,"pool":110,"glow":447,"sign":{"cells":43,"strips":15,"keys":68},"nav":["station:back"],"navN":474,"seats":72,"colc":487,"cols":315}
+{"t":0,"prog":52,"pool":110,"glow":447,"sign":{"cells":43,"strips":15,"keys":68},"nav":["station:back"],"navN":474,"seats":72,"colc":503,"cols":315}
+== smoke
+1 {"xp":0,"coins":150,"you":120,"diary":1,"keys":103,"mode":"activity","act":"sleeping on his blanket nest","mainShown":true} errs []
+9 {"xp":0,"coins":150,"you":120,"diary":1,"keys":103,"mode":"travel","act":"browsing home goods","mainShown":true} errs []
+15 {"xp":0,"coins":150,"you":120,"diary":1,"keys":103,"mode":"idle","act":null,"mainShown":true} errs []
+21 {"xp":0,"coins":150,"you":120,"diary":1,"keys":103,"mode":"travel","act":"checking the mail","mainShown":true} errs []
+== saves
+saves/save14.json missing keys [] shrunk [] owned 0 -> 0 lost 0 diary 73 -> 74 not found 0 xp 571 581 disc 2 2 you 940 940 | 0 mocha-dev,mocha-seattle-v1,mocha-you,mocha-gfx,mocha-tab errs 0
+saves/save60.json missing keys [] shrunk [ 'f8q 2>0' ] owned 2 -> 4 lost 0 diary 160 -> 160 not found 3 xp 2357 2367 disc 2 2 you 900 908 | 0 mocha-dev,mocha-seattle-v1,mocha-you,mocha-gfx,mocha-tab errs 0
+saves/save-v18.json missing keys [] shrunk [ 'mbox 1>0' ] owned 1 -> 1 lost 0 diary 58 -> 128 not found 0 xp 458 1112 disc 2 2 you 891 908 | 0 mocha-dev,mocha-seattle-v1,mocha-you,mocha-gfx,mocha-tab errs 0
+== tour
+390 start errs 0 []
+390 walk errs 0 []
+390 walked 23.3
+390 walked errs 0 []
+390 tab-diary errs 0 []
+390 tab-mocha errs 0 []
+390 tab-town errs 0 []
+390 tab-you errs 0 []
+390 tab-set errs 0 []
+390 look errs 0 []
+390 map errs 0 []
+390 furn errs 0 []
+390 wendell errs 0 []
+390 info {"c":1,"t":2,"p":83,"g":400,"x":244,"mode":"walk","wk":41}
+390 ALL errs []
+== joined town: smoke 13
+errs []
+== static
+__ev in index: 0
+is built, the clock may run
+})();
+</script>
+</body>
+</html>
+ok 4965113
+syntax ok
+cr 121/288k
+{"glow":370,"pool":163,"prog":77} errs 0 
+town0 2026-10-20 boot 3655 main-mid-west 126/302k  main-mid-east 118/243k  market-corner 113/281k  cafe 131/286k  fog-street 112/251k  mocha-gate 163/285k  square 92/212k  promenade 70/180k  needle 65/136k  alley 91/298k  lookout 70/120k
+{"glow":371,"pool":163,"sign":{"cells":14,"strips":9,"keys":23},"prog":77,"tex":134,"geo":468,"tier":"phone"} errs 0 
+town1 2026-10-20 boot 3342 main-mid-west 122/304k  main-mid-east 118/243k  market-corner 113/283k  cafe 131/288k  fog-street 112/252k  mocha-gate 163/285k  square 90/215k  promenade 66/182k  needle 65/136k  alley 91/298k  lookout 69/119k
+{"glow":371,"pool":163,"sign":{"cells":14,"strips":9,"keys":23},"prog":76,"tex":132,"geo":464,"tier":"phone"} errs 0 
+town0 2026-12-22 boot 3533 main-mid-west 123/284k  main-mid-east 116/242k  market-corner 116/281k  cafe 143/314k  fog-street 116/256k  mocha-gate 172/282k  square 200/365k  promenade 72/189k  needle 70/155k  alley 93/305k  lookout 70/133k
+{"glow":446,"pool":170,"sign":{"cells":15,"strips":15,"keys":30},"prog":81,"tex":122,"geo":513,"tier":"phone"} errs 0 
+town1 2026-12-22 boot 3373 main-mid-west 119/286k  main-mid-east 116/242k  market-corner 117/284k  cafe 143/316k  fog-street 117/257k  mocha-gate 185/286k  square 200/367k  promenade 68/191k  needle 70/155k  alley 92/305k  lookout 71/134k
+{"glow":446,"pool":170,"sign":{"cells":15,"strips":15,"keys":30},"prog":81,"tex":125,"geo":517,"tier":"phone"} errs 0 
+t0 2026-10-20 boot 2514 main-mid-west 122/181k  main-mid-east 127/202k  market-corner 98/219k  cafe 122/276k  fog-street 112/154k  mocha-gate 175/239k  square 84/175k  promenade 58/125k  needle 57/117k  alley 84/175k  lookout 61/100k
+{"glow":373,"pool":141,"sign":{"cells":42,"strips":9,"keys":61},"prog":77,"tex":253,"geo":376,"tier":"phone"} errs 0 
+t1 2026-10-20 boot 2606 main-mid-west 126/183k  main-mid-east 127/202k  market-corner 98/221k  cafe 122/278k  fog-street 114/154k  mocha-gate 175/239k  square 84/177k  promenade 60/127k  needle 57/117k  alley 82/175k  lookout 63/100k
+{"glow":373,"pool":141,"sign":{"cells":42,"strips":9,"keys":61},"prog":77,"tex":253,"geo":378,"tier":"phone"} errs 0 
+t0 exact [127,202359,[[ static e0cd8368a8d4f8fafad426c56b41448a  -
+t1 exact [127,202359,[[ static e0cd8368a8d4f8fafad426c56b41448a  -
+town0 exact [116,243320,[[ static 3f54ca65e9ae8acd5ca82c6c8aff8121  -
+town1 exact [116,243320,[[ static 3f54ca65e9ae8acd5ca82c6c8aff8121  -
+ALLDONE

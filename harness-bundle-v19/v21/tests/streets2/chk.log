@@ -1,0 +1,101 @@
+cr 128/311k
+mc 115/302k
+{"glow":371,"pool":163,"prog":77} errs 0 
+cr 120/272k
+{"glow":372,"pool":163,"prog":77} errs 0 
+cr 131/336k
+eval snow
+road 72/209k
+back 204/392k
+{"glow":446,"pool":170,"prog":81} errs 0 
+eval snow
+w55 72/190k
+w 74/210k
+e 204/392k
+mid 91/249k
+cr 133/333k
+{"glow":446,"pool":170,"prog":81} errs 0 
+eval snow
+w55 73/191k
+w 74/211k
+e 194/389k
+mid 88/245k
+cr 133/321k
+{"glow":444,"pool":170,"prog":81} errs 0 
+cr 128/314k
+mc 115/304k
+{"glow":371,"pool":163,"prog":76} errs 0 
+cr 123/290k
+{"glow":372,"pool":163,"prog":77} errs 0 
+cr 131/339k
+eval snow
+road 76/212k
+back 193/390k
+{"glow":446,"pool":170,"prog":81} errs 0 
+eval snow
+w55 69/192k
+w 71/212k
+e 205/394k
+mid 84/242k
+cr 132/335k
+{"glow":446,"pool":170,"prog":81} errs 0 
+eval snow
+w55 73/193k
+w 75/213k
+e 195/391k
+mid 88/247k
+cr 134/323k
+{"glow":444,"pool":170,"prog":81} errs 0 
+== trees (cmp t0 t1)
+errs 0 
+errs 0 
+trees 285 285 gone [] new []
+{"t":0,"prog":52,"pool":110,"glow":447,"sign":{"cells":43,"strips":15,"keys":68},"nav":["station:back"],"navN":474,"seats":72,"colc":487,"cols":315}
+{"t":0,"prog":52,"pool":110,"glow":447,"sign":{"cells":43,"strips":15,"keys":68},"nav":["station:back"],"navN":474,"seats":72,"colc":503,"cols":315}
+== smoke
+1 {"xp":0,"coins":150,"you":120,"diary":1,"keys":103,"mode":"activity","act":"sleeping on his blanket nest","mainShown":true} errs []
+9 {"xp":0,"coins":150,"you":120,"diary":1,"keys":103,"mode":"travel","act":"using a library computer","mainShown":true} errs []
+15 {"xp":0,"coins":150,"you":120,"diary":1,"keys":103,"mode":"travel","act":"shopping for little presents","mainShown":true} errs []
+21 {"xp":0,"coins":150,"you":120,"diary":1,"keys":103,"mode":"travel","act":"asking Monty about movies and film history","mainShown":true} errs []
+== saves
+saves/save14.json missing keys [] shrunk [] owned 0 -> 0 lost 0 diary 73 -> 74 not found 0 xp 571 591 disc 2 2 you 940 940 | 0 mocha-dev,mocha-seattle-v1,mocha-you,mocha-gfx,mocha-photos,mocha-tab errs 0
+saves/save60.json missing keys [] shrunk [ 'mbox 2>1', 'f8q 2>0' ] owned 2 -> 4 lost 0 diary 160 -> 160 not found 3 xp 2357 2377 disc 2 2 you 900 908 | 0 mocha-dev,mocha-seattle-v1,mocha-you,mocha-gfx,mocha-tab errs 0
+saves/save-v18.json missing keys [] shrunk [] owned 1 -> 3 lost 0 diary 58 -> 126 not found 0 xp 458 1107 disc 2 2 you 891 908 | 0 mocha-dev,mocha-seattle-v1,mocha-you,mocha-gfx,mocha-photos,mocha-tab errs 0
+== tour
+390 start errs 0 []
+390 walk errs 0 []
+390 walked 25.4
+390 walked errs 0 []
+390 tab-diary errs 0 []
+390 tab-mocha errs 0 []
+390 tab-town errs 0 []
+390 tab-you errs 0 []
+390 tab-set errs 0 []
+390 look errs 0 []
+390 map errs 0 []
+390 furn errs 0 []
+390 wendell errs 0 []
+390 info {"c":1,"t":2,"p":83,"g":375,"x":250,"mode":"walk","wk":41}
+390 ALL errs []
+== joined town: smoke 13
+errs []
+== static
+__ev in index: 0
+is built, the clock may run
+})();
+</script>
+</body>
+</html>
+ok 4966804
+syntax ok
+town0 2026-12-22 boot 3448 main-mid-west 121/279k  main-mid-east 116/242k  market-corner 120/292k  cafe 138/305k  fog-street 113/245k  mocha-gate 172/283k  square 200/367k  promenade 70/192k  needle 70/155k  alley 88/229k  lookout 71/133k
+{"glow":446,"pool":170,"sign":{"cells":15,"strips":15,"keys":30},"prog":81,"tex":121,"geo":503,"tier":"phone"} errs 0 
+town1 2026-12-22 boot 3364 main-mid-west 121/281k  main-mid-east 116/242k  market-corner 118/294k  cafe 138/307k  fog-street 114/245k  mocha-gate 172/283k  square 201/374k  promenade 72/194k  needle 70/155k  alley 90/229k  lookout 73/133k
+{"glow":446,"pool":170,"sign":{"cells":15,"strips":15,"keys":30},"prog":80,"tex":124,"geo":516,"tier":"phone"} errs 0 
+town0 2026-10-20 boot 2886 main-mid-west 122/297k  main-mid-east 113/242k  market-corner 114/292k  cafe 126/278k  fog-street 110/240k  mocha-gate 163/286k  square 86/190k  promenade 68/183k  needle 65/137k  alley 87/221k  lookout 69/119k
+{"glow":371,"pool":163,"sign":{"cells":14,"strips":9,"keys":23},"prog":77,"tex":134,"geo":479,"tier":"phone"} errs 0 
+town1 2026-10-20 boot 3251 main-mid-west 125/301k  main-mid-east 118/245k  market-corner 114/294k  cafe 126/280k  fog-street 112/240k  mocha-gate 163/286k  square 89/201k  promenade 70/185k  needle 65/137k  alley 87/221k  lookout 69/119k
+{"glow":371,"pool":163,"sign":{"cells":14,"strips":9,"keys":23},"prog":76,"tex":134,"geo":467,"tier":"phone"} errs 0 
+town0 exact [117,245002,[[
+town1 exact [117,245002,[[
+ALLDONE
