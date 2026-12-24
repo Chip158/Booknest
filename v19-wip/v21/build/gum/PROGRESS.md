@@ -41,3 +41,11 @@
 - [critic] src/tm.sh = market's finished copy + mine + new people (tm/). Found there: a sign over the arch would hide behind the market's canopy. Sign now small and high in the arch crown, cream on pink; box office still shows under it.
 - [critic] round enamel sign 'Bubble GUM Alley' on the left foot of the arch (visible under the market's canopy), marquee .14 lower so its name shows from the box office, last beam gone, ducts end before the marquee, curtains in the bridge windows.
 - [critic] near rule also for painted things (V2N) unless somebody stands in between: arch and sign stay whole. Words on the walls bigger and brighter. Checked in the merged copy tm/ in both phone directions.
+- [critic] rain drips off both edges of the long roof, giggles behind the theatre doors on show nights, far gulls; posters in the bare corner of the court; follow view also folds the postcard wall; own fresh gum brighter. Now measuring.
+- [critic] hide rule finer (gum-e not drawn from before the arch); seen.js and hall.js: nothing visible left out. Triangles: bulbs, theatre windows, pumpkins cut.
+- [critic] check.sh on 4240fb74 clean (w/chk9.log). Next: cpu, sixty, meas2, whole-town peel check, BA + BEST pictures.
+- [critic] 60 pieces: 9.9k triangles (15k), all there. cpu +62 ms. Now BEST candidates (cr/b) and BA.
+- [critic] jars, bread and pickles behind the barred windows; lamp light on the gum softer (white letters no longer burn out).
+- [critic] found the reason for the bony letters and drips: the rope's side vector flipped where a stroke stood upright. Fixed: letters are soft rolls now. White gum no longer burns out. Lintel gap over the windows closed.
+- [critic] BEST.png and BA-gum.png made; FINAL candidate 90d36201 in w/final.md5, running all checks on it (w/chk11.log).
+- [critic] DONE. Final file 1aa5bc19 (w/final.md5), check.sh clean (w/chk12.log), BA-gum.png, BEST.png, RESULT.md renewed. Test copies t/ ts/ tm/ ti/ are never to be merged.
