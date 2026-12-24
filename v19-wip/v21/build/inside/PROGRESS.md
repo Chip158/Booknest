@@ -21,3 +21,7 @@
 - 10:20 (critic) rooms: cinema rebuilt (plush seats, low wall, projector on rods, popcorn cart, wall fans, stage), station clock in a ring + real departures + pictures, workshop tools, fish tanks with weed and hoods, pantry rail and a real back door, library and cinema brighter, wider ways in pet shop, library, phones
 - 11:00 (critic) catch pictures final (Mocha with the fish on his head, you with Mocha and Gus), walking robot 260 steps in 7 rooms: never inside goods. Now night looks, then street budget, check.sh, saves, merge, BEST.png
 - 11:35 (critic) check.sh clean on the new file, street budget equal or lower than base2, 83 programs. Now base2 with the same old save, trial merge, outside throw, cpu, pictures
+- 12:20 (critic) final file: check.sh clean again; now pictures (BA, THROW, ROOMS-all, BEST) and RESULT.md
+- 13:10 (critic) last code: darker, bigger fish that flies upright, nobody talks into the show, he turns to Mocha when Mocha has it. check.sh runs a third time
+- 13:50 (critic) trial merge showed: the market job takes Luma, Dale, Birch, Pippin outside in the afternoon, so the hall was empty of customers there; and Gus walked 30 s from the hall to his stall when you left. Both repaired
+- 14:40 (critic) DONE: check.sh clean on the final file (md5 e1775757): syntax, 0 __ev, 1/9/15/21 errs [], three saves, tour errs []. In that one tour run his first tap on the walk button did nothing (walked 0.0); four other runs walked 15 to 20, two of them on this very file. RESULT.md, BA, THROW, ROOMS-all, BEST renewed

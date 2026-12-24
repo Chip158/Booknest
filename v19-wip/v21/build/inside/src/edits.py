@@ -133,3 +133,4 @@ ed("RS.bakery={walls:null,build(p,R,A){","RS.bakery={walls:null,build(p,R,A){for
 # ---- the phone shop: a wider way between the two tables
 ed("['table',1.5,.9,2.0,1.0,{h:1.0,col:'#c9a77a'}]],pend:[[-1.9,-.8],[1.5,.9],[2.5,-2.7]]","['table',2.0,.9,2.0,1.0,{h:1.0,col:'#c9a77a'}]],pend:[[-1.9,-.8],[2.0,.9],[2.5,-2.7]]")
 ed("[[-1.9,-.8,2.2,4],[1.5,.9,2.0,3]].forEach(([x,z,w,n],ti)","[[-1.9,-.8,2.2,4],[2.0,.9,2.0,3]].forEach(([x,z,w,n],ti)")
+ed("for(const x of [-6,6]){const gl=glow('#ffcf80',2.5,.4);gl.position.set(x,2,zb+.6);g.add(gl)}drawIdleScreen()","for(const x of [-6,6]){const gl=glow('#ffcf80',2.2,.26);gl.position.set(x,1.5,zb+2.1);g.add(gl)}drawIdleScreen()")

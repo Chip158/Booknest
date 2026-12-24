@@ -1,50 +1,58 @@
-# RESULT job `inside`: the market hall, the flying salmon, all shop rooms
+# RESULT job `inside`: the market hall, the flying salmon, all shop rooms (after the critic's round)
 
-File: `S/v21/build/inside/index.html` (from `base2.html`, built by `src/build.py` from `src/edits.py`, `a1..a9.js`, `b1..b7.js`).
-Pictures: `THROW-inside.png` (the salmon: flight from the door, at the counter, Reed with the parcel, the ring, you with the fish, Mocha with the fish), `BA-inside.png` (12 pictures, before above, after below: hall 13:00 snow twice, café fall, bakery spring, arcade 17:00, library 20:00 rain), `ROOMS-all.png` (all 19 rooms from the game's own entering camera, 13:00). All with the new people. Older before/after sheets of every room at 13:00 and 20:00 with the old people: `w/old/`.
+File: `S/v21/build/inside/index.html` (from `base2.html`, built by `src/build.py` from `src/edits.py`, `a1..a9.js`, `a91.js`, `b1..b8.js`; `a91.js` and `b8.js` are new in this round).
+Pictures, all with the new people: `BEST.png` (five for the owner), `THROW-inside.png` (flight, parcel, ring, you with the fish, with Mocha, Mocha with the fish), `BA-inside.png` (before above, after below: hall 13:00 snow twice, pet shop fall, station spring, cinema 17:00, library 20:00 rain), `ROOMS-all.png` (19 rooms, 13:00).
 
-## What stands there now
-- **The hall:** cream boards, green footing, posts, milk globes, one lamp bar. From the door you see flowers left, fruit right, Gus and his catcher over 40 salmon and 14 crabs, the whole sign. Donuts (the machine turns, flips, steams), honey shelves lit from behind, newsstand, whales and hats, chowder bar at the window on the water, the chained stair "Down Under", staff door, four paper fish, a pigeon, names on the tiles.
-- **The throw:** about every 40 seconds while you are near, first time about 6 seconds after you come in. Shout, echo, flight over 4 units with one turn, ice flies, heads follow, people clap, Reed holds the wrapped fish up over the counter. Outside at the market's stall from 8 to 11 and 14 to 17, else in the hall (both tried, the outside one in a trial merge with `market`).
-- **"Throw me one!":** ring, tap window -.32 to +.20 s, any place on the screen. Good: camera swings round, you hug the fish, first time a pin. Late: it slaps your hat. Missed: Mocha catches it (on his head) or it lands in the tulips. Three tries a visit. Tried with real touch on the button; the fish goes into the bag as a food like any other.
-- **Every room:** six drawn rugs, a coir mat with its own words, prints when it is wet, boots, staff doors that stand ajar, four lamp shades that fade before a face, small paintings, calmer floors and walls, low things in the empty lower half.
-- **Heroes:** copper espresso machine, pastry case, names on cups; five cold doors and a can pyramid; brick oven, bread steps, "sold out" after 12:45. New in the last round: library tables (green lamps, open books, chairs), arcade machines (lit heads, sticks, coin doors), a play pen in the pet shop.
-- **Stock:** 14 new things in the catalog (rows 151 to 164), never the same thing twice in the market.
+## What the critic found and repaired, worst first
+**The hall**
+- Two thirds of it were bare floor as soon as you left the middle, and most hours had no customers. Now: Morel stands behind a handcart (mushrooms, berries, "one. taste one."), crab pots and buoys by the window; customers at every open hour (Odalie, Jot, Birch, Dale, Luma, Tabitha, Monty, Basil, Chip); all keepers stay until closing.
+- The "!" over Gus covered his sign: signs, lamps and paper fish hang higher. Two of the four posts are gone (they stood in front of your face and in front of the honey sign).
+- At 17:00 the wall behind Gus burned out white: lamps moved to the customers' side and weaker.
+- Someone standing between you and the camera hid you completely: people take a step aside ("oh! after you.") and come back.
+- The price tag lay over Reed's hands and Gus's face: it shows only for what you stand at, and never while a fish is in the air.
+- Low voices of whoever is there, one at a time, quiet.
+- In landscape the letters of the wall signs vanished behind their own boards: repaired.
 
-## Changed in the last round (second builder)
-Camera at the door and during the throw looks at both men (before, the first throw left the picture on the left); the parcel was hidden behind the ice; Gus's "my friend!" swallowed the shout; you no longer wave while catching; lamps fade earlier; small goods of a room are drawn from the street only in front of it; library, arcade, pet shop, pantry.
+**The throw**
+- "Throw me one!" had to wait up to 8 seconds for the other show; now yours comes first (or the button says "You are next!").
+- The hug picture was full of pears: he steps into the lane, whoever stands in the picture goes to the door, and you see him, Gus, the sign (and Mocha, if he is there). Both arms hold the fish (the errand code put one hand back on the strap every frame).
+- When Mocha catches it, you see him from the front and you turn to him; his catch line is no longer overwritten by one of his stories (the stories come later, none is lost).
+- The fish was silver on cream and flew belly up: bigger, dark back, upright at the top of the flight. The ice lumps froze in the air after the catch: they fall.
+- A tap that comes a moment too late no longer sends you for a walk; the moment of the finger counts, not the moment of a slow picture.
+- When you leave the hall in the afternoon, Gus and Reed are at the stall outside at once (Reed used to take a half-minute detour).
 
-## Numbers
+**Other rooms**
+- Cinema rebuilt: plush seats with brass numbers (you can sit in them), a low wall you can look over, stage curtain and footlights, wall lights, projector on two rods, popcorn cart.
+- Station: clock in a brass ring, the real departures on the wall, pictures. Evergreen: tools on the bare workshop wall. Pet shop: weed, gravel, castle and lids for the fish tanks. Pantry: rail with copper and garlic, and a real back door (there was only a sign over a bare wall). Bakery: pictures on the bare wall.
+- Library was dark brown at noon: brighter by day, warm in the evening. It is dim at 20:00 because it closes at 20:00.
+- Wider ways in the pet shop (1.2 -> 1.8) and the phone shop (1.2 -> 1.4).
+
+## Numbers (13:00, phone, new people)
 | | Card | Measured |
 |---|---|---|
-| Hall, 13:00, phone, with everybody | 40 draws, 85 k | **33 draws, 125 k with the new people** (139 k with the old ones), 104 k without people. Too many triangles, see below |
-| Other rooms | at most +6 draws, never over 80 | 19 to 50 draws, all far under 80; most +4 to +8, café +7 to +9, phones +10, records +12 (**more than +6 in seven rooms**); pet shop 48 (was 47) |
-| Bare floor in the first picture | hall 55, café, pantry, bakery 65, others 75 | hall 58, café 77, bakery 70, pantry 77, pet shop 83, station 83 (rugs count as bare). **Not met** |
-| Lane from the door to the counter | 2.0 | hall 2.2; 2.0 or more in ten rooms; 1.6 to 1.8 café, thrift, threads, evergreen; 1.4 library, records; 1.2 phones, pet shop |
-| Street views, 11 cameras, winter 13:00 | not worse than base2 | equal or less: market corner 171 k (base 215), café 237 k (292), alley 141 k (181), the rest the same |
-| Shader programs | none new | 83, same as base2 |
-| Start, processor time (5 pairs) | +50 ms | -25 ms (2 092 -> 2 067), in the round before +74: that is the noise of this machine. The goods are built afterwards in steps of 5 ms |
-| New pictures on the graphics chip | | about 8 MB (2048 x 1024 and 1024 x 1024, 16 bit) |
-| Pools, glows | | +7, +8 |
-| Code | 60 KB | **149 KB.** Two and a half times too much |
+| Hall, view from the door | 40 draws, 85 k | **34 to 40 draws, 140 to 154 k with everybody; 99 k without people.** Not met. Only the third of the hall you look at is drawn now, but there are more people |
+| Other rooms, draws (base2 in brackets) | at most +6, never over 80 | cafe 39 (30), pantry 28 (21), bakery 34 (23), library 22 (16), station 27 (18), books 33 (26), records 36 (24), thrift 25 (21), pets 47 (41), cinema 22 (17), studio 35 (27), arcade 28 (22), nursery 35 (30), evergreen 25 (21), threads 31 (28), lantern 35 (29), phones 29 (21), bikes 26 (19). **More than +6 in nine rooms** |
+| Pet shop in landscape | 80 | **95** (base2: 87) |
+| Bare floor, first picture | hall 55, cafe, pantry, bakery 65, others 75 | hall 58, cafe 77, pantry 77, bakery 70, cinema 59, arcade 75, bikes 67; the others 77 to 88. **Mostly not met** (rugs count as bare) |
+| Lane from the door to the counter | 2.0 | hall 2.2, ten rooms 2.0 or more; cafe, thrift, pets 1.8; threads, evergreen 1.6; library, records, phones 1.4 |
+| Street views, 11 cameras | not worse than base2 | the same or less: market corner 178 k (215), cafe 230 k (292), alley 141 k (181) |
+| Shader programs | none new | 83, as base2 |
+| Start, processor time (4 pairs) | +50 ms | **+62 ms** (2115 -> 2177); measured before the last small edits of the throw |
+| Code | 60 KB | **172 KB** |
 
 ## Checks
-`check.sh` on this very file (`w/last3.txt`): syntax clean, no `__ev`, smoke at 1, 9, 15, 21 without errors, phone tour without errors, three saves load, no key missing, nothing owned lost. The diary of the two month-old saves gets shorter (160 -> about 150): base2 does exactly the same. A damaged `S.you.sal` is repaired at the start. Mocha still goes to `fish` by himself.
+`check.sh` on this very file: syntax clean, no `__ev`, 1, 9, 15, 21 o'clock without errors, phone tour without errors. In one of five tour runs the tap on the walk button did nothing (he did not walk); the four others, two of them on this very file, walked 15 to 20 units. Cause not found, base2 not compared. Three saves: no key missing, nothing owned lost; the two month-old saves lose old diary pages, a wish or a costume piece from one start to the next exactly as base2 does (run three times each). A walking robot (260 steps in each of seven rooms) never ended inside furniture. The street numbers were measured before the last edits, which touch only the throw, the timetable and the cinema.
 
 ## Still wrong, honestly
-1. Triangles of the hall, bare floor and lanes: see the table.
-2. After 17:00 only Gus and Reed are left in the hall, at 20:00 nobody. It is full and loud from about 9 to 16.
-3. The red "!" and hearts over Gus's head cover a part of his sign.
-4. Arcade table: two of the things for sale are plain lumps (old catalog shapes). Pet shop: the fish tanks are still blue boxes. Cinema: projector and seats are untouched.
-5. The library is grey at night in spite of its lamps.
-6. From close up, pears and oranges of the fruit island stand large in the lower edge of the catch picture.
-7. Speed was counted here, not felt on a phone; the tap window was tried at about 8 pictures a second.
+1. Triangles, code size, bare floor, extra draws, three narrow rooms: see the table.
+2. A few catalog things that are really big (beanbag in the arcade, chairs on shelves) still stand small on tables. The plan wanted framed cards; not done.
+3. The market is closed after 18:00, so the hall is empty then.
+4. On the evening of Dec 22 the winter street market takes four keepers away; the hall has five people at 17:00.
+5. All speed was counted on this machine, not felt on a phone. The tap window was tried at 5 to 15 pictures a second.
 
 ## For the merge
-- Old lines changed: 68 short edits, all listed in `src/edits.py`: rows of `LAYOUTS` and `RS`, `layoutRoom`, posters, café seats (`V2CH`), staff door, clock, stove, luggage; `inFaces` (two numbers); the catalog text at its end; `catBits`: 19 -> 30 bytes (old saves load); `food()` in the catalog drawings.
-- Wrapped, not changed: tY, tWhere, tStation, tGo, tDrive, tToss, tTossFrame, moPost, kSay, flPrompt, popPrompt, flPeekTo, inSideOf, inPend, inLeave, inEnter, inCam, flRefit, polRoomDist, stockFor, layoutLint, layoutRoom.
-- New save field: `S.you.sal={n,d}` (repaired by `thrFix`).
-- Trial merges with git merge-file against base2: no conflict with any of the other seven files, one by one and all eight in the plan's order. That trial of all eight plus the new people starts without errors at 13:00; hall, throw, library, arcade and pet shop look the same in it (82 programs). Only these were looked at there.
-- `market`: uses `V21.at.ice` and `V21.at.throw`. `play`: Gus's words during a throw go through `thrSay`; every other line of his waits until it is over.
-- After changing a piece in `INFILL` (src/a8.js) run `src/box.sh`: it measures the solid boxes again.
-- People last: `swapkit.js` fits this file (tried with every picture above).
+- Old lines changed: 78 short edits, all in `src/edits.py`. New since the last report: cinema seats, wall, projector, beam, popcorn, stage glow; Evergreen partition colour; phone table and lamp; `RS.bakery`.
+- Timetables: `TXC` for reed, honey, hollis, dale, birch, jot, clem, barnaby, morel, tabitha, odalie; `TKX` for chip, basil, monty, luma; `TBRK.gus` (21 minutes instead of 45). The `market` job lays its own blocks over Luma, Dale, Birch, Pippin, Tabitha, Chip: both places stay full (checked at 10:24 and 15:18 in the merged game).
+- Wrapped in addition: say, inNoTag, tagPos, b36CarrySync, inLeave (again).
+- Trial merge with git merge-file, all eight in the plan's order (four of them were still equal to base2 at that time), plus the new people: no conflict, syntax ok, 82 programs, no errors; hall, throw inside and outside, cinema and station looked at there.
+- After changing a piece in `INFILL` or in the hall run `src/box.sh`. People last: `swapkit.js`.
