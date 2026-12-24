@@ -56,3 +56,4 @@
 - URGENT for Dec 24/25: removeFromParent does not exist in r128 (wreaths stop the holiday build: dark tree, no presents); his house tree is hidden while indoors: repair in m15/days.
 - Order now: base2 + trimmed market + gum + inside + trimmed fronts + homes + streets + landmarks + play (post-play) -> landmarks2, streets2, landmarks3, streets3, last3, streets4, landmarks4 -> m15 looks, saves, player, days (ancestor m14/town) -> post-town -> swapkit.
 - landmarks4 and m15/looks both repair platform floor, canopy, Fogwell lobby: take landmarks4 where they collide.
+- 13:05 UTC: v21/full.sh OUT = the WHOLE join in one go (13 s), collisions settled for "ours" and printed; m15/looks-t = looks repairs without what streets4/landmarks4 also did. First run m18: no errors on Dec 24 18:00, Dec 25 08:00, Oct 20, Apr 20, Jul 20; Christmas: decorations survive two rebuilds (14/14, tree on), his house tree is visible on Christmas morning.
