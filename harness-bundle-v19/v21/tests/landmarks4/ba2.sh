@@ -1,0 +1,2 @@
+cd /tmp/v21/landmarks4/tests; bash ba.sh spring 13 2027-04-20; bash ba.sh dusk 17 2026-10-20
+for q in "fall 13 2026-10-20" "winter 13 2026-12-22" "dusk 17 2026-10-20" "night 21 2026-10-20"; do set -- $q; for b in tj tn; do DIR=$PWD/$b timeout 200 node vw.js p/$b-$1- $2 $3 "eval:YOU.x=-43.6;YOU.z=-110.6;fmGoPlace(byId.hill);1" wait:5000 "eval:JSON.stringify([YOU.x,YOU.z,camera.position.toArray(),camera.quaternion.toArray(),camera.fov])" "eval:1" snapless "floor:1" "lA|25.5,-61.5,0.3,.78,10" "lB|30,-58,0.3,.78,10" "lC|34,-60.8,0.3,.78,10" | sed "s/^/$b $1 /"; done; done

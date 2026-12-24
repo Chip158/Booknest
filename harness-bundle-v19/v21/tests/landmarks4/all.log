@@ -1,0 +1,223 @@
+tj summer platS 97/181.3 147 4.2 -24.1 you 147.0,-14.0
+tj summer platN 42/75.2 140.5 4.2 29.7 you 147.0,22.0
+tj summer wall 102/199.0 149.7 3.1 6 you 147.4,-0.0
+tj summer hillS 51/92.4 -41.5 3.3 -87.1 you -49.0,-96.0
+tj summer hillW 50/89.9 -58.2 3.4 -80.5 you -57.0,-92.0
+tj summer hillE 51/98.1 -5.9 3.3 -90.8 you -15.0,-98.0
+tj summer booth 91/251.5 -59.8 3.4 14 you -68.5,14.0
+tj summer boothW 179/476.7 -79.5 2.7 16.5 you -79.5,16.5
+tj summer hut 50/85.7 -50.4 3.4 -106.8 you -59.8,-100.0
+tj summer ferryhut 59/121.5 -53.6 4.1 53.2 you -63.0,46.5
+tj summer ferryS 59/114.1 -61 2.7 55 you -61.0,55.0
+tj summer lh 48/86.6 -48.2 2.3 -104 you -58.5,-104.0
+tj summer errs 0  prog 77
+tn summer platS 96/183.1 147 4.2 -24.1 you 147.0,-14.0
+tn summer platN 42/75.6 140.5 4.2 29.7 you 147.0,22.0
+tn summer wall 104/199.3 149.7 3.1 6 you 147.4,-0.0
+tn summer hillS 55/89.3 -41.5 3.3 -87.1 you -49.0,-96.0
+tn summer hillW 57/88.9 -58.2 3.4 -80.5 you -57.0,-92.0
+tn summer hillE 59/99.7 -5.9 3.3 -90.8 you -15.0,-98.0
+tn summer booth 93/251.7 -59.8 3.4 14 you -68.5,14.0
+tn summer boothW 182/476.5 -79.5 2.7 16.5 you -79.5,16.5
+tn summer hut 53/84.7 -50.4 3.4 -106.8 you -59.8,-100.0
+tn summer ferryhut 57/121.5 -53.6 4.1 53.2 you -63.0,46.5
+tn summer ferryS 60/114.2 -61 2.7 55 you -61.0,55.0
+tn summer lh 52/85.5 -48.2 2.3 -104 you -58.5,-104.0
+tn summer errs 0  prog 77
+tj fall platS 107/204.4 147 4.2 -24.1 you 147.0,-14.0
+tj fall platN 48/96.6 140.5 4.2 29.7 you 147.0,22.0
+tj fall wall 108/219.1 149.7 3.1 6 you 147.4,-0.0
+tj fall hillS 56/108.9 -41.5 3.3 -87.1 you -49.0,-96.0
+tj fall hillW 56/109.8 -58.2 3.4 -80.5 you -57.0,-92.0
+tj fall hillE 57/115.4 -5.9 3.3 -90.8 you -15.0,-98.0
+tj fall booth 97/275.2 -59.8 3.4 14 you -68.5,14.0
+tj fall boothW 195/516.9 -79.5 2.7 16.5 you -79.5,16.5
+tj fall hut 54/106.0 -50.4 3.4 -106.8 you -59.8,-100.0
+tj fall ferryhut 65/142.2 -53.6 4.1 53.2 you -63.0,46.5
+tj fall ferryS 65/134.8 -61 2.7 55 you -61.0,55.0
+tj fall lh 60/106.9 -48.2 2.3 -104 you -58.5,-104.0
+tj fall errs 0  prog 77
+tn fall platS 76/147.5 147 4.2 -24.1 you 147.0,-14.0
+tn fall platN 48/97.0 140.5 4.2 29.7 you 147.0,22.0
+tn fall wall 110/219.4 149.7 3.1 6 you 147.4,-0.0
+tn fall hillS 59/105.8 -41.5 3.3 -87.1 you -49.0,-96.0
+tn fall hillW 62/108.8 -58.2 3.4 -80.5 you -57.0,-92.0
+tn fall hillE 64/117.0 -5.9 3.3 -90.8 you -15.0,-98.0
+tn fall booth 104/275.4 -59.8 3.4 14 you -68.5,14.0
+tn fall boothW 198/517.1 -79.5 2.7 16.5 you -79.5,16.5
+tn fall hut 59/105.1 -50.4 3.4 -106.8 you -59.8,-100.0
+tn fall ferryhut 65/142.2 -53.6 4.1 53.2 you -63.0,46.5
+tn fall ferryS 65/134.9 -61 2.7 55 you -61.0,55.0
+tn fall lh 58/105.9 -48.2 2.3 -104 you -58.5,-104.0
+tn fall errs 0  prog 76
+tj winter platS 108/216.0 147 4.2 -24.1 you 147.0,-14.0
+tj winter platN 59/108.2 144.4 3.7 29.2 you 147.0,22.0
+tj winter wall 111/253.4 149.7 3.1 6 you 147.4,-0.0
+tj winter hillS 58/122.2 -49 3.3 -84.4 you -49.0,-96.0
+tj winter hillW 59/123.2 -58.2 3.4 -80.5 you -57.0,-92.0
+tj winter hillE 60/130.3 -5.9 3.3 -90.8 you -15.0,-98.0
+tj winter booth 102/278.0 -59.8 3.4 14 you -68.5,14.0
+tj winter boothW 193/531.0 -79.5 2.7 16.5 you -79.5,16.5
+tj winter hut 60/118.2 -50.4 3.4 -106.8 you -59.8,-100.0
+tj winter ferryhut 66/152.2 -53.6 4.1 53.2 you -63.0,46.5
+tj winter ferryS 66/144.8 -61 2.7 55 you -61.0,55.0
+tj winter lh 59/119.1 -48.2 2.3 -104 you -58.5,-104.0
+tj winter errs 0  prog 81
+tn winter platS 106/217.9 147 4.2 -24.1 you 147.0,-14.0
+tn winter platN 61/109.1 144.4 3.7 29.2 you 147.0,22.0
+tn winter wall 113/253.9 149.7 3.1 6 you 147.4,-0.0
+tn winter hillS 62/122.9 -49 3.3 -84.4 you -49.0,-96.0
+tn winter hillW 65/122.4 -58.2 3.4 -80.5 you -57.0,-92.0
+tn winter hillE 67/132.1 -5.9 3.3 -90.8 you -15.0,-98.0
+tn winter booth 105/278.2 -59.8 3.4 14 you -68.5,14.0
+tn winter boothW 196/531.3 -79.5 2.7 16.5 you -79.5,16.5
+tn winter hut 62/117.3 -50.4 3.4 -106.8 you -59.8,-100.0
+tn winter ferryhut 68/152.2 -53.6 4.1 53.2 you -63.0,46.5
+tn winter ferryS 68/144.8 -61 2.7 55 you -61.0,55.0
+tn winter lh 63/118.2 -48.2 2.3 -104 you -58.5,-104.0
+tn winter errs 0  prog 81
+tj spring platS 73/124.7 147 4.2 -24.1 you 147.0,-14.0
+tj spring platN 41/76.6 140.5 4.2 29.7 you 147.0,22.0
+tj spring wall 102/199.0 149.7 3.1 6 you 147.4,-0.0
+tj spring hillS 50/89.8 -41.5 3.3 -87.1 you -49.0,-96.0
+tj spring hillW 51/91.1 -58.2 3.4 -80.5 you -57.0,-92.0
+tj spring hillE 52/97.1 -5.9 3.3 -90.8 you -15.0,-98.0
+tj spring booth 89/252.4 -59.8 3.4 14 you -68.5,14.0
+tj spring boothW 182/480.1 -79.5 2.7 16.5 you -79.5,16.5
+tj spring hut 49/86.9 -50.4 3.4 -106.8 you -59.8,-100.0
+tj spring ferryhut 60/122.6 -53.6 4.1 53.2 you -63.0,46.5
+tj spring ferryS 60/115.3 -61 2.7 55 you -61.0,55.0
+tj spring lh 52/87.8 -48.2 2.3 -104 you -58.5,-104.0
+tj spring errs 0  prog 77
+tn spring platS 99/184.3 147 4.2 -24.1 you 147.0,-14.0
+tn spring platN 44/77.2 140.5 4.2 29.7 you 147.0,22.0
+tn spring wall 105/199.3 149.7 3.1 6 you 147.4,-0.0
+tn spring hillS 55/86.8 -41.5 3.3 -87.1 you -49.0,-96.0
+tn spring hillW 58/90.3 -58.2 3.4 -80.5 you -57.0,-92.0
+tn spring hillE 59/99.0 -5.9 3.3 -90.8 you -15.0,-98.0
+tn spring booth 92/252.6 -59.8 3.4 14 you -68.5,14.0
+tn spring boothW 185/480.0 -79.5 2.7 16.5 you -79.5,16.5
+tn spring hut 52/85.9 -50.4 3.4 -106.8 you -59.8,-100.0
+tn spring ferryhut 60/122.6 -53.6 4.1 53.2 you -63.0,46.5
+tn spring ferryS 60/115.3 -61 2.7 55 you -61.0,55.0
+tn spring lh 58/86.8 -48.2 2.3 -104 you -58.5,-104.0
+tn spring errs 0  prog 77
+tj dusk platS 115/218.9 147 4.2 -24.1 you 147.0,-14.0
+tj dusk platN 49/100.2 140.5 4.2 29.7 you 147.0,22.0
+tj dusk wall 109/222.7 149.7 3.1 6 you 147.4,-0.0
+tj dusk hillS 57/112.5 -41.5 3.3 -87.1 you -49.0,-96.0
+tj dusk hillW 57/113.4 -58.2 3.4 -80.5 you -57.0,-92.0
+tj dusk hillE 58/119.0 -5.9 3.3 -90.8 you -15.0,-98.0
+tj dusk booth 108/307.3 -59.8 3.4 14 you -68.5,14.0
+tj dusk boothW 201/544.0 -79.5 2.7 16.5 you -79.5,16.5
+tj dusk hut 57/109.6 -50.4 3.4 -106.8 you -59.8,-100.0
+tj dusk ferryhut 68/145.9 -53.6 4.1 53.2 you -63.0,46.5
+tj dusk ferryS 69/138.1 -61 2.7 55 you -61.0,55.0
+tj dusk lh 54/110.5 -48.2 2.3 -104 you -58.5,-104.0
+tj dusk errs 0  prog 76
+tn dusk platS 113/220.8 147 4.2 -24.1 you 147.0,-14.0
+tn dusk platN 86/180.6 140.5 4.2 29.7 you 147.0,22.0
+tn dusk wall 111/223.0 149.7 3.1 6 you 147.4,-0.0
+tn dusk hillS 61/109.5 -41.5 3.3 -87.1 you -49.0,-96.0
+tn dusk hillW 63/112.4 -58.2 3.4 -80.5 you -57.0,-92.0
+tn dusk hillE 65/120.6 -5.9 3.3 -90.8 you -15.0,-98.0
+tn dusk booth 113/313.6 -59.8 3.4 14 you -68.5,14.0
+tn dusk boothW 208/550.2 -79.5 2.7 16.5 you -79.5,16.5
+tn dusk hut 60/108.7 -50.4 3.4 -106.8 you -59.8,-100.0
+tn dusk ferryhut 69/145.9 -53.6 4.1 53.2 you -63.0,46.5
+tn dusk ferryS 67/138.1 -61 2.7 55 you -61.0,55.0
+tn dusk lh 58/109.5 -48.2 2.3 -104 you -58.5,-104.0
+tn dusk errs 0  prog 76
+tj night platS 86/149.9 147 4.2 -24.1 you 147.0,-14.0
+tj night platN 54/102.5 140.5 4.2 29.7 you 147.0,22.0
+tj night wall 114/225.0 149.7 3.1 6 you 147.4,-0.0
+tj night hillS 63/114.9 -41.5 3.3 -87.1 you -49.0,-96.0
+tj night hillW 64/115.8 -58.2 3.4 -80.5 you -57.0,-92.0
+tj night hillE 64/121.4 -5.9 3.3 -90.8 you -15.0,-98.0
+tj night booth 76/143.0 -59.8 3.4 14 you -68.5,14.0
+tj night boothW 173/401.4 -79.5 2.7 16.5 you -79.5,16.5
+tj night hut 61/111.9 -50.4 3.4 -106.8 you -59.8,-100.0
+tj night ferryhut 71/148.3 -53.6 4.1 53.2 you -63.0,46.5
+tj night ferryS 70/140.3 -61 2.7 55 you -61.0,55.0
+tj night lh 63/112.9 -48.2 2.3 -104 you -58.5,-104.0
+tj night errs 0  prog 77
+tn night platS 82/150.9 147 4.2 -24.1 you 147.0,-14.0
+tn night platN 53/102.9 140.5 4.2 29.7 you 147.0,22.0
+tn night wall 116/225.3 149.7 3.1 6 you 147.4,-0.0
+tn night hillS 67/111.8 -41.5 3.3 -87.1 you -49.0,-96.0
+tn night hillW 70/114.8 -58.2 3.4 -80.5 you -57.0,-92.0
+tn night hillE 72/123.0 -5.9 3.3 -90.8 you -15.0,-98.0
+tn night booth 80/143.2 -59.8 3.4 14 you -68.5,14.0
+tn night boothW 176/401.5 -79.5 2.7 16.5 you -79.5,16.5
+tn night hut 65/111.0 -50.4 3.4 -106.8 you -59.8,-100.0
+tn night ferryhut 73/148.3 -53.6 4.1 53.2 you -63.0,46.5
+tn night ferryS 71/140.4 -61 2.7 55 you -61.0,55.0
+tn night lh 69/111.9 -48.2 2.3 -104 you -58.5,-104.0
+tn night errs 0  prog 77
+-59.93 22.03 -1.95 46 cam -52.6,5.7,25
+-59.38 39.29 -1.38 46 cam -52.7,4.9,38.1
+performance warning: READ-usage buffer was written, then fenced, but written again before being read back. This discarded the shadow copy that was created to accelerate readback. full ["streets|plCoun
+-57.4 14 -1.57 46 cam -48.3,6.1,14
+-58.6 43.2 -1.47 46 cam -49.5,6.1,42.3
+performance warning: READ-usage buffer was written, then fenced, but written again before being read back. This discarded the shadow copy that was created to accelerate readback. full ["streets|plCoun
+-59.93 22.03 -1.95 46 cam -52.6,5.7,25
+-59.38 39.29 -1.38 46 cam -51.4,6.1,43.8
+SGN full streets|plHe waited. The ferry came.|700 18px Georgia,'Iowan Old Style',Palatino,'Times New Roman',serif["#3A2614",null,null,1,0,null,null]
+[.WebGL-0x36c00385800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat) full ["streets|plCount the steps. Everyone gets 
+-57.4 14 -1.57 46 cam -48.3,6.1,14
+-58.6 43.2 -1.47 46 cam -49.5,6.1,42.3
+SGN full streets|plHe waited. The ferry came.|700 18px Georgia,'Iowan Old Style',Palatino,'Times New Roman',serif["#3A2614",null,null,1,0,null,null]
+performance warning: READ-usage buffer was written, then fenced, but written again before being read back. This discarded the shadow copy that was created to accelerate readback. full ["streets|plCoun
+-59.93 22.03 -1.95 46 cam -52.6,5.7,25
+-59.38 39.29 -1.38 46 cam -52.7,4.9,38
+[.WebGL-0x257c00379800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat) full ["streets|plCount the steps. Everyone gets
+-57.4 14 -1.57 46 cam -48.3,6.1,14
+-58.6 43.2 -1.47 46 cam -49.5,6.1,42.3
+performance warning: READ-usage buffer was written, then fenced, but written again before being read back. This discarded the shadow copy that was created to accelerate readback. full ["streets|plCoun
+-59.93 22.03 -1.95 46 cam -52.6,5.7,25
+-59.38 39.29 -1.38 46 cam -52.7,4.9,38.1
+performance warning: READ-usage buffer was written, then fenced, but written again before being read back. This discarded the shadow copy that was created to accelerate readback. full ["streets|plCoun
+-57.4 14 -1.57 46 cam -48.3,6.1,14
+-58.6 43.2 -1.47 46 cam -49.5,6.1,42.3
+performance warning: READ-usage buffer was written, then fenced, but written again before being read back. This discarded the shadow copy that was created to accelerate readback. full ["streets|plCoun
+old way into the hollow -> -41.5 -100.6 0.06 0
+from the promenade -> -54.4 -105.3 0 0.1
+from the north -> -43 -123.2 0.09 0
+from the east under the stair -> -26 -101.8 0 0
+north of the stair -> -23.4 -116.1 0.01 0
+west bank -> -57.7 -112 0.09 0
+stair -> -34 -109.5 8.58 9.5
+terrace -> -37.2 -110.6 6.62 10
+along the promenade -> -57 -105.8 0 0.1
+booth -> -73.7 14 0 0.6
+booth side -> -77.3 12.4 0 0.6
+tree by the promenade -> -54.8 -106.2 0 0.1
+platform -> 147 21.8 0 0.9
+inside the bank, any free spot reachable? [6400,0.14,[-57.5,-117]]
+429 geo 110 tex solids 15 cur 1 err 0
+door to the desk -> 34.2 -61.6 0 0.4 local 4.2,0.4
+into the desk -> 34.2 -61.9 0 0.4 local 4.2,0.1
+into the sofa -> 22.5 -64.3 0 0.4 local -7.5,-2.3
+into the fire -> 24.5 -67.4 0 0.4 local -5.5,-5.4
+chess -> 25.8 -58.4 0 0.4 local -4.2,3.6
+table -> 30 -59.9 0 0.4 local 0.0,2.1
+piano -> 22.1 -60.7 0 0.4 local -7.9,1.3
+cart -> 37 -59 0 0.4 local 7.0,3.0
+lift door -> 23.4 -56.9 0 0.4 local -6.6,5.1
+stair door -> 38.3 -56.9 0 0.4 local 8.3,5.1
+sofa seat side -> 22.7 -64.3 0 0.4 local -7.3,-2.3
+free spots not reached from the door: {"free":692,"cut":[],"elev":true,"stair":true,"desk":true,"ambrose":true}
+floor 2 435 geo 111 tex solids 0 cur 2 err 0
+floor 3 435 geo 111 tex solids 0 cur 3 err 0
+floor 4 435 geo 111 tex solids 0 cur 4 err 0
+floor 5 434 geo 111 tex solids 0 cur 5 err 0
+floor 6 433 geo 111 tex solids 0 cur 6 err 0
+lift picked 3 -> [3,3,null,-6.699999999999999,5.100000000000001]
+out 436 geo 111 tex solids 0 cur 0 err 0 | in 439 geo 111 tex solids 15 cur 1 err 0 fwFloorL
+out 436 geo 111 tex solids 0 cur 0 err 0 | in 439 geo 111 tex solids 15 cur 1 err 0 fwFloorL
+out 436 geo 111 tex solids 0 cur 0 err 0 | in 438 geo 111 tex solids 15 cur 1 err 0 fwFloorL
+out 435 geo 111 tex solids 0 cur 0 err 0 | in 438 geo 111 tex solids 15 cur 1 err 0 fwFloorL
+out 435 geo 111 tex solids 0 cur 0 err 0 | in 438 geo 111 tex solids 15 cur 1 err 0 fwFloorL
+out 435 geo 111 tex solids 0 cur 0 err 0 | in 438 geo 111 tex solids 15 cur 1 err 0 fwFloorL
+outside 435 geo 111 tex solids 0 cur 0 err 0 [0,0]
+errs 0 []

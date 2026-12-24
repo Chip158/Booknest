@@ -1,0 +1,49 @@
+smoke 1 errs []
+smoke 9 errs []
+smoke 15 errs []
+smoke 21 errs []
+saves/save14.json missing keys [] shrunk [] owned 0 -> 0 lost 0 diary 73 -> 74 not found 0 xp 571 581 disc 2 2 you 940 964 | 0 mocha-dev,mocha-seattle-v1,mocha-you,mocha-gfx,mocha-tab errs 0
+saves/save60.json missing keys [] shrunk [ 'f8q 2>0' ] owned 2 -> 4 lost 0 diary 160 -> 160 not found 2 xp 2357 2367 disc 2 2 you 900 932 | 0 mocha-dev,mocha-seattle-v1,mocha-you,mocha-gfx,mocha-tab errs 0
+saves/save-v18.json missing keys [] shrunk [ 'mbox 1>0' ] owned 1 -> 1 lost 0 diary 58 -> 133 not found 0 xp 458 1077 disc 2 2 you 891 932 | 0 mocha-dev,mocha-seattle-v1,mocha-you,mocha-gfx,mocha-tab errs 0
+390 furn errs 0 []
+390 wendell errs 0 []
+390 info {"c":1,"t":2,"p":81,"g":524,"x":130,"mode":"walk","wk":41}
+390 ALL errs []
+meas tj 13 2026-12-22
+boot 2687 main-mid-west 119/283k  main-mid-east 116/242k  market-corner 118/291k  cafe 137/309k  fog-street 116/247k  mocha-gate 169/287k  square 200/370k  promenade 69/190k  needle 69/150k  alley 90/223k  lookout 137/247k
+{"glow":446,"pool":171,"sign":{"cells":15,"strips":14,"keys":29},"prog":81,"tex":124,"geo":525,"tier":"phone"} errs 0 
+meas tn 13 2026-12-22
+boot 2668 main-mid-west 123/279k  main-mid-east 117/243k  market-corner 125/284k  cafe 138/309k  fog-street 121/244k  mocha-gate 169/287k  square 201/371k  promenade 69/190k  needle 69/150k  alley 90/223k  lookout 145/249k
+{"glow":446,"pool":171,"sign":{"cells":15,"strips":14,"keys":29},"prog":81,"tex":124,"geo":538,"tier":"phone"} errs 0 
+meas tj 13 2026-10-20
+boot 2670 main-mid-west 120/301k  main-mid-east 113/242k  market-corner 115/290k  cafe 126/281k  fog-street 110/242k  mocha-gate 160/288k  square 95/201k  promenade 65/181k  needle 64/131k  alley 86/215k  lookout 139/233k
+{"glow":371,"pool":164,"sign":{"cells":14,"strips":8,"keys":22},"prog":76,"tex":132,"geo":485,"tier":"phone"} errs 0 
+meas tn 13 2026-10-20
+boot 2893 main-mid-west 126/297k  main-mid-east 114/243k  market-corner 121/283k  cafe 126/281k  fog-street 116/239k  mocha-gate 160/288k  square 88/201k  promenade 67/181k  needle 64/131k  alley 91/215k  lookout 144/234k
+{"glow":371,"pool":164,"sign":{"cells":14,"strips":8,"keys":22},"prog":76,"tex":132,"geo":502,"tier":"phone"} errs 0 
+meas tj 13 2026-12-22
+boot 2708 main-mid-west 118/283k  main-mid-east 116/242k  market-corner 119/291k  cafe 138/309k  fog-street 116/247k  mocha-gate 169/287k  square 200/370k  promenade 67/190k  needle 69/150k  alley 87/223k  lookout 138/247k
+{"glow":446,"pool":171,"sign":{"cells":15,"strips":14,"keys":29},"prog":81,"tex":120,"geo":504,"tier":"phone"} errs 0 
+meas tn 13 2026-12-22
+boot 2819 main-mid-west 121/280k  main-mid-east 117/243k  market-corner 125/284k  cafe 138/309k  fog-street 119/244k  mocha-gate 169/287k  square 201/371k  promenade 67/190k  needle 69/150k  alley 88/223k  lookout 143/249k
+{"glow":446,"pool":171,"sign":{"cells":15,"strips":14,"keys":29},"prog":81,"tex":120,"geo":524,"tier":"phone"} errs 0 
+meas tj 13 2026-10-20
+boot 2910 main-mid-west 128/301k  main-mid-east 115/242k  market-corner 115/291k  cafe 126/281k  fog-street 116/242k  mocha-gate 160/288k  square 84/192k  promenade 72/182k  needle 64/131k  alley 94/215k  lookout 139/233k
+{"glow":371,"pool":164,"sign":{"cells":14,"strips":8,"keys":22},"prog":76,"tex":132,"geo":487,"tier":"phone"} errs 0 
+meas tn 13 2026-10-20
+boot 3062 main-mid-west 125/297k  main-mid-east 114/243k  market-corner 121/283k  cafe 126/281k  fog-street 112/238k  mocha-gate 160/288k  square 90/201k  promenade 65/181k  needle 64/131k  alley 87/215k  lookout 144/234k
+{"glow":371,"pool":164,"sign":{"cells":14,"strips":8,"keys":22},"prog":77,"tex":131,"geo":504,"tier":"phone"} errs 0 
+meas tj 13 2027-04-20
+boot 3103 main-mid-west 117/256k  main-mid-east 105/196k  market-corner 111/253k  cafe 120/230k  fog-street 108/215k  mocha-gate 152/237k  square 81/154k  promenade 62/161k  needle 59/114k  alley 83/185k  lookout 124/208k
+{"glow":372,"pool":164,"sign":{"cells":14,"strips":8,"keys":22},"prog":77,"tex":109,"geo":485,"tier":"phone"} errs 0 
+meas tn 13 2027-04-20
+boot 2968 main-mid-west 114/252k  main-mid-east 106/197k  market-corner 117/246k  cafe 120/230k  fog-street 108/212k  mocha-gate 152/237k  square 85/154k  promenade 60/161k  needle 59/114k  alley 82/185k  lookout 129/210k
+{"glow":372,"pool":164,"sign":{"cells":14,"strips":8,"keys":22},"prog":78,"tex":109,"geo":499,"tier":"phone"} errs 0 
+meas tj 21 2026-12-22
+boot 2827 main-mid-west 121/286k  main-mid-east 118/247k  market-corner 115/269k  cafe 146/323k  fog-street 119/251k  mocha-gate 170/292k  square 206/389k  promenade 75/195k  needle 71/155k  alley 92/218k  lookout 141/252k
+{"glow":444,"pool":171,"sign":{"cells":15,"strips":14,"keys":29},"prog":81,"tex":121,"geo":507,"tier":"phone"} errs 0 
+meas tn 21 2026-12-22
+boot 2734 main-mid-west 125/283k  main-mid-east 119/248k  market-corner 119/261k  cafe 146/329k  fog-street 123/248k  mocha-gate 172/291k  square 209/383k  promenade 75/194k  needle 71/155k  alley 95/217k  lookout 146/253k
+{"glow":444,"pool":171,"sign":{"cells":15,"strips":14,"keys":29},"prog":81,"tex":121,"geo":523,"tier":"phone"} errs 0 
+tj cpu 1944 2002 2005 2012 2081 median 2005 | boot median 2252
+tn cpu 1926 1938 1982 2028 2034 median 1982 | boot median 2192

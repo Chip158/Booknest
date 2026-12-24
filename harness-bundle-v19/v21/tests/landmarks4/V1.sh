@@ -1,0 +1,3 @@
+cd /tmp/v21/landmarks4/tests; V=("plat|147,0,1.57,.18,7" "platS|147,-14,3.14,.2,7" "hillS|-46,-94,0" "hillW|-57,-92,0" "hillSE|-55,-100,3.8" "booth|-62,14,1.57,.18,7" "boothW|-70,14,-1.57,.18,7" "hut|-59.5,-101,2.2" "ferryhut|-62,47,1.2,.2,8" "lh|-60,-104,1.57,.1,8" "hillN|-40,-99,.5" "stair|-14,-101,.6")
+DIR=$PWD/$1 timeout 400 node vw.js p/$2- $3 $4 "${V[@]}" "eval:LM.err||0" "eval:JSON.stringify(LM.ld)"
+python3 -I sheet.py p/$2-A.png p/$2-{plat,platS,hillS,hillW}.png; python3 -I sheet.py p/$2-B.png p/$2-{hillSE,hillN,stair,lh}.png;python3 -I sheet.py p/$2-C.png p/$2-{booth,boothW,hut,ferryhut}.png
