@@ -1,0 +1,1 @@
+(()=>JSON.stringify({full:SGN.full,used:SGN.used(),memo:Object.entries(SGN.memo).filter(e=>/^streets/.test(e[0])).map(([k,u])=>[k.slice(8,60),Math.round((u[2]-u[0])*2048+3),Math.round((u[3]-u[1])*1024+3),Math.round((1-u[3])*1024)])},null,0))()
