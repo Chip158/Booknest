@@ -20,4 +20,6 @@ ed('crook',"kCrook(73.8,20.4,Math.PI/2)","kCrook(73.8,20.4,-Math.PI/2)",1)
 ed('arrive gum',"V21.arrive.gumwall={from:[-48.7,2.3,-13.5],to:[-48.7,1.6,-26]};","V21.arrive.gumwall={you:[-43.2,-24.7],cam:[-50.4,2.5,-24.2],look:[-34,2.1,-25.4],snd:'plip'};V21.arrive.ghostlight={you:[-48.75,-19.8],cam:[-48.7,2.2,-13.2],look:[-48.7,1.5,-26],snd:'bell'};",1)
 # 5 the park's walk: the version tested with the new lake path
 ed('park walk',"{x:p.id==='park'?p.x-20.9:p.dx-(p.id==='park'?6:0),z:p.dz}","{x:p.dx-(p.id==='park'?6:0),z:p.dz}")
+# 6 a seat that was taken away (a room's furniture goes when you leave) must not stop his legs
+ed('seat guard','if(YS.no>=0&&Math.hypot(YOU.x-SEATS[YS.no].x,YOU.z-SEATS[YS.no].z)>2.2)YS.no=-1;','if(YS.no>=0&&(!SEATS[YS.no]||Math.hypot(YOU.x-SEATS[YS.no].x,YOU.z-SEATS[YS.no].z)>2.2))YS.no=-1;',1)
 open(sys.argv[2],'w',encoding='utf8').write(s);print('post-town ok, skipped:',skip or 'none')

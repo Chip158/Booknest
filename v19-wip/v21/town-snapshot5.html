@@ -15086,7 +15086,7 @@ function youTick(dt,t,m){const v=visitor.userData;
     else if(!hold)youStep(tx-YOU.x,tz-YOU.z,1,dt,TG.jog);else YOU.moving=0;
     if(TG.on&&!hold&&(TG.sk=(TG.sk||0)+dt)>2.5){TG.sk=0;if(Math.hypot(YOU.x-TG.bx,YOU.z-TG.bz)<.3)tapStop();TG.bx=YOU.x;TG.bz=YOU.z}}
   else{// pause near a free seat for 1 s to sit
-    const s=SEATS.near(YOU.x,YOU.z,1.2,true);if(YS.no>=0&&Math.hypot(YOU.x-SEATS[YS.no].x,YOU.z-SEATS[YS.no].z)>2.2)YS.no=-1;
+    const s=SEATS.near(YOU.x,YOU.z,1.2,true);if(YS.no>=0&&(!SEATS[YS.no]||Math.hypot(YOU.x-SEATS[YS.no].x,YOU.z-SEATS[YS.no].z)>2.2))YS.no=-1;
     if(s&&s.s.id!==YS.no){if((YS.t+=dt)>=1){YS.t=0;youSit(s.s,s.i)}}else YS.t=0}
   if((YS.lt-=dt)<=0){YS.lt=1;if(youFree(YOU.x,YOU.z)){YS.lx=YOU.x;YS.lz=YOU.z}else youUnstick()}
   // doors open for you on the way out (even after closing time)
