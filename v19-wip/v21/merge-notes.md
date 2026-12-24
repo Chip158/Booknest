@@ -52,3 +52,7 @@
 - SAVES tester: a move on the same phone loses nothing. Repair runs for: old v18 page open elsewhere winning over the phone, endless reload after an early fault, rescue copy not used on async faults, album emptied when every write is refused, texts trimmed.
 - MY list after the merge (post-town.py): (1) arcade(p) invader() own shapes, (2) snack cart (-38.1,34.3) to about (-37,38.5) + crate (-37,31), dressing terrace:bakery, (3) "Take me there" for gum wall + Ghostlight, (4) kit 'night' slot ignores a power cut (low).
 - FINAL CHECKS IN ALL FOUR SEASONS (winter hides tree faults).
+- 12:55 UTC: streets4 (45bafd0, ancestor streets3) in m16/f.html. m15/looks (ancestor m14/town) onto f: 5 collisions, all settled for streets4 with v21/pick.py ... ours = m16/g2.html. m17/post-town.py = my last items (arcade pictures, snack cart, crook lamp, arrivals gum wall + Ghostlight, park walk): run after everything, before swapkit.
+- URGENT for Dec 24/25: removeFromParent does not exist in r128 (wreaths stop the holiday build: dark tree, no presents); his house tree is hidden while indoors: repair in m15/days.
+- Order now: base2 + trimmed market + gum + inside + trimmed fronts + homes + streets + landmarks + play (post-play) -> landmarks2, streets2, landmarks3, streets3, last3, streets4, landmarks4 -> m15 looks, saves, player, days (ancestor m14/town) -> post-town -> swapkit.
+- landmarks4 and m15/looks both repair platform floor, canopy, Fogwell lobby: take landmarks4 where they collide.

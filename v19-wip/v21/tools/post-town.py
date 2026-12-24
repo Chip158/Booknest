@@ -1,0 +1,23 @@
+# python3 -I post-town.py IN OUT : last small items on the joined town, before swapkit. Each names itself; "must" ones stop when the text is missing.
+import sys
+s=open(sys.argv[1],encoding='utf8').read();skip=[]
+def ed(name,a,b,must=0):
+    global s
+    n=s.count(a)
+    if n!=1:
+        assert not must,(name,n);skip.append(f'{name} ({n})');return
+    s=s.replace(a,b)
+# 1 the arcade's walls: our own pixel pictures (umbrella, salmon) instead of the exact aliens of a famous game
+if "arcade(p){const I=[['..#.....#..'" in s:
+    i0=s.index(" arcade(p){const I=[['..#.....#..'");i1=s.index("];for(const w of ['r','l','b'])U.on(p,w,z=>K.glow('arcade:main'",i0)
+    s=s[:i0]+" arcade(p){const I=[['.....#.....','...#####...','.#########.','###########','#..#.#.#..#','.....#.....','.....#.....','.....#..#..','......##...'],['...####....#','.########.##','##.#########','############','.########.##','...####....#']"+s[i1:]
+assert "'..#.....#..'" not in s,'alien still there'
+# 2 the snack cart no longer stands in front of Town Hall's door
+ed('cart',"kCart(-38.1,34.3,Math.PI/2);kCrate(-37,31,Math.PI/2);kPile(-36.8,40.4,.7)","kCart(-37,38.5,Math.PI/2);kCrate(-37,41.2,Math.PI/2);kPile(-36.4,43,.7)",1)
+# 3 the white lamp by the park path looks at the path
+ed('crook',"kCrook(73.8,20.4,Math.PI/2)","kCrook(73.8,20.4,-Math.PI/2)",1)
+# 4 "Take me there": the gum wall shows gum, the little theatre its box office
+ed('arrive gum',"V21.arrive.gumwall={from:[-48.7,2.3,-13.5],to:[-48.7,1.6,-26]};","V21.arrive.gumwall={you:[-43.2,-24.7],cam:[-50.4,2.5,-24.2],look:[-34,2.1,-25.4],snd:'plip'};V21.arrive.ghostlight={you:[-48.75,-19.8],cam:[-48.7,2.2,-13.2],look:[-48.7,1.5,-26],snd:'bell'};",1)
+# 5 the park's walk: the version tested with the new lake path
+ed('park walk',"{x:p.id==='park'?p.x-20.9:p.dx-(p.id==='park'?6:0),z:p.dz}","{x:p.dx-(p.id==='park'?6:0),z:p.dz}")
+open(sys.argv[2],'w',encoding='utf8').write(s);print('post-town ok, skipped:',skip or 'none')
