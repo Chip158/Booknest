@@ -1,0 +1,3 @@
+t0 cpu 1722 1740 1741 1768 1780 median 1741 | boot median 2700
+t1 cpu 1694 1696 1697 1711 1786 median 1697 | boot median 2576
+done

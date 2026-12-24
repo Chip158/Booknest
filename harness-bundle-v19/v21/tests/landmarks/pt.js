@@ -1,0 +1,1 @@
+(()=>{const o={};for(const [k,g] of Object.entries(LM.parts)){let t=0,n=0;g.traverse(m=>{if(m.isMesh){n++;t+=(m.geometry.index?m.geometry.index.count:m.geometry.attributes.position.count)/3}});o[k]=[n,Math.round(t/100)/10]}return JSON.stringify(o)})()

@@ -1,0 +1,2 @@
+boot 3075 main-mid-west 123/194k  main-mid-east 130/195k  market-corner 101/182k  cafe 131/244k  fog-street 121/179k  mocha-gate 175/241k  square 164/271k  promenade 58/141k  needle 66/148k  alley 74/130k  lookout 70/134k
+{"glow":442,"pool":144,"sign":{"cells":43,"strips":15,"keys":68},"prog":82,"tex":212,"geo":400,"tier":"phone"} errs 0 

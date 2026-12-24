@@ -1,0 +1,1 @@
+(()=>{const o={};for(const k of ['needle','wheel','conservatory']){const ks={};LM.parts[k].traverse(m=>{if(m.isMesh){const n=(m.geometry.index?m.geometry.index.count:m.geometry.attributes.position.count)/3;ks[m.userData.batch+(m.geometry.index?'':'-ni')]=(ks[m.userData.batch]||0)+n}});o[k]=ks}return JSON.stringify(o)})()

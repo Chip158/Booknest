@@ -1,0 +1,24 @@
+__ev in index.html: 0
+1
+1 {"xp":0,"coins":150,"you":120,"diary":1,"keys":103,"mode":"activity","act":"sleeping on his blanket nest","mainShown":true} errs []
+9 {"xp":0,"coins":150,"you":120,"diary":1,"keys":103,"mode":"travel","act":"chatting with the barista","mainShown":true} errs []
+15 {"xp":0,"coins":150,"you":120,"diary":1,"keys":103,"mode":"idle","act":null,"mainShown":true} errs []
+21 {"xp":0,"coins":150,"you":120,"diary":1,"keys":103,"mode":"activity","act":"decorating for the holidays","mainShown":true} errs []
+saves/save14.json missing keys [] shrunk [ 'mbox 2>1' ] owned 0 -> 0 lost 0 diary 73 -> 75 not found 0 xp 571 581 disc 2 2 you 940 940 | 0 mocha-dev,mocha-seattle-v1,mocha-you,mocha-gfx,mocha-tab errs 0
+saves/save60.json missing keys [] shrunk [ 'f8q 2>0' ] owned 2 -> 4 lost 0 diary 160 -> 160 not found 2 xp 2357 2367 disc 2 2 you 900 908 | 0 mocha-dev,mocha-seattle-v1,mocha-you,mocha-gfx,mocha-tab errs 0
+saves/save-v18.json missing keys [] shrunk [] owned 1 -> 1 lost 0 diary 58 -> 125 not found 0 xp 458 1103 disc 2 2 you 891 908 | 0 mocha-dev,mocha-seattle-v1,mocha-you,mocha-gfx,mocha-tab errs 0
+390 start errs 0 []
+390 walk errs 0 []
+390 walked 20.2
+390 walked errs 0 []
+390 tab-diary errs 0 []
+390 tab-mocha errs 0 []
+390 tab-town errs 0 []
+390 tab-you errs 0 []
+390 tab-set errs 0 []
+390 look errs 0 []
+390 map errs 0 []
+390 furn errs 0 []
+390 wendell errs 0 []
+390 info {"c":1,"t":2,"p":82,"g":281,"x":148,"mode":"walk","wk":41}
+390 ALL errs []

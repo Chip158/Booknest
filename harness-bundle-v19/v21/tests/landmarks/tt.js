@@ -1,0 +1,4 @@
+(()=>{const bt=Batcher(36);K.into(bt);K.at(null);K.job='landmarks';const T=(f)=>{const t=performance.now();f();return Math.round((performance.now()-t)*100)/100};const r={
+text:T(()=>K.text('TESTING 123',{font:'slab',px:28,fill:'#C9A06A',sp:4})),text2:T(()=>K.text('TESTING 123',{font:'slab',px:28,fill:'#C9A06A',sp:4})),
+wall:T(()=>K.wall(-2,2,0,2.8,1.6,0,'board','#E7DDC9',[[-1.4,-.2,1,2.1],[.4,1.6,.9,2.1]])),wallS:T(()=>K.wall(-2.4,2.6,.8,3.1,1.4,0,'shingle','#B07A50',[[-1.6,-.6,1.7,2.6],[.4,1.4,1.7,2.6]])),
+deck:T(()=>LM.deck(-99,-69,9,19,.6)),rail:T(()=>K.rail(0,30,0,{fill:0})),bench:T(()=>K.bench(0,0,{t:0})),benchT:T(()=>K.bench(0,0,{t:'Hello there friend.'})),roof:T(()=>K.roof('gable',4.4,3.6,1.4,{y:2.8,c:'#2F6B4F'})),pile:T(()=>{for(let i=0;i<30;i++)K.pile(i,0,-1.6,1.25,.17,{})}),lpile:T(()=>{for(let i=0;i<30;i++)LM.pile(i,0,-1.6,1.25,.17)})};K.into(null);return JSON.stringify(r)})()
