@@ -1,0 +1,26 @@
+door {"draws":171,"tris":253307,"maples":2,"greyShare":0.059,"L50":137.7}
+side {"draws":239,"tris":289939,"maples":1,"greyShare":0.045,"L50":135.6}
+willa {"draws":54,"tris":126938,"maples":1,"greyShare":0.074,"L50":149.9}
+pink {"draws":61,"tris":157662,"maples":6,"greyShare":0.026,"L50":139}
+blue {"draws":84,"tris":187523,"maples":0,"greyShare":0.212,"L50":150}
+wendell {"draws":162,"tris":226559,"maples":0,"greyShare":0.031,"L50":155.1}
+errs 0 []
+door {"draws":182,"tris":260438,"maples":2,"greyShare":0.081,"L50":80.5}
+willa {"draws":59,"tris":125730,"maples":1,"greyShare":0.056,"L50":75.9}
+pink {"draws":72,"tris":163324,"maples":6,"greyShare":0.056,"L50":81.1}
+errs 0 []
+door {"draws":180,"tris":250845,"maples":2,"greyShare":0.241,"L50":107.5}
+wendell {"draws":162,"tris":230998,"maples":1,"greyShare":0.205,"L50":117.6}
+errs 0 []
+door {"draws":161,"tris":198726,"maples":2,"greyShare":0.143,"L50":113.9}
+willa {"draws":46,"tris":105390,"maples":1,"greyShare":0.032,"L50":133.7}
+errs 0 []
+house 1 [170,245784]
+back 1 [110,201179]
+errs 0 
+home {"draws":1,"meas":[61,28129],"disp":0,"merged":6,"rt":[43,21114]}
+errs 0 []
+home {"draws":1,"meas":[34,19355],"disp":0,"merged":6,"rt":[41,19186]}
+errs 0 []
+neighbor {"draws":1,"meas":[21,22373],"disp":0,"merged":5,"rt":[14,28560]}
+errs 0 []

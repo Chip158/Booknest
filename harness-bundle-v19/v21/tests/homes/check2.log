@@ -1,0 +1,27 @@
+syntax ok
+__ev in file: 0
+BOOT.done last ok
+1 {"xp":0,"coins":150,"you":120,"diary":1,"keys":103,"mode":"activity","act":"sleeping on his blanket nest","mainShown":true} errs []
+9 {"xp":0,"coins":150,"you":120,"diary":1,"keys":103,"mode":"travel","act":"helping Juniper at the counter","mainShown":true} errs []
+15 {"xp":0,"coins":150,"you":120,"diary":1,"keys":103,"mode":"travel","act":"playing arcade games","mainShown":true} errs []
+21 {"xp":0,"coins":150,"you":120,"diary":1,"keys":103,"mode":"travel","act":"listening to the radio with Wendell","mainShown":true} errs []
+saves/save14.json missing keys [] shrunk [] owned 0 -> 0 lost 0 diary 73 -> 75 not found 0 xp 571 581 disc 2 2 you 940 940 | 0 mocha-dev,mocha-seattle-v1,mocha-you,mocha-gfx,mocha-tab errs 0
+saves/save60.json missing keys [] shrunk [ 'f8q 2>0' ] owned 2 -> 4 lost 0 diary 160 -> 160 not found 3 xp 2357 2377 disc 2 2 you 900 908 | 0 mocha-dev,mocha-seattle-v1,mocha-you,mocha-gfx,mocha-tab errs 0
+saves/save-v18.json missing keys [] shrunk [] owned 1 -> 2 lost 0 diary 58 -> 127 not found 0 xp 458 1097 disc 2 2 you 891 908 | 0 mocha-dev,mocha-seattle-v1,mocha-you,mocha-gfx,mocha-tab errs 0
+390 start errs 0 []
+390 walk errs 0 []
+390 walked 18.4
+390 walked errs 0 []
+390 tab-diary errs 0 []
+390 tab-mocha errs 0 []
+390 tab-town errs 0 []
+390 tab-you errs 0 []
+390 tab-set errs 0 []
+390 look errs 0 []
+390 map errs 0 []
+390 furn errs 0 []
+390 wendell errs 0 []
+390 info {"c":1,"t":2,"p":83,"g":387,"x":208,"mode":"walk","wk":41}
+390 ALL errs []
+boot 4012 main-mid-west 121/173k  main-mid-east 132/196k  market-corner 96/215k  cafe 121/272k  fog-street 112/145k  mocha-gate 172/253k  square 82/171k  promenade 56/122k  needle 54/113k  alley 80/173k  lookout 61/100k
+{"glow":368,"pool":139,"sign":{"cells":42,"strips":9,"keys":61},"prog":77,"tex":239,"geo":351,"tier":"phone"} errs 0 

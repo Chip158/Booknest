@@ -1,0 +1,122 @@
+== 40,56,0 170 240k
+  pf 12/40.2
+  MeshBasicMaterial 3/24.5
+  MeshToonMaterial 6/21.3
+  batch vc @22,1,57 1/17.9
+  strand 1/11.6
+  batch vc @48,1,56 1/9.3
+  batch vc @3,4,2 1/8.8
+  place home pf#12072@0.0,6.0,1.0r16.9|MeshToonMaterial 1/7.6
+  WKY 1/7.5
+  batch vc @19,5,19 1/5.9
+  batch vc @53,4,-22 1/5.5
+  batch win @25,3,26 1/5.2
+  batch vc @18,3,-19 1/5.1
+  batch vc @20,1,-42 1/4.6
+  batch vc @20,21,-51 1/4.5
+  batch vc @18,4,53 1/3.5
+  place bikes |PFM 1/3.2
+  batch vc @51,5,20 1/3.1
+  place home pf#12066@1.8,1.6,3.2r22.3|PFM 1/3.1
+  litter 1/3.0
+  place home pf#12066@1.8,1.6,3.2r22.3|MeshToonMaterial 3/2.9
+  batch vc @52,12,-52 1/2.8
+  place cabin |MeshToonMaterial 1/2.7
+  walks 1/2.5
+  batch vc @40,1,9 1/2.3
+  batch vc @46,1,-42 1/2.3
+  batch vc @49,1,-10 1/2.3
+  place home pf#12067@3.3,2.9,2.3r10.9|PFM 1/1.5
+  batch leaf @42,5,26 1/1.5
+  batch vc @0,2,5 1/1.5
+  doors 1/1.3
+  railPosts 1/1.3
+  place home pf#12072@0.0,6.0,1.0r16.9|PFM 1/1.3
+  place home #257@0.0,0.0,0.0r0.9|MeshToonMaterial 1/1.2
+  place home #258@0.0,0.0,0.0r0.2|MeshToonMaterial 1/1.2
+  batch vc @53,1,55 1/1.2
+  roads 1/1.0
+  place home pf#12072@0.0,6.0,1.0r16.9|wal 1/1.0
+  ShaderMaterial 2/1.0
+  batch vc @-19,6,-90 1/0.9
+  place home pf#12074@16.6,11.8,-5.5r11.8|PFM 1/0.9
+  place evergreen |PFM 1/0.8
+  place cinema |PFM 2/0.7
+  place needle |PFM 2/0.7
+  batch vc @52,1,81 1/0.7
+  place home pf#12067@3.3,2.9,2.3r10.9|MeshToonMaterial 4/0.7
+  blobs 1/0.7
+  place studio |PFM 1/0.6
+  v21prom 1/0.6
+  place home pf#12069@-0.4,3.7,-6.7r13.5|PFM 2/0.6
+  batch gd @45,0,52 1/0.5
+  pxslab 2/0.4
+  skyline 1/0.3
+  place wheel |MeshToonMaterial 2/0.3
+  place home pf#12074@16.6,11.8,-5.5r11.8|wal 1/0.2
+  batch sign @25,4,1 1/0.2
+  b35find4 1/0.2
+  tunOpen 1/0.2
+  bunting 1/0.1
+  b40hats 1/0.1
+== 52,58,.6 238 280k
+  MeshBasicMaterial 3/24.5
+  MeshToonMaterial 8/21.4
+  batch vc @22,1,57 1/17.9
+  batch vc @-34,3,21 1/17.0
+  pf 11/13.6
+  batch vc @-24,3,40 1/11.9
+  strand 1/11.6
+  batch vc @-18,4,21 1/9.7
+  batch vc @48,1,56 1/9.3
+  batch vc @-20,3,52 1/9.1
+  place home pf#12072@0.0,6.0,1.0r16.9|MeshToonMaterial 1/7.6
+  WKY 1/7.5
+  batch vc @-43,3,21 1/6.7
+  batch vc @-23,5,-22 1/6.6
+  batch vc @19,5,19 1/5.9
+  batch win @25,3,26 1/5.2
+  batch vc @18,3,-19 1/5.1
+  batch leaf @-47,5,-87 1/4.9
+  batch vc @-22,1,-9 1/4.3
+  batch vc @18,4,53 1/3.5
+  batch vc @-45,5,-20 1/3.3
+  place market |MeshToonMaterial 10/3.2
+  batch vc @51,5,20 1/3.1
+  place home pf#12066@1.8,1.6,3.2r22.3|PFM 1/3.1
+  batch vc @-89,4,-25 1/3.0
+  litter 1/3.0
+  place home pf#12066@1.8,1.6,3.2r22.3|MeshToonMaterial 3/2.9
+  place cabin |MeshToonMaterial 1/2.7
+  walks 1/2.5
+  batch vc @-18,5,-54 1/2.5
+  batch vc @-53,4,-91 1/2.4
+  batch vc @12,1,9 1/2.3
+  batch vc @-84,1,-25 1/2.3
+  batch leaf @-25,3,23 1/2.0
+  batch vc @-47,11,21 1/2.0
+  boardwalks 1/1.7
+  place home pf#12068@0.0,3.4,-0.1r16.3|MeshToonMaterial 6/1.6
+  place home pf#12067@3.3,2.9,2.3r10.9|PFM 1/1.5
+  place wheel |PFM 3/1.4
+  batch vc @7,1,-1 1/1.4
+  doors 1/1.3
+  railPosts 1/1.3
+  place home pf#12072@0.0,6.0,1.0r16.9|PFM 1/1.3
+  place market |PFM 1/1.2
+  place home #257@0.0,0.0,0.0r0.9|MeshToonMaterial 1/1.2
+  place home #258@0.0,0.0,0.0r0.2|MeshToonMaterial 1/1.2
+  batch vc @53,1,55 1/1.2
+  batch vc @-10,3,8 1/1.1
+  roads 1/1.0
+  batch vc @-47,5,-51 1/1.0
+  place home pf#12072@0.0,6.0,1.0r16.9|wal 1/1.0
+  ShaderMaterial 2/1.0
+  batch vc @6,3,5 1/0.9
+  place arcade |PFM 2/0.9
+  place neighbor |MeshToonMaterial 7/0.7
+  batch vc @52,1,81 1/0.7
+  place home pf#12067@3.3,2.9,2.3r10.9|MeshToonMaterial 4/0.7
+  blobs 1/0.6
+  batch gd @-10,1,8 1/0.6
+  place cafe |PFM 1/0.6

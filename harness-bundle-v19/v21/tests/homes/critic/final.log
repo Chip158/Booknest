@@ -1,0 +1,46 @@
+snow house {"draws":189,"tris":255643,"maples":0,"greyShare":0.265,"L50":107}
+snow pink {"draws":70,"tris":147498,"maples":6,"greyShare":0.204,"L50":107.5}
+snow errs 0 []
+fall house {"draws":181,"tris":261032,"maples":0,"greyShare":0.053,"L50":125}
+fall pink {"draws":69,"tris":166762,"maples":6,"greyShare":0.021,"L50":137.3}
+fall errs 0 []
+spring house {"draws":171,"tris":196193,"maples":0,"greyShare":0.108,"L50":104.3}
+spring pink {"draws":61,"tris":121303,"maples":6,"greyShare":0.071,"L50":111.7}
+spring errs 0 []
+dusk house {"draws":192,"tris":259148,"maples":0,"greyShare":0.11,"L50":77.1}
+dusk pink {"draws":74,"tris":152200,"maples":6,"greyShare":0.214,"L50":90.9}
+dusk errs 0 []
+rain house {"draws":192,"tris":267993,"maples":0,"greyShare":0.054,"L50":76.9}
+rain pink {"draws":78,"tris":171478,"maples":6,"greyShare":0.078,"L50":79.3}
+rain errs 0 []
+door {"draws":170,"tris":239570,"maples":2,"greyShare":0.06,"L50":137.8}
+close {"draws":160,"tris":205107,"maples":2,"greyShare":0.127,"L50":143.8}
+side {"draws":262,"tris":286021,"maples":1,"greyShare":0.045,"L50":135.7}
+back {"draws":119,"tris":182535,"maples":3,"greyShare":0.019,"L50":100.4}
+willa {"draws":54,"tris":118192,"maples":1,"greyShare":0.073,"L50":149.9}
+pink {"draws":67,"tris":155022,"maples":6,"greyShare":0.025,"L50":139}
+blue {"draws":92,"tris":187741,"maples":0,"greyShare":0.212,"L50":150}
+wendell {"draws":162,"tris":222140,"maples":0,"greyShare":0.045,"L50":144}
+errs 0 []
+door {"draws":181,"tris":246583,"maples":2,"greyShare":0.058,"L50":82.4}
+willa {"draws":60,"tris":117060,"maples":1,"greyShare":0.054,"L50":75.8}
+pink {"draws":79,"tris":160720,"maples":6,"greyShare":0.048,"L50":82.4}
+wendell {"draws":169,"tris":227898,"maples":0,"greyShare":0.118,"L50":89.8}
+errs 0 []
+door {"draws":199,"tris":244779,"maples":2,"greyShare":0.269,"L50":109.8}
+pinks {"draws":65,"tris":149534,"maples":6,"greyShare":0.397,"L50":117.2}
+wendell {"draws":163,"tris":227175,"maples":1,"greyShare":0.222,"L50":114.6}
+errs 0 []
+door {"draws":185,"tris":194053,"maples":2,"greyShare":0.168,"L50":114.4}
+willa {"draws":46,"tris":96680,"maples":1,"greyShare":0.031,"L50":133.3}
+errs 0 []
+door {"draws":189,"tris":244066,"maples":2,"greyShare":0.142,"L50":88.5}
+errs 0 []
+home {"draws":1,"meas":[47,23901],"disp":0,"merged":6,"rt":[36,18226]}
+errs 0 []
+home {"draws":1,"meas":[38,19355],"disp":0,"merged":6,"rt":[34,16298]}
+errs 0 []
+home {"draws":1,"meas":[51,23199],"disp":0,"merged":6,"rt":[37,18018]}
+errs 0 []
+neighbor {"draws":1,"meas":[20,22373],"disp":0,"merged":5,"rt":[14,28560]}
+errs 0 []

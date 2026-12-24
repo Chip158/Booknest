@@ -1,0 +1,30 @@
+t0 snow house {"draws":181,"tris":243117,"maples":0,"greyShare":0.105,"L50":83.7}
+t0 snow pink {"draws":60,"tris":135868,"maples":6,"greyShare":0.09,"L50":88.3}
+t0 snow errs 0 []
+t0 fall house {"draws":176,"tris":247852,"maples":0,"greyShare":0.076,"L50":115.5}
+t0 fall pink {"draws":61,"tris":156800,"maples":6,"greyShare":0.008,"L50":120.6}
+t0 fall errs 0 []
+t0 spring house {"draws":165,"tris":183155,"maples":0,"greyShare":0.105,"L50":95.1}
+t0 spring pink {"draws":53,"tris":111341,"maples":6,"greyShare":0.018,"L50":103.5}
+t0 spring errs 0 []
+t0 dusk house {"draws":186,"tris":246588,"maples":0,"greyShare":0.102,"L50":67.3}
+t0 dusk pink {"draws":65,"tris":141526,"maples":6,"greyShare":0.091,"L50":75.4}
+t0 dusk errs 0 []
+t0 rain house {"draws":186,"tris":254813,"maples":0,"greyShare":0.038,"L50":73.5}
+t0 rain pink {"draws":70,"tris":161516,"maples":6,"greyShare":0.045,"L50":77.6}
+t0 rain errs 0 []
+t1 snow house {"draws":192,"tris":271262,"maples":0,"greyShare":0.26,"L50":107.5}
+t1 snow pink {"draws":72,"tris":149622,"maples":6,"greyShare":0.204,"L50":107.5}
+t1 snow errs 0 []
+t1 fall house {"draws":183,"tris":276548,"maples":0,"greyShare":0.052,"L50":124.8}
+t1 fall pink {"draws":73,"tris":170338,"maples":6,"greyShare":0.021,"L50":137.4}
+t1 fall errs 0 []
+t1 spring house {"draws":173,"tris":211697,"maples":0,"greyShare":0.102,"L50":104.3}
+t1 spring pink {"draws":66,"tris":124915,"maples":6,"greyShare":0.071,"L50":111.9}
+t1 spring errs 0 []
+t1 dusk house {"draws":195,"tris":274749,"maples":0,"greyShare":0.111,"L50":77.1}
+t1 dusk pink {"draws":78,"tris":155280,"maples":6,"greyShare":0.245,"L50":86.8}
+t1 dusk errs 0 []
+t1 rain house {"draws":195,"tris":283635,"maples":0,"greyShare":0.048,"L50":78.2}
+t1 rain pink {"draws":82,"tris":175054,"maples":6,"greyShare":0.078,"L50":78.5}
+t1 rain errs 0 []

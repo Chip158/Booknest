@@ -1,0 +1,6 @@
+home {"draws":1,"meas":[57,28253],"disp":0,"merged":6,"rt":[38,21026]}
+errs 0 []
+{"ms":166.9,"sgn":{"rows":2,"to":1020,"of":1024},"full":["homes|draw1","homes|photo","homes|checkers"],"glow":368,"pool":139,"err":0,"v21err":0}
+errs 0 []
+t0 saves/save60.json missing keys [] shrunk [ 'f8q 2>0' ] owned 2 -> 4 lost 0 diary 160 -> 160 not found 3 xp 2357 2377 disc 2 2 you 900 908 | 0 mocha-dev,mocha-seattle-v1,mocha-you,mocha-gfx,mocha-tab errs 0
+t1 saves/save60.json missing keys [] shrunk [ 'f8q 2>0' ] owned 2 -> 4 lost 0 diary 160 -> 160 not found 2 xp 2357 2367 disc 2 2 you 900 908 | 0 mocha-dev,mocha-seattle-v1,mocha-you,mocha-gfx,mocha-tab errs 0

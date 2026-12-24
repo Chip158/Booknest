@@ -1,0 +1,61 @@
+== 40,56,0 167 227k
+  pf 12/40.2
+  MeshBasicMaterial 3/24.5
+  MeshToonMaterial 6/21.3
+  batch vc @22,1,57 1/17.9
+  strand 1/11.6
+  batch vc @48,1,56 1/9.3
+  batch vc @3,4,2 1/8.8
+  WKY 1/7.5
+  place home |PFM 7/6.4
+  batch vc @19,5,19 1/5.7
+  batch win @25,3,26 1/5.7
+  batch vc @53,4,-22 1/5.5
+  batch vc @18,3,-19 1/5.1
+  batch vc @20,1,-42 1/4.6
+  batch vc @20,21,-51 1/4.5
+  place home |MeshToonMaterial 18/3.5
+  batch vc @18,4,53 1/3.5
+  place bikes |PFM 1/3.2
+  batch vc @51,5,20 1/3.1
+  litter 1/3.0
+  batch vc @52,12,-52 1/2.8
+  place cabin cabinExt>cabinLogs|MeshToonMaterial 1/2.7
+  walks 1/2.5
+  batch vc @40,1,9 1/2.3
+  batch vc @46,1,-42 1/2.3
+  batch vc @49,1,-10 1/2.3
+  batch leaf @42,5,26 1/1.5
+  batch vc @0,2,5 1/1.5
+  doors 1/1.3
+  railPosts 1/1.3
+  batch vc @53,1,55 1/1.2
+  roads 1/1.0
+  ShaderMaterial 2/1.0
+  batch vc @-19,6,-90 1/0.9
+  place evergreen |PFM 1/0.8
+  place cinema |PFM 2/0.7
+  place needle |PFM 2/0.7
+  batch vc @52,1,81 1/0.7
+  blobs 1/0.7
+  place studio |PFM 1/0.6
+  v21prom 1/0.6
+  pxslab 2/0.4
+  skyline 1/0.3
+  place wheel |MeshToonMaterial 2/0.3
+  batch sign @25,4,1 1/0.2
+  b35find4 1/0.2
+  tunOpen 1/0.2
+  bunting 1/0.1
+  b40hats 1/0.1
+  place library |MeshToonMaterial 4/0.1
+  b35find1 1/0.1
+  faces 1/0.1
+  place cinema |MeshToonMaterial 5/0.1
+  place evergreen |MeshToonMaterial 5/0.1
+  tunSolid 1/0.1
+  b35find2 1/0.1
+  place library |PFM 1/0.1
+  place studio |MeshToonMaterial 5/0.1
+  place bikes |MeshToonMaterial 5/0.1
+  place lantern |MeshToonMaterial 5/0.1
