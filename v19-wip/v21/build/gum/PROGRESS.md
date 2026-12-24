@@ -1,0 +1,22 @@
+# PROGRESS job gum
+- [22:30] read START, KIT, PLAN 0/1.7/2/4/11. t0 = test copy of base2, t = test copy of mine.
+- src/inj.py builds index.html + t from base2 + src/gumA.js + gumB.js + edits.py. src/walk.js = real stick walk.
+- before pictures: pics/b-<snow fall spring dusk rain>-<pull east west close mural box court>.png (shots.sh).
+- GREY BOX TEST DONE (walk.js, real stick, 390x844): arch 3.4 / passage 4 wide / alley 5 wide are NOT tight: camera 8.8 behind him in the passage (y 3.95 under ceiling 4.1), 10.3 in the alley (y 4.4 under lid 5.05); against a wall it turns along the alley by itself. yaw 0 = camera at +z looking north, -1.57 looks east.
+  Found: back to the south wall -> camera inside market -> market "peels" and takes my wall with it: keep the gum sheet out of byId.market.flPl (skip wrapper in block B). Lamps in the passage must hang off the axis (camera flies at y 3.9).
+- PLAN for gum: height field painter (src/gumpaint.js, node test paint.js): pieces stamped into a height map, lit once (shadow, dents, thumb prints), 2048x1024 = 10.67 x 4.1 units of wall + a strip of big single pieces (white, tinted by vertex colour) for real 3D lumps/strings/letters. One material selfMat, no instancing, no new program.
+- GUM PAINTER WORKS (src/gumpaint.js + src/gumstrip.js; test: src/gp.sh -> w/g.png whole sheet, w/gc.png 1:1 crop, w/gs.png strip). It looks like real gum. About 400-500 ms here in one go, sliced. Next: 3D sheet + lumps + strings in gumA.js.
+- a1/a2/a3.js work in the game (sheet, lumps, ropes, arch, lamps, windows). Next: a4.js floor, theatre, mural, posters, court, shed; then b1.js (behaviour), tune light.
+- [step] walls, gum, theatre, court, shed, posters, postcard stand (src-bak1). To do: rope texture softer, walk views, behaviour b2 (stick gum), night, people, checks.
+- real walk views look right (w/k*.png). Arch peel 'gumarch' added. NEXT: b2.js stick some gum (overlay div, CAM layer, S.you.gum), then light/night/people.
+- b2.js written (stick gum UI, save, neighbours' hearts). test with src/gumtest.js
+- program count fixed (wet cobbles get gsnow flag in winter). night/rain pictures ok, now adding pools, halos, sign light, bulb chase, life.
+- lights (8 pools, 10 halos), running light on the marquee, moth, drips done. Triangles cut (gum 22k). Painter faster (blur on quarter size). src-bak2 = good state. NEXT: people (tPlan/TSP), Mocha's acts, court/shed look, fall/spring/dusk pictures, checks, BA, RESULT.
+- b4.js people + Mocha's acts work (queue 19:33-20:03, breaks). Marquee text -> flat cards. NEXT: seasons pictures, court/shed, checks.
+- court sign GUM this way, shed. src-bak3. Now: cut boot time (gum geometry + poster drawing late), fewer triangles in court/shed.
+- check.sh passed (syntax, smoke, 3 saves, tour no errors). Looking at one extra shader program (84/85).
+- sign sheet: 192 rows exactly used (posters first, late drawing); shows shortened so all fit. BA: src/ba.sh t a|t0 b snow fall spring dusk rain -> pics/BA-*; then make sheet.
+- follow view with fading lids works (fol.js). gum machine, drift/leaves at the mouth added. NEXT: 60-piece saves, final meas, check.sh, BA sheet, RESULT.md
+- landscape walk ok. Flower boxes on the covered way's right wall belong to the market's stand-in shell (polWall), gone once V21.build.market exists. Now final BA, checks, RESULT.
+- BA-gum.png made (12 pictures). Running final check.sh, meas, cmp.
+- found by looking: portrait burned out, north posters sunk in the gum: both fixed. FINAL file md5 in w/final.md5; repeating check.sh + BA.

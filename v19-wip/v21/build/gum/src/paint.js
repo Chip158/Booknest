@@ -1,0 +1,3 @@
+// node paint.js SIZE OUT.raw : timing and picture outside the game
+const fs=require('fs');const code=fs.readFileSync(__dirname+'/gumpaint.js','utf8')+'\n'+(fs.existsSync(__dirname+'/gumstrip.js')?fs.readFileSync(__dirname+'/gumstrip.js','utf8'):'');const {gumPaint,GP}=new Function(code+'\nreturn {gumPaint,GP}')();
+const S=+process.argv[2]||2048;for(let k=0;k<2;k++){const t0=process.hrtime.bigint();const g=gumPaint(S);let r=g.next(),mx=0,n=0,t=t0;while(!r.done){const u=process.hrtime.bigint();mx=Math.max(mx,Number(u-t)/1e6);t=u;n++;r=g.next()}console.log('ms',(Number(process.hrtime.bigint()-t0)/1e6).toFixed(0),'steps',n,'longest',mx.toFixed(1));if(k)fs.writeFileSync(process.argv[3],Buffer.from(r.value.buffer))}

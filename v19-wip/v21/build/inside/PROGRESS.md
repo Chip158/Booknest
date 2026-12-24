@@ -1,0 +1,9 @@
+# PROGRESS (job inside)
+- 22:30 read all plans and code. Folders: w/tb = test copy of base2 (before), w/t = test copy of mine, w/b = before pictures, w/a = after pictures.
+- 23:05 src/: build.py joins base2 + edits.py + a*.js + b*.js -> index.html + w/t. DONE step 1 (four faults): drawn rugs, coir mats, panelled staff doors, four lamp shades, small paintings, floors (a1,a2,a3.js). Pictures w/a/s13-*.png
+- next: hall (a4.js), then throw (b2.js), stock, cafe/grocery/bakery heroes, small fixes
+- 23:50 hall stands (a4.js pictures, a5.js furniture, RS.market), timetable, NPC throw WORKS (Gus -> Reed), catch by the player written (b3.js), donut machine, kites, steam (b4.js). To do: polish hall, test catch, stock (b5.js), cafe/grocery/bakery heroes, small fixes, checks, BA sheet, RESULT.md
+- 00:40 catch by the player works (ring, tap window -.32..+.2 s, late = hat, missed = Mocha or the tulips), camera swings to his face, pin + salmon in the bag, S.you.sal; stock b5.js (14 new catalog rows 151-164, bitset 30 bytes). Next: cafe, grocery, bakery (a6.js), small fixes, bare floor lint, night/rain/season looks, BA sheet, RESULT.md
+- 02:00 (own count) a6.js cafe machine/case, cold wall, oven; a7.js posters; a8.js INFILL = low pieces for every shop; b6.js inBare + layoutLint 'bare'. w/lint.sh ROOM... = picture + bare floor + lint. Hall 48 percent. Now: free the blocked spots (lint 'spot'), last percents, then night/rain/seasons, check.sh, BA sheet, RESULT.md
+- 02:50 rooms filled, lanes measured (w/lane.js: widest lane to the counter), signs in front of the rail. Now looks at night/rain/seasons/landscape, then cpu/programs/check.sh, BA sheet, RESULT.md
+- 04:10 goods of hall, cafe, bakery, grocery and all INFILL pieces are built after the start (inLate; boxes known at once: a9.js, src/box.sh measures them). Hall 59 percent bare (honest boxes), cafe 77, bakery 70, grocery 79. Next: check.sh, saves, BA-inside.png, RESULT.md

@@ -1,0 +1,4 @@
+// cells.js: single figures with coverage, for the sheets. node cells.js <dir> <px per unit> <ss> '<json list of ras options, each with "as" name and "ww","hh" world size>'
+process.env.SRC='1';const fs=require('fs'),R=require(__dirname+'/out/asm/'+(process.env.OLD?'old/':'')+'ras.js'),[,,dir,S0,ss,js]=process.argv;
+for(const q of JSON.parse(js)){const S=q.S||S0,ww=q.ww||2.2,hh=q.hh||2.7,vw=Math.round(ww*S),vh=Math.round(hh*S),o=Object.assign({ry:.42,at:[0,hh/2-.12,0]},q,{ids:[q.id],old:process.env.OLD?1:0,w:ww,vw,vh,ss:+ss,cov:1});const r=R.pic(o);fs.writeFileSync(`${dir}/${q.as||q.id}.rgb`,r.out);fs.writeFileSync(`${dir}/${q.as||q.id}.cov`,r.cov);fs.writeFileSync(`${dir}/${q.as||q.id}.json`,JSON.stringify({w:vw,h:vh,S:+S,foot:Math.round((hh/2+(o.at[1]-0))*S)}))}
+console.log('cells',JSON.parse(js).length)

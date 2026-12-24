@@ -1,0 +1,2 @@
+// node synt.js <folder>: do the scripts of the built page parse?
+const fs=require('fs'),vm=require('vm');const s=fs.readFileSync(process.argv[2]+'/index.html','utf8');let i=0,n=0;for(;;){const a=s.indexOf('<script',i);if(a<0)break;const b=s.indexOf('>',a)+1,e=s.indexOf('</script>',b);const t=s.slice(b,e);i=e;if(t.trim()&&!/type="(?!text\/javascript|module)/.test(s.slice(a,b))){try{new vm.Script(t);n++}catch(x){console.log('BAD',x.message,String(x.stack).split('\n').slice(0,3).join(' ').slice(0,400))}}}console.log('scripts ok',n);

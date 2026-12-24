@@ -1,0 +1,10 @@
+// QUICK VIEWER.  node shoot.js --out <folder> W H '<json>' name ['<json>' name ...]   one browser, many pictures (seconds). Builds <folder>/view/index.html from the current src first.
+// json: ids [...], w = units across, at [x,y,z] middle, d distance, ry turn (number or list), ex {eye,mouth,brow} or list, pose seat|sit|nap|wave|read, act verb, mv 0..1, run, t time, lod 1 = far version, sil 1 = black silhouette, xs [...], sp spacing, pi pitch, night 1, free 1 = drop cached people
+const {open}=require('/tmp/claude-0/s/506499491324/scratchpad/h/lib'),fs=require('fs'),P=require('path'),J=require('./join.js');
+const a=process.argv.slice(2);let out=P.join(__dirname,'out','all');const i=a.indexOf('--out');if(i>=0){out=P.resolve(a[i+1]);a.splice(i,2)}
+exports.view=dir=>{const V=P.join(dir,'view');fs.mkdirSync(V,{recursive:true});const R=n=>fs.readFileSync(P.join(__dirname,'view',n),'utf8');
+  fs.writeFileSync(P.join(V,'index.html'),'<!doctype html><meta charset=utf-8><style>html,body{margin:0}canvas{display:block}</style><script src="three.min.js"></script><body><script>'+R('env.js')+J.join({names:1}).t+J.k8()+R('run.js')+'</script>');
+  if(!fs.existsSync(P.join(V,'three.min.js')))fs.copyFileSync(P.join(__dirname,'view','three.min.js'),P.join(V,'three.min.js'));return V};
+if(require.main===module)(async()=>{const V=exports.view(out),[W,H,...A]=a;const q=await open({dir:V,w:+W,h:+H,dsf:1,touch:false});
+ try{await q.p.waitForFunction(()=>window.READY,null,{timeout:120000});for(let i=0;i<A.length;i+=2){const o=JSON.parse(A[i]);if(o.vw)await q.p.setViewportSize({width:o.vw,height:o.vh});const r=await q.p.evaluate(o=>show(o),o);console.log(A[i+1],r);const d=await q.p.evaluate(()=>document.querySelector('canvas').toDataURL('image/png'));fs.writeFileSync(P.join(out,A[i+1]+'.png'),Buffer.from(d.split(',')[1],'base64'))}}catch(e){console.log('ERR',e.message.slice(0,1500))}
+ if(q.errs.length)console.log('errs',JSON.stringify(q.errs).slice(0,2500));await q.close()})().catch(e=>{console.log('ERR',e.message);process.exit(1)});

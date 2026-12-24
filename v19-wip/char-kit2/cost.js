@@ -1,0 +1,2 @@
+// node cost.js ids [qn]: what one drawing costs per piece at density qn, without the cap loop. "head+hair+hands+face" = all the rest
+const {K}=(process.env.SRC='1',require('./out/asm/ras.js'));for(const id of process.argv[2].split(',')){for(const k in K.CNT)delete K.CNT[k];const L=K.FOLKB[id],c=L.cap,q=L.qn;L.cap=0;if(process.argv[3])L.qn=+process.argv[3];K.wkMake(id,{nofar:true});L.cap=c;L.qn=q;const n=K.WKSTAT[id].near,E=Object.entries(K.CNT).sort((a,b)=>b[1]-a[1]);console.log(id,n,E.map(q=>q[0]+' '+Math.round(q[1])).join(', '))}

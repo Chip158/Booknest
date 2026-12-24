@@ -1,0 +1,6 @@
+((ID)=>{const T={};let B,depth=0;const cnt=()=>{let n=0;const G=new THREE.Group();return n};const id=ID,p=byId[id];
+let N=0;const put0=K.put;const wrap=(O,nm)=>{const f=O[nm];if(typeof f!=='function')return;O[nm]=function(...a){depth++;const n0=N;let r;try{r=f.apply(this,a)}finally{depth--}if(depth===0){const k=nm+(nm==='win'?':'+a[0]:nm==='sign'?':'+a[0]:nm==='blade'?':'+a[0]:'');(T[k]=T[k]||[0,0]);T[k][0]++;T[k][1]+=N-n0}return r};O[nm].__f=f};
+B=Batcher(1e4);const raw=B.raw;const seen=new Set();B.raw=function(...a){const b=raw.apply(this,a);if(!seen.has(b)){seen.add(b);const p0=b.i.push;b.i.push=function(...q){N+=q.length/3;return p0.apply(this,q)}}return b};
+const S=[[K,Object.keys(K)],[FR_,Object.keys(FR_)]];const sv=[];for(const [O,L] of S)for(const k of L)if(!['at','push','pop','sub','lit','glow','part','into','R','rr','pk','world','jit','dim','mix','seed'].includes(k)&&typeof O[k]==='function'){sv.push([O,k,O[k]]);wrap(O,k)}
+const c=[V21.circ.length,V21.seg.length],sp=p.spin,g2=new THREE.Group();try{K.into(B);K.at(p);V21.front[id](p,g2,g2,[])}catch(e){T.err=e.message}finally{K.into(null);for(const [O,k,f] of sv)O[k]=f}p.spin=sp;V21.circ.length=c[0];V21.seg.length=c[1];
+return id+' '+Math.round(N)+' '+JSON.stringify(Object.entries(T).sort((a,b)=>b[1][1]-a[1][1]).map(q=>[q[0],q[1][0],Math.round(q[1][1])]))})

@@ -1,0 +1,1 @@
+const {open}=require('/tmp/claude-0/s/506499491324/scratchpad/h/lib');(async()=>{const o=await open({dir:process.argv[2],hour:13,date:'2026-12-22',w:390,h:844,touch:false});await o.p.waitForTimeout(+process.argv[3]||14000);console.log(o.errs.slice(0,5).join('\n')||'no errors');await o.close();process.exit(0)})()

@@ -1,0 +1,9 @@
+// the ten in the running game, its own street, camera, light and grade, by day and at night: node game.js <hour> <name>   (needs out/game built with --test --mocha)
+const P=require('path'),fs=require('fs'),D=P.join(__dirname,'out/game'),hour=+process.argv[2],X=process.argv[3];
+const L=['put',`(()=>{if(nightAmt<.2)PIN();for(const T of TOWN.set)if(T.c.obj)T.c.obj.visible=false;const A=[['juniper',-5.4,.25],['willa',-4.2,-.1],['sol',-2.95,.2],['odalie',-1.9,-.15],['guy',-.85,.15],['wendell',2.0,.1],['rosalind',3.05,.2],['gus',4.4,-.15],['mabel',5.7,.2],['clem',6.8,.1]];const X0=XX,Z0=ZZ;mocha.position.set(X0+.6,mocha.position.y-navFloor(mocha.position.x,mocha.position.z)+navFloor(X0+.6,Z0),Z0);mocha.rotation.y=.05;
+ window.PP=A.map(([id,x,z],i)=>{const g=id==='guy'?WKIT.wkMake('guy',{shadow:true}):castBuild(CASTB[id]);scene.add(g);const X=X0+x,Z=Z0+z;g.position.set(X,navFloor(X,Z)+.1,Z);g.rotation.y=.1-x*.05;all();const u=g.userData;if(u.wk){u.wk.near.visible=true;u.lod1.visible=false}for(let k=0;k<30;k++)chibiAnim(g,.05,1+i*.4+k*.05);return g});mocha.visible=true;WKIT.wkLight(nightAmt,0);return A.map(q=>q[0]+(PP[A.indexOf(q)].userData.wk?'':' OLD')).join(' ')+' night '+nightAmt.toFixed(2)})()`,
+'lift',`[WKIT.WKM.color.getHexString(),hemi.intensity,sun.intensity,RIM.amt.value].join(' ')`,
+X+'_street',`WS({from:[XX+.6,2.1,ZZ+9],to:[XX+.6,1.25,ZZ],w:1900,h:600,fov:28})`,
+X+'_near',`WS({from:[XX+3.6,1.7,ZZ+7],to:[XX+3.6,1.16,ZZ],w:1500,h:700,fov:25})`];
+for(let i=0;i<L.length;i++)L[i]=L[i].replace(/XX/g,process.argv[4]||'8').replace(/ZZ/g,process.argv[5]||'-1');
+require('./g.js').run(L,{dir:D,hour,w:600,h:400,wait:14000,you:'20,5',freeze:1,pre:async p=>{await p.evaluate(()=>{const s=document.createElement('style');s.textContent='body>*:not(canvas):not(#c){opacity:0!important}';document.head.appendChild(s);__mocha.weather('cloudy')});await p.waitForTimeout(2000)}});

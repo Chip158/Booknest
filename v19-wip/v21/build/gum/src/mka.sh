@@ -1,0 +1,1 @@
+cd /tmp/claude-0/s/506499491324/scratchpad/v21/build/gum/src; cat a1.js gumpaint.js gumstrip.js a2.js a3.js $(ls a4.js a5.js 2>/dev/null) > gumA.js; cat $(ls b1.js b2.js b3.js b4.js 2>/dev/null) /dev/null > gumB.js; python3 -I inj.py
