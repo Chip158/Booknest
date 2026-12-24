@@ -1,0 +1,4 @@
+// node shots.js DIR OUTDIR COND SET : natural (n-) and without people (s-) pictures
+const {boot}=require('./lib2');const {V,SETS}=require('./views');const fs=require('fs');(async()=>{const [dir,out,cond,set]=process.argv.slice(2);fs.mkdirSync(out,{recursive:true});const {o,p,ev,at}=await boot(dir,{cond,dsf:+process.env.DSF||1});
+for(const n of (SETS[set]||set.split(','))){const [x,z,y,pi,d]=V[n];await at(x,z,y,pi,d);await p.waitForTimeout(+process.env.WT||1500);await p.screenshot({path:`${out}/${cond}-n-${n}.png`});await ev('window.__hide=1');await p.waitForTimeout(350);await p.screenshot({path:`${out}/${cond}-s-${n}.png`});await ev('window.__hide=0');}
+console.log(dir,cond,set,'errs',o.errs.length,o.errs[0]||'');await o.close();process.exit(0)})().catch(e=>{console.log('FAIL',e.message.slice(0,300));process.exit(1)})

@@ -1,0 +1,8 @@
+// node when.js DIR [rate] [SHOT] : with the page's processor slowed down by rate: when does the start picture go away, when are the late pieces there
+const {open}=require('/tmp/claude-0/s/506499491324/scratchpad/h/lib');const fs=require('fs');(async()=>{const [dir,rate,shot]=process.argv.slice(2);process.env.X=1;const o=await open({dir,hour:13,date:'2026-10-20',w:390,h:844,q:'empty.html'});
+if(+rate>1){const c=await o.p.context().newCDPSession(o.p);await c.send('Emulation.setCPUThrottlingRate',{rate:+rate})}
+const pr=o.p.evaluate(()=>1).catch(()=>0);await pr;
+await o.p.addInitScript(()=>{const T=window.__T={};const f=()=>{try{const g=(k,c)=>{if(!T[k]&&window.__ev(c))T[k]=Math.round(performance.now())};if(window.__ev){g('built','window.__mocha&&window.__mocha.S?1:0');g('shown','BOOT.shown||0');for(const [k,c] of [['fronts','FRO.lt.done||0'],['market','V21.mk.lt.done||0'],['landmarks','LM.built||0']])try{g(k,c)}catch(e){}}}catch(e){}if(performance.now()<90000)setTimeout(f,8)};f()});
+await o.p.goto(o.p.url().replace('empty.html',''),{waitUntil:'load',timeout:120000});
+await o.p.waitForFunction(()=>window.__T&&window.__T.shown,null,{timeout:110000,polling:30});if(shot)await o.p.screenshot({path:shot});await o.p.waitForFunction(()=>window.__T&&window.__T.shown,null,{timeout:60000});await o.p.waitForTimeout(500);
+console.log(dir,'x'+(rate||1),JSON.stringify(await o.p.evaluate(()=>window.__T)),await o.p.evaluate(()=>window.__ev("JSON.stringify({ms:BOOT.ms})")),'errs',o.errs.filter(e=>!/404/.test(e)).length);await o.close();process.exit(0)})().catch(e=>{console.log(e.message);process.exit(1)})

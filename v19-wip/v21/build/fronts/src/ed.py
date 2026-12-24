@@ -23,7 +23,7 @@ E.append(("F.forEach(f=>{const q=LW(f,f.dx||0,f.house?2.05:2.75,f.door);K.add(",
 E.append(("function frontString(K,f,cols,dy=0,sp=.8){","function frontString(K,f,cols,dy=0,sp=.8){if(V21.front[f.id]){const V=V21.line[f.id]||{};if(V.none)return;const W=V.w||f.w-.5;holString(K,[LW(f,-W/2,f.y+dy,f.fz),LW(f,W/2,f.y+dy,f.fz)],cols,V.sp||.62,.05);return}"))
 # 9 the racks: two hoops at the far end of the front, not before the window
 E.append(("x=D.wx+D.nx*1.25+tx*(D.w/2+1.6),z=D.wz+D.nz*1.25+tz*(D.w/2+1.6),ry=","FF=V21.front[p.id]||p.id==='library',to=FF?(FRO.rack[p.id]||p.w/2-1.1):D.w/2+1.6,no=FF?1.9:1.25,x=D.wx+D.nx*no+tx*to,z=D.wz+D.nz*no+tz*to,ry="))
-E.append(("    for(const s of [-.45,.45]){box(.06,.62,.06,'#3a4a5a',s,.31,-.3,g,false);","    if(FF){K.at({x,z,ry});for(const s of [-.42,.42])K.tube(FRO.rc[p.id]||'#2F5A4C',[[s,.0,-.34],[s,.56,-.34],[s,.74,-.22],[s,.80,0],[s,.74,.22],[s,.56,.34],[s,.0,.34]],.035,6)}else for(const s of [-.45,.45]){box(.06,.62,.06,'#3a4a5a',s,.31,-.3,g,false);"))
+E.append(("    for(const s of [-.45,.45]){box(.06,.62,.06,'#3a4a5a',s,.31,-.3,g,false);","    if(FF){K.at({x,z,ry});for(const s of [-.42,.42])K.tube(FRO.rc[p.id]||'#2F5A4C',[[s,.0,-.34],[s,.56,-.34],[s,.74,-.22],[s,.80,0],[s,.74,.22],[s,.56,.34],[s,.0,.34]],.035,4)}else for(const s of [-.45,.45]){box(.06,.62,.06,'#3a4a5a',s,.31,-.3,g,false);"))
 E.append(("box(1.0,.05,.05,'#3a4a5a',0,.12,0,g,false);\n    RACKS.push(","if(!FF)box(1.0,.05,.05,'#3a4a5a',0,.12,0,g,false);\n    RACKS.push("))
 # 10 hay on four fronts only, clear of rack and board; the pumpkins stand at the corner of the window
 E.append(("const q=LW(f,f.pk,0,f.d/2+.9);kStack(","const FF=V21.front[f.id];const q=LW(f,FF?f.w/2-1.0:f.pk,0,f.d/2+(FF?1.25:.9));if(FF)FRO.col(q[0],q[2],.42,.42);kStack("))
@@ -61,3 +61,7 @@ E.append(("if(far){if(d.vis){d.vis=false;for(const L of d.leaves)diShow(L.ii,fal
 E.append(("d.ang=d.tgt;d.vel=0;d.top=topT;d.topV=0;continue}","d.ang=d.tgt;d.vel=0;d.top=topT;d.topV=0;if(FF&&Math.abs(d.ang-d.posed)>.0005)doorPose(d);continue}"))
 # 20 every door piece has a colour of its own from the start (white), so that the blackboards can stand in their shop's light after dark (block B); no second program
 E.append(("im.count=0;im.name='doors';scene.add(im);","im.count=0;im.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(N*3).fill(1),3);im.name='doors';scene.add(im);"))
+# 21 the town's coloured parts lie in cells of 18 units, no longer 36 (the lit panes in cells of 36 instead of one for all): what is not in the picture is left out, and a house can hide a whole cell (block B, SEE)
+E.append(("const gd=key==='gd'||key==='gdl',cs=gd?cell/2:cell,k=key==='sign'||key==='win'||key==='sgn'||key==='glas'?key+'|0'","const gd=key==='gd'||key==='gdl',cs=gd||key==='vc'?cell/2:cell,k=key==='sign'||key==='sgn'||key==='glas'?key+'|0'"))
+# 22 the heron of the square: with smaller cells there may be no mesh of the town around him to join; then he stands by himself
+E.append(("const c=w1Chunk(m.userData.batch,-30,3,33);if(c){w1Append(c,m.geometry);n++}m.geometry.dispose()}","const c=w1Chunk(m.userData.batch,-30,3,33);if(!c){worldAdd(m);PBMESH.push(m);n++;continue}w1Append(c,m.geometry);n++;m.geometry.dispose()}"))

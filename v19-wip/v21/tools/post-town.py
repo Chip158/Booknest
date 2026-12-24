@@ -28,4 +28,7 @@ for n,a,b in [('wren am',"['wren',8.6,10.1","['wren',8.6,9.8"),('otis',"['otis',
 ed('hall picture',"o.name='mkdeep';o.userData.keep=1;o.userData.dyn=1;","o.name='mkdeep';o.userData.keep=1;o.userData.dyn=1;o.userData.inX=1;")
 # 9 the Fogwell's roof benches offer Sit (they were registered in a form the button does not know)
 ed('roof benches',"seatAdd(P,w.x,w.z,yaw+P.ry,'the Sound and the Needle'","seatAdd('fogwell',w.x,w.z,yaw+P.ry,'the Sound and the Needle'",1)
+# 10 fog only softens him a little (he went down to 30 %: the owner wants his white sheet), and never while he is being introduced
+ed('fog who',"const g=WEATHER.kind==='fog'&&V.out&&!V.near?1:0,","const g=WEATHER.kind==='fog'&&V.out&&!V.near&&!R16.on?1:0,",1)
+ed('fog how',"ghostMat.opacity=1-(.72-.2*u)*e;b29Hull.material.opacity=.55-(.36-.16*u)*e;shell.castShadow=e<.4;V.fe=e}","ghostMat.opacity=1-(.16-.06*u)*e;b29Hull.material.opacity=.55-(.06-.03*u)*e;V.fe=e*.3}",1)
 open(sys.argv[2],'w',encoding='utf8').write(s);print('post-town ok, skipped:',skip or 'none')
