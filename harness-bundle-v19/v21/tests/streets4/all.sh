@@ -1,0 +1,3 @@
+for d in 2027-04-20 2026-10-20 2026-12-22; do timeout 100 node tests/ev.js town1 13 $d @tests/free.js; done; tests/ba.sh town1 shots/w/A-; bash tests/tri.sh; tests/chk.sh; timeout 170 node tests/walk.js town1 shots/w/N- 21 2026-10-20 "cr|-40,9,.3,.3,7"
+for q in "town1 2026-10-20" "town1 2026-12-22" "t1 2026-10-20"; do echo "$q $(timeout 170 node tests/meas.js ${q% *} 13 ${q#* })"; done
+for t in t0 t1 town0 town1; do timeout 90 node tests/ev.js $t 13 2026-10-20 @tests/exact.js wait:1500 "window.__cnt()" > tests/exact-$t.txt; echo "$t exact $(sed -n 2p tests/exact-$t.txt | cut -c1-14) static $(sed -n 2p tests/exact-$t.txt | cut -d, -f3- | md5sum)"; done; echo ALLDONE

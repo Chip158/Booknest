@@ -1,0 +1,80 @@
+== town0 2026-10-20
+mainW 123/302k still: 115/286.8k 
+mainE 117/244k still: 110/215.5k 
+fog 114/242k still: 109/230.7k 
+square 88/201k still: 86/193.9k 
+lake 85/193k still: 72/137.6k 
+corner 116/301k still: 108/268.9k 
+gate 160/288k still: 147/244.5k 
+lakeS 53/115k still: 46/87.0k 
+{"glow":[371,640],"pool":[164,224],"prog":76,"v21err":0} errs 0 
+== town1 2026-10-20
+mainW 125/302k still: 117/286.2k 
+mainE 117/244k still: 110/215.7k 
+fog 112/242k still: 107/230.4k 
+square 90/201k still: 88/193.8k 
+lake 86/194k still: 73/139.3k 
+corner 116/301k still: 108/268.6k 
+gate 159/287k still: 146/244.3k 
+lakeS 55/116k still: 48/88.9k 
+{"glow":[371,640],"pool":[164,224],"prog":76,"v21err":0} errs 0 
+== town1 2026-10-20
+mainW 121/302k still: 113/286.2k 
+mainE 117/244k still: 110/215.7k 
+fog 118/242k still: 113/230.4k 
+square 90/201k still: 88/193.8k 
+lake 86/194k still: 73/139.3k 
+corner 116/300k still: 108/268.0k 
+gate 159/287k still: 146/244.3k 
+lakeS 54/116k still: 47/88.8k 
+{"glow":[371,640],"pool":[164,224],"prog":76,"v21err":0} errs 0 
+== town0 2026-10-20
+mainW 125/302k still: 117/286.3k 
+mainE 117/244k still: 110/215.5k 
+fog 118/242k still: 113/230.7k 
+square 88/201k still: 86/193.9k 
+lake 85/193k still: 72/137.6k 
+corner 116/301k still: 108/268.3k 
+gate 160/288k still: 147/244.5k 
+lakeS 53/115k still: 46/87.0k 
+{"glow":[371,640],"pool":[164,224],"prog":76,"v21err":0} errs 0 
+== town0 2027-04-20
+mainW 110/255k still: 103/240.2k 
+mainE 107/199k still: 101/172.0k 
+fog 108/215k still: 103/201.8k 
+square 82/154k still: 80/146.5k 
+lake 72/177k still: 60/117.7k 
+corner 110/254k still: 101/214.8k 
+gate 151/237k still: 141/193.0k 
+lakeS 46/104k still: 40/75.4k 
+{"glow":[372,640],"pool":[164,224],"prog":76,"v21err":0} errs 0 
+== town1 2027-04-20
+mainW 112/255k still: 105/240.3k 
+mainE 107/199k still: 101/172.2k 
+fog 104/215k still: 99/201.6k 
+square 84/154k still: 82/146.6k 
+lake 79/176k still: 67/117.7k 
+corner 110/253k still: 101/214.4k 
+gate 149/235k still: 139/192.9k 
+lakeS 49/100k still: 43/72.4k 
+{"glow":[372,640],"pool":[164,224],"prog":77,"v21err":0} errs 0 
+== town1 2027-04-20
+mainW 111/255k still: 104/240.2k 
+mainE 107/199k still: 101/172.2k 
+fog 104/215k still: 99/201.5k 
+square 84/154k still: 82/146.5k 
+lake 79/176k still: 67/117.6k 
+corner 110/252k still: 101/214.1k 
+gate 149/235k still: 139/192.9k 
+lakeS 49/100k still: 43/72.4k 
+{"glow":[372,640],"pool":[164,224],"prog":77,"v21err":0} errs 0 
+== town0 2027-04-20
+mainW 114/255k still: 107/240.3k 
+mainE 107/199k still: 101/172.0k 
+fog 106/215k still: 101/201.8k 
+square 84/154k still: 82/146.6k 
+lake 72/177k still: 60/117.7k 
+corner 110/253k still: 101/214.2k 
+gate 150/237k still: 140/193.0k 
+lakeS 46/104k still: 40/75.4k 
+{"glow":[372,640],"pool":[164,224],"prog":78,"v21err":0} errs 0 

@@ -1,0 +1,141 @@
+== trees (cmp t0 t1)
+errs 0 
+errs 0 
+trees 285 285 gone [] new []
+{"t":0,"prog":52,"pool":110,"glow":447,"sign":{"cells":43,"strips":15,"keys":68},"nav":["station:back"],"navN":474,"seats":72,"colc":503,"cols":315}
+{"t":0,"prog":52,"pool":110,"glow":447,"sign":{"cells":43,"strips":15,"keys":68},"nav":["station:back"],"navN":474,"seats":72,"colc":503,"cols":315}
+== smoke
+1 {"xp":0,"coins":150,"you":120,"diary":1,"keys":103,"mode":"activity","act":"sleeping on his blanket nest","mainShown":true} errs []
+9 {"xp":0,"coins":150,"you":120,"diary":1,"keys":103,"mode":"travel","act":"browsing houseplants","mainShown":true} errs []
+15 {"xp":0,"coins":150,"you":120,"diary":1,"keys":103,"mode":"travel","act":"sitting on a bench by the water","mainShown":true} errs []
+21 {"xp":0,"coins":150,"you":120,"diary":1,"keys":103,"mode":"activity","act":"checking the paper calendar taped to the wall","mainShown":true} errs []
+== saves
+saves/save14.json missing keys [] shrunk [] owned 0 -> 0 lost 0 diary 73 -> 75 not found 0 xp 571 591 disc 2 2 you 940 940 | 0 mocha-dev,mocha-seattle-v1,mocha-you,mocha-gfx,mocha-tab errs 0
+saves/save60.json missing keys [] shrunk [ 'f8q 2>0' ] owned 2 -> 4 lost 0 diary 160 -> 160 not found 2 xp 2357 2367 disc 2 2 you 900 908 | 0 mocha-dev,mocha-seattle-v1,mocha-you,mocha-gfx,mocha-tab errs 0
+saves/save-v18.json missing keys [] shrunk [ 'mbox 1>0' ] owned 1 -> 2 lost 0 diary 58 -> 127 not found 0 xp 458 1141 disc 2 2 you 891 908 | 0 mocha-dev,mocha-seattle-v1,mocha-you,mocha-gfx,mocha-tab errs 0
+== tour
+390 start errs 0 []
+390 walk errs 0 []
+390 walked 19.7
+390 walked errs 0 []
+390 tab-diary errs 0 []
+390 tab-mocha errs 0 []
+390 tab-town errs 0 []
+390 tab-you errs 0 []
+390 tab-set errs 0 []
+390 look errs 0 []
+390 map errs 0 []
+390 furn errs 0 []
+390 wendell errs 0 []
+390 info {"c":1,"t":2,"p":83,"g":357,"x":210,"mode":"walk","wk":41}
+390 ALL errs []
+== joined town: smoke 13
+errs []
+== static
+__ev in index: 0
+is built, the clock may run
+})();
+</script>
+</body>
+</html>
+ok 4977064
+syntax ok
+== trees 2026-10-20 trees 285 285 gone [] new []
+== trees 2027-04-20 trees 285 285 gone [] new []
+== trees 2027-07-20 trees 285 285 gone [] new []
+== joined smoke
+1 {"xp":0,"coins":150,"you":120,"diary":1,"keys":104,"mode":"activity","act":"sleeping on his blanket nest","mainShown":true} errs []
+9 {"xp":0,"coins":150,"you":120,"diary":1,"keys":104,"mode":"travel","mainShown":true} errs []
+15 {"xp":0,"coins":150,"you":120,"diary":1,"keys":104,"mode":"travel","act":"checking the mail","mainShown":true} errs []
+21 {"xp":0,"coins":150,"you":120,"diary":1,"keys":104,"mode":"travel","act":"smelling candles","mainShown":true} errs []
+== joined saves
+saves/save14.json missing keys [] shrunk [] owned 0 -> 0 lost 0 diary 73 -> 74 not found 0 xp 571 581 disc 2 2 you 940 964 | 0 mocha-dev,mocha-seattle-v1,mocha-you,mocha-gfx,mocha-tab errs 0
+saves/save60.json missing keys [] shrunk [ 'f8q 2>0' ] owned 2 -> 4 lost 0 diary 160 -> 160 not found 2 xp 2357 2367 disc 2 2 you 900 932 | 0 mocha-dev,mocha-seattle-v1,mocha-you,mocha-gfx,mocha-tab errs 0
+saves/save-v18.json missing keys [] shrunk [] owned 1 -> 2 lost 0 diary 58 -> 129 not found 0 xp 458 1087 disc 2 2 you 891 932 | 0 mocha-dev,mocha-seattle-v1,mocha-you,mocha-gfx,mocha-photos,mocha-tab errs 0
+== base saves
+saves/save60.json missing keys [] shrunk [ 'f8q 2>0' ] owned 2 -> 4 lost 0 diary 160 -> 160 not found 2 xp 2357 2367 disc 2 2 you 900 932 | 0 mocha-dev,mocha-seattle-v1,mocha-you,mocha-gfx,mocha-tab errs 0
+saves/save-v18.json missing keys [] shrunk [] owned 1 -> 2 lost 0 diary 58 -> 133 not found 0 xp 458 1083 disc 2 2 you 891 932 | 0 mocha-dev,mocha-seattle-v1,mocha-you,mocha-gfx,mocha-tab errs 0
+sgn 2026-12-22 [] errs 0  
+sgn 2027-04-20 [] errs 0  
+sgn 2027-07-20 [] errs 0  
+== town0 2026-10-20
+mainW 119/302k still: 111/286.2k 
+mainE 117/244k still: 110/215.5k 
+fog 114/242k still: 109/230.7k 
+square 92/201k still: 90/193.9k 
+lake 85/193k still: 72/137.6k 
+corner 116/301k still: 108/268.6k 
+gate 160/288k still: 147/244.5k 
+lakeS 53/115k still: 46/87.0k 
+{"glow":[371,640],"pool":[164,224],"prog":76,"v21err":0} errs 0 
+== town1 2026-10-20
+mainW 127/295k still: 119/279.1k 
+mainE 117/239k still: 110/209.8k 
+fog 114/235k still: 109/223.5k 
+square 88/194k still: 86/186.2k 
+lake 82/178k still: 69/122.8k 
+corner 114/294k still: 106/261.2k 
+gate 159/282k still: 146/238.3k 
+lakeS 51/107k still: 44/79.3k 
+{"glow":[371,640],"pool":[164,224],"prog":76,"v21err":0} errs 0 
+== town0 2026-12-22
+mainW 121/286k still: 112/260.8k 
+mainE 118/245k still: 108/198.0k 
+fog 118/247k still: 110/230.4k 
+square 199/370k still: 184/297.0k 
+lake 83/229k still: 69/139.9k 
+corner 118/291k still: 107/244.2k 
+gate 166/287k still: 146/210.2k 
+lakeS 57/143k still: 50/99.1k 
+{"glow":[446,640],"pool":[171,224],"prog":81,"v21err":0} errs 0 
+== town1 2026-12-22
+mainW 118/269k still: 109/243.2k 
+mainE 118/239k still: 108/192.4k 
+fog 119/240k still: 111/223.3k 
+square 200/366k still: 185/293.2k 
+lake 83/214k still: 69/125.3k 
+corner 116/284k still: 105/236.7k 
+gate 165/281k still: 145/204.0k 
+lakeS 56/133k still: 49/89.7k 
+{"glow":[446,640],"pool":[171,224],"prog":81,"v21err":0} errs 0 
+== town0 2027-04-20
+mainW 112/255k still: 105/240.2k 
+mainE 107/199k still: 101/172.0k 
+fog 104/215k still: 99/201.8k 
+square 82/154k still: 80/146.5k 
+lake 72/177k still: 60/117.7k 
+corner 110/254k still: 101/214.7k 
+gate 152/237k still: 142/193.0k 
+lakeS 46/104k still: 40/75.4k 
+{"glow":[372,640],"pool":[164,224],"prog":77,"v21err":0} errs 0 
+== town1 2027-04-20
+mainW 111/247k still: 104/232.6k 
+mainE 106/193k still: 100/166.5k 
+fog 105/208k still: 100/194.7k 
+square 77/138k still: 75/130.1k 
+lake 74/161k still: 62/101.5k 
+corner 107/246k still: 98/206.8k 
+gate 147/231k still: 137/186.9k 
+lakeS 45/91k still: 39/62.9k 
+{"glow":[372,640],"pool":[164,224],"prog":76,"v21err":0} errs 0 
+== town0 2027-07-20
+mainW 110/252k still: 104/239.2k 
+mainE 106/197k still: 100/171.0k 
+fog 104/216k still: 97/200.6k 
+square 83/153k still: 81/145.7k 
+lake 72/175k still: 61/119.6k 
+corner 109/251k still: 99/213.3k 
+gate 148/235k still: 137/193.9k 
+lakeS 47/109k still: 39/71.3k 
+{"glow":[372,640],"pool":[164,224],"prog":78,"v21err":0} errs 0 
+== town1 2027-07-20
+mainW 111/244k still: 105/231.7k 
+mainE 105/192k still: 99/165.5k 
+fog 105/208k still: 98/193.4k 
+square 78/146k still: 76/138.1k 
+lake 74/159k still: 63/103.4k 
+corner 106/244k still: 96/205.7k 
+gate 147/229k still: 136/187.8k 
+lakeS 46/97k still: 38/58.8k 
+{"glow":[372,640],"pool":[164,224],"prog":77,"v21err":0} errs 0 
+ALLDONE

@@ -1,0 +1,4 @@
+// count.js : triangles of one round tree by drawing, from src/a.js run on its own (node, no browser)
+const THREE=require('/tmp/v21/base/three.min.js');const fs=require('fs');const s=fs.readFileSync('/tmp/v21/streets4/src/a.js','utf8');const a=s.indexOf('ST.crownG='),b=s.indexOf('// [inside, outside');const ST={},PI=Math.PI,clamp=(x,l,h)=>Math.min(h,Math.max(l,x));function seeded(n){return()=>{n=(n*16807+11)%2147483647;return n/2147483647}}
+eval(s.slice(a,b));for(let v=0;v<5;v++){const [g,bg]=ST.crownG(v);console.log('drawing',v,'crown',g.index.count/3,'boughs',bg.index.count/3,'trunk 56, sum',g.index.count/3+bg.index.count/3+56,'NaN',[...g.attributes.position.array,...g.attributes.normal.array].some(x=>x!==x))}
+console.log('before: trunk 56 + 2 boughs 40 + 5 or 6 clouds of 64 =',56+40+320,'or',56+40+384)
