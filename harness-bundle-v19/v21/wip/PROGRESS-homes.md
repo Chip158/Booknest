@@ -7,3 +7,5 @@
 - 00:20 BA run (tests/ba.sh) started
 - 01:40 budgets: shell split in three parts, shadows only from walls/roofs, cheap lace, yard part without shadows, back/sides hidden from the front; programs back to 83 (clones copy the town's later flags: hmSync)
 - 01:50 final BA + proofs + check running
+- 02:40 programs 83 (= before) after hmSync; sign rows: one row 960-998 for all 14 cells (K.job given back after each builder); nest built 1.2 s after start; CPU boot +49 ms (3 pairs)
+- 03:00 final check.sh (syntax, no __ev, BOOT.done last, smoke 1/9/15/21 errs [], three saves, tour 390x844 errs [], p 83), meas, proofs, BA sheet; RESULT.md written

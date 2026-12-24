@@ -1,0 +1,2 @@
+module.exports=[{js:"fmGoPlace(byId.market,'quiet');const d=inDoorOf('market');inStart('market','you',d,'in');'in'",wait:7000},
+{js:"(()=>{const L=stockFor('market',curDay());const e=L.find(x=>/salmon|fish|pie|honey/i.test(CAT.by[x.code].name))||L[0];const sd=S.shopDay;return JSON.stringify({slot:e.slot,sold:mHas(sd.sold.market,e.slot),m:mHas(sd.m.market,e.slot),open:isOpen(byId.market),r:buySlot('market',e.slot)})})()",wait:1500,snap:'/tmp/v21/play/shots/buy-x.png'}];

@@ -9,3 +9,5 @@
 - 01:20 Block B: capsules (2), hubcap glint, ferry wake, cabin tick. Seats via LM.seats1 (promenade, Needle deck, hill x2, troll hand).
 - 02:10 Budgets: sign rows overflowed (px 40-56 texts) -> px 20-28; cheaper decks/piles/bulbs; postcard 197-212 draws / 322-334 k (limit 300/325 k: at the edge) -> trimmed stair fill, parapet stones, rings, bulbs.
 - 02:30 Boot: builders took ~180 ms -> every landmark's shapes now built after the start in its own K.part, one per idle slice (LM.later); boot CPU t0 2246 vs t1 2139 ms median (noise). Checks: smoke 1/9/15/21 errs [], saves ok, tour ALL errs [].
+- 02:55 Late parts were merged by PF (one mesh, no culling: needle view 186 k). Parts now keep their 36-unit cells and stay out of PF (own onBeforeRender): needle 58/140 k, wheel 62/139 k, postcard 214/319 k. Final checks running.
+- 03:30 Final: chk (smoke, saves, tour) clean; proofs + BA-landmarks.png from the final build; RESULT.md written. Test copies t0/t1 removed (tests/mk: bash /tmp/v21/tools/mk.sh ../index.html t1).

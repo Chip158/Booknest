@@ -1,0 +1,5 @@
+const S='/tmp/v21/play/shots/';
+module.exports=[{js:"fmGoPlace(byId.market,'quiet');const d=inDoorOf('market');inStart('market','you',d,'in');S.you.coins=Math.max(S.you.coins,80);'in'",wait:7000},
+{js:"(()=>{const L=stockFor('market',curDay());const e=L.find(x=>/salmon|fish|pie|honey/i.test(CAT.by[x.code].name))||L[0];openCard('market',e.slot);return JSON.stringify({IN:IN.on,pid:IN.pid,code:e.code,name:CAT.by[e.code].name})})()",wait:2500,snap:S+'buy-0.png'},
+{js:"(()=>{const b=document.querySelector('#ish [data-a=buy]');const r=b.getBoundingClientRect();window.__bb=[r.left+r.width/2,r.top+r.height/2];return JSON.stringify(window.__bb)})()"},{tapq:1,wait:350,snap:S+'buy-1.png',js:"JSON.stringify({coins:S.you.coins,last:V21P.lastBuy,err:V21P.err})"},
+{wait:700,snap:S+'buy-2.png'},{wait:1400,snap:S+'buy-3.png',js:"JSON.stringify({bag:!!document.getElementById('p21bag'),said:(document.querySelector('#p21bag q')||{}).textContent,ch:[...document.querySelectorAll('#p21bag .ch button')].map(b=>b.textContent),coinSounds:AUD.st&&AUD.st.coin})"}];

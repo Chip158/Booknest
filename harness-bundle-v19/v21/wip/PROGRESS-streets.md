@@ -5,3 +5,4 @@
 - budget work: InstancedMesh zero-scale instances still cost triangles -> sorted; gd key costs draws per cell -> back to vc; lake shore details in one K.part shown within 75 units; ducks shown within 48
 - 00:10 maples as leaf clouds on boughs (same RT() calls), far city strip pulled back/lower, haze in every season, 5 halos + 4 pools (of 6/6)
 - 00:20 BA sheet shots/BA-streets.png, proof pictures shots/proof/, checks running (tests/chk.sh -> chk.log)
+- 01:xx critic pass: budget cuts, rainbow, ducks winter, maple, far city, raccoon; checks rerun (see CRITIC.md)

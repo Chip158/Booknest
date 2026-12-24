@@ -4632,7 +4632,7 @@ function b14Home(p,grp,fw,sm){const D=p.d;
   cyl(.012,.012,1.9,'#2a2a2a',0,p.h+.4-.95,-3.1,tmp,4);cyl(.06,.06,.12,'#5a5a5a',0,p.h+.4-1.96,-3.1,tmp,6);
   const B=Batcher(Infinity);B.addObj(tmp);B.build({vc:BAKEMI},false,ng);
   const bulb=new THREE.Mesh(SPH,lam('#fff2c8',{emissive:'#ffd890',emissiveIntensity:1}));bulb.scale.set(.1,.13,.1);bulb.position.set(0,p.h+.4-2.12,-3.1);ng.add(bulb);
-  let hmW=null;try{hmW=hmNest(p,ng)}catch(e){console.error('hmNest',e)}
+  HMS.ngLate=ng;// v21 homes: the nest itself is built a moment after the start (hmNest, block B)
   ng.traverse(o=>{if(o.isMesh)o.userData.bk=1});ng.visible=false;NEST.g=ng;
   p.nestBox=[[1.5,-5.6,3.7,-4.4,'blanket'],[-5.15,-2.0,-4.05,-1.2,'box'],[-1.45,-3.45,-.55,-2.75,'floorA'],[.55,-3.45,1.45,-2.75,'floorB']];
   // merge the furnished interior: every static mesh inside the walls (not the hideW walls, the shell, the floor, the record disc) -> p.inner
@@ -4645,7 +4645,7 @@ function b14Home(p,grp,fw,sm){const D=p.d;
   gl.forEach(s=>{const q=toWorld(p,s.position.x,s.position.z),m=s.material;(p.nestGl=p.nestGl||[]).push([glowPt(q.x,s.position.y,q.z,'#'+m.color.getHexString(),s.scale.x,m.opacity,nightGlows.includes(s)?1:0,'home'),m.opacity]);grp.remove(s)});
   // identical materials (bubbles, lancet panes, ...) share one, so the merge makes one chunk each
   const sig=new Map();R.traverse(o=>{if(!o.isMesh)return;const m=o.material;if(Array.isArray(m))return;const k=[m.type,m.color&&m.color.getHex(),m.emissive&&m.emissive.getHex(),m.emissiveIntensity,m.opacity,m.transparent,m.map&&m.map.uuid,m.side,m.alphaTest].join('|');if(sig.has(k))o.material=sig.get(k);else sig.set(k,m)});
-  if(CAPTG){const keep=p.sol;p.sol=[];capMeshes(R,p,CAPTG);p.solB=p.sol;p.sol=keep||[]}R.add(ng);innerMerge(p);if(hmW){hmW.traverse(o=>{o.userData.bk=1});hmW.visible=false;R.add(hmW)}}
+  if(CAPTG){const keep=p.sol;p.sol=[];capMeshes(R,p,CAPTG);p.solB=p.sol;p.sol=keep||[]}R.add(ng);innerMerge(p)}
 
 const INTERIORS={
  // B13: the station's interior is LAYOUTS.station (in p.inner, culled); this builds only what lives outside or on the shell:
@@ -6315,12 +6315,12 @@ await BOOT.r();
 // ==== V21 FRONTS A ==== shapes (built with the places). K.job='fronts' for the sign sheet
 // ==== V21 FRONTS A END ====
 // ==== V21 HOMES A ==== shapes (built with the places). K.job='homes' for the sign sheet
-K.job='homes';
+K.job='homes';SGN.cell('homes','row38',2,38,()=>{});// v21 homes: one row of 38 for all our letters and little pictures
 // v21 homes: Mocha's plum cottage (front shell, door, porch, gate), the turret hat, and the neighbours' faces. Plain K calls go into the town batch (0 draws);
 // what must fade while he is inside goes through K.part with the house's own shell materials (hmMats), so the cut-away keeps working.
 const HMC={plum:'#6A5478',plumD:'#56435F',lace:'#F0E6EC',sh1:'#4F4468',sh2:'#5B4E76',coral:'#C9604F',stone:'#A79EB2',stoneD:'#8E859A',iron:'#2E2A2C',brass:'#C2914A',deck:'#8E6F5C',brick:'#8A5A52'};
-const hmT=(f)=>function(){const t=performance.now();try{return f.apply(this,arguments)}finally{HMS.ms+=performance.now()-t}};// boot cost of this job (HMS.ms)
-const HMS={syn:[],door:null,leafG:null,win:null,sil:null,shell:null,lan:[],pool:[],t:0,err:0,ms:0,smoke:0};
+const hmT=(f,n)=>function(){const t=performance.now(),j=K.job;try{return f.apply(this,arguments)}finally{K.job=j;const d=performance.now()-t;HMS.ms+=d;HMS.tm[n]=(HMS.tm[n]||0)+d}};// gives K.job back afterwards: others' letters must not land in our rows// boot cost of this job (HMS.ms)
+const HMS={tm:{},syn:[],door:null,leafG:null,win:null,sil:null,shell:null,lan:[],pool:[],t:0,err:0,ms:0,smoke:0};
 const hmSeason=()=>typeof SEASON_KEY==='string'?SEASON_KEY:'fall';
 // the town's materials for our moving parts, with a vertex-colour toon that takes snow in winter like the town batch (no extra program)
 function hmVM(){if(!HMS.yardVc){HMS.yardVc=PBM.vc.clone();HMS.yardVc.userData=Object.assign({},PBM.vc.userData,{hmSnow:1});(HMS.snowM=HMS.snowM||[]).push(HMS.yardVc);HMS.syn.push([HMS.yardVc,'vc'])}return Object.assign({},PBM,{vc:HMS.yardVc})}
@@ -6354,19 +6354,21 @@ function hmLace(c,x0,x1,y,z,o){o=o||{};const n=Math.max(2,Math.round((x1-x0)/(o.
 function hmShell(p,fw,L){K.job='homes';const C=HMC,M=hmMats(L,HMS.snowM=HMS.snowM||[]);const B='board',P=C.plum,D=p.d;HMS.chim=[];
  // three parts (left gable, middle, right gable), so the camera at the gate only draws the one it sees
  const fl=hmSeason()==='winter'?0:hmSeason()==='fall'?['#D9822B','#B8463A','#E3B04B']:['#E07A9A','#F2C14E','#F4E4D4','#C76BA0'];const mk=(name,fn)=>{const q=K.part(()=>{K.seed(4242);
-fn()},false,M);for(const m of q.children)if(m.userData.batch==='wal')m.castShadow=true;q.name=name;fw.add(q);return q};
+fn()},false,M);for(const m of q.children)if(m.userData.batch==='wal')m.castShadow=true;q.name=name;fw.add(q);return q},dyn=q=>{q.traverse(o=>{if(o.isMesh)o.userData.dyn=1});return q};
+ // v21 critic: the two gable fronts (wall, big window, shutters, flower box) are parts of their own that pf leaves whole, so they are culled
+ //  when the camera stands at the gate looking at his door (they are 6 to 14 to the side), instead of riding in the house's one merged mesh
+ HMS.shellW=[dyn(mk('hmShellLw',()=>{K.wall(-14,-6,0,6.4,7.8,0,B,P,[K.hole('tall',-10,1.35,1.5,2.5)],{foot:.15});
+  K.win('tall',-10,1.35,1.5,2.5,{z:7.8,c:C.lace,wall:P,slot:'home:kitchen',cur:'#E9D9BC',room:'#2F2B45',shut:'#3E3352',cut:'moon',lin:'board',linc:C.lace,box:'#4A3A52',fl})})),
+  dyn(mk('hmShellRw',()=>{K.wall(6,14,0,6.4,7,0,B,P,[K.hole('arch',10,1.3,1.5,2.6)],{foot:.15});
+  K.win('arch',10,1.3,1.5,2.6,{z:7,c:C.lace,wall:P,slot:'home:bedroom',cur:'#B8605A',room:'#2F2B45',shut:'#3E3352',cut:'ghost',linc:C.stone})}))];
  const gL=mk('hmShellL',()=>{
-  // -- left gable (kitchen): 8 wide, .8 forward of the rest, ridge 11
-  K.wall(-14,-6,0,6.4,7.8,0,B,P,[K.hole('tall',-10,1.35,1.5,2.5)],{foot:.15});
-  K.win('tall',-10,1.35,1.5,2.5,{z:7.8,c:C.lace,wall:P,slot:'home:kitchen',cur:'#E9D9BC',room:'#2F2B45',shut:'#3E3352',cut:'moon',lin:'board',linc:C.lace,box:'#4A3A52',fl});
+  // -- left gable (kitchen): 8 wide, .8 forward of the rest, ridge 11 (its front wall and window: hmShellLw above)
   K.wall(-7.8,-7,0,6.4,-6,Math.PI/2,B,P);K.wall(7,7.8,0,6.4,14,-Math.PI/2,B,P);
   K.sub(-10,0,.3,0,0,0,()=>{K.roof('gable',8,15,4.6,{y:6.4,dir:'z',c:C.sh2,wall:[B,P],fin:1,over:.45,holes:[[-.7,.7,7.5,8.9,2]]});hmRakeLace(4.45,6.4-.45*4.6/4,11.1,7.84);K.win('round',0,7.5,1.4,1.4,{z:7.5,c:C.lace,wall:P,slot:'home:turret',room:'#2F2B45',cur:'#D9A95B'})});
   K.chimney(-12.2,7.2,-2.4,4.3,{w:.8,lean:.06,c:C.brick});
  });
  const gR=mk('hmShellR',()=>{
   // -- right gable (bedroom, bath): ridge 10
-  K.wall(6,14,0,6.4,7,0,B,P,[K.hole('arch',10,1.3,1.5,2.6)],{foot:.15});
-  K.win('arch',10,1.3,1.5,2.6,{z:7,c:C.lace,wall:P,slot:'home:bedroom',cur:'#B8605A',room:'#2F2B45',shut:'#3E3352',cut:'ghost',linc:C.stone});
   K.sub(10,0,-.1,0,0,0,()=>{K.roof('gable',8,14.2,3.6,{y:6.4,dir:'z',c:C.sh2,wall:[B,P],fin:1,over:.45,holes:[[-.5,.5,7.15,8.15,2]]});hmRakeLace(4.45,6.4-.45*3.6/4,10.1,7.44);K.win('round',0,7.15,1.0,1.0,{z:7.1,c:C.lace,wall:P,slot:'home:bath',room:'#2F2B45',cur:'#7E9A84',lite:1})});
   K.chimney(11.9,7.4,-3.2,3.2,{w:.7,lean:-.08,c:C.brick});
  });
@@ -6410,7 +6412,7 @@ function hmYardIn(p){const C=HMC,D=p.d,zf=D/2+2.2,sn=hmSeason(),W=sn==='winter';
   // landing and steps on the heights the walk already knows (.66 to 9.9, .45, .2)
   K.box(K.jit(C.stone,.03),0,.33,(zf+9.9)/2+.1,3.5,.66,9.9-zf+.2,{e:.03,no:'b'});{const sc=K.mix(C.stone,'#B9AFA0',.5);K.box(K.jit(sc,.04),0,.225,10.22,3.4,.45,.66,{e:.03,no:'b'});K.box(K.jit(sc,.04),0,.11,10.78,3.4,.22,.5,{e:.03,no:'b'})}
   // "boo, come in"
-  K.box('#A4824F',0,.675,9.6,1.3,.03,.62,{e:.01});{const q=K.text('boo, come in',{font:'hand',px:40,fill:'#4A2E2A'});K.card(q.uv,0,.695,9.6,1.12,1.12/q.a,{rx:-Math.PI/2})}
+  K.box('#A4824F',0,.675,9.6,1.3,.03,.62,{e:.01});{const q=K.text('boo, come in',{font:'hand',px:34,fill:'#4A2E2A'});K.card(q.uv,0,.695,9.6,1.12,1.12/q.a,{rx:-Math.PI/2})}
   // boots by the door, an umbrella stand
   K.goods(h=>{h.add('boots',-1.15,.66,9.55,{t:'#C9604F',ry:.3});h.add('boots',-.85,.66,9.6,{t:'#C9604F',ry:-.2})});
   K.cyl('#3F4A5A',1.2,.91,9.5,.15,.5,{r2:.17,n:10});K.cyl('#2E3542',1.2,1.16,9.5,.18,.04,{n:10});for(const [dx,c] of [[-.05,'#5E8FB8'],[.06,'#E3B04B']]){K.cyl(c,1.2+dx,1.2,9.5+dx*.6,.02,.8,{r2:.065,n:6});K.tube('#2A2626',[[1.2+dx,1.6,9.5+dx*.6],[1.2+dx,1.72,9.5+dx*.6],[1.27+dx,1.76,9.5+dx*.6],[1.3+dx,1.68,9.5+dx*.6]],.015,4)}
@@ -6422,7 +6424,7 @@ function hmYardIn(p){const C=HMC,D=p.d,zf=D/2+2.2,sn=hmSeason(),W=sn==='winter';
   for(const z of [10.84,11.16])K.tube(C.iron,hoop(z),.03,5);for(let i=1;i<10;i++){const a=Math.PI*i/10;K.box(C.iron,Math.cos(a)*1.92,2.45+Math.sin(a)*.95,11,.03,.03,.34,{e:0})}
   // name plate on the right pillar: iron, a ghost cut out of it, his name painted (never over his door)
   {const pw=.62,ph=.52,y=1.0,zp=11.37;K.plate(C.iron,2.2,y,zp,[[-pw/2,-ph/2],[pw/2,-ph/2],[pw/2,ph/2-.08],[pw/2-.08,ph/2],[-pw/2+.08,ph/2],[-pw/2,ph/2-.08]],.03,{e:.01,holes:[[[-.07,.02],[-.07,.1],[-.045,.16],[0,.18],[.045,.16],[.07,.1],[.07,.02],[.035,.05],[0,.02],[-.035,.05]].map(([u,v])=>[u*1.15,v*1.15])]});
-   const q=K.text("Mocha's",{font:'hand',px:44,fill:'#F0E6EC'});K.card(q.uv,2.2,y-.1,zp+.02,.54,Math.min(.2,.54/q.a));for(const s of [-1,1])K.sph(C.brass,2.2+s*.25,y+.2,zp+.02,.018,{n:5,m:3})}
+   const q=K.text("Mocha's",{font:'hand',px:34,fill:'#F0E6EC'});K.card(q.uv,2.2,y-.1,zp+.02,.54,Math.min(.2,.54/q.a));for(const s of [-1,1])K.sph(C.brass,2.2+s*.25,y+.2,zp+.02,.018,{n:5,m:3})}
   // roses: bare canes with three hips and a little snow in winter, leaves and flowers climbing the arch in spring and summer
   const cane=[];for(const s of [-1,1])for(const k of [0,1]){const z=k?11.2:10.8,P=[];for(let i=0;i<=8;i++){const t=i/8,a=Math.PI*(s<0?1-t*.55:t*.55);P.push([s*(1.98-.05*Math.sin(t*9))+(i>3?Math.cos(a)*0:0),.1+t*2.4,z+.05*Math.sin(t*7+s)])}
     const Q=P.map(([x,y,zz],i)=>{if(y<2.45)return[x+.05*Math.sin(i*1.7),y,zz];const a=Math.acos(Math.max(-1,Math.min(1,x/1.92)));return[Math.cos(a)*1.92,2.45+Math.sin(a)*.95,zz]});cane.push(Q);K.tube(W?'#6A4A3E':'#4E5A34',Q,.022,4)}
@@ -6451,7 +6453,7 @@ function hmNest(p,ng){K.job='homes';const C=HMC,y=.65,top=p.h+.4;
     for(let z=1.4;z<5.2;z+=.62)K.box('#C8A070',x,5.0,z,.05,.16,.045,{e:.008})},{late:1,solid:0});
   HMN.sheetK=sheet(-6,11);HMN.sheetB=sheet(4,23);
   // the lean-to over his blanket: two broom handles, a cord, a patched blanket from the cord back to the wall, fairy lights along the front
-  const T=K.room(()=>{K.seed(77);const x0=1.35,x1=3.95,zf=-3.4,zb=-6.75,yf=2.15,yb=2.75,P=['#C9604F','#E3B04B','#6F8FB0','#8A7298','#7E9A84','#D99A8C','#E9DCC0'];
+  const T=K.room(()=>{K.seed(77);{const x0=1.35,x1=3.95,zf=-3.4,zb=-6.75,yf=2.15,yb=2.75,P=['#C9604F','#E3B04B','#6F8FB0','#8A7298','#7E9A84','#D99A8C','#E9DCC0'];
     for(const X of [x0,x1]){K.cyl('#8A6A48',X,y+(yf-y)/2,zf,.03,yf-y+.06,{n:6});K.cyl('#C9A57A',X,yf+.02,zf,.04,.06,{n:6})}K.tube('#6A5A4A',[[x0,yf,zf],[(x0+x1)/2,yf-.1,zf],[x1,yf,zf]],.01,3);
     const nx=6,nz=5;for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){const q=(a,b)=>{const u=a/nx,v=b/nz,X=x0-.12+(x1-x0+.24)*u,sag=Math.sin(u*Math.PI)*(.14*(1-v)+.06),Z=zf+(zb-zf)*v;return[X,yf+(yb-yf)*v-sag+.02*Math.sin(a*2.1+b),Z]},c=P[(i*3+j*2+i*j)%P.length],A=q(i,j),B=q(i+1,j),Cc=q(i+1,j+1),D=q(i,j+1);K.face('vc',[c,c,K.dim(c,.9),K.dim(c,.9)],[A,B,Cc,D].reverse());K.face('vc',K.dim(c,.6),[A,B,Cc,D].map(v=>[v[0],v[1]-.01,v[2]]))}
     for(const X of [x0-.12,x1+.12])for(let j=0;j<nz;j++){const v=j/nz,v2=(j+1)/nz,Z=zf+(zb-zf)*v,Z2=zf+(zb-zf)*v2,ya=yf+(yb-yf)*v,yb2=yf+(yb-yf)*v2,c=P[(j*5+(X>2?3:0))%P.length];K.face('vc',[c,c,K.dim(c,.8),K.dim(c,.8)],X<2?[[X,ya,Z],[X,yb2,Z2],[X,ya-.75,Z2],[X,ya-.8,Z]]:[[X,yb2,Z2],[X,ya,Z],[X,ya-.8,Z],[X,ya-.75,Z2]])}
@@ -6460,17 +6462,16 @@ function hmNest(p,ng){K.job='homes';const C=HMC,y=.65,top=p.h+.4;
     // chalk outlines where furniture will go (couch, desk, a rug), in his writing
     const ch='#E6E1D6',ln=(a,b)=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1]),r=Math.atan2(-(b[1]-a[1]),b[0]-a[0]);const ux=(b[0]-a[0])/L*.013,uz=(b[1]-a[1])/L*.013;K.face('vc',K.jit(ch,.04),[[a[0]+uz,y+.007,a[1]-ux],[b[0]+uz,y+.007,b[1]-ux],[b[0]-uz,y+.007,b[1]+ux],[a[0]-uz,y+.007,a[1]+ux]].reverse())},rect=(cx,cz,w,d)=>{const P2=[[cx-w/2,cz-d/2],[cx+w/2,cz-d/2],[cx+w/2,cz+d/2],[cx-w/2,cz+d/2]];for(let i=0;i<4;i++)ln(P2[i],P2[(i+1)%4])};
     rect(0,-.6,4.4,1.6);rect(-3,-5.95,3.4,1.3);{const n=16;for(let i=0;i<n;i++){const a=i/n*6.283,b=(i+1)/n*6.283;ln([Math.cos(a)*2.2,2.4+Math.sin(a)*1.4],[Math.cos(b)*2.2,2.4+Math.sin(b)*1.4])}}
-    for(const [t,x,z,w] of [['couch!',.9,-.1,.62],['desk',-3,-5.95,.5],['rug here?',1.75,4.55,.75]]){const q=K.text(t,{font:'hand',px:32,fill:'#E6E1D6'});K.card(q.uv,x,y+.012,z,w,w/q.a,{rx:-Math.PI/2})}
-  },{late:1,solid:0});
+    for(const [t,x,z,w] of [['couch!',.9,-.1,.62],['desk',-3,-5.95,.5],['rug here?',1.75,4.55,.75]]){const q=K.text(t,{font:'hand',px:32,fill:'#E6E1D6'});K.card(q.uv,x,y+.012,z,w,w/q.a,{rx:-Math.PI/2})}}
   // moving boxes in his writing, a candle in a jar and one mug on the box he uses as a table
-  const Bx=K.room(()=>{K.seed(5);const cb='#C49A6A',tp='#E2CFA0',lab=(t,x,yy,z,w,ry)=>{const q=K.text(t,{font:'hand',px:36,fill:'#2E2620'});K.card(q.uv,x,yy,z,w,Math.min(.26,w/q.a),{ry})};
+  {K.seed(5);const cb='#C49A6A',tp='#E2CFA0',lab=(t,x,yy,z,w,ry)=>{const q=K.text(t,{font:'hand',px:30,fill:'#2E2620'});K.card(q.uv,x,yy,z,w,Math.min(.26,w/q.a),{ry})};
     const [bx,bz]=HMN.box,[px,pz]=HMN.pile;K.box(cb,bx,y+.4,bz,1.1,.8,.8,{e:.03,ry:.12});K.box(tp,bx,y+.81,bz,1.12,.02,.18,{e:0,ry:.12});
     K.cyl('#E9DDC4',bx+.25,y+.88,bz+.08,.075,.16,{n:9});K.cyl('#F4EAD8',bx+.25,y+.86,bz+.08,.055,.1,{n:7});K.cyl('#C9604F',bx-.22,y+.87,bz-.05,.07,.14,{n:9});K.tube('#C9604F',[[bx-.15,y+.92,bz-.05],[bx-.1,y+.88,bz-.05],[bx-.15,y+.83,bz-.05]],.012,4);
     lab('SOCKS',bx,y+.45,bz+.41,.5,.12);
     K.box(cb,px,y+.35,pz,.9,.7,.75,{e:.03,ry:-.08});K.box(K.dim(cb,.95),px+.05,y+1.02,pz+.02,.78,.64,.66,{e:.03,ry:.1});K.box(K.mix(cb,'#FFFFFF',.08),px-.02,y+1.6,pz,.62,.5,.55,{e:.03,ry:-.15});
-    lab('KITCHEN?',px,y+.38,pz+.38,.62,-.08);lab('DO NOT OPEN (crying)',px+.05,y+1.05,pz+.36,.66,.1);lab('mugs (1)',px-.02,y+1.6,pz+.28,.4,-.15)},{late:1});
+    lab('KITCHEN?',px,y+.38,pz+.38,.62,-.08);lab('DO NOT OPEN (crying)',px+.05,y+1.05,pz+.36,.66,.1);lab('mugs (1)',px-.02,y+1.6,pz+.28,.4,-.15)}},{late:1,solid:0});
   HMN.fair=K.part(()=>{const P=K.hang([1.3,2.13,-3.38],[4.0,2.13,-3.38],9,.16);K.tube('#2A2626',P.map(q=>[q[0],q[1]+.05,q[2]]),.01,3);for(const q of P)K.sph('#FFE3A0',q[0],q[1],q[2],.05,{n:6,m:3});const [bx,bz]=HMN.box;K.sph('#FFE2A0',bx+.25,.65+1.0,bz+.08,.03,{sy:1.6,n:6,m:4})},false,{gd:HMS.fairM=lam('#FFE6B0',{emissive:'#ffc878',emissiveIntensity:.85}),vc:HMS.fairM});
-  const hold=HMS.nestH=new THREE.Group();hold.name='hmNest';ng.add(hold);for(const g of [HMN.sheetK,HMN.sheetB,T,Bx,HMN.fair])hold.add(g);try{hmWeek(hold,p)}catch(e){console.error('hmWeek',e)}const wh=HMS.wallH=new THREE.Group();wh.name='hmNestWall';wh.add(HMN.wall);HMN.wall.visible=true;return wh}
+  const hold=HMS.nestH=new THREE.Group();hold.name='hmNest';ng.add(hold);for(const g of [HMN.sheetK,HMN.sheetB,T,HMN.fair])hold.add(g);try{hmWeek(hold,p)}catch(e){console.error('hmWeek',e)}const wh=HMS.wallH=new THREE.Group();wh.name='hmNestWall';wh.add(HMN.wall);HMN.wall.visible=true;return wh}
 // which doorway still hangs its sheet, where the radio stands (on the floor by the blanket until there is a desk), the boxes are solid
 function hmNestVis(on,has,L){if(HMS.wallH)HMS.wallH.userData.on=on;try{hmWeekVis(on,has)}catch(e){}const lx=e=>e&&!e.pre&&e.placed&&typeof e.lx==='number'?e.lx:0,kit=has.has('stove')||has.has('fridge')||L.some(e=>lx(e)<-6.2),bed=has.has('bed')||L.some(e=>lx(e)>4.2);
   if(HMN.sheetK)HMN.sheetK.visible=on&&!kit;if(HMN.sheetB)HMN.sheetB.visible=on&&!bed;
@@ -6483,6 +6484,8 @@ function hmFloor(f,x0,x1,z0,z1,fn){const c=Math.cos(f.ry),s=Math.sin(f.ry),W=(lx
   V21.floorFn.push({x0:Math.min(...xs),x1:Math.max(...xs),z0:Math.min(...zs),z1:Math.max(...zs),f:(x,z)=>{const dx=x-f.x,dz=z-f.z,lx=dx*c-dz*s,lz=dx*s+dz*c;return lx>=x0&&lx<=x1&&lz>=z0&&lz<=z1?fn(lx,lz):NaN}})}
 function hmSegL(f,a,b){const c=Math.cos(f.ry),s=Math.sin(f.ry),W=(lx,lz)=>[f.x+lx*c+lz*s,f.z-lx*s+lz*c],A=W(a[0],a[1]),B=W(b[0],b[1]);V21.seg.push([A[0],A[1],B[0],B[1]])}
 function hmBungalow(f,key){K.job='homes';const S=HMB[key],T=S.trim,y0=.45,ye=3.9,D=4.5,Wd=5.5,pz=6.9,sn=hmSeason();K.at(f);K.seed(key==='pink'?181:202);
+  // v21 critic: the whole bungalow is one part of its own (culled by its own sphere, not drawn from Mocha's gate with the town chunk it shares); dyn = pf leaves it whole so the porch roof still peels
+  const fm=K.M.clone(),prt=K.part(()=>{
   // body: foundation, lap siding, corner boards, a frieze under the eaves
   K.box('#9C968C',0,y0/2,0,Wd*2+.16,y0,D*2+.16,{e:.02,no:'d'});
   const holesF=[[-.62,.62,y0,y0+2.62,0]];for(const s of [-1,1])for(const x of [2.62,3.92])holesF.push([s*x-.6,s*x+.6,1.3,3.1,0]);
@@ -6524,6 +6527,7 @@ function hmBungalow(f,key){K.job='homes';const S=HMB[key],T=S.trim,y0=.45,ye=3.9
     K.chair(-3.3,5.6,{y:y0,ry:.5,c:'#5E7F86'});K.chair(-2.2,5.75,{y:y0,ry:-.35,c:'#5E7F86'});
     K.goods(h=>{h.add('bookflat:4',-3.9,1.2,pz-.32,{ry:.3});h.add('bookflat:3',3.4,1.2,pz-.32,{ry:-.2})});
     {const ux=3.2,uz=5.7;K.lathe('#E3B04B',ux,y0+.62,uz,[[.62,0],[.5,.16],[.3,.3],[.0,.36]],8,{rz:.5});K.tube('#2A2626',[[ux-.18,y0+.42,uz],[ux+.25,y0+.98,uz]],.015,4)}}
+  },true,hmVM());prt.applyMatrix4(fm);prt.name='hmBung:'+key;prt.traverse(o=>{if(o.isMesh)o.userData.dyn=1});worldAdd(prt);
   // walk onto the porch: deck and steps (porch heights for the walk), knee walls and piers stop you
   hmFloor(f,-Wd-.3,Wd+.3,D,pz,()=>y0);hmFloor(f,-1.3,1.3,pz,pz+.9,(x,z)=>z<pz+.44?.3:.15);
   for(const [a,b] of [[-Wd,-1.3],[1.3,Wd]])hmSegL(f,[a,pz-.32],[b,pz-.32]);for(const s of [-1,1])hmSegL(f,[s*Wd,pz-.32],[s*Wd,D]);
@@ -6587,15 +6591,19 @@ function hmWendell(p,grp){K.job='homes';const S=COTTAGE_STY.wendell,w=p.w/2,d=p.
     // a patch of newer shingles on the main roof (another colour)
     K.slope(4,'#8A6E5A',[2.2,h+.92,d-.95],[4.4,h+.92,d-.95],[4.4,h+1.95,d-2.62],[2.2,h+1.95,d-2.62],{sag:0});
   },true,M);g.name='hmWendell';p.fw.add(g);
+  // v21 critic: the woodpile, barrel and feeder are one small part of their own (culled by its own sphere: not in the town chunk Mocha's gate sees,
+  //  and not widening Wendell's merged place either); dyn = pf leaves it whole
+  const fm=K.M.clone(),yd=K.part(()=>{
   // woodpile under a little roof on the east wall, the rain barrel at the front corner, the bird feeder on its post
-  K.box('#5A4632',w+.75,.05,-1,1.2,.1,3.2,{e:.01});for(let r=0;r<5;r++)for(let i=0;i<7;i++)K.cyl(K.jit('#9A7048',.12),w+.75+K.rr(-.06,.06),.2+r*.29,-2.35+i*.44+(r%2)*.2,.14,1.05,{rx:Math.PI/2,n:7});K.slope(4,'#6B4A3A',[w+1.5,1.9,1.1],[w+1.5,1.9,-3.1],[w+.05,2.35,-3.1],[w+.05,2.35,1.1],{sag:.02});
+  K.box('#5A4632',w+.75,.05,-1,1.2,.1,3.2,{e:.01});for(let r=0;r<5;r++)for(let i=0;i<7;i++)K.cyl(K.jit('#9A7048',.12),w+.75+K.rr(-.06,.06),.2+r*.29,-2.35+i*.44+(r%2)*.2,.14,1.05,{rx:Math.PI/2,n:6});K.slope(4,'#6B4A3A',[w+1.5,1.9,1.1],[w+1.5,1.9,-3.1],[w+.05,2.35,-3.1],[w+.05,2.35,1.1],{sag:.02});
   K.cyl('#7A5A3A',w-.45,.5,d+.55,.42,1.0,{r2:.45,n:12});for(const y of [.2,.8])K.cyl('#3A3430',w-.45,y,d+.55,.455,.06,{n:12});K.cyl(sn==='winter'?'#DDE6EE':'#4A6A7A',w-.45,1.0,d+.55,.4,.02,{n:12});K.tube('#8A9090',[[w-.15,h-.1,d+.1],[w-.15,1.4,d+.12],[w-.35,1.15,d+.45]],.05,6);
   {const fx=w-1.8,fz=d+4.8;K.box('#6A4A32',fx,.9,fz,.1,1.8,.1,{e:.01});K.box('#8A6A48',fx,1.82,fz,.5,.05,.5,{e:.01});K.box('#E8D9B5',fx,1.95,fz,.3,.22,.3,{e:.01});K.plate('#6B4A3A',fx,2.14,fz,[[-.36,0],[.36,0],[0,.24]],.5,{e:.01});HMWD.feed=[fx,fz]}
   // in snow the walk to his door is cleared (he shovels): dark wet flags on the path
   if(sn==='winter'){for(let i=0;i<5;i++)K.box(K.jit('#6E6A64',.05),2+K.rr(-.06,.06),.215,d+2.7+i*.55,1.3,.01,.48,{e:0});K.box('#EEF2F6',.9,.24,d+3.8,.3,.12,2.6,{e:.05});K.box('#EEF2F6',3.1,.24,d+3.8,.3,.12,2.6,{e:.05})}
+  },true,hmVM());yd.applyMatrix4(fm);yd.name='hmWendellYard';yd.traverse(o=>{if(o.isMesh)o.userData.dyn=1});worldAdd(yd);
+  K.sub(0,0,0,Math.PI,0,0,()=>{K.win('sash',-3.4,2.2,1.2,1.2,{z:d+.02,c:T,wall:S.wall,slot:'neighbor:kitchen',cur:'#B8605A',lite:1,n:2});K.box('#C96F4F',-3.4,2.12,d+.2,.25,.16,.16,{e:.02})});
   // the kitchen window at the back steams when the kettle is on (a part that puffs)
-  HMWD.steam=K.part(()=>{for(let i=0;i<4;i++)K.sph('#F4F4F2',0,0,0,.16,{n:7,m:4})},false,hmVM());HMWD.steam.position.set(3.4,h-1.2,-d-.25);grp.add(HMWD.steam);HMWD.sp=HMWD.steam.children;
-  K.sub(0,0,0,Math.PI,0,0,()=>{K.win('sash',-3.4,2.2,1.2,1.2,{z:d+.02,c:T,wall:S.wall,slot:'neighbor:kitchen',cur:'#B8605A',lite:1,n:2});K.box('#C96F4F',-3.4,2.12,d+.2,.25,.16,.16,{e:.02})})}
+  HMWD.steam=K.part(()=>{for(let i=0;i<4;i++)K.sph('#F4F4F2',0,0,0,.16,{n:7,m:4})},false,hmVM());HMWD.steam.position.set(3.4,h-1.2,-d-.25);grp.add(HMWD.steam);HMWD.sp=HMWD.steam.children}
 function hmWendellTick(dt){const st=HMWD.steam;if(!st)return;HMWD.t+=dt;const hr=townHour(),on=(hr>=7.5&&hr<9)||(hr>=17.5&&hr<19);st.visible=on;if(!on)return;HMWD.sp.forEach((m,i)=>{const ph=(HMWD.t*.22+i*.25)%1;m.position.set(Math.sin(ph*3+i)*.18,ph*1.4,-ph*.35);m.scale.setScalar(.5+ph*1.6);m.material.opacity=1})}
 // one small thing every day of his first week (a rug, a lamp, a shelf, a plant, his drawing where the old picture hung, a kettle, a chair):
 //  shown in the empty house by the days since he moved in, each only while nothing bought already does its job
@@ -6603,11 +6611,11 @@ const HMWK=[];
 function hmWeek(ng,p){K.job='homes';const y=.65,zw=-p.d/2+.255,add=(day,slot,fn)=>{const g=K.room(fn,{late:1,solid:0});g.visible=false;ng.add(g);HMWK.push({day,slot,g})};
   add(2,'rug',()=>{for(let i=0;i<7;i++){const r=1.55-i*.21;K.cyl(['#A8645A','#C9A26A','#7E8F7A','#B98A80','#8A7A90','#D9C9A8','#A8645A'][i],0,y+.012+i*.003,2.6,r,.02,{n:20,e:0})}});
   add(3,'lamp',()=>{const [bx,bz]=HMN.box;K.cyl('#3A2E28',bx-.3,y+.83,bz+.15,.09,.04,{n:8});K.cyl('#3A2E28',bx-.3,y+1.03,bz+.15,.015,.38,{n:5});K.glow('home:living',1.2,()=>K.cyl('#F2D49A',bx-.3,y+1.28,bz+.15,.13,.2,{r2:.07,n:10}))});
-  add(4,'shelf',()=>{for(let i=0;i<2;i++){const yy=y+.3+i*.6;K.box('#B08A5A',-1.6,yy,-6.45,.9,.58,.5,{e:.02});K.box('#5A4232',-1.6,yy,-6.2,.8,.5,.02,{e:0})}K.goods(h=>{h.add('bookflat:3',-1.75,y+.9,-6.4);h.add('mug',-1.35,y+.9,-6.35,{t:'#E3B04B'})})});
-  add(5,'plant',()=>{K.cyl('#B9654A',-5.35,y+.25,-6.3,.26,.5,{r2:.2,n:10});K.tuft(-5.35,y+.48,-6.3,.75,'#5C8A4E',16);K.tuft(-5.3,y+.48,-6.25,.5,'#4E7A44',10)});
-  add(6,'picture',()=>{const q=SGN.cell('homes','draw1',120,96,(g,w,h)=>{g.fillStyle='#FBF6EA';g.fillRect(0,0,w,h);g.lineWidth=3;g.strokeStyle='#C9604F';g.beginPath();g.moveTo(20,70);g.lineTo(20,42);g.lineTo(44,22);g.lineTo(68,42);g.lineTo(68,70);g.closePath();g.stroke();g.fillStyle='#6A5478';g.fillRect(38,52,12,18);
+  add(4,'shelf',()=>{for(let i=0;i<2;i++){const yy=y+.3+i*.6;K.box('#B08A5A',-1.6,yy,-6.45,.9,.58,.5,{e:.02,key:'gd'});K.box('#5A4232',-1.6,yy,-6.2,.8,.5,.02,{e:0,key:'gd'})}K.goods(h=>{h.add('bookflat:3',-1.75,y+.9,-6.4);h.add('mug',-1.35,y+.9,-6.35,{t:'#E3B04B'})})});
+  add(5,'plant',()=>{K.cyl('#B9654A',-5.35,y+.25,-6.3,.26,.5,{r2:.2,n:10,key:'gd'});K.tuft(-5.35,y+.48,-6.3,.75,'#5C8A4E',16);K.tuft(-5.3,y+.48,-6.25,.5,'#4E7A44',10)});
+  add(6,'picture',()=>{const q=SGN.cell('homes','draw1',48,38,(g,w,h)=>{g.scale(w/120,h/96);w=120;h=96;g.fillStyle='#FBF6EA';g.fillRect(0,0,w,h);g.lineWidth=3;g.strokeStyle='#C9604F';g.beginPath();g.moveTo(20,70);g.lineTo(20,42);g.lineTo(44,22);g.lineTo(68,42);g.lineTo(68,70);g.closePath();g.stroke();g.fillStyle='#6A5478';g.fillRect(38,52,12,18);
     g.fillStyle='#FFFFFF';g.strokeStyle='#8A8AA0';g.lineWidth=2;g.beginPath();g.arc(92,46,12,Math.PI,0);g.lineTo(104,70);g.lineTo(98,66);g.lineTo(92,70);g.lineTo(86,66);g.lineTo(80,70);g.closePath();g.fill();g.stroke();g.fillStyle='#26324A';g.fillRect(87,44,3,4);g.fillRect(95,44,3,4);
-    g.fillStyle='#E3B04B';g.beginPath();g.arc(100,16,8,0,6.3);g.fill();g.fillStyle='#5E8A56';g.fillRect(0,78,w,18)});K.card(q,-4.5,3.42,zw+.03,1.0,.8,{});for(const [dx,dy] of [[-.45,.37],[.45,.37]])K.box('#E8DCC0',-4.5+dx,3.42+dy,zw+.035,.16,.05,.005,{e:0,rz:.4})});
+    g.fillStyle='#E3B04B';g.beginPath();g.arc(100,16,8,0,6.3);g.fill();g.fillStyle='#5E8A56';g.fillRect(0,78,w,18)});K.card(q,-4.5,3.42,zw+.03,1.0,.8,{})});
   add(7,'kettle',()=>{K.box('#4A4A4E',-3.55,y+.12,-1.1,.5,.24,.4,{e:.02});K.lathe('#5E8FB8',-3.55,y+.25,-1.1,[[0,0],[.16,.01],[.19,.12],[.15,.24],[.06,.28],[.05,.32],[0,.33]],10);K.tube('#2E2A2C',[[-3.74,y+.42,-1.1],[-3.55,y+.62,-1.1],[-3.36,y+.42,-1.1]],.012,4);K.tube('#5E8FB8',[[-3.37,y+.36,-1.1],[-3.24,y+.47,-1.1]],.025,5)});
   add(8,'chair',()=>K.chair(-2.7,1.4,{y,ry:2.5,c:'#8A6A48'}))}
 function hmWeekVis(on,has){const d=Math.floor((Date.now()-((S&&S.born)||Date.now()))/864e5)+1,stop={lamp:'lamp',chair:'couch'};for(const q of HMWK)q.g.visible=on&&d>=q.day&&!(stop[q.slot]&&has.has(stop[q.slot]))}
@@ -6620,7 +6628,7 @@ function hmWendellIn(p,g){K.job='homes';const xl=-p.w/2+.3,R=K.R;
     for(let y=2.15,r=0;y<5.4;y+=.25,r++)for(let z=-.74+(r%2)*.13;z<=.76;z+=.27)K.sph(K.pk(ST),xl+.55,y+K.rr(-.04,.04),z+K.rr(-.04,.04),K.rr(.16,.2),{sx:.42,sy:K.rr(.72,.88),n:7,m:4});
     K.box('#6A4A32',xl+.5,1.96,0,.62,.14,2.5,{e:.03});
     // photos of the two of them on the mantel
-    const ph=SGN.cell('homes','photo',96,112,(c,w,h)=>{c.fillStyle='#FBF8F0';c.fillRect(0,0,w,h);c.fillStyle='#9FC4D8';c.fillRect(8,8,w-16,h-34);c.fillStyle='#7FA36A';c.fillRect(8,58,w-16,20);c.fillStyle='#FFFFFF';c.beginPath();c.arc(34,46,13,Math.PI,0);c.lineTo(47,68);c.lineTo(40,64);c.lineTo(34,68);c.lineTo(28,64);c.lineTo(21,68);c.closePath();c.fill();c.fillStyle='#26324A';c.fillRect(29,44,3,4);c.fillRect(37,44,3,4);
+    const ph=SGN.cell('homes','photo',33,38,(c,w,h)=>{c.scale(w/96,h/112);w=96;h=112;c.fillStyle='#FBF8F0';c.fillRect(0,0,w,h);c.fillStyle='#9FC4D8';c.fillRect(8,8,w-16,h-34);c.fillStyle='#7FA36A';c.fillRect(8,58,w-16,20);c.fillStyle='#FFFFFF';c.beginPath();c.arc(34,46,13,Math.PI,0);c.lineTo(47,68);c.lineTo(40,64);c.lineTo(34,68);c.lineTo(28,64);c.lineTo(21,68);c.closePath();c.fill();c.fillStyle='#26324A';c.fillRect(29,44,3,4);c.fillRect(37,44,3,4);
       c.fillStyle='#8A6A48';c.beginPath();c.arc(64,46,11,0,6.3);c.fill();c.fillRect(54,54,20,18);c.fillStyle='#3F6F5A';c.fillRect(52,32,24,6);c.fillRect(57,26,14,8);c.fillStyle='#4A3A30';c.font='16px serif';c.fillText('us',40,h-8)});
     for(const [z,r,s] of [[-.75,.18,1],[-.3,-.1,.85],[.55,.12,.9]]){K.box('#5A3A22',xl+.42,2.03+.2*s,z,.04,.5*s,.44*s,{e:.01,rz:-.08});K.card(ph,xl+.45,2.03+.2*s,z,.36*s,.42*s,{ry:Math.PI/2+r})}
     // a blanket over the red armchair (the one nearest the fire), a cushion on the other
@@ -6628,7 +6636,7 @@ function hmWendellIn(p,g){K.job='homes';const xl=-p.w/2+.3,R=K.R;
     // two mugs, one his, one for whoever visits
     K.cyl('#3F6F5A',-4.75,.99,-.12,.07,.13,{n:9});K.tube('#3F6F5A',[[-4.82,1.03,-.12],[-4.86,.99,-.12],[-4.82,.95,-.12]],.012,4);
     // checkers in play on the footstool
-    {const cb=SGN.cell('homes','checkers',64,64,(c,w,h)=>{for(let i=0;i<8;i++)for(let j=0;j<8;j++){c.fillStyle=(i+j)%2?'#2E2A2C':'#E9DCC0';c.fillRect(i*8,j*8,8,8)}});K.box('#6A4A32',-3.1,.71,0,.46,.03,.46,{e:.01});K.card(cb,-3.1,.73,0,.42,.42,{rx:-Math.PI/2});
+    {const cb=SGN.cell('homes','checkers',36,36,(c,w,h)=>{for(let i=0;i<8;i++)for(let j=0;j<8;j++){c.fillStyle=(i+j)%2?'#2E2A2C':'#E9DCC0';c.fillRect(i*4.5,j*4.5,4.5,4.5)}});K.box('#6A4A32',-3.1,.71,0,.46,.03,.46,{e:.01});K.card(cb,-3.1,.73,0,.42,.42,{rx:-Math.PI/2});
      for(let k=0;k<9;k++){const i=(k*3+1)%8,j=(k*5+2)%8;K.cyl(k%2?'#B8282E':'#1E1C22',-3.1-.18+i*.052+.026,.745,-.18+j*.052+.026,.021,.016,{n:8})}}
     // a quilt with soft edges, hanging over the side of the bed
     {const P=['#C96F4F','#E9C46A','#3F6F5A','#7A2F45','#E9DCC0','#6F8FB0'];for(let i=0;i<5;i++)for(let j=0;j<4;j++)K.box(P[(i*2+j*3)%6],-5.55+i*.5,1.13,-4.45+j*.42,.5,.07,.42,{e:.03});K.box('#C96F4F',-4.3,.95,-3.8,.06,.36,1.7,{e:.03});K.box('#FFF6E6',-5.6,1.18,-3.8,.6,.16,1.1,{e:.07})}
@@ -6644,7 +6652,8 @@ function hmBack(p){K.job='homes';const C=HMC,P=C.plum,D=p.d/2+.21,W=p.w/2+.21,y0
 // our clones follow the town's materials: flags other systems add later (wet paving, ground snow, ...) are copied, so they share its programs
 function hmSync(){for(const [m,src0] of HMS.syn){const src=src0==='vc'?(m.userData.snow&&PBM.vcS?PBM.vcS:PBM.vc):src0,u=m.userData,v=src.userData;let ch=false;for(const k in v){if(k==='snow'||k==='hmSnow'||k==='alpha')continue;if(u[k]!==v[k]){u[k]=v[k];ch=true}}if(ch)m.needsUpdate=true}}
 
-hmShell=hmT(hmShell);hmYard=hmT(hmYard);hmHat=hmT(hmHat);hmNest=hmT(hmNest);hmBungalow=hmT(hmBungalow);hmWilla=hmT(hmWilla);hmWendell=hmT(hmWendell);hmWendellIn=hmT(hmWendellIn);hmBack=hmT(hmBack);
+hmShell=hmT(hmShell,'shell');hmYard=hmT(hmYard,'yard');hmHat=hmT(hmHat,'hat');hmNest=hmT(hmNest,'nest');hmBungalow=hmT(hmBungalow,'bung');hmWilla=hmT(hmWilla,'willa');hmWendell=hmT(hmWendell,'wend');hmWendellIn=hmT(hmWendellIn,'wendIn');hmBack=hmT(hmBack,'back');
+K.job='streets';// (the job others find when they forget to say theirs, as before this block)
 // ==== V21 HOMES A END ====
 // ==== V21 STREETS A ==== shapes (built with the places). K.job='streets' for the sign sheet
 // ==== V21 STREETS A END ====
@@ -26079,6 +26088,7 @@ function hmTick(dt){const L=HMS.leafG;if(!L)return;const h=byId.home,op=h.shell&
 {const t0=performance.now();try{hmSync()}catch(e){}try{hmLeaf()}catch(e){console.error('hmLeaf',e)}try{hmPorch()}catch(e){console.error('hmPorch',e)}HMS.ms+=performance.now()-t0}V21.tick.push(dt=>hmTick(dt));
 V21.tick.push(dt=>{try{hmWillaTick(dt)}catch(e){HMS.err++}});V21.night.push((k,h)=>{if(HMW.pool>=0)poolSet(HMW.pool,+(k*.85).toFixed(2))});
 V21.tick.push(dt=>{try{hmWendellTick(dt)}catch(e){HMS.err++}});
+setTimeout(()=>{try{const p=byId.home;if(!p||!HMS.ngLate)return;const w=hmNest(p,HMS.ngLate);w.traverse(o=>{o.userData.bk=1});p.inner.add(w);HMS.nestT=1;nestVis()}catch(e){console.error('hmNest late',e)}},1200);// the empty-house dressing, built just after the start
 // ==== V21 HOMES B END ====
 // ==== V21 STREETS B ==== behaviour
 // ==== V21 STREETS B END ====
