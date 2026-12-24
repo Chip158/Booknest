@@ -31,3 +31,5 @@
 - m9/z8.html = NEWEST JOINED GAME (21:20 UTC) = z5 + round 4 D (days) + merge rule keeps older words (b29Merge -> f8q). dl2 GONE 0 on B12 and B11. Ancestor for the v21 line: v21/base0.html.
 - Test link 3 (m9/z4) does not have E, D and the merge rule.
 - 2026-12-24 07:35 UTC: m12/n5.html = base2 + market + gum + inside + fronts (copies of 07:10, before the critics) + streets (final) with 0 conflicts; m12/site = n5 + new cast through b/char2/swapkit.js = test link 5. JS heap 286-304 MB against 188-225 without the town: look at memory in the QA round. Real merge again from base2 when critics are done; swapkit LAST.
+- 07:50 UTC: m12/n6.html = n5 + landmarks (371618f), 0 left, syntax ok. Second machine continues: postcard view + Fogwell face, wheel camera, ferry boarding; then homes, play (critics), then Town Hall, cemetery gate, Lantern Square edges.
+- Autonomy: play job must not cut Mocha's activity short (check after merge: no write to G.act/G.target/G.mode from input).
