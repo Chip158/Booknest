@@ -1,0 +1,29 @@
+// p-krampus.js : Krampus, look B. One metre of fury with a basket on his back
+const kWave={wave(q,i,s,t){if(!i)return null;const B=q.B,l=q.al,w=Math.sin(t*11);return{T:[s*(B.sh[0]+l*(.9+.05*w)),B.sh[1]+l*(.06-.05*w),B.sh[2]+l*.3],p:[s*.75,-.95,-.05],f:[s*(.55+.45*w),1,.15],n:[0,0,1]}}};
+const Z0=-.63,Y0=.3,Y1=1.4,PI=3.14159;   // the middle of the basket behind him, its foot and its rim
+// the basket: wicker, a thick rolled rim, coal and one present in it. It hangs on its own joint (28), so it rocks, and is put down when he sits (after)
+const basket=c=>{const rx=t=>wL(.28,.64,Math.pow(t,.8)),rz=t=>wL(.17,.27,Math.pow(t,.8)),w=M9('#c89052','straw',{c2:'#e6bb7c',g:1,s:-.1,z:.26,lit:.1}),d=M9('#94602f','straw',{g:.8,z:.2});wBone=c.J(28);
+ const at=(a,t,o)=>{WV[0]=Math.sin(a)*(rx(t)+o);WV[1]=wL(Y0,Y1,t);WV[2]=Z0+.15*(1-t)+Math.cos(a)*(rz(t)+o)};
+ kpQ(1,()=>{wkGrid(WHI?22:8,WHI?5:1,(u,v)=>{at(u*6.2832,v,WHI?.012*Math.sin(v*3.14):.012);WV[4]=.76+.24*v},w,{w:1,c:[0,.8,Z0]});
+ const roll=(t,r,m,n,k)=>wkGrid(n,k,(u,v)=>{const a=u*6.2832,b=v*6.2832;at(a,t,r*Math.cos(b)+r*.4);WV[1]+=Math.sin(b)*r;WV[4]=.85+.15*Math.sin(b)},m,{w:1,c:null});if(WHI){roll(1,.044,w,22,4)}else wkGrid(8,1,(u,v)=>{at(u*6.2832,1,.055);WV[1]+=(v-.5)*.09},w,{w:1,c:null});
+ // a mended place on its back, where a horn went through
+ if(WHI){at(3.4,.6,.02);const p=[WV[0],WV[1],WV[2]];at(3.4,.8,.02);const y=Math.atan2(WV[2]-p[2],WV[1]-p[1]);patch9(new THREE.Matrix4().makeTranslation(...p).multiply(new THREE.Matrix4().makeRotationY(3.24)).multiply(new THREE.Matrix4().makeRotationX(-y)).multiply(new THREE.Matrix4().makeRotationZ(.14)),.2,.2)}
+ // coal
+ const k=M9('#4c4858','felt',{c2:'#6d6a80',g:.3,s:.55,lit:.1});if(WHI)wkGrid(12,1,(u,v)=>{at(u*6.2832,.92,-.01);WV[0]*=1-v;WV[2]=Z0+(WV[2]-Z0)*(1-v);WV[1]+=.05*v},M9('#3c3844','felt'),{w:1,c:[0,.5,Z0]});
+ for(const [x,y,z,r,i] of WHI?[[-.43,Y1+.06,.04,.14,1],[-.22,Y1+.07,-.07,.115,2],[.04,Y1+.03,-.04,.1,5],[.2,Y1+.01,.08,.08,6]]:[[-.4,Y1+.05,.0,.17,1]])wkBall([x,y,Z0+z],[r,r*.86,r*.92],k,{nu:WHI?7:22,nv:WHI?4:12,box:.72,r:[i*.7,i*1.3,i*.4]});
+ // one present. It is not from him, he says
+ const M=wkX([.43,Y1+.14,Z0+.02],[.12,.35,-.22]),g=M9('#3f9c94','felt',{g:.2,lit:.14}),r=M9('#fff0d0','felt',{g:.1,lit:.24});if(!WHI)wkBall([0,0,0],[.15,.16,.12],g,{nu:20,nv:10,box:.4,m:M});else wkBox([0,0,0],[.25,.25,.2],g,{m:M});if(WHI){wkBox([0,0,0],[.054,.256,.206],r,{m:M});wkBox([0,0,0],[.256,.054,.206],r,{m:M});for(const s of WS)wkBall([s*.06,.15,0],[.062,.036,.026],r,{nu:8,nv:5,m:M,r:[0,0,s*.4]})}})};
+// two leather straps over the shoulders and down to the belt
+const straps=c=>{const yN=c.B.neck[0]-.02,m=M9('#9a5538','leather',{g:.6,s:.1,lit:.1});wBone=c.T;for(const s of WS)gStrip(c,[[s*2.4,c.y(1.9)],[s*2.0,yN-.05],[s*1.3,yN-.06],[s*.82,c.y(2.4)],[s*.74,c.y(1.7)],[s*.86,c.y(1.1)]],.075,.016,.075,m,{n:WHI?20:4,rot:1})};
+// the belt and its bells: they hang on joint 29 and swing
+const bells=c=>{const y=c.y(1.02),m=M9('#c93c30','leather',{g:.5,s:.1,lit:.14}),br=kpBrass(),dk=kpDark();wBone=c.C(.93);gStrip(c,Array.from({length:9},(_,i)=>[-PI+i/8*6.2832,y]),.085,.018,.088,m,{n:WHI?34:6,rot:1});for(const [a,r,q] of [[0,.094,0],[-.6,.07,1],[.6,.07,1],[-1.14,.056,3],[1.14,.056,3]]){if(!WHI&&r<.06)continue;const p=c.S.P(a,y-.03,.105+r*.6);wBone=c.J(29);kpBell(wkX([p[0],p[1]-r*.5,p[2]],[0,a,0]),r,br,dk,q)}};
+FOLKB.krampus=L9('dkrampus',{cap:9000,qn:.282,lit:.3,act:kWave,qf:.15,build:'segg',h:1.54,headH:.76,
+ fur:'#5d5165',tip:'#a596a8',mk:'#dc9a7e',light:'#f0c4a6',dk:'#443b4a',face2:'#c0705e',seam:'#f3c9a8',earIn:'#e09a88',nose:'#3a2430',paw:'#cf8a72',iris:'#ffb43c',eyeRest:'cross',browC:'#3c3341',horn:'#5e4c50',horn2:'#f4dcaa',hoof:'#e2b87c',tongue:'#e33a36',
+ wear:[['kpLegs',{c:'#4b4250'}],['kpArms',{c:'#5d5165',c2:'#a596a8'}],['kpPelt',{c:'#5d5165',c2:'#a596a8',lo:-.1,n:8,ln:1.05,lv:[2.95,2.2,1.45,.8],flv:[2.6,1.05]}]],
+ feet:'kpFeet',hand:{kind:'kpMitt',k:1.12},hands:[{},{curl:1.25}],tail:['kpTail',{}],
+ xj:[{on:'23',hu:1,at:[.02,-.14,.2],sw:[.03,0,.05,2.3,0]},{on:'26',hu:1,at:[.03,-.225,.26],sw:[.08,0,.16,3.1,.8]},{on:'ch',at:[0,.62,-.3],sw:[.015,0,.028,1.4,0]},{on:'pv',at:[0,.55,0],sw:[.03,0,.045,3.4,0]}],
+ own(c,h){if(h)return;basket(c);straps(c);bells(c)},
+ holdFar:1,hold(c){const M=T9(c,-1,[0,.0,.01],[.05,0,.4],1.12),w=M9('#a0623d','felt',{c2:'#d09a68',g:.4,s:-.1,lit:.1}),r=M9('#d8402f','felt',{g:.2,lit:.15});kpQ(1,()=>{for(let i=0;i<(WHI?8:3);i++){const a=i*2.4,k=(i%3===0?.35:1),x=Math.sin(a)*k,z=Math.cos(a)*k,l=.42+.09*kpR(i);wkTube([[x*.02,-.16,z*.02],[x*.018,.03,z*.016],[x*.07,l*.6,z*.055],[x*.15+.03*Math.sin(i*5),l,z*.1]],WHI?[.014,.0135,.012,.008]:[.026,.024,.028,.02],w,{nu:WHI?4:14,nv:WHI?3:4,mv:1,m:M,c1:0,up:[0,0,1]})}if(WHI){wkCuff([[0,.06,0],[0,.1,0]],.5,.038,.055,.01,r,{nu:9,m:M});for(const s of WS)wkBall([s*.045,.085,.05],[.042,.028,.016],r,{nu:7,nv:4,m:M,r:[0,0,s*.35]})}})},
+ // he stamps his hoof every few seconds, and everything on him jingles. On a chair the basket is not on his back
+ after(u,dt,t){const q=u.wk,R=q.R,st=u.st,ps=st.pose,off=ps==='seat'||ps==='nap';R.xj[2].scale.setScalar(off?.001:1);u.tail.rotation.z+=Math.sin(t*6.2)*.09;const L0=u.legs[0];if(q.ly==null)q.ly=L0.position.y;L0.position.y=q.ly;if(!ps&&(st.mv||0)<.04){const w=(t+q.ph)%6.4,z=w<1.15?w/.575:0;if(z>0&&z<2){const e=z%1,x=e<.6?Math.sin(e/.6*1.5708):Math.cos((e-.6)/.22*1.5708),up=Math.max(0,e<.82?x:0),hit=e>=.82?(1-(e-.82)/.18):0;if(up>.02){L0.rotation.x=q.lr[0]+.02+.62*up;L0.position.y=q.ly+.085*up;R.pv.rotation.z-=.07*up}R.pv.scale.y*=1-.05*hit;R.xj[2].rotation.x-=.07*hit;R.xj[3].rotation.x-=.35*hit;R.xj[1].rotation.x-=.4*hit;u.head.rotation.x+=.06*hit}}},
+ P:{ch:[.06,.0,0],hd:[-.02,.0,.05],w:0,sway:.0,R:{at:[.56,'v2.05',.24],f:[-.1,.35,.9],n:[-.9,.05,-.3],p:[.8,-.8,-.3],lv:'up',keep:1},L:{at:[.5,'v1.25',.16],f:[-.35,-.35,.8],n:[-.9,-.1,-.3],p:[.95,-.2,-.6]},feet:[[-.17,.05,.12],[.18,0,.16]],wag:1.4}});
