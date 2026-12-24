@@ -1,0 +1,10 @@
+// node walk.js DIR OUTPREFIX hour date 'name|x,z,yaw[,pitch,dist]' ... : walking views at 390x844 (he stands at x,z, camera behind him looking along yaw). Prints draws/tris. Also 'eval:js' 'wait:ms'
+const {open}=require('/tmp/v21/tools/lib');const fs=require('fs');(async()=>{const [dir,out,hour,date,...L]=process.argv.slice(2);let save=JSON.parse(fs.readFileSync(process.env.SV||'/tmp/v21/saves/save14.json','utf8'));if(save.state)save=JSON.parse(save.state);
+const W=+process.env.W||390,H=+process.env.H||844;const o=await open({dir,hour:+hour,date,w:W,h:H,save,touch:false,dsf:+process.env.DSF||1});const ev=x=>o.p.evaluate(q=>{try{const r=window.__ev(q);return typeof r==='string'?r:JSON.stringify(r)}catch(e){return 'ERR '+e.message}},x);
+try{await o.p.waitForFunction(()=>window.__mocha&&window.__mocha.S,null,{timeout:120000});await o.p.waitForFunction(()=>window.__ev('BOOT.shown||0')>0,null,{timeout:90000});await o.p.waitForTimeout(2500);await ev("F6.on&&f6Close();F6.pend=0;panelOpen(false);setCamMode('walk')");
+await o.p.addStyleTag({content:'body>*:not(canvas):not(#c):not(#wrap){opacity:0!important}canvas{opacity:1!important}'});
+for(const q of L){if(q.startsWith('eval:')){console.log('eval',await ev(q.slice(5)));continue}if(q.startsWith('wait:')){await o.p.waitForTimeout(+q.slice(5));continue}
+const [n,s]=q.split('|');const [x,z,yaw,pitch=.18,dist=8]=s.split(',').map(Number);
+await ev(`(()=>{YOU.x=${x};YOU.z=${z};YOU.yaw=${yaw}+Math.PI;const M=window.__mocha;M.you(${x},${z});M.cam({yaw:${yaw},tx:${x},tz:${z},pitch:${pitch},dist:${dist}});M.cam.tick&&M.cam.tick(80,.05);return 1})()`);await o.p.waitForTimeout(+process.env.WT||2500);
+const r=await ev("JSON.stringify(polMeasure())");await o.p.screenshot({path:out+n+'.png',timeout:120000});let m={};try{m=JSON.parse(r)}catch(e){m={e:r}}console.log(n,m.draws+'/'+Math.round(m.tris/1000)+'k')}
+console.log(await ev("JSON.stringify({glow:GLOWPTS.n,pool:POOLS.n,prog:renderer.info.programs.length})"),'errs',o.errs.length,o.errs.slice(0,3).join(' | ').slice(0,600))}catch(e){console.log('FAIL',e.message.slice(0,300),o.errs.slice(0,3))}await o.close();process.exit(0)})()

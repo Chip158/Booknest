@@ -1,0 +1,24 @@
+snow 94/168k
+{"glow":442,"pool":144,"prog":83} errs 0 
+fall 79/173k
+fall2 52/115k
+{"glow":368,"pool":137,"prog":76} errs 0 
+spring 110/124k
+{"glow":368,"pool":137,"prog":77} errs 0 
+dusk 72/143k
+{"glow":440,"pool":144,"prog":83} errs 0 
+eval rain
+rain 140/203k
+{"glow":366,"pool":137,"prog":77} errs 0 
+snow 97/184k
+{"glow":447,"pool":148,"prog":82} errs 0 
+fall 86/181k
+fall2 56/122k
+{"glow":373,"pool":141,"prog":77} errs 0 
+spring 114/137k
+{"glow":373,"pool":141,"prog":78} errs 0 
+dusk 71/152k
+{"glow":445,"pool":148,"prog":83} errs 0 
+eval rain
+rain 141/218k
+{"glow":371,"pool":141,"prog":78} errs 0 

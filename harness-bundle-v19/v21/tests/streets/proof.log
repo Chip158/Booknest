@@ -1,0 +1,39 @@
+c1w 109/181k
+c1e 143/231k
+c2n 54/118k
+c2s 153/231k
+c3w 89/176k
+c3e 155/218k
+endMainW 69/150k
+endNeedleN 54/115k
+endCedarN 54/117k
+endCedarS 50/115k
+endMapleW 57/109k
+lake1 93/181k
+lake2 91/137k
+hyd 79/150k
+{"glow":373,"pool":141,"prog":77} errs 0 
+lake1 87/211k
+lake2 83/134k
+c1w 106/165k
+fog 116/158k
+{"glow":447,"pool":148,"prog":83} errs 0 
+c1e 131/159k
+lake1 74/158k
+lane 137/199k
+fog 104/124k
+{"glow":373,"pool":141,"prog":78} errs 0 
+rac 129/183k
+glass 89/164k
+mainE 140/212k
+{"glow":371,"pool":141,"prog":77} errs 0 
+eval rain
+mainE 141/212k
+fog 124/160k
+{"glow":371,"pool":141,"prog":78} errs 0 
+city 1 [58,127848]
+city2 1 [52,119948]
+errs 0 
+city2 1 [49,99305]
+errs 0 
+done

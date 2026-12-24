@@ -1,0 +1,13 @@
+snow 98/178k
+{"glow":447,"pool":148,"prog":82} errs 0 
+fall 90/180k
+fall2 56/118k
+{"glow":373,"pool":141,"prog":77} errs 0 
+spring 110/132k
+{"glow":373,"pool":141,"prog":78} errs 0 
+dusk 73/147k
+{"glow":445,"pool":148,"prog":83} errs 0 
+eval rain
+rain 142/212k
+{"glow":371,"pool":141,"prog":78} errs 0 
+done
