@@ -1,0 +1,46 @@
+trip bainbridge ok
+go 0 0.935 activity - trip   M -68.7 1.4 46.3  boat -118 cam -61.2 8 55.7
+go 1 0.948 activity - trip   M -68.9 1.4 46.1  boat -114 cam -63.3 3.9 44
+go 2 0.955 activity - trip   M -68.9 1.4 46.1  boat -111 cam -62.6 4.3 41.5
+go 3 0.968 activity - trip   M -68.9 1.4 46.1  boat -108 cam -59.3 5.7 36.4
+go 4 0.975 activity - trip   M -68.9 1.4 46.1  boat -107 cam -56.4 5.7 44.4
+go 5 0.988 activity - trip   M -68.9 1.4 46.1  boat -105 cam -67.9 2.5 45.2
+go 6 0.996 activity - trip   M -68.9 1.4 46.1  boat -105 cam -68.3 2.5 45.3
+go 7 0.009 activity - trip bd  M -73.1 1.4 46  boat -105 cam -64.3 3.7 46.1
+go 8 0.015 activity - trip bd  M -76.5 1.4 45.9  boat -105 cam -62.4 5.5 43.1
+go 9 0.027 activity - trip bd  M -83.2 1.4 45.7  boat -105 cam -77 3.3 46.9
+go 10 0.034 activity - trip bd  M -87 1.4 45.5  boat -105 cam -77 3.3 46.9
+go 11 0.047 activity - trip bd  M -93.8 1.8 45.7  boat -105 cam -77 3.3 46.9
+go 12 0.054 activity - trip bd  M -97.6 1.8 45.8  boat -105 cam -77 3.3 46.9
+go 13 0.066 activity ferry trip bd onb M -102.1 5.5 46  boat -105 cam -86.9 6.7 44.9
+go 14 0.073 activity ferry trip bd onb M -102.1 5.5 46  boat -105 cam -87.1 12.3 42.9
+go 15 0.085 activity ferry trip bd onb M -102.1 5.3 46  boat -105 cam -84.3 13.6 42.5
+go 16 0.093 activity ferry trip bd onb M -102.1 5.3 46  boat -105 cam -83.6 13.8 42.4
+go 17 0.106 activity ferry trip bd onb M -102.2 5.4 45.9  boat -105 cam -83 14.1 42.2
+go 18 0.114 activity ferry trip bd onb M -102.7 5.4 45.6  boat -105 cam -83.1 14.3 42
+go 19 0.126 activity ferry trip bd onb M -104.3 5.5 44.6  boat -107 cam -84.2 14.4 41
+go 20 0.133 activity ferry trip bd onb M -105.7 5.5 43.7  boat -108 cam -85.4 14.4 40.1
+go 21 0.146 activity ferry trip bd onb M -108.9 5.3 41.7  boat -112 cam -88.3 14.3 37.9
+go 22 0.153 activity ferry trip bd onb M -111.1 5.2 40.2  boat -114 cam -90.4 14.3 36.4
+go 23 0.164 activity ferry trip bd onb M -115.3 5.4 37.6  boat -118 cam -94.4 14.3 33.7
+sea 0.312 activity ferry trip bd onb M -208.1 5.4 6.3  boat -211 cam -185.9 14.4 2.3
+away 0.382 trip - away   M -68 1.4 46 hidden boat -259 cam -47.9 12.9 42
+home1 0.629 activity ferry tripback   M -294.8 5.3 44.2  boat -297 cam -275.1 15 40.5
+home2 0.912 activity ferry tripback   M -126.7 5.3 30.6  boat -129 cam -108.5 14.5 25.7
+land 0 0.991 activity ferry tripback   M -102.4 5.5 45.8  boat -105 cam -82.8 14.6 41.7
+land 1 0.003 travel - tripback   M -101.4 3 46.2  boat -105 cam -81.1 11.5 43.3
+land 2 0.014 travel - tripback   M -93.1 2.1 46.6  boat -105 cam -77 3.3 46.9
+land 3 0.026 travel - tripback   M -82.7 1.8 46.6  boat -105 cam -74 10.8 31.8
+land 4 0.038 travel - tripback   M -71.5 1.8 46.6  boat -105 cam -75.3 11.2 29.6
+land 5 0.050 activity - tripback   M -67.5 1.7 46.8  boat -105 cam -68.3 8.5 30.7
+land 6 0.064 activity - tripback   M -67.4 1.7 46.8  boat -105 cam -62.9 6.4 33
+land 7 0.076 activity - tripback   M -67.4 1.7 46.8  boat -105 cam -60.8 5.6 34.9
+land 8 0.089 activity - tripback   M -67.4 1.7 46.8  boat -105 cam -60 5.2 35.9
+land 9 0.096 activity - tripback   M -67.4 1.5 46.8  boat -105 cam -59.7 5 36.2
+land 10 0.104 activity - tripback   M -67.4 1.7 46.8  boat -105 cam -59.6 5 36.5
+land 11 0.112 activity - tripback   M -67.4 1.6 46.8  boat -105 cam -59.5 4.9 36.6
+land 12 0.119 activity - tripback   M -67.4 1.5 46.8  boat -106 cam -59.5 4.9 36.7
+land 13 0.127 activity - tripback   M -67.4 1.7 46.8  boat -107 cam -59.4 4.8 36.8
+land 14 0.134 activity - tripback   M -67.4 1.5 46.8  boat -109 cam -59.4 4.8 36.9
+land 15 0.141 activity - tripback   M -67.4 1.7 46.8  boat -110 cam -59.3 4.8 36.9
+errs [] 0

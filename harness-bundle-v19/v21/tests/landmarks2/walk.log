@@ -1,0 +1,18 @@
+prom-rail-west -58.5,-40 -> -73.22,-40.00 y
+prom-rail-west2 -58.5,30 -> -59.94,29.44 y
+dock-end-west -70,46 -> -88.49,46.00 y
+dock-side-north -75,46 -> -75.00,41.51 y
+dock-side-south -75,46 -> -75.00,50.49 y
+wheel-deck-west -75,14 -> -75.00,14.00 y
+wheel-deck-north -85,14 -> -85.00,12.51 y
+houseboat-pier -62,-40.6 -> -74.00,-40.64 y
+needle-between-feet 14,-64 -> -19.15,-64.00 y
+needle-core 6,-64 -> 16.00,-64.00 y
+hill-stair-up -12,-109.5 -> -43.00,-108.01 y
+terrace-west-wall -40,-112 -> -50.49,-112.00 y
+lh-point-west -62,-100 -> -71.49,-100.00 y
+troll-hand 112.5,-46 -> 118.32,-43.97 y
+arcade-west -70,-25 -> -84.49,-25.00 y
+true
+true
+errs 0 

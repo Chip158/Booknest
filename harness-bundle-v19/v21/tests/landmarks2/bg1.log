@@ -1,0 +1,15 @@
+front 1 [62,150241]
+west 1 [60,157565]
+east 1 [87,168104]
+errs 0 
+front 1 [70,149847]
+west 1 [68,163455]
+east 1 [95,174084]
+errs 0 
+front 1 [66,170010]
+errs 0 
+west 1 [52,129077]
+errs 0 
+landmarks2/tests/t0 used 84.7 backing 111.2 embedder 14.7 performance.memory 202.2
+landmarks2/tests/tb used 84.9 backing 106.7 embedder 14.5 performance.memory 202.2
+landmarks2/tests/ts used 85.4 backing 107.4 embedder 14.8 performance.memory 202.2

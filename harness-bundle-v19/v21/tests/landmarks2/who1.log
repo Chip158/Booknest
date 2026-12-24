@@ -1,0 +1,110 @@
+=== t0
+## mocha-gate 145 227070 cam 36.5 3.1 65.5
+INST LatheGeometry 2/30.4
+batch vc [0,1] 2/21.3
+batch vc [0,0] 3/16.0
+INST strand 1/11.6
+lm-troll batch vc [3,-2] 1/11.2
+batch vc [1,1] 2/10.5
+place home 45/7.9
+pf @125,-90 1/7.7
+batch vc [1,-1] 2/7.7
+WKY @40,56 1/7.5
+INST BoxGeometry 2/6.3
+pf @56,-91 1/6.1
+batch win [0] 1/5.7
+pf @90,-54 1/5.6
+pf @90,-90 1/5.0
+batch vc [2,-1] 1/4.9
+place grocery 7/4.2
+pf @128,-55 1/3.9
+pf @127,-115 1/3.7
+pf @58,-65 1/3.2
+batch vc [1,0] 1/3.1
+INST litter 1/3.0
+batch vc [1,-2] 1/2.8
+pf @18,59 1/2.8
+INST CircleGeometry 1/2.7
+INST cabinLogs 1/2.7
+## fog-street 113 169675 cam 31.6 3.5 -44
+INST LatheGeometry 2/30.4
+INST strand 1/11.6
+lm-needle batch vc [0,-2] 1/9.9
+batch vc [0,-2] 2/8.9
+lm-arcade batch vc [-3,-1] 1/7.8
+WKY @20,-44 1/7.5
+batch vc [-1,-1] 1/6.6
+INST BoxGeometry 2/6.3
+batch win [0] 1/5.7
+lm-prom batch vc [-2,-2] 1/5.5
+batch vc [1,-1] 1/5.5
+batch vc [-3,-1] 2/5.3
+batch vc [0,-1] 1/5.1
+batch vc [-1,-2] 2/4.8
+place bikes 7/3.3
+batch vc [-2,-1] 1/3.2
+INST litter 1/3.0
+batch vc [1,-2] 1/2.8
+INST CircleGeometry 1/2.7
+INST cabinLogs 1/2.7
+world @-511,0 1/2.6
+walks @40,-6 1/2.5
+world @239,0 1/2.1
+pf @-23,-64 1/1.8
+lm-prom batch vc [-3,-2] 1/1.8
+boardwalks @-68,-17 1/1.7
+=== t1
+## mocha-gate 146 231002 cam 36.5 3.1 65.5
+INST LatheGeometry 2/30.4
+batch vc [0,1] 2/21.3
+batch vc [0,0] 3/16.0
+INST strand 1/11.6
+lm-troll batch vc [3,-2] 1/11.2
+batch vc [1,1] 2/10.5
+place home 45/7.9
+pf @125,-90 1/7.7
+batch vc [1,-1] 2/7.7
+WKY @40,56 1/7.5
+INST BoxGeometry 2/6.3
+pf @56,-91 1/6.1
+batch vc [1,-2] 1/5.8
+batch win [0] 1/5.7
+pf @90,-54 1/5.6
+pf @90,-90 1/5.0
+batch vc [2,-1] 1/4.9
+place grocery 7/4.2
+pf @128,-55 1/3.9
+pf @127,-115 1/3.7
+pf @58,-65 1/3.2
+batch vc [1,0] 1/3.1
+INST litter 1/3.0
+pf @18,59 1/2.8
+INST CircleGeometry 1/2.8
+INST cabinLogs 1/2.7
+## fog-street 116 183482 cam 31.6 3.5 -44
+INST LatheGeometry 2/30.4
+batch vc [0,-2] 2/18.8
+INST strand 1/11.6
+lm-needle batch vc [0,-2] 1/9.9
+lm-arcade batch vc [-3,-1] 1/7.8
+WKY @20,-44 1/7.5
+batch vc [-1,-1] 1/6.6
+INST BoxGeometry 2/6.3
+batch vc [1,-2] 1/5.8
+batch win [0] 1/5.7
+lm-prom batch vc [-2,-2] 1/5.5
+batch vc [1,-1] 1/5.5
+batch vc [-3,-1] 2/5.3
+batch vc [0,-1] 1/5.1
+batch vc [-1,-2] 2/4.8
+place bikes 7/3.3
+batch vc [-2,-1] 1/3.2
+INST litter 1/3.0
+INST CircleGeometry 1/2.8
+INST cabinLogs 1/2.7
+world @-511,0 1/2.6
+walks @40,-6 1/2.5
+world @239,0 1/2.1
+pf @-23,-64 1/1.8
+lm-prom batch vc [-3,-2] 1/1.8
+boardwalks @-68,-17 1/1.7

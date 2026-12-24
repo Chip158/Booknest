@@ -1,0 +1,13 @@
+travel null
+3 activity ferryq    -67.9 1.39 45.6 4.7
+6 activity ferryq    -67.9 1.37 45.6 9.6
+7 activity ferryq    -70.3 1.4 45.6 7.2
+9 activity ferryq    -81.9 1.4 45.5 4.6
+11 activity ferryq    -93.4 1.8 45.7 3.3
+12 activity ferryq    -100.6 1.78 45.9 3.3
+13 activity ferry    -102.1 5.44 46 11.2
+14 activity ferry    -102.1 5.28 46 14.4
+15 activity ferry    -102.1 5.33 46 14.4
+17 activity ferry    -104.2 5.48 44.7 14.5
+18 activity ferry    -107.2 5.33 42.7 14.4
+errs []

@@ -1,0 +1,64 @@
+== t0
+ok
+81 173170
+batch vc @0-50 6/37.9
+INST LatheGeometry @50-90 2/30.4
+pf @90-130 3/14.5
+INST strand @50-90 1/11.6
+pf @50-90 3/11.4
+lm-conservatory @90-130 4/9.2
+WKY @0-50 1/7.5
+place home @0-50 16/6.8
+batch win @0-50 1/5.7
+INST BoxGeometry @50-90 1/5.1
+world @180+ 2/4.7
+pf @0-50 5/4.7
+INST litter @50-90 1/3.0
+INST CircleGeometry @50-90 1/2.7
+INST cabinLogs @50-90 1/2.7
+walks @50-90 1/2.5
+MeshToonMaterial @130-180 1/1.7
+batch vc @90-130 1/1.5
+INST doors @50-90 1/1.3
+INST BoxGeometry @0-50 1/1.2
+INST ConeGeometry @0-50 1/1.2
+roads @50-90 1/1.0
+world @0-50 1/1.0
+INST blobs @50-90 1/0.7
+INST PlaneGeometry @50-90 1/0.6
+INST CylinderGeometry @50-90 1/0.5
+batch vc @50-90 1/0.5
+world @90-130 1/0.2
+{"0-50":[35,66176],"50-90":[27,74860],"90-130":[16,25774],"180+":[2,4692],"130-180":[1,1668]}
+== t1
+ok
+82 174114
+batch vc @0-50 6/37.9
+INST LatheGeometry @50-90 2/30.4
+pf @90-130 3/14.5
+INST strand @50-90 1/11.6
+pf @50-90 3/11.4
+lm-conservatory @90-130 4/9.2
+WKY @0-50 1/7.5
+place home @0-50 16/6.8
+batch win @0-50 1/5.7
+INST BoxGeometry @50-90 1/5.1
+world @180+ 2/4.7
+pf @0-50 5/4.7
+INST litter @50-90 1/3.0
+INST CircleGeometry @50-90 1/2.8
+INST cabinLogs @50-90 1/2.7
+walks @50-90 1/2.5
+MeshToonMaterial @130-180 1/1.7
+batch vc @90-130 1/1.5
+INST doors @50-90 1/1.3
+INST BoxGeometry @0-50 1/1.2
+INST ConeGeometry @0-50 1/1.2
+roads @50-90 1/1.0
+world @0-50 1/1.0
+awnings @90-130 1/0.9
+INST blobs @50-90 1/0.7
+INST PlaneGeometry @50-90 1/0.6
+INST CylinderGeometry @50-90 1/0.5
+batch vc @50-90 1/0.5
+{"0-50":[35,66164],"50-90":[27,74880],"90-130":[17,26710],"180+":[2,4692],"130-180":[1,1668]}

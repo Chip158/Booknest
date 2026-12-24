@@ -1,0 +1,35 @@
+== mc 100 231k
+  batch vc 9/46.2
+  place market:in 3/45.3
+  world 15/44.9
+  strand 1/11.6
+  lm-hill vc 2/9.2
+  lm-prom vc 3/8.9
+  WKY 1/7.5
+  lm-lighthouse vc 4/6.9
+  pf 4/5.8
+  batch 50B0B99D-5507-45F5-882E-CD70E88CB92E 1/5.8
+  batch win 1/5.7
+  batch leaf 2/5.0
+  place market 8/4.4
+  litter 1/3.0
+  MeshBasicMaterial 1/2.8
+  place cabin 1/2.7
+  walks 1/2.5
+  place home 2/2.4
+  boardwalks 1/1.7
+  doors 1/1.3
+  roads 1/1.0
+  awnings 1/0.9
+  blobs 1/0.9
+  place cafe 6/0.6
+  b40hats 1/0.6
+  v21prom 1/0.6
+  b36pigeons 1/0.5
+  skyline 1/0.3
+  batch wal 2/0.3
+  batch sign 1/0.2
+  b35find4 1/0.2
+  tunOpen 1/0.2
+  bunting 1/0.1
+  lm-lighthouse wal 1/0.1
