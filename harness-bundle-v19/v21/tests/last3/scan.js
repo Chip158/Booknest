@@ -1,0 +1,1 @@
+(()=>{const H=V21.hide[V21.hide.length-1],o=[];cam([-30,3,34],[-30,3,20]);camera.position.set(-30,3,34);for(let i=0;i<5;i++){H.at=0;V21R.hq=null;const t=performance.now();v21Hide();o.push(+(performance.now()-t).toFixed(1))}let n=0;scene.traverse(q=>{if(q.userData.vh===V21R.h)n++});window.__cp=null;return JSON.stringify({ms:o,hidden:n,h:V21R.h,built:LM.built})})()
