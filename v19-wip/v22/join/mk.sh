@@ -11,4 +11,4 @@ import re,subprocess,sys
 s=open(sys.argv[1],encoding='utf8').read();f=sys.argv[1]+'.chk.js';open(f,'w').write('(async()=>{\n'+'\n;\n'.join(re.findall(r'<script>(.*?)</script>',s,re.S))+'\n})');q=subprocess.run(['node','--check',f],capture_output=True,text=True);print('syntax',q.returncode,q.stderr[:400]);import os;os.remove(f);sys.exit(q.returncode)
 P
 cd $S/b/char2; for k in test site; do mkdir -p $O/$k; EXTRA=$J/ex node swapkit.js --base $O/s.html --out $O/$k $([ $k = test ] && echo --test) --quiet 2>&1 | tail -1; cp $S/m24/test/three.min.js $O/$k/; python3 $J/post.py $O/$k/index.html; done; rm $O/s.html
-if [ -n "$PACK" ]; then node $S/v22/audit/speed/pack.js $O/site $O/pack ext; fi
+if [ -n "$PACK" ]; then node $J/fix/speed/pack.js $O/site $O/pack ext; fi
