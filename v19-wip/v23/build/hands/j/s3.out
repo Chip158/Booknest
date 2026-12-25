@@ -1,0 +1,19 @@
+errs 0 
+open nds/all/test 2027-01-09T14:12:00 11.3s
+travel,true
+0/1 33.9
+[56.9,81.7,0.73,6.9,null,[],null,false,null,null,null]
+[54,87.5,null,14,null,[],null,false,null,null,null]
+[54,87.5,null,14,null,[],null,false,null,null,null] [null,8.3,54.03677063862236,87.53515345364791,79.14178344156414,21.26729019007176,null]
+    30.8 | ~thought | ooh, Salmon Run March 📻
+    32.0 | MOCHA | psst, tap the speaker to hear the town 🔊
+    41.6 | ~thought | boo-doo-doo ♪
+    54.1 | MOCHA | the other day, getting better at perfecting the nap! (level 2) ✨ …and 6 more things!
+    89.5 | MOCHA | Sam!!
+    89.6 | toast | 📰 Jot left the Rain City Gazette in your mailbox · Neighbor Dividend +20 🪙
+    131.6 | MOCHA | Cedar Lake! back in a bit
+    193.8 | ~thought | *checks phone* 📱
+    203.9 | ~thought | fresh air
+[]
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v23/build/hands/rt/p/s3_sheet9.jpg 30
+(207.0s)

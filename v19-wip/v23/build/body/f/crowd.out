@@ -1,0 +1,9 @@
+init 1
+1
+promenade  |  |  |  |  |  |  |  {}
+1
+main  |  |  |  |  |  |  |  {}
+1
+square  occ:000000 |  occ:000000 |  occ:100000 |  occ:110000 |  occ:110000 |  occ:110000 |  occ:110000 |  occ:110010 |  occ:110010 |  occ:110010 |  occ:110010 |  occ:110010 {}
+[0,"","",{"stomp":7,"hum":2,"rub":4,"nape":2,"sky":3,"shiver":7,"sigh":2,"notice":2,"kick":3,"hello":1,"look":4,"watch":1,"laugh":2,"cheek":2,"rock":1,"stretch":1},"us per call",31]
+nopic 0 err undefined [object Object] 0 0 

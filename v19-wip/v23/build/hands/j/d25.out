@@ -1,0 +1,17 @@
+loaded 32s mode idle null
+2026-12-28 13 s14 snow [null,"Agnes",true] rod [true] ["rain",80,154,512,null,null,0,null,0,[],""]
+loaded 49s mode idle null
+2026-12-31 23.96 b12 snow [null,"Agnes",true] rod [true] ["cloudy",80,319,512,null,null,0,null,0,[],""]
+loaded 40s mode idle null
+2027-01-06 12 s14 snow [null,"Nana Frost",true] rod [true] ["drizzle",81,256,513,null,null,0,null,0,[],""]
+loaded 40s mode idle null
+2027-01-12 19 b12 snow [null,"Mister Flurry",true] rod [true] ["drizzle",81,275,435,null,null,0,null,0,[],""]
+loaded 41s mode travel null
+2026-10-20 11 s14  rod [true] ["clear",78,233,414,null,null,0,null,0,[],""]
+loaded 44s mode idle null
+2027-04-20 17.5 s14  rod [true] ["clear",78,277,414,null,null,0,null,0,[],""]
+loaded 43s mode idle null
+2027-07-20 14 new  rod [true] ["clear",77,209,417,null,null,0,null,0,[],""]
+film d25 7
+errs 0  SNW/FSH/V21 [null,null,0,0]
+(426.9s)

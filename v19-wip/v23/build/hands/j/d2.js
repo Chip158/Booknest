@@ -1,0 +1,1 @@
+log(await ev(`(()=>{const R=[];for(let z=64;z<=96;z+=1){let r=z.toFixed(0).padStart(3)+' ';for(let x=44;x<=76;x+=1){r+=youFree(x,z)?(floorType(x,z)==='grass'?'.':'s'):'#'}R.push(r)}return R.join('\\n')})()`));

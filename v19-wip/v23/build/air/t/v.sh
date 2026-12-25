@@ -1,0 +1,3 @@
+cd /tmp/claude-0/s/506499491324/scratchpad/v23/build/air/t
+P="@-52,24,49,2.41|0,0|A;!Object.assign(OTR.F.L,{el:[.25,.60],pd:[.2,.50]})§OTR.F.lens(0)§1|B;!Object.assign(OTR.F.L,{el:[.25,.64],pd:[.2,.53],D:[12.4,18.5]})§OTR.F.lens(0)§1|C;!Object.assign(OTR.F.L,{el:[.25,.56],pd:[.2,.46],D:[12.4,15.5],fov:74})§OTR.F.lens(0)§OTR.F.fv=74§OTR.F.lens(0)§1|D;!Object.assign(OTR.F.L,{el:[.25,.56],pd:[.2,.47],D:[12.4,17],fov:66,bend:115})§OTR.F.fv=66§OTR.F.lens(0)§1|E"
+WITH=1 WX=clear HOLD=2 timeout 400 node f.js /dev/shm/air/j1/test /dev/shm/air/p/v 2027-01-05 16.33 "$P" 1.5 > /dev/shm/air/v.log 2>&1; python3 -I sheet.py /dev/shm/air/p/v.jpg 5 390 /dev/shm/air/p/v-*.jpg

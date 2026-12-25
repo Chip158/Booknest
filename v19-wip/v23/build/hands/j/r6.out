@@ -1,0 +1,21 @@
+open nds/all/test 2027-01-09T19:36:00 10.3s
+25.8
+ui: 🚶 [60,740,44,44] | 2 [360,774,22,22]
+NO BUTTON Borrow 
+false
+bite after 70.3 ["",null,null,null,null,null,0,null]
+fight 1.8 ["",null,null,null,null,null,0,null]
+ui: 🚶 [60,740,44,44] | 👋 [69,621,44,44] | 🪑 [121,621,44,44] | ✨ [173,621,44,44] | 📸 [225,621,44,44] | 💤 [277,621,44,44] | 2 [360,774,22,22]
+NO BUTTON Back he 
+false
+NO BUTTON Pack 
+false
+[0,null,null,null,[],[]]
+    43.9 | gus | half?
+    47.5 | bea | half
+    51.1 | gus | the big half?
+    54.8 | bea | there's no big half
+    58.3 | gus | there's always a big half
+[]
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v23/build/hands/rt/p/r6_sheet2.jpg 11
+(218.1s)

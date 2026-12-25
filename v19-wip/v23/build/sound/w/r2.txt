@@ -1,0 +1,6 @@
+water 61s {"aud":156.9,"zone":"waterfront","pid":null,"wx":"clear","beds":["waterfront"],"mus":[{"k":"town","src":"s15","key":"Bb","bpm":88,"wired":true},{"k":"shop","src":"cbossa839465940","key":"Bb","bpm":120,"wired":true}],"crowd":20,"you":[-57,-18],"tier":"MED","err":[],"log":4} errs 0 
+home 35s {"aud":108.6,"zone":"home","pid":"home","wx":"cloudy","beds":["home"],"mus":[{"k":"town","src":"s20","key":"Fm","bpm":76,"wired":true},{"k":"radio","src":"rukulelesunday","key":"C","bpm":100,"wired":true}],"crowd":4,"you":[40,36],"tier":"MED","err":[],"log":13} errs 0 
+square 39s {"aud":128.8,"zone":"downtown","pid":null,"wx":"drizzle","beds":["downtown","rain"],"mus":[{"k":"town","src":"s11","key":"C","bpm":104,"wired":true},{"k":"shop","src":"ccitypop2576933107","key":"D","bpm":108,"wired":true}],"crowd":18,"you":[-30,37],"tier":"MED","err":[],"log":4} errs 0 
+night_july 43s {"aud":132.4,"zone":"park","pid":null,"wx":"clear","beds":["park","frogs"],"mus":[{"k":"town","src":"s22","key":"A","bpm":66,"wired":true}],"crowd":10,"you":[79,22],"tier":"MED","err":[],"log":2} errs 0 
+main_eve 57s {"aud":171.8,"zone":"downtown","pid":null,"wx":"snow","beds":["downtown"],"mus":[{"k":"town","src":"s19","key":"Fm","bpm":76,"wired":true}],"crowd":33,"you":[40,3],"tier":"MED","err":[],"log":18} errs 0 
+DONEA

@@ -1,0 +1,32 @@
+marimba peak 0.1091 step 0.0000 at ms -100.00
+kalimba peak 0.1161 step 0.0000 at ms -100.00
+mbox peak 0.1109 step 0.0000 at ms -100.00
+glock peak 0.1016 step 0.0046 at ms 40.77
+celesta peak 0.0896 step 0.0049 at ms 21.79
+rhodes peak 0.1000 step 0.0155 at ms 21.93
+felt peak 0.1076 step 0.0000 at ms -100.00
+uke peak 0.0785 step 0.0050 at ms 42.93
+pizz peak 0.1144 step 0.0000 at ms -100.00
+upright peak 0.1292 step 0.0000 at ms -100.00
+flute peak 0.1103 step 0.0000 at ms -100.00
+clar peak 0.0656 step 0.0000 at ms -100.00
+vibe peak 0.0897 step 0.0000 at ms -100.00
+pad peak 0.0716 step 0.0000 at ms -100.00
+organ peak 0.0426 step 0.0000 at ms -100.00
+theremin peak 0.1017 step 0.0000 at ms -100.00
+sq peak 0.0601 step 0.0154 at ms 15.33
+tri peak 0.1016 step 0.0058 at ms 389.59
+pan peak 0.1052 step 0.0000 at ms -100.00
+bell peak 0.1779 step 0.0020 at ms 25.94
+harp peak 0.1106 step 0.0000 at ms -100.00
+glass peak 0.0777 step 0.0000 at ms -100.00
+synth peak 0.1077 step 0.0038 at ms 98.75
+drum brush peak 0.0125 step 0.0030 at ms 5.31
+drum ride peak 0.0276 step 0.0381 at ms 8.78
+drum shaker peak 0.0225 step 0.0241 at ms 9.52
+drum snare peak 0.0172 step 0.0078 at ms 4.26
+drum hat peak 0.0216 step 0.0319 at ms 4.06
+drum sleigh peak 0.0085 step 0.0038 at ms 3.27
+drum crk peak 0.0339 step 0.0062 at ms 2.04
+drum whir peak 0.0066 step 0.0000 at ms -100.00
+kick peak 0.0987 step 0.0000 at ms -100.00

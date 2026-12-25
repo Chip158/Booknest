@@ -1,0 +1,2 @@
+const S1=()=>ev(`JSON.stringify([YOU.x.toFixed(1),YOU.z.toFixed(1),STICK.id,CTL.jx,CTL.jy,CAM.S.map(e=>e.owner),document.body.className,IN.on,!!SNW.sc,!!SNW.st,!!SNW.ed,FSH.on,window.__LMP&&[__LMP.un,__LMP.on,__LMP.arr],YOU.seat?1:0,TK.open,HH.on])`);
+log(K.dn,await S1());await K.up();await K.go(0,1,1.0,1);log(await S1());await K.shot();await K.go(0,1,1.0,1);log(await S1());await K.up();log(await S1());

@@ -1,0 +1,1 @@
+K.tag='b5';await tapAt(317,400);await W(1800);await shot('map');await tap('Take me there',6);await W(3500);await shot('there');await look();await W(8000);await shot('t2');await until("document.body.classList.contains('plqz')?1:0",25);await W(900);await shot('q1');await said();

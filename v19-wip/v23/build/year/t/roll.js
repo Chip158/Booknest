@@ -1,0 +1,5 @@
+// real time over midnight. env: X,Z place, S0 seconds before midnight to jump to, N pictures, EV extra
+module.exports=async({ev,p,shot})=>{const X=process.env.X||-57.2,Z=process.env.Z||-1.6;await ev(`setCamMode('walk');YOU.x=${X};YOU.z=${Z};__mocha.you(${X},${Z});CTL.h=camS.yaw=1.57;1`);if(process.env.EV)console.log(await ev(process.env.EV));
+for(let i=0;i<200;i++){const s=+await ev("YR.ny.s==null?-9999:YR.ny.s");if(i%10===0)console.log('s',s);if(s>=+(process.env.S0||-20))break;await p.waitForTimeout(s<-40?4000:500)}
+const N=+process.env.N||40,st=+process.env.ST||1000;for(let i=0;i<N;i++){const t=Date.now();const s=await ev("YR.ny.s==null?'x':YR.ny.s.toFixed(1)");await shot(String(i).padStart(2,'0'));if(i%6===0)console.log(i,s,await ev("[YR.fw.used,YLE.ny.length,YLE.ny.filter(p=>p.yh).length,YR.ny.cam&&YR.ny.cam.k,renderer.info.render.calls,YR.ny.err,YR.fw.err||0,G.act&&G.act.doing]"));const w=st-(Date.now()-t);if(w>0)await p.waitForTimeout(w)}
+console.log(await ev("[YR.ny.err,YR.fw.err||0,YR.ny.log,WEATHER.kind,renderer.info.programs.length,S.yr,YR.fw.log.length]"))};

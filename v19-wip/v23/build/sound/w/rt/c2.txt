@@ -1,0 +1,4 @@
+[0,0,null,"openmic",6,null,null]
+    195.0 | MOCHA | i'll wait. lamps are good at waiting
+    240.4 | ~thought | …
+(112.5s)

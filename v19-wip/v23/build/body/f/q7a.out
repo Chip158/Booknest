@@ -1,0 +1,16 @@
+init 1
+gus -38.4,-9.4 wipe near reed 3.5
+pearl -24.0,-41.8 stand near pippin 35.2
+sol 82.8,12.2 paint near otis 40.3
+monty 40.0,8.7 stand near otis 20.5
+otis 49.0,-9.7 stand near monty 20.5
+pippin -28.2,-6.8 reach near gus 10.6
+ambrose 34.2,-64.3 stand near otis 56.5
+reed -40.4,-6.6 stand near gus 3.5
+odalie -50.7,39.0 read near dale 7.6
+marigold -46.4,26.9 read near odalie 12.8
+jot -28.4,26.0 read near marigold 18.0
+dale -48.5,46.3 stand near odalie 7.6
+barnaby -55.4,-7.0 stand near reed 15.0
+krampus 42.9,55.9 read near monty 47.3
+nopic 0 err undefined [object Object] 0 0 

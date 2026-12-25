@@ -1,0 +1,13 @@
+WEATHER.kind='cloudy';WEATHER.t=9999;try{KR.metNow&&KR.metNow()}catch(e){};YOU.x=-57;YOU.z=5;YOU.yaw=-1.57;stp(60);window.TCS=()=>BDY.L.filter(b=>T-b.t<.5&&b.tp&&!b.u.you).map(b=>b.u.wk.id+':'+b.tp.pl.k).join(',');1
+----
+(()=>{const o=[];for(let i=0;i<8;i++){stp(240);o.push(TCS())}return 'promenade '+o.join(' | ')+' '+JSON.stringify(BDY.tch)})()
+----
+YOU.x=-6;YOU.z=0;stp(60);1
+----
+(()=>{const o=[];for(let i=0;i<8;i++){stp(240);o.push(TCS())}return 'main '+o.join(' | ')+' '+JSON.stringify(BDY.tch)})()
+----
+YOU.x=-30;YOU.z=26;stp(60);1
+----
+(()=>{const o=[];for(let i=0;i<12;i++){stp(240);o.push(TCS()+' occ:'+SEATS.slice(0,6).map(s=>s.occ[0]||s.occ[1]?1:0).join(''))}return 'square '+o.join(' | ')+' '+JSON.stringify(BDY.tch)})()
+----
+JSON.stringify([BDY.err,BDY.last,MFI.err,BDY.hab,'us per call',BDY.acc/BDY.cnt*1000|0])

@@ -1,0 +1,1 @@
+const t0=+(await ev('T'));log(await roll_([[55.1,71],[56,76]],1.0,40,2.2,1),await J());log(await roll_([[62,80.5],[66,86]],1.2,40,2.2),'game seconds',(+(await ev('T'))-t0).toFixed(1),await J());await W(1500);await K.shot();await K.ui();

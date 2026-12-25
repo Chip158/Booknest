@@ -1,0 +1,14 @@
+errs 0 
+open nds/all/test 2027-01-09T14:12:00 13.1s
+[55.4,62,null,0,null,[],null,false,null,null,null] cloudy
+9.4
+7.0
+3.0
+4.6
+[63.9,80.6,null,7.3,null,[],null,false,null,null,null]
+4.5
+ui: Mocha [59,19,138,18] | 💭 shelving returns for Rosalind [59,37,138,31] | ☁️ 2:14 PM [248,25,75,18] | 🚶 [60,740,44,44] | 2 [360,774,22,22]
+[63.9,76.4,null,7.3,null,[],null,false,null,null,null]
+[]
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v23/build/hands/rt/p/s1_sheet6.jpg 7
+(128.6s)

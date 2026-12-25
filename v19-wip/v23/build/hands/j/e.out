@@ -1,0 +1,26 @@
+loaded 27s mode travel null
+["idle",null,43.6041607396227,50.77747321212529,false,true,true]
+0/1 1.3s
+[null,null,43.6,50.8,true,false,null,"flcalm v22c v22g walk lf5busy lf5q fiWalk snwsc"]
+["see",1,68.9,90.4,true,false,null,"flcalm v22c v22g walk lf5busy lf5q fiWalk snwsc"]
+["get",1,65.3,90.1,true,false,null,"flcalm v22c v22g walk lf5busy lf5q snwsc v22t"]
+["roll",1,62.3,89.4,true,false,null,"flcalm v22c v22g walk lf5busy lf5q snwsc v22t"]
+["roll",1,61.3,88.5,true,false,null,"flcalm v22c v22g walk lf5busy lf5q snwsc v22t"]
+["put",1,61.3,88.5,true,false,null,"flcalm v22c v22g walk lf5busy lf5q snwsc v22t"]
+["put",1,61.3,88.5,true,false,null,"flcalm v22c v22g walk lf5busy lf5q snwsc"]
+["watch",1,61.1,88.4,true,true,null,"flcalm v22c v22g walk lf5busy lf5q sktop snwon"]
+hat,crown,mitt,btn,leaf,coal,carrot,stick,scarf
+film e1-all 19
+12.1 " wait for me! i know where the good snow is 10.5
+14.2 "DROPPED the other day, i checked my mailbox and found a package from Mom and Dad! ✨ 4.3
+15.9 " careful. he just got here 3
+19.9 ~DROPPED reading. i could do it all day 2.8
+20.1 " two is good. three is also good 2.8
+[58.4,87.7,null,null,null,null,[[[0.7,0.51,0.43],0,60,87.2]],"watch",true,"snw",[]] [82,"flcalm v22c v22g walk lf5busy lf5q sktop snwon"]
+[null,null,null,null,null,82]
+loaded 27s mode travel having tea with Wendell
+["clear",82,null]
+tapped [278,435,"🎣","v22tag tgS on tgD"]
+FAIL cast is not defined
+errs 0  SNW/FSH/V21 [null,null,0,0]
+(76.0s)

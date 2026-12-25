@@ -1,0 +1,2 @@
+const SV=JSON.parse(fs.readFileSync('/dev/shm/hands/sv.json','utf8'));
+SV.you.snw[0].d=20270225;await boot({save:SV,date:'2027-03-01',hour:11});await sim(3);await go(60.6,88.9,.3);await sim(1.5);await fgrab();log('mar1',await ev('[!!SNW.gone,SNW.err,S.you.snw.length]'));log(await tag('Where'));await sim(.5);await fgrab();await go(56,84,2.2);await sim(1.5);await fgrab();await fend('d16',3);await says();

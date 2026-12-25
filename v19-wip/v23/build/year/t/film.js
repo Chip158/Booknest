@@ -1,0 +1,8 @@
+// virtual time over midnight. env: X,Z place; T list of seconds to show; EV before; EV2 at -20
+module.exports=async({ev,p,shot})=>{const X=process.env.X||-57.2,Z=process.env.Z||-1.6;if(X!=='no')await ev(`setCamMode('walk');YOU.x=${X};YOU.z=${Z};__mocha.you(${X},${Z});CTL.h=camS.yaw=1.57;1`);if(process.env.EV)console.log(await ev(process.env.EV));
+await ev("window.__sk=0;{const f=fsRender;fsRender=function(){if(window.__sk)return;return f.apply(this,arguments)}}1");await p.waitForTimeout(+process.env.W||6000);
+const s0=+await ev("YR.ny.s==null?-1e5:YR.ny.s"),from=+process.env.FROM||-46;await ev(`__vt.go();__vt.jump(${(from-s0)*1000});1`);
+const T=(process.env.T||'-12.5,-10,-7,-4.5,-3.2,-2.5,-1.9,-1.3,-.6,.3,.8,1.5,2.5,4,6,8.6,11,18.2,21.2,29.5,38,57,69.4,75.6,77,87,90').split(',').map(Number);let s=from;const t0=Date.now();
+const go=async(to)=>{for(;;){const c=await p.evaluate(([to])=>{window.__sk=1;const t0=Date.now();let n=0,s=0;while(n<40){s=window.__ev('YR.ny.s==null?-1e5:YR.ny.s');s=+s;if(s+.066>=to||s<-9e4)break;window.__vt.step(66);n++}window.__sk=0;return s},[to]);if(c+.07>=to||c<-9e4)break;await p.waitForTimeout(4)}await p.evaluate(()=>{window.__vt.step(50)})};
+let k=0;for(const t of T){await go(t);await p.waitForTimeout(120);await shot(String(k).padStart(2,'0')+'_'+t);if(k++%3===0||process.env.V)console.log(t,((Date.now()-t0)/1e3).toFixed(0)+'s',await ev("[YR.fw.used,YLE.ny.length,YLE.ny.filter(p=>p.yh).length,YR.ny.cam&&YR.ny.cam.k,renderer.info.render.calls,Math.round(renderer.info.render.triangles/1e3),YR.ny.err,YR.fw.err||0,YR.ny.bt.n,G.act&&G.act.doing,(CAM.cur||{}).owner]").then(r=>r.slice(0,300)))}
+console.log(await ev("[YR.ny.err,YR.fw.err||0,YR.ny.log,WEATHER.kind,renderer.info.programs.length,S.yr]"))};

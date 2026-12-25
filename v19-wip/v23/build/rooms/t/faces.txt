@@ -1,0 +1,7 @@
+ff-cafe|cafe|snow|17.5|try{talkOpen('juniper',{place:1})}catch(e){};1|50
+ff-station|station|snow|21|talkClose(true);try{talkOpen('rowan',{place:1})}catch(e){};1|50
+ff-lantern|lantern|snow|21|talkClose(true);try{talkOpen('luma',{place:1})}catch(e){};1|50
+ff-grocery|grocery|snow|19|talkClose(true);try{talkOpen('hank',{place:1})}catch(e){};1|50
+ff-market|market|snow|17.4|talkClose(true);try{talkOpen('gus',{place:1})}catch(e){};1|50
+ff-arcade|arcade|snow|21|talkClose(true);try{talkOpen('chip',{place:1})}catch(e){};1|50
+ff-mocha|home|snow|21|talkClose(true);(()=>{const p=byId.home,w=toWorld(p,-.4,1.6);G.x=w.x;G.z=w.z;G.mode='idle';G.act=null;G.yaw=0;AG.mocha&&(AG.mocha.x=G.x,AG.mocha.z=G.z);try{talkOpen('mocha',{place:1})}catch(e){}})();1|50

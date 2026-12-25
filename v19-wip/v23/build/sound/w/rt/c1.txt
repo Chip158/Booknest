@@ -1,0 +1,12 @@
+open ound/j6/test 2027-01-17T18:37:00 13.7s
+{"clk":"18:39:12","you":[51.8,61.6],"mode":"walk","in":0,"kr":null,"krd":10.6,"mo":["waiting by the first lamp","travel",43.3,62.2],"tk":false,"f6":false,"vy":0,"xc":"","hg":"run","hh":0,"cam":null,"lv":0}
+tap Take me there 297,777,140,48
+{"clk":"18:39:42","you":[-18,2.2],"mode":"walk","in":0,"kr":null,"krd":81.2,"mo":["waiting by the first lamp","travel",50.8,61.7],"tk":false,"f6":false,"vy":0,"xc":"","hg":"hug","hh":0,"cam":"hg","lv":0}
+    77.7 | ~thought | boo-doo-doo ♪
+    77.7 | MOCHA | someone moved into the log cabin across the street ✨ the windows are all warm
+    117.4 | MOCHA | (reads the mailbox) Sam… so THAT'S his name!
+    124.2 | MOCHA | it's you! it's really you!
+    141.3 | MOCHA | *squish* …one more second
+    150.0 | toast | 🎤 Open Mic at Rain City Records, until 8:30pm
+    162.7 | MOCHA | i was just thinking about you. well. about soup. then you
+(171.7s)

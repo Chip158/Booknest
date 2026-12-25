@@ -1,0 +1,43 @@
+loaded 26s mode idle null
+landed ["flcalm walk lmpon v22c v22g kron lf5busy lf5q",46.8,60.4]
+["travel","shelving books for Mabel",6.508921484791642,53.18093034791607,false,true,true]
+0/1 1.1s
+[null,null,-0.1,47.6,true,false,null,"flcalm walk lmpon v22c v22g lf5busy lf5q fiWalk snwsc"]
+["see",1,52.4,89.6,true,false,null,"flcalm walk lmpon v22c v22g lf5busy lf5q fiWalk snwsc"]
+["get",1,55.5,87.4,true,false,null,"flcalm walk lmpon v22c v22g lf5busy lf5q snwsc"]
+["roll",1,57.3,86.9,true,false,null,"flcalm walk lmpon v22c v22g lf5busy lf5q snwsc"]
+["put",1,58.2,87,true,false,null,"flcalm walk lmpon v22c v22g lf5busy lf5q snwsc"]
+["put",1,58.2,87,true,false,null,"flcalm walk lmpon v22c v22g lf5busy lf5q snwsc"]
+["put",1,58.2,87,true,false,null,"flcalm walk lmpon v22c v22g lf5busy lf5q snwsc"]
+["watch",1,58.4,86.9,true,true,null,"flcalm walk lmpon v22c v22g lf5busy lf5q sktop snwon"]
+hat,crown,mitt,btn,leaf,coal,carrot,stick,scarf
+film e9-snow 19
+8.2 ~ Harbor Jazz 91.3, my favorite 18.5
+16.9 " wait for me! i know where the good snow is 9
+18.4 "DROPPED i think i have a new hobby: mystery novels. nobody told me to. i just… really like it. ✨ 5.7
+20.5 " there. now he can think 3
+25 " now he can see the snow. it is his favorite 2.8
+28.1 ~DROPPED reading. i could do it all day 2.8
+33.5 D Snow: Sam built a snow person today and named him Lumpy. I brought the head. It is a very good head.
+33.7 CARD This is Lumpy / he has nowhere to be. good for him
+[61,85.8,null,null,null,null,[[[0.7,0.48,0.4],20270109,60,87.2]],null,false,null,[]] [82,"flcalm walk lmpon v22c v22g uiPic"]
+[null,null,null,null,null,82]
+loaded 26s mode travel waiting by the first lamp
+landed ["flcalm walk lmpon v22c v22g fiWalk",32.78635964762413,53.844509502803184]
+fight 3.3 ["land",null,1.7,0.43,0.25,0,["coho","hook",28],1]
+[1,"hold",1,true,"flcalm walk lmpon v22c v22g b35fishing fshon",null]
+pressed Back he [195,807]
+[1,"off",1,false,"flcalm walk lmpon v22c v22g b35fishing fshon",null]
+[1,"aim",1,false,"flcalm walk lmpon v22c v22g b35fishing fshon",null]
+fight 3.1 ["land",null,1.7,0.43,0.25,0,["ling","hook",25],2]
+[1,"hold",2,true,"flcalm walk lmpon v22c v22g b35fishing fshon",null]
+no button Keep
+[1,"hold",2,true,"flcalm walk lmpon v22c v22g b35fishing fshon",null]
+pressed Back he [195,807]
+[1,"aim",2,false,"flcalm walk lmpon v22c v22g b35fishing fshon",null]
+pressed Pack up [327,801]
+[0,"",2,false,"flcalm walk lmpon v22c v22g",null]
+film e9-rod 11
+[null,null,null,null,null]
+errs 0  SNW/FSH/V21 [null,null,0,0]
+(83.6s)

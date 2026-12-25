@@ -1,0 +1,45 @@
+== r0
+open nds/all/test 2027-01-09T14:24:00 8.1s
+[54.9,62.6,null,0,null,[],null,false,null,null,null]
+1/1 3.7 [54.8,67.5,0.27,0.8,null,[],null,false,null,null,null]
+2/2 4.6 [57.1,77.6,0.47,11.4,null,[],null,false,null,null,null]
+2/2 20.1 game seconds 10.1 [65.7,86.7,0.8,42.2,null,[],null,false,null,null,null]
+(115.3s)
+== r4
+tap One more 184,646,213,47
+true
+[64.19130820870767,86.44028298764603,0.8] [65.3734745576288,86.6463963629483]
+1/1 8.7 [68.5,86.5,0.45,57.6,null,[],null,false,null,null,null]
+stop: scene
+0/1 1.3 [64.7,85.4,null,59.3,null,[[[0.8],0]],null,false,null,null,null]
+game seconds 13.8 [64.5,88.2,null,59.3,null,[[[0.8,0.48,0.41],0]],"watch",true,"snw",null,null]
+    21.1 | ~thought | Drizzle FM 88.5, my favorite
+    26.7 | ~thought | *clicks on the radio* Harbor Jazz…
+    26.7 | ~thought | boo-doo-doo ♪
+    28.2 | MOCHA | psst, tap the speaker to hear the town 🔊
+    64.1 | MOCHA | psst! i saved 5 things to tell you. tap me 👻
+    74.3 | toast | 📰 Jot left the Rain City Gazette in your mailbox · Neighbor Dividend +20 🪙
+    109.7 | ~thought | small step. well. small float
+    116.3 | ~thought | ooh
+    131.3 | MOCHA | wait for me! i know where the good snow is
+    139.9 | MOCHA | getting better at perfecting the nap! (level 2) ✨ …and 4 more things!
+    144.7 | MOCHA | careful. he just got here
+(36.5s)
+== r5
+hat,crown,mitt,btn,leaf,coal,carrot,stick,scarf
+tap done 314,38,122,48
+true
+[64,88.2,null,59.3,null,[[[0.8,0.48,0.41],20270109]],"watch",false,null,null,null]
+    154.2 | MOCHA | i think i have a new hobby: mystery novels. nobody told me to. i just… really like it. ✨
+    155.8 | MOCHA | hi!! 👋
+    162.3 | MOCHA | now he can see the snow. it is his favorite
+    187.9 | MOCHA | my dream came true: i read Mabel's whole shelf. i kept a bookmark Mabel pressed a fern into. ✨
+    197.7 | MOCHA | he is waving. i am waving back
+    236.2 | MOCHA | the other day, i checked my mailbox and found a letter from Mom and Dad! inside: 13 coins. i read the letter three times. ✨
+    239.0 | MOCHA | it's you! it's really you!
+ui: 🚶 [60,740,44,44] | it's you! it's really you! [92,399,171,32] | 2 [360,774,22,22]
+[[{"x":64.19,"z":86.44,"r":-1.71,"b":[0.8,0.48,0.41],"i":"E2g467gAO1gfgFgAA2cSkVgAB2gAgbgAC1S0jcgAD1gAtxgAA2jtkWgAC1tTnSgA","l":"2a7cibgbmcMadc5ZTd0YqeyYHfwXlguX5htYYirY4jcZ7kLbEk5cP","n":"Frank","d":20270109}],["umyozvu80"],[]]
+(88.5s)
+== x
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v23/build/hands/rt/p/y1_sheet10.jpg 39
+(0.4s)

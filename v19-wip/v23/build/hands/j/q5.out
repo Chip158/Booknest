@@ -1,0 +1,14 @@
+open nds/all/test 2027-01-09T19:36:00 8.5s
+5.4
+tap Borrow 288,671,184,45
+true
+["14.8",1,null,9,0]
+["15.1",1,null,9,0]
+["15.4",1,null,9,0]
+["15.6",1,null,9,0]
+["16.0",1,null,9,0]
+["17.2",1,null,9,0]
+["17.4",0,null,9,0]
+["18.9",1,null,9,0]
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v23/build/hands/rt/p/q6_sheet7.jpg 3
+(111.8s)

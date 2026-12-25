@@ -1,0 +1,1 @@
+JSON.stringify(BDY.L.filter(b=>T-b.t<.5&&Math.hypot(b.wx-MFI.x,b.wz-MFI.z)<4).map(b=>[b.u.you?'YOU':b.u.wk.id,+b.wx.toFixed(1),+b.wz.toFixed(1),b.md,b.tp&&b.tp.pl.k,+b.tv.toFixed(1),b.hb]))

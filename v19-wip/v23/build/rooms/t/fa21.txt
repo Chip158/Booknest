@@ -1,0 +1,12 @@
+f21-home|home|snow|21||24
+f21-cabin|cabin|snow|21||24
+f21-neighbor|neighbor|snow|21||24
+f21-fogwell|fogwell|snow|21||24
+f21-cafe|cafe|snow|21||24
+f21-records|records|snow|21||24
+f21-bookstore|bookstore|snow|21||24
+f21-library|library|snow|21||24
+f21-market|market|snow|21||24
+f21-thrift|thrift|snow|21||24
+f21-grocery|grocery|snow|21||24
+f21-petstore|petstore|snow|21||24

@@ -1,0 +1,1 @@
+await go(57.6,89.6,0.4);await ev(`CAM.push('snwt',{prio:20,target:()=>({x:60,y:.3,z:87.2}),dist:4.4,pitch:.62,yaw:-.9,ease:60,range:[2,20],lock:true});1`);await sim(1);await fgrab();await ev("CAM.pop('snwt');1");await fend('d17',1);

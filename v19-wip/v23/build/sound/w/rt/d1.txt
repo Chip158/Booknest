@@ -1,0 +1,8 @@
+open ound/j6/test 2027-01-17T18:42:00 13.4s
+{"clk":"18:43:54","you":[51.8,61.6],"mode":"walk","in":0,"kr":null,"krd":10.6,"mo":[null,"idle",32,51.1],"tk":false,"f6":false,"vy":0,"xc":"","hg":"","hh":0,"cam":null,"lv":0}
+tap Take me there 297,777,140,48
+{"clk":"18:44:13","you":[-18,2.2],"mode":"walk","in":0,"kr":null,"krd":81.2,"mo":["being the lamp","travel",34.8,55.2],"tk":false,"f6":false,"vy":0,"xc":"","hg":"","hh":0,"cam":null,"lv":0}
+    70.4 | ~thought | boo-doo-doo ♪
+    70.4 | MOCHA | someone moved into the log cabin across the street ✨ the windows are all warm
+    126.8 | toast | 🎤 Open Mic at Rain City Records, until 8:30pm
+(230.8s)

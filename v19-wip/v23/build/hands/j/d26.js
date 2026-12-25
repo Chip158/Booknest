@@ -1,0 +1,7 @@
+const s14=SAVES.s14();const mk=(d,x,z,n)=>({x,z,r:0.4,b:[.62,.48,.4],i:'E2g467gAO0jam_gAA2cSkWgAB2gAgcgAC1S0jfgAD1gAtxgA',l:'2a7cibgbmcMaec5ZUd0YqeyYHfwXmguX5htYYirY5jcZ7kLbFk5cP',n,d});s14.you.snw=[mk(20270106,59.6,87.4,'Kevin'),mk(20270107,62,86,'Tim'),mk(20270108,56,85,'Greg'),mk(20270108,58,91,'Frank'),mk(20270108,55.2,73.5,'Doug')];s14.you.snw1=20270101;s14.you.fbest={coho:29,chin:35,prch:12,hrng:9,ling:31,flnd:17,quil:15,stee:30};
+await boot({save:s14,date:'2027-01-09',hour:13});for(let i=0;i<8;i++)await sim(3);log(await ev('JSON.stringify([SNW.men.length,SNW.L.length,SNW.ms,FSH.ms,JSON.stringify(S.you.snw).length])'));
+const V=[['west',10,3.5,1.57],['corner',-43.5,3.6,.3],['square',-30,42,.2],['prom',-57,-2,1.57],['prom2',-56,8,1.2],['gate',40,56,0],['lawn',61.6,92,.3],['row',62,61.5,1.57],['otter',-99,63,1.57]];
+const MS=()=>ev(`(()=>{window.__dr=1;let r;for(let i=0;i<2;i++)r=polMeasure();window.__dr=0;return JSON.stringify([r.draws,Math.round(r.tris/1000)])})()`);
+for(const [n,x,z,y] of V){await go(x,z,y);await sim(1.5);await ev('window.fr();1');const a=await MS();await ev(`window.__h=[];scene.traverse(o=>{if(/^(snowman|snowball|snowtrail|fsh)/.test(o.name||'')&&o.visible){__h.push(o);o.visible=false}});1`);const b=await MS();await ev('__h.forEach(o=>o.visible=true);1');log(n,'with',a,'without',b)}
+await go(-62.4,-12,1.57);await ev('FSH.start({r:FSH.RODS[0],force:1})');await sim(2);log('fishing',await MS());await ev('FSH.end();1');
+await go(61.6,88,1);await ev('SNW.open(SNW.men.find(m=>m.n==="Kevin"))');await sim(2);log('face',await MS());

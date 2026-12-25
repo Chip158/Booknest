@@ -1,0 +1,1 @@
+for(const h of [14.4,15.3,19.5]){await boot({hour:h});await go(55.0,63.6,3.14);await sim(3);log(await roll([[55.2,72]],{max:6}));await sim(1.2);await fgrab();await go(61.6,88,1.0);await manAt(60,87.2);await ev('SNW.open(mm)');await sim(3);await fgrab()}await fend('d29',6);

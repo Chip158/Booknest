@@ -1,0 +1,7 @@
+YOU.x=-14;YOU.z=4.5;stp(400);BDY.places.length
+----
+BDY.glass.map(g=>{const o=[];for(const k of [-.6,-.3,0,.3,.6]){let m=9;for(let d=2.6;d>.05;d-=.04){const x=g.x+g.nx*d+g.nz*k*g.hw,z=g.z+g.nz*d-g.nx*k*g.hw;if(!youFree(x,z))break;m=d}o.push(m>2.5?'-':m.toFixed(2))}return g.id+(g.x).toFixed(1)+','+g.z.toFixed(1)+' '+o.join(' ')}).join('\n')
+----
+JSON.stringify(BDY.pq.map(q=>[q.tc,+q.x.toFixed(1),+q.z.toFixed(1)]))
+----
+BDY.places.filter(p=>p.k==='back').map(g=>{let m=9;for(let d=2;d>.05;d-=.03){const x=g.x-Math.sin(g.a)*d,z=g.z-Math.cos(g.a)*d;if(!youFree(x,z))break;m=d}return [g.x.toFixed(1),g.z.toFixed(1),g.s.p,g.s.tag||'',m.toFixed(2),g.y.toFixed(2)].join(' ')}).join('\n')

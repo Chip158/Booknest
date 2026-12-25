@@ -1,0 +1,12 @@
+WEATHER.kind='snow';WEATHER.t=9999;try{KR.metNow&&KR.metNow()}catch(e){};YOU.x=-33;YOU.z=34.6;YOU.yaw=3.8;__mocha.cam({yaw:3.8,tx:-33,tz:35});CTL.h=3.8;stp(300);window.zzM=new Map();window.zzW=new Map();window.ZR=n=>{for(let i=0;i<n;i+=6){stp(6);const L=[...__PX.P.filter(p=>p.on&&(p.walk||p.lead)).map(p=>['px'+p.i+(p.lead?'k':''),p.x,p.z]),...Object.keys(TN).filter(k=>TN[k].walk&&!TN[k].inP).map(k=>[k,TN[k].x,TN[k].z])];for(const [k,x,z] of L){if(Math.hypot(x-MFI.x,z-MFI.z)>3.2)continue;const o=zzM.get(k);if(o&&Math.hypot(o[0]-x,o[1]-z)<.03)zzW.set(k,(zzW.get(k)||0)+.1);zzM.set(k,[x,z]);const d=Math.hypot(x-MFI.x,z-MFI.z);if(d<.5)zzW.set('IN '+k,(zzW.get('IN '+k)||0)+.1)}}return JSON.stringify([...zzW].map(q=>[q[0],+q[1].toFixed(1)]))};1
+----
+ZR(1200)
+----
+ZR(1200)
+----
+ZR(1200)
+----
+JSON.stringify([CNT0=BDY.tch,BDY.err,BDY.W.sc])
+
+----
+(()=>{const h=MFI.x;MFI.x=1e4;const o=[];for(let z=37.8;z<=39.4;z+=.2)for(let x=-38.4;x<=-36.8;x+=.2){let r=.6;while(r<3&&!COL.hit(x,z,r))r+=.05;o.push([x.toFixed(1),z.toFixed(1),r.toFixed(2)])}MFI.x=h;return o.sort((a,b)=>b[2]-a[2]).slice(0,40).join(' | ')})()

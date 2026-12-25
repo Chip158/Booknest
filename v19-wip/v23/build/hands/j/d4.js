@@ -1,0 +1,1 @@
+await boot({hour:17.1});await go(61.6,88,1.0);await sim(.6);await manAt(60,87.2);await bring(2.4);await sim(.5);log(await ev('SNW.open(mm)'));await sim(2.4);await fgrab();await wt(900);await sim(.6);await fgrab();await face(0);await fgrab();await done();await fend('d4-face-dusk',6);await says();

@@ -1,0 +1,1 @@
+log(await ev(`(()=>{const o={};scene.traverse(q=>{if(/^(snow|fsh)/.test(q.name||'')&&q.geometry)o[q.name+(q.visible?'':'-')]=(o[q.name+(q.visible?'':'-')]||'')+' '+Math.round((q.geometry.index?q.geometry.index.count:q.geometry.attributes.position.count)/3)});return JSON.stringify(o)})()`));

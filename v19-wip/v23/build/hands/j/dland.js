@@ -1,0 +1,1 @@
+const boot0=boot;boot=async o=>{const r=await boot0(o);for(let i=0;i<4;i++){if(!/lmpon/.test(await ev('document.body.className'))&&i)break;await tap(200,300);await wt(300);await sim(1.2)}log('landed',await ev('[document.body.className,YOU.x,YOU.z]'));return r};

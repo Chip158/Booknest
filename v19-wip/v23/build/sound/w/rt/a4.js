@@ -1,0 +1,1 @@
+K.tag='a4';await tapAt(362,805);await W(900);await tapAt(317,400);await W(1500);await shot('map');await ui();await tap('Take me there',6);await W(2500);await shot('there');await look();await p.evaluate(()=>window.__jump(24*60e3));await W(9000);await shot('t1');await W(6000);await shot('t2');await look();await said();

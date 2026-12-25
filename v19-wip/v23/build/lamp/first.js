@@ -1,0 +1,14 @@
+// ==== V23 FIRST ==== small things of the first ten minutes: the gum wall without a face in front of it, his own piece beside yours, and nobody hides behind the book
+{const bad=(e,w)=>console.warn('V23 first',w,e),hy=Math.hypot;
+ // the wall he touches is never behind somebody: the view slides along to a free piece (Mocha stood right in the lens on the very first try)
+ {const f=GUM.open;GUM.open=function(w){const r=f.apply(this,arguments);if(!w)try{const U=GUM.U,z=GUM.Z[U.w],o=z&&z.o;if(U.on&&o){const B=[];if(mocha.visible)B.push([G.x,G.z,1.35]);for(const q of CHARLOD.L)if(q.obj&&q.obj!==visitor&&q.obj.visible){const e=q.obj.matrixWorld.elements;B.push([e[12],e[14],1.0])}
+   const L=B.map(b=>[(b[0]-o.x)*o.dx+(b[1]-o.z)*o.dz,(b[0]-o.x)*z.n[0]+(b[1]-o.z)*z.n[2],b[2]]).filter(b=>b[1]>-.3&&b[1]<5.2),free=s=>L.every(b=>Math.abs(b[0]-s)>b[2])&&!(o.holes||[]).some(q=>s>q[0]-.35&&s<q[1]+.35)&&s>.4&&s<o.L-.4;
+   if(!free(U.s))for(let d=.3;d<7;d+=.3){const s=free(U.s-d)?U.s-d:free(U.s+d)?U.s+d:null;if(s!=null){U.s=s;GUM.view.x=o.x+o.dx*s;GUM.view.z=o.z+o.dz*s;break}}}}catch(e){bad(e,'gum')}return r}}
+ // the first piece of all: he presses a small white one next to it. Now it is the two of you, with the date of the day
+ {const f=GUM.stuck;GUM.stuck=function(n){if(n!==1||!mocha.visible||hy(G.x-YOU.x,G.z-YOU.z)>11)return f.apply(this,arguments);try{const L=S.you.gum,q=L[L.length-1],z=GUM.Z[GUM.U.w],s=Math.max(8,Math.min(z.o.L*100-8,q[1]+(q[1]>z.o.L*50?-15:15)));setTimeout(()=>{try{L.push([q[0],Math.round(s),Math.max(20,q[2]-3),7,1,q[5],3]);GUM.redraw();save();sfx('tok');say('that white one is mine. now it says we were here',4.5);emote(mocha,'heart',1.8)}catch(e){bad(e,'his')}},1500)}catch(e){bad(e,'stuck')}}}
+ // 'Go and look' while the book is open: the book closes first (the whole first meeting with Krampus played behind the diary)
+ {const shut=()=>{try{if(document.body.classList.contains('panelOpen'))panelOpen(false)}catch(e){bad(e,'shut')}};const f=KR.goMeet;KR.goMeet=function(){shut();return f.apply(this,arguments)}}
+ // the first time he stands in his own empty room there are three things in the boxes: Decorate must never open on 'Nothing here yet'
+ let bx=0;V21.tick.push(()=>{if(bx||!IN.on||IN.pid!=='cabin'||IN.ph!=='idle')return;bx=1;try{const y=S.you,R=y.home&&y.home.rooms||{};if(y.bx1||y.store||y.pk||Date.now()-(+S.born||0)>3*864e5||Object.values(R).some(r=>r&&Array.isArray(r.it)&&r.it.length))return;const L=Object.values(CAT.by).filter(i=>dPlaceable(i)),pk=(re,k)=>L.filter(i=>re.test(i.name)&&(!k||dKind(i)===k)).sort((a,b)=>a.price-b.price)[1]||L.find(i=>re.test(i.name));const G3=[pk(/armchair|rocking chair|chair/i),pk(/floor lamp|lamp/i),pk(/rug/i,'rug')].filter(Boolean);if(!G3.length)return;y.store=G3.map(i=>i.code+'.0.1').join(';');y.bx1=1;save();setTimeout(()=>toast('📦 Three boxes by your door. "They were in my way. Wendell"'),2500)}catch(e){bad(e,'box')}});
+}
+// ==== V23 FIRST END ====

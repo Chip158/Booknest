@@ -1,0 +1,4 @@
+init 1
+[[[2.6,4.2,0,0,0],[6.6,3.8,0,0,0],[34.6,29.8,0,0,0],[40.6,35.8,0,0,0],[-60.5,65.6,0,0,0]],16.10339999999766,["0/idle/1/false/true/false/0/pass/9","2/with/0/true/false/false/0//27","3/idle/0/false/false/false/0//54","4/idle/0/false/false/false/0//52","5/idle/1/false/false/false/0/win/37","8/idle/1/true/true/false/0/view/50","10/idle/1/false/false/false/0/pass/40","12/chat/0/true/false/false/0/chat/26","13/with/0/true/false/false/0//50","14/idle/1/false/false/false/0/seat/7","16/idle/0/false/false/false/0//53","17/idle/0/false/false/false/0//51","20/idle/1/true/true/false/0/chat/8","21/photo/0/false/false/false/0/photo/23","24/with/0/true/false/false/0//40","32/with/0/true/false/false/0//7","34/chat/0/true/false/false/0/chat/41"]]
+[3,-6.111328448720852,0,true,5]
+nopic 0 err undefined [object Object] 0 0 

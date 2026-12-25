@@ -1,0 +1,10 @@
+const opn=async(h=13.2,date='2027-01-09',o={})=>{await K.open(Object.assign({dir:'h',date,hour:h,save:K.load(K.S14),prof:'s',fresh:1,wait:4000,dsf:1,you:{x:40,z:61.5,yaw:3.14}},o));for(let i=0;i<60;i++){await ev("try{__LMP.arr=3;1}catch(e){0}");if(await ev("LM.built&&(typeof LKV==='undefined'||LKV.done)?1:0")==='1')break;await W(500)}await K.free();await ev("krlCoal=()=>0;window.zz=setInterval(()=>{EYE.rest.idle=0;f6Due=()=>false},300);1")};
+const outd=async()=>{for(let i=0;i<30;i++){const r=await ev("IN.on?(IN.lock=0,inStart(null,'you',null,'out',{fade:false}),0):1");if(r==='1')return;await W(400)}log('still in',await ev('IN.pid'))};
+const where=async(x,z,y)=>{await outd();await K.put(x,z,y);await W(700)};
+const J=()=>ev(`JSON.stringify([+YOU.x.toFixed(1),+YOU.z.toFixed(1),SNW.cur&&+SNW.cur.r.toFixed(2),+SNW.d.toFixed(1),SNW.err,SNW.men.map(m=>[m.b.map(v=>+v.toFixed(2)),m.d]),SNW.mo&&SNW.mo.ph,!!SNW.ed,CAM.cur&&CAM.cur.owner,FL.err,EYE.err])`);
+// one thumb, never lifted: along a list of points; a picture every `ev_` seconds
+const path_=async(P,near=1.0,max=60,every=0,keep)=>{const e=Date.now()+max*1000;let i=0,t=Date.now();while(i<P.length&&Date.now()<e){const q=JSON.parse(await ev(`(()=>{const x=${P[i][0]}-YOU.x,z=${P[i][1]}-YOU.z,s=Math.sin(camS.yaw),c=Math.cos(camS.yaw),l=Math.hypot(x,z)||1;return JSON.stringify([(x*c-z*s)/l,-(x*s+z*c)/l,l,SNW.sc||SNW.ed||SNW.hop?1:0])})()`));if(q[3]){log('stop: scene');break}if(q[2]<near){i++;continue}await K.go(q[0],q[1],.2,1);if(every&&Date.now()-t>every*1000){t=Date.now();await K.shot()}}if(!keep)await K.up();return i+'/'+P.length+' '+((max*1000-(e-Date.now()))/1e3).toFixed(1)};
+K.tag='s2';await opn(14.2,'2027-01-09',{you:{x:55.4,z:62.2,yaw:0}});K.files=[];await K.put(55.2,62.6,3.14);await W(2500);await K.shot();
+log(await path_([[55.2,68],[56,74],[60,79],[66,80],[62,83],[56,80]],1.0,60,3.2));log(await J());await W(1500);await K.shot('let');
+log(await path_([[53.4,79]],.6,8));await W(2200);await K.shot('tag');await K.ui();log(await J(),await ev('JSON.stringify([SNW.sc_,SNW.sq,SNW.L.map(b=>[+b.x.toFixed(1),+b.z.toFixed(1),+b.r.toFixed(2)])])'));
+log(K.errs.slice(0,3));K.sheet(5,300);

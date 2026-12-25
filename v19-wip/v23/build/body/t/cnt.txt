@@ -1,0 +1,9 @@
+WEATHER.kind='snow';WEATHER.t=9999;try{KR.metNow&&KR.metNow()}catch(e){};YOU.x=-33.4;YOU.z=34.8;YOU.yaw=3.9;stp(200);window.CNT=()=>BDY.L.filter(b=>T-b.t<.5&&Math.hypot(b.wx-MFI.x,b.wz-MFI.z)<2.2).map(b=>(b.u.you?'YOU':b.u.wk.id)+(b.tp?'*':'')).join(',')+' p:'+BDY.pq.filter(q=>q.tc==='fire'&&q.by).length;1
+----
+(()=>{const o=[];for(let i=0;i<8;i++){stp(300);o.push(CNT())}return o.join(' | ')})()
+----
+(()=>{const o=[];for(let i=0;i<8;i++){stp(300);o.push(CNT())}return o.join(' | ')})()
+----
+(()=>{const o=[];for(let i=0;i<8;i++){stp(300);o.push(CNT())}return o.join(' | ')})()
+----
+JSON.stringify([BDY.tch,BDY.hab,BDY.err,BDY.acc/BDY.cnt,MFI.err])

@@ -1,0 +1,3 @@
+stp(200);[...new Set(__PX.P.map(p=>p.u.wk.L.sp+' '+[0,1].map(i=>{const A=p.u.wk.arm[i];return A?JSON.stringify([A.o,A.lv,A.pr?1:0]):'-'}).join(' ')))].join('\n')
+----
+Object.keys(WKIT.FOLKB).filter(k=>!/crowd|pepper|mocha/.test(k)).map(id=>{const o=id==='guy'?visitor:CASTB[id]&&CASTB[id].obj;const q=o&&o.userData.wk;return id+' '+(q?[0,1].map(i=>{const A=q.arm[i];return A?JSON.stringify([A.o&&(A.o.on||(A.o.at?'at':A.o)),A.lv]):'-'}).join(' '):'')}).join('\n')

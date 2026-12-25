@@ -1,0 +1,51 @@
+# python3 -I edits.py IN OUT : V23 card "look" (hoar frost, lights in the street trees, leaves, living grass, light that moves, fine things far away). Every old line is replaced exactly once; the own block goes directly before BOOT.done();
+import sys,os
+s=open(sys.argv[1],encoding='utf8').read()
+H=os.path.dirname(os.path.abspath(__file__))
+def one(a,b):
+    global s
+    n=s.count(a)
+    if n!=1:raise SystemExit('look: NOT ONCE (%d): %s'%(n,a[:140]))
+    s=s.replace(a,b)
+rd=lambda f:open(os.path.join(H,f),encoding='utf8').read().strip()
+PARTS=os.environ.get('LK','ABCD')
+# October and November stay as he approved them (street trees excepted): LKOLD. ?fall=1 shows the new October
+one("const SEASON_KEY=seasonKey(),SEASON=SEASONS[SEASON_KEY];","const SEASON_KEY=seasonKey(),SEASON=SEASONS[SEASON_KEY],LKFALL=/[?&]fall=1/.test(location.search)?1:0,LKOLD=SEASON_KEY==='fall'&&!LKFALL;")
+# A leaves, boughs, shrubs
+if 'A' in PARTS:
+    one("function firTierG(F=11){",rd('veg.js')+"\n"+rd('frost.js')+"\nfunction firTierG(F=11){")
+    # the trees, firs and shrubs only write down where they stand and in which colours
+    one("for(let k=0;k<5;k++){const R=[2.9,2.35,1.85,1.35,.85][k]*(cd?.8:1),H=1.7+(k===4?.55:0),y=1.15+k*(cd?1.42:1.25);","const lk={x:X,z:Z,s,c,v:Math.abs(Math.round(X*3))%3,T:[]};if(!t.off)LKV.F.push(lk);for(let k=0;k<5;k++){const R=[2.9,2.35,1.85,1.35,.85][k]*(cd?.8:1),H=1.7+(k===4?.55:0),y=1.15+k*(cd?1.42:1.25);")
+    one("0,y,0,R,H,R,t.q=RT()*3);","0,y,0,R,H,R,t.q=RT()*3);lk.T.push([y,R,H,t.q]);")
+    one("b.c[n0+j*3+2]=Math.min(1,c.b)}};","b.c[n0+j*3+2]=Math.min(1,c.b)}LKV.M.push({x:t.x,z:t.z,s:t.s,st:t.st,v:ST.crownG.last,a:a0,k,h,ci,co,cs})};")
+    one("[g,bg,W,A]=ST.crownG(Math.floor(r()*5))","[g,bg,W,A]=ST.crownG(ST.crownG.last=Math.floor(r()*5))")
+    one("TB.add('bush',leafTierG(7,3),col,x,-.04,z,sx,sy*1.25,sz,cx,cz,x*7.3+z*3.1)","TB.add('bush',leafTierG(7,3),col,x,-.04,z,sx,sy*1.25,sz,cx,cz,x*7.3+z*3.1);LKV.B.push({v:0,x,y:-.04,z,sx,sy:sy*1.25,sz,a:x*7.3+z*3.1,c:new THREE.Color(col)})")
+    one("TB.add('bush',leafTierG(9,4),jit(AUT.shrub,.05),x,-.05,z,r,r*.85,r,x,z,(x+z)%3)","{const c=jit(AUT.shrub,.05);TB.add('bush',leafTierG(9,4),c,x,-.05,z,r,r*.85,r,x,z,(x+z)%3);LKV.B.push({v:1,x,y:-.05,z,sx:r,sy:r*.85,sz:r,a:(x+z)%3,c})}")
+    one("TB.add('bush',leafTierG(9,4),jit(AUT.shrub,.05),x,-.05,z,r,r*.85,r,x,z,RT()*3)","const c=jit(AUT.shrub,.05),a=RT()*3;TB.add('bush',leafTierG(9,4),c,x,-.05,z,r,r*.85,r,x,z,a);LKV.B.push({v:1,x,y:-.05,z,sx:r,sy:r*.85,sz:r,a,c})")
+    one("styleShrubs(TB,jit);TB.build(VEG);","styleShrubs(TB,jit);lkStreet(TB);TB.build(VEG);")
+    # white twigs on every bare tree, in the snow batch that is there anyway
+    one("add('snow',G[1],'#E6EDFA',0,0,0,k,y,k,a)}","add('snow',G[1],'#E6EDFA',0,0,0,k,y,k,a);add('snow',lkFar(v),'#E6EDFA',0,0,0,k,y,k,a)}")
+    one("G=pxMapleG(Math.floor(r()*5)),a=r()*6.2832","v=Math.floor(r()*5),G=pxMapleG(v),a=r()*6.2832")
+    # the shell under the leaves: rounder, its points no longer stick out
+    one("skirt(o,.6,.54,.5,1.12,-.5,.93,-.1,.76,.7)","(LKOLD?skirt(o,.6,.54,.5,1.12,-.5,.93,-.1,.76,.7):skirt(o,.6,.54,.5,1.05,-.46,.95,-.16,.80,.7))")
+    one("K.put('vc',P,N,C,null,I,null)}}\n // the bark path along the walking ring","{const q=toWorld(p,cr[0],cr[2]);LKV.W={cr:[q.x,cr[1],q.z],lc}}}}\n // the bark path along the walking ring")
+    # crowns and boughs take no shadow map (their own shell threw blots on them): the soft normals and the clouds shade them
+    one("m.receiveShadow=b.key!=='glas';","m.receiveShadow=b.key!=='glas'&&(LKOLD||SEASON.bare||b.key!=='leaf');")
+    # the wind reads where a thing stands in the town, so a shape that is used for many trees (the frost) swings with each trunk
+    one("sh.vertexShader.replace('/*SWAY*/','transformed.x+=sin(bendP.w*.9+transformed.x*.035+transformed.z*.045)*.03*max(0.,transformed.y-1.5);\\n/*WIND*/')","sh.vertexShader.replace('/*SWAY*/','vec3 lkA=transformed;mat3 lkM=mat3(modelMatrix);transformed=vec3(dot(vec3(lkM[0].x,lkM[1].x,lkM[2].x),lkA)+modelMatrix[3].x,lkA.y*length(lkM[1]),dot(vec3(lkM[0].z,lkM[1].z,lkM[2].z),lkA)+modelMatrix[3].z);vec3 lkB=transformed;transformed.x+=sin(bendP.w*.9+transformed.x*.035+transformed.z*.045)*.03*max(0.,transformed.y-1.5);\\n/*WIND*/\\n{vec3 lkD=transformed-lkB;transformed=lkA+vec3(dot(lkM[0],lkD)/dot(lkM[0],lkM[0]),dot(lkM[1],lkD)/dot(lkM[1],lkM[1]),dot(lkM[2],lkD)/dot(lkM[2],lkM[2]));}')")
+    # every leaf trembles a little for itself
+    one(".03*uWind*wy;}\\n/*WIND*/')",".03*uWind*wy;}\\n'+(LKOLD?'':'{float lf=(.008+.045*uWind)*smoothstep(1.4,3.4,transformed.y);vec3 lp=transformed*3.1;transformed+=vec3(sin(bendP.w*2.7+lp.y+lp.z),.7*sin(bendP.w*3.3+lp.x+lp.z*.7),sin(bendP.w*2.3+lp.x+lp.y*.6))*lf;}\\n')+'/*WIND*/')")
+    one("LM.later('eyepath',function*(){","LM.later('leaves',LKV.build);\nLM.later('eyepath',function*(){")
+if 'B' in PARTS or 'C' in PARTS:
+    L=rd('late.js')
+    for k,f in (('WINTER','winter.js'),('GRASS','grass.js'),('SHORE','shore.js'),('FINE','fine.js'),('DOWN','down.js')):
+        assert L.count('//@%s@'%k)==1;L=L.replace('//@%s@'%k,rd(f))
+    import base64;assert L.count('//@LAWN@')==1;L=L.replace('//@LAWN@',base64.b64encode(open(os.path.join(H,'lawn.png'),'rb').read()).decode())
+    one("BOOT.done();// V20 speed: all is built, the clock may run",L+"\nBOOT.done();// V20 speed: all is built, the clock may run")
+if 'C' in PARTS:
+    one("// wet streets: whatever shines on the screen",rd('light.js')+"\n// wet streets: whatever shines on the screen")
+# D the sky: a third, bigger and nearer fleet of clouds higher up (in a portrait picture the upper half was plain blue). One small read, same material
+if 'D' in PARTS:
+    a="{float v=(e-.052)/.27;if(v>0.&&v<1.&&cK<.85){t=texture2D(cT,vec2(u*3.+sT*.0006,v));c=cloud(c,t,.5-.10*cK,.05+.16*cK,.96*(1.-smoothstep(.35,.85,cK)*.94),sg);}}"
+    one(a,"${LKOLD?'':`{float v=(e-.175)/.41;if(v>0.&&v<1.&&cK<.6){t=texture2D(cT,vec2(u*2.+.13+sT*.0010,v));c=cloud(c,t,.52,.06,.93*(1.-1.6*cK)*(1.-.75*min(1.,sN)),sg);}}`}\n   "+a)
+open(sys.argv[2],'w',encoding='utf8').write(s);print('v23 look ok')

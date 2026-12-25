@@ -1,0 +1,1 @@
+log(await ev(`(()=>{const R=[JSON.stringify([YOU.x,YOU.z])];for(let z=-22;z<=-2;z+=1){let r=String(z).padStart(4)+' ';for(let x=-66;x<=-50;x+=.5){r+=!walkable(x,z)?'~':youFree(x,z)?'.':'#'}R.push(r)}return R.join('\\n')})()`));

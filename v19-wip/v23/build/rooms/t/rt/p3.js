@@ -1,0 +1,6 @@
+K.tag='q3';K.keep=0;await K.open({dir:'/dev/shm/rooms/j3/test',date:'2027-01-06',hour:18.2,save:K.load(K.S14),prof:'r3',fresh:1,wait:4000,dsf:1.5});
+for(let i=0;i<9;i++)await K.drag(60+(i%2)*260,180+i*62,330-(i%2)*260,210+i*62,260);await W(1500);
+await ev("try{__LMP.arr=3;for(const e of CAM.S.slice())CAM.pop(e.owner);document.body.classList.remove('krcine')}catch(e){};try{KR.metNow&&KR.metNow()}catch(e){}try{drS().y=2027}catch(e){};F6.on&&f6Close();F6.pend=0;f6Due=()=>false;doorLocked=()=>false;setCamMode('walk');(()=>{const d=inDoorOf('home');YOU.x=d.wx+d.nx*1.5;YOU.z=d.wz+d.nz*1.5;__mocha.you(YOU.x,YOU.z);YOU.yaw=Math.atan2(-d.nx,-d.nz);CTL.h=ctlN(YOU.yaw+Math.PI);camS.yaw=CTL.h;FL.snap=1})();1");await W(2500);await K.shot('porch');await K.ui();
+if((await ev('IN.on?1:0'))!=='1'){await K.tap('Enter',6)}await K.until('IN.on?1:0',30);await W(1600);await K.shot('in0');log(await ev("JSON.stringify([document.body.className,RDX.wk,RDX.err,RLT.err,FL.err||0,RDX.ms])"));await W(1500);await K.shot('in1');
+await K.go(-.5,1,1.6);await K.shot('walk');await K.go(-.3,1,1.8);await K.shot('window');log(await ev("(()=>{inLocal(byId.home,YOU.x,YOU.z,INL);return JSON.stringify([INL.x,INL.z,document.body.className])})()"));await W(3000);await K.shot('window2');await K.ui();
+await K.go(1,.1,1.8);await K.shot('tent');await K.go(-.3,-1,3);await K.shot('back');await K.said();

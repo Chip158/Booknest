@@ -1,0 +1,7 @@
+open nds/all/test 2027-01-09T14:12:00 7.5s
+3/3 44.8
+[59.8,77.8,0.8,35.1,null,[],null,false,null,null,null]
+2/2 22.8
+[65.7,88.6,0.8,53.3,null,[],null,false,null,null,null]
+ui: 🚶 [60,740,44,44] | 2 [360,774,22,22] | Go to Mocha [82,423,90,17] | out in town [82,441,90,16]
+(179.6s)

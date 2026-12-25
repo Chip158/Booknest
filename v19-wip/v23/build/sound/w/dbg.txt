@@ -1,0 +1,4 @@
+[[[-39.6,5.3,0.07,0.07]],false,false,false,false,false,false]
+{"rdy":1,"on":1,"OUT":true,"IN":0,"TK":false,"cam":"walk","e":null,"ev":null,"spot":false,"sv":false,"pin":0,"chat":0,"wk":true,"vis":true,"inP":"library","c":0,"k":0,"tick":76}
+[[[-39.6,5.3,0.07,0.07]],false,false,false,false,false,false]
+{"rdy":1,"on":1,"OUT":true,"IN":0,"TK":false,"cam":"walk","e":"trivia","ev":null,"spot":false,"sv":false,"pin":0,"chat":0,"wk":true,"vis":true,"inP":"library","c":0,"k":0,"tick":76}

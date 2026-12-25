@@ -1,0 +1,525 @@
+YR undefined ["c","tonight","late","evening","glow","go"]
+mon 17:00 {
+ "on": [
+  "pier",
+  true,
+  "Reed on the pier",
+  "reed is still on the pier. the big one with the button eye was seen. come with me?"
+ ],
+ "ev": null,
+ "ppl": 0,
+ "open": "records+20 cafe+19 library+20 studio-19 cinema+23",
+ "who": "rosalind:work in library 23,-27 | sol:rest hidden 18,65 | basil:work in records -15,18 | monty:work in cinema 47,13 | juniper:work in cafe -34,18 | mabel:work in bookstore 10,19 | reed:fishmonger in market -38,-21 | barnaby:chowder in market -45,-17",
+ "act": null,
+ "asleep": false,
+ "top": [
+  "reading in the armchair 6%",
+  "getting supper at the café (no stove yet) 5%",
+  "eating cold snacks on the moving box 5%",
+  "sweeping the platform for Rowan 4%"
+ ],
+ "card": [
+  "shift:juniper | Juniper could use a hand at Drizzle & Bean Café. | walk to Drizzle & Bean Café",
+  "yr:pier | Reed stays on the pier until ten. The big one with the button eye was seen. | go there"
+ ],
+ "wx": "rain"
+}
+mon 19:36 {
+ "on": [
+  "pier",
+  true,
+  "Reed on the pier",
+  "reed is still on the pier. the big one with the button eye was seen. come with me?"
+ ],
+ "ev": null,
+ "ppl": 0,
+ "open": "records+20 cafe-19 library+20 studio-19 cinema+23",
+ "who": "rosalind:work in library 22,-21 | sol:stroll -57,3 | basil:work in records -16,15 | monty:work in cinema 43,15 | juniper:skate 80,26 | mabel:work in bookstore 7,18 | reed:skate 80,26 | barnaby:stories -55,-7",
+ "act": null,
+ "asleep": false,
+ "top": [
+  "eating cold snacks on the moving box 11%",
+  "shelving books for Mabel 8%",
+  "reading in the armchair 7%",
+  "shelving returns for Rosalind 6%"
+ ],
+ "card": [
+  "yr:pier | Reed stays on the pier until ten. The big one with the button eye was seen. | go there"
+ ],
+ "wx": "rain"
+}
+mon 21:54 {
+ "on": null,
+ "ev": null,
+ "ppl": 0,
+ "open": "records-20 cafe-19 library-20 studio-19 cinema+23",
+ "who": "rosalind:rest hidden 80,51 | sol:rest hidden 18,65 | basil:evwalk 16,-52 | monty:work in cinema 37,18 | juniper:rest hidden 18,65 | mabel:rest hidden in bookstore 10,19 | reed:fish -66,18 | barnaby:rest hidden in fogwell 30,-52",
+ "act": "stocking shelves for Hank",
+ "asleep": false,
+ "top": [
+  "eating cold snacks on the moving box 17%",
+  "napping expertly 9%",
+  "scribbling notes on the moving box 8%",
+  "listening to music on the radio 8%"
+ ],
+ "card": [],
+ "wx": "rain"
+}
+tue 19:12 {
+ "on": [
+  "trivia",
+  false,
+  "Café Trivia",
+  "it is trivia night. i know one answer. i just don't know the question yet. come with me?"
+ ],
+ "ev": null,
+ "ppl": 0,
+ "open": "records+20 cafe+22 library+20 studio-19 cinema+23",
+ "who": "rosalind:work in library 25,-27 | sol:close in studio 50,-35 | basil:work in records -13,18 | monty:work in cinema 33,20 | juniper:work in cafe -32,18 | mabel:work in bookstore 8,19 | reed:skate 80,26 | barnaby:rest hidden in fogwell 30,-52",
+ "act": "stocking shelves for Hank",
+ "asleep": false,
+ "top": [
+  "reading in the armchair 7%",
+  "eating cold snacks on the moving box 6%",
+  "getting supper at the café (no stove yet) 5%",
+  "shelving books for Mabel 5%"
+ ],
+ "card": [
+  "shift:juniper | Juniper could use a hand at Drizzle & Bean Café. | walk to Drizzle & Bean Café",
+  "yr:trivia | Café Trivia tonight at 7:30. Rosalind brings the questions. The wrong answers are welcome too. | walk to the café"
+ ],
+ "wx": "rain"
+}
+tue 19:48 {
+ "on": [
+  "trivia",
+  true,
+  "Café Trivia",
+  "trivia is on. i can hear rosalind thinking. come with me?"
+ ],
+ "ev": "trivia",
+ "ppl": 5,
+ "open": "records+20 cafe+22 library+20 studio-19 cinema+23",
+ "who": "rosalind:work -39,8 | sol:rest hidden 18,65 | basil:work in records -16,18 | monty:work in cinema 33,17 | juniper:work -33,13 | mabel:work in bookstore 10,19 | reed:skate 80,26 | barnaby:rest hidden in fogwell 30,-52",
+ "act": "stocking shelves for Hank",
+ "asleep": false,
+ "top": [
+  "reading in the armchair 7%",
+  "shelving books for Mabel 6%",
+  "stocking shelves for Hank 4%",
+  "shelving returns for Rosalind 4%"
+ ],
+ "card": [
+  "shift:juniper | Juniper could use a hand at Drizzle & Bean Café. | walk to Drizzle & Bean Café",
+  "yr:trivia | Café Trivia is on right now, until 9:30pm. | go there"
+ ],
+ "wx": "rain"
+}
+tue 21:12 {
+ "on": [
+  "trivia",
+  true,
+  "Café Trivia",
+  "trivia is on. i can hear rosalind thinking. come with me?"
+ ],
+ "ev": "trivia",
+ "ppl": 5,
+ "open": "records-20 cafe+22 library-20 studio-19 cinema+23",
+ "who": "rosalind:evhost -39,8 | sol:rest hidden 18,65 | basil:rest -16,12 | monty:work in cinema 36,15 | juniper:work -33,17 | mabel:gumshow 7,17 | reed:evwalk 41,5 | barnaby:evwalk 1,5",
+ "act": "stocking shelves for Hank",
+ "asleep": false,
+ "top": [
+  "eating cold snacks on the moving box 10%",
+  "reading in the armchair 10%",
+  "getting supper at the café (no stove yet) 9%",
+  "napping expertly 8%"
+ ],
+ "card": [
+  "shift:juniper | Juniper could use a hand at Drizzle & Bean Café. | walk to Drizzle & Bean Café"
+ ],
+ "wx": "rain"
+}
+tue 21:48 {
+ "on": null,
+ "ev": null,
+ "ppl": 0,
+ "open": "records-20 cafe+22 library-20 studio-19 cinema+23",
+ "who": "rosalind:rest hidden 80,51 | sol:rest hidden 18,65 | basil:rest -15,6 | monty:work in cinema 36,13 | juniper:work in cafe -35,18 | mabel:rest hidden in bookstore 10,19 | reed:evwalk 46,5 | barnaby:evwalk 6,5",
+ "act": "stocking shelves for Hank",
+ "asleep": false,
+ "top": [
+  "eating cold snacks on the moving box 10%",
+  "reading in the armchair 10%",
+  "getting supper at the café (no stove yet) 9%",
+  "napping expertly 8%"
+ ],
+ "card": [
+  "shift:juniper | Juniper could use a hand at Drizzle & Bean Café. | walk to Drizzle & Bean Café"
+ ],
+ "wx": "drizzle"
+}
+wed 18:18 {
+ "on": [
+  "story",
+  false,
+  "Story Hour",
+  "monty reads tonight. he does all the voices. come with me?"
+ ],
+ "ev": "story",
+ "ppl": 5,
+ "open": "records+20 cafe+22 library+21 studio+19 cinema+23",
+ "who": "rosalind:work in library 25,-27 | sol:work in studio 47,-32 | basil:work in records -13,18 | monty:work in cinema 38,13 | juniper:work in cafe -31,15 | mabel:council in townhall -50,34 | reed:fish -66,18 | barnaby:stories -55,-7",
+ "act": "stocking shelves for Hank",
+ "asleep": false,
+ "top": [
+  "reading side by side with Wendell 11%",
+  "listening to the radio with Wendell 8%",
+  "playing Go Fish with Wendell 8%",
+  "doing the jigsaw at Wendell's 8%"
+ ],
+ "card": [
+  "shift:juniper | Juniper could use a hand at Drizzle & Bean Café. | walk to Drizzle & Bean Café",
+  "yr:story | Story Hour tonight at 6:30. Monty does all the voices. Juniper keeps the café open after. | walk to the library"
+ ],
+ "wx": "drizzle"
+}
+wed 19:12 {
+ "on": [
+  "story",
+  true,
+  "Story Hour",
+  "monty is reading. if we are quiet we can still sit down. come with me?"
+ ],
+ "ev": null,
+ "ppl": 0,
+ "open": "records+20 cafe+22 library+21 studio-19 cinema+23",
+ "who": "rosalind:work in library 22,-24 | sol:close in studio 50,-35 | basil:work in records -16,18 | monty:work in cinema 42,15 | juniper:work in cafe -26,14 | mabel:council in townhall -50,34 | reed:rest hidden in fogwell 30,-52 | barnaby:rest hidden in fogwell 30,-52",
+ "act": "stocking shelves for Hank",
+ "asleep": false,
+ "top": [
+  "playing Go Fish with Wendell 15%",
+  "reading side by side with Wendell 12%",
+  "doing the jigsaw at Wendell's 8%",
+  "listening to the radio with Wendell 8%"
+ ],
+ "card": [
+  "shift:juniper | Juniper could use a hand at Drizzle & Bean Café. | walk to Drizzle & Bean Café",
+  "yr:story | Story Hour is on right now, until 8pm. | go there"
+ ],
+ "wx": "drizzle"
+}
+wed 19:59 {
+ "on": null,
+ "ev": "story",
+ "ppl": 5,
+ "open": "records+20 cafe+22 library+21 studio-19 cinema+23",
+ "who": "rosalind:work in library 25,-22 | sol:rest hidden 18,65 | basil:work in records -16,15 | monty:work in cinema 46,15 | juniper:work in cafe -30,14 | mabel:work in bookstore 8,19 | reed:rest hidden in fogwell 30,-52 | barnaby:rest hidden in fogwell 30,-52",
+ "act": "stocking shelves for Hank",
+ "asleep": false,
+ "top": [
+  "reading side by side with Wendell 14%",
+  "playing Go Fish with Wendell 12%",
+  "cooking supper with Wendell 9%",
+  "doing the jigsaw at Wendell's 9%"
+ ],
+ "card": [
+  "shift:juniper | Juniper could use a hand at Drizzle & Bean Café. | walk to Drizzle & Bean Café"
+ ],
+ "wx": "drizzle"
+}
+wed 20:36 {
+ "on": [
+  "cups",
+  true,
+  "A late cup at the café",
+  "juniper left the light on. one warm cup, and then home. come with me?"
+ ],
+ "ev": null,
+ "ppl": 0,
+ "open": "records-20 cafe+22 library+21 studio-19 cinema+23",
+ "who": "rosalind:work in library 29,-25 | sol:rest hidden 18,65 | basil:evsit -27,39 | monty:work in cinema 47,15 | juniper:gumshow hidden -49,-25 | mabel:gumshow hidden -49,-25 | reed:rest hidden in fogwell 30,-52 | barnaby:evsit -34,38",
+ "act": "stocking shelves for Hank",
+ "asleep": false,
+ "top": [
+  "playing Go Fish with Wendell 17%",
+  "reading side by side with Wendell 12%",
+  "doing the jigsaw at Wendell's 9%",
+  "watching a movie with Wendell 9%"
+ ],
+ "card": [
+  "shift:juniper | Juniper could use a hand at Drizzle & Bean Café. | walk to Drizzle & Bean Café",
+  "yr:cups | The café is open until ten tonight. Everybody is still talking about the dragon. | go there"
+ ],
+ "wx": "drizzle"
+}
+thu 17:42 {
+ "on": [
+  "artwalk",
+  false,
+  "Art Walk",
+  "sol puts three pictures out in the dark tonight. with lamps. come with me?"
+ ],
+ "ev": null,
+ "ppl": 0,
+ "open": "records+20 cafe+19 library+20 studio+22 cinema+23",
+ "who": "rosalind:work in library 25,-27 | sol:work in studio 47,-32 | basil:work in records -13,18 | monty:work in cinema 48,13 | juniper:work in cafe -32,18 | mabel:work in bookstore 8,19 | reed:skate 80,26 | barnaby:chowder in market -45,-17",
+ "act": "stocking shelves for Hank",
+ "asleep": false,
+ "top": [
+  "visiting Juniper 12%",
+  "shelving returns for Rosalind 4%",
+  "getting supper at the café (no stove yet) 4%",
+  "shelving books for Mabel 4%"
+ ],
+ "card": [
+  "shift:juniper | Juniper could use a hand at Drizzle & Bean Café. | walk to Drizzle & Bean Café",
+  "yr:artwalk | First Thursday: the big Art Walk, from 6. Three pictures on Lantern Square, and Sol pretending not to watch you look. | walk to the square"
+ ],
+ "wx": "drizzle"
+}
+thu 18:36 {
+ "on": [
+  "artwalk",
+  true,
+  "Art Walk",
+  "sol has three pictures out there, and he is pretending not to look. come with me?"
+ ],
+ "ev": "artwalk",
+ "ppl": 5,
+ "open": "records+20 cafe+19 library+20 studio+22 cinema+23",
+ "who": "rosalind:work in library 22,-25 | sol:work -26,36 | basil:work in records -16,18 | monty:work in cinema 44,15 | juniper:work in cafe -35,18 | mabel:work in bookstore 10,19 | reed:skate 80,26 | barnaby:stories -55,-7",
+ "act": "stocking shelves for Hank",
+ "asleep": false,
+ "top": [
+  "visiting Juniper 75%",
+  "eating cold snacks on the moving box 2%",
+  "sneaking up on Krampus to say boo 2%",
+  "getting supper at the café (no stove yet) 1%"
+ ],
+ "card": [
+  "shift:juniper | Juniper could use a hand at Drizzle & Bean Café. | walk to Drizzle & Bean Café",
+  "yr:artwalk | Art Walk is on right now, until 9:30pm. | go there"
+ ],
+ "wx": "clear"
+}
+thu 21:12 {
+ "on": [
+  "artwalk",
+  true,
+  "Art Walk",
+  "sol has three pictures out there, and he is pretending not to look. come with me?"
+ ],
+ "ev": "artwalk",
+ "ppl": 5,
+ "open": "records-20 cafe-19 library-20 studio+22 cinema+23",
+ "who": "rosalind:stroll 15,5 | sol:evhost -26,36 | basil:rest hidden in fogwell 30,-52 | monty:work in cinema 39,17 | juniper:evsit -36,32 | mabel:stroll 13,5 | reed:rest hidden in fogwell 30,-52 | barnaby:rest hidden in fogwell 30,-52",
+ "act": "stocking shelves for Hank",
+ "asleep": false,
+ "top": [
+  "eating cold snacks on the moving box 15%",
+  "reading in the armchair 10%",
+  "scribbling notes on the moving box 7%",
+  "napping expertly 6%"
+ ],
+ "card": [],
+ "wx": "clear"
+}
+thu 21:48 {
+ "on": null,
+ "ev": null,
+ "ppl": 0,
+ "open": "records-20 cafe-19 library-20 studio+22 cinema+23",
+ "who": "rosalind:rest hidden 80,51 | sol:work in studio 47,-32 | basil:rest hidden in fogwell 30,-52 | monty:work in cinema 34,20 | juniper:evsit -36,32 | mabel:rest hidden in bookstore 10,19 | reed:rest hidden in fogwell 30,-52 | barnaby:rest hidden in fogwell 30,-52",
+ "act": "stocking shelves for Hank",
+ "asleep": false,
+ "top": [
+  "eating cold snacks on the moving box 20%",
+  "reading in the armchair 10%",
+  "napping expertly 7%",
+  "scribbling notes on the moving box 7%"
+ ],
+ "card": [],
+ "wx": "clear"
+}
+fri 19:12 {
+ "on": [
+  "film",
+  false,
+  "Film Night",
+  "it is film night. i like the part where it gets dark. come with me?"
+ ],
+ "ev": "film",
+ "ppl": 5,
+ "open": "records+20 cafe-19 library+20 studio-19 cinema+23",
+ "who": "rosalind:work in library 25,-27 | sol:close in studio 50,-35 | basil:work in records -13,18 | monty:work in cinema 48,12 | juniper:close in cafe -26,16 | mabel:work in bookstore 8,19 | reed:rest hidden in fogwell 30,-52 | barnaby:rest hidden in fogwell 30,-52",
+ "act": "stocking shelves for Hank",
+ "asleep": false,
+ "top": [
+  "visiting Mabel 77%",
+  "reading in the armchair 2%",
+  "admiring the lamp walls 2%",
+  "eating cold snacks on the moving box 2%"
+ ],
+ "card": [
+  "yr:film | Film Night at 7:30: \"The Kid\". Vesper has the big bag of popcorn. | walk to the cinema"
+ ],
+ "wx": "clear"
+}
+fri 20:30 {
+ "on": [
+  "film",
+  true,
+  "Film Night",
+  "the film is on. we can sneak in. i am very good at that. come with me?"
+ ],
+ "ev": null,
+ "ppl": 0,
+ "open": "records-20 cafe-19 library-20 studio-19 cinema+23",
+ "who": "rosalind:stroll 15,5 | sol:stroll -57,3 | basil:busk -55,2 | monty:work in cinema 44,14 | juniper:stroll -57,5 | mabel:stroll 13,5 | reed:evsit 111,9 | barnaby:evwalk 24,55",
+ "act": "stocking shelves for Hank",
+ "asleep": false,
+ "top": [
+  "reading in the armchair 8%",
+  "napping expertly 8%",
+  "eating cold snacks on the moving box 7%",
+  "sneaking up on Krampus to say boo 6%"
+ ],
+ "card": [
+  "yr:film | Film Night is on right now, until 10pm. | go there"
+ ],
+ "wx": "clear"
+}
+sat 17:30 {
+ "on": [
+  "arcade",
+  true,
+  "The arcade",
+  "too much weather for a walk by the water. the arcade is warm and it goes beep. come with me?"
+ ],
+ "ev": null,
+ "ppl": 0,
+ "open": "records+20 cafe+19 library+20 studio+19 cinema+23",
+ "who": "rosalind:work in library 25,-27 | sol:work in studio 47,-32 | basil:work in records -13,18 | monty:work in cinema 38,18 | juniper:work in cafe -32,18 | mabel:work in bookstore 8,19 | reed:skate 94,25 | barnaby:chowder in market -45,-17",
+ "act": "stocking shelves for Hank",
+ "asleep": false,
+ "top": [
+  "listening to Basil hum 20%",
+  "sneaking up on Krampus to say boo 5%",
+  "having a floor picnic with Wendell 4%",
+  "adding a very small gum 3%"
+ ],
+ "card": [
+  "shift:juniper | Juniper could use a hand at Drizzle & Bean Café. | walk to Drizzle & Bean Café",
+  "yr:arcade | Too much weather tonight. The arcade is warm, loud, and open until eleven. | go there"
+ ],
+ "wx": "clear"
+}
+sat 20:30 {
+ "on": [
+  "arcade",
+  true,
+  "The arcade",
+  "too much weather for a walk by the water. the arcade is warm and it goes beep. come with me?"
+ ],
+ "ev": null,
+ "ppl": 0,
+ "open": "records-20 cafe-19 library-20 studio-19 cinema+23",
+ "who": "rosalind:stroll 15,5 | sol:stroll -57,3 | basil:visit -55,3 | monty:work in cinema 33,21 | juniper:stroll -57,5 | mabel:stroll 13,5 | reed:evsit -33,27 | barnaby:rest hidden in fogwell 30,-52",
+ "act": "stocking shelves for Hank",
+ "asleep": false,
+ "top": [
+  "having a floor picnic with Wendell 15%",
+  "having tea on the moving box with Wendell 13%",
+  "reading side by side with Wendell 8%",
+  "playing Go Fish with Wendell 7%"
+ ],
+ "card": [
+  "yr:arcade | Too much weather tonight. The arcade is warm, loud, and open until eleven. | go there"
+ ],
+ "wx": "clear"
+}
+sun 18:12 {
+ "on": [
+  "openmic",
+  false,
+  "Open Mic",
+  "basil put the microphone out. anybody may. come with me?"
+ ],
+ "ev": null,
+ "ppl": 0,
+ "open": "records+21 cafe+19 library+20 studio+19 cinema+23",
+ "who": "rosalind:work in library 25,-27 | sol:work in studio 47,-32 | basil:work -15,13 | monty:work in cinema 33,21 | juniper:work in cafe -32,18 | mabel:work in bookstore 8,19 | reed:skate 94,25 | barnaby:stories -55,-7",
+ "act": "stocking shelves for Hank",
+ "asleep": false,
+ "top": [
+  "visiting Juniper 77%",
+  "listening to Basil hum 8%",
+  "sneaking up on Krampus to say boo 2%",
+  "reading in the armchair 1%"
+ ],
+ "card": [
+  "shift:juniper | Juniper could use a hand at Drizzle & Bean Café. | walk to Drizzle & Bean Café",
+  "yr:openmic | Open Mic tonight at 6:30. Nobody has to be good. That is the rule. | walk to the records"
+ ],
+ "wx": "clear"
+}
+sun 18:48 {
+ "on": [
+  "openmic",
+  true,
+  "Open Mic",
+  "somebody is singing. it is brave. come with me?"
+ ],
+ "ev": "openmic",
+ "ppl": 6,
+ "open": "records+21 cafe+19 library+20 studio+19 cinema+23",
+ "who": "rosalind:work in library 22,-23 | sol:work in studio 50,-32 | basil:work -14,18 | monty:work in cinema 33,16 | juniper:work in cafe -35,18 | mabel:work in bookstore 10,19 | reed:skate 94,25 | barnaby:stories -55,-7",
+ "act": "stocking shelves for Hank",
+ "asleep": false,
+ "top": [
+  "visiting Juniper 71%",
+  "listening to Basil hum 11%",
+  "visiting the troll 1%",
+  "sneaking up on Krampus to say boo 1%"
+ ],
+ "card": [
+  "shift:juniper | Juniper could use a hand at Drizzle & Bean Café. | walk to Drizzle & Bean Café",
+  "yr:openmic | Open Mic is on right now, until 8:30pm. | go there"
+ ],
+ "wx": "clear"
+}
+sun 20:18 {
+ "on": null,
+ "ev": "openmic",
+ "ppl": 6,
+ "open": "records+21 cafe-19 library-20 studio-19 cinema+23",
+ "who": "rosalind:stroll 15,5 | sol:stroll -57,3 | basil:evhost -20,7 | monty:work in cinema 38,14 | juniper:skate 80,26 | mabel:stroll 13,5 | reed:skate 94,25 | barnaby:rest hidden in fogwell 30,-52",
+ "act": "stocking shelves for Hank",
+ "asleep": false,
+ "top": [
+  "sneaking up on Krampus to say boo 8%",
+  "looking at the gum wall 7%",
+  "eating cold snacks on the moving box 7%",
+  "adding a very small gum 6%"
+ ],
+ "card": [],
+ "wx": "cloudy"
+}
+sun 20:48 {
+ "on": null,
+ "ev": null,
+ "ppl": 0,
+ "open": "records+21 cafe-19 library-20 studio-19 cinema+23",
+ "who": "rosalind:stroll 15,5 | sol:stroll -57,3 | basil:work -14,17 | monty:work in cinema 36,13 | juniper:stroll -57,5 | mabel:stroll 13,5 | reed:rest hidden in fogwell 30,-52 | barnaby:rest hidden in fogwell 30,-52",
+ "act": "stocking shelves for Hank",
+ "asleep": false,
+ "top": [
+  "eating cold snacks on the moving box 13%",
+  "napping expertly 10%",
+  "reading in the armchair 10%",
+  "scribbling notes on the moving box 8%"
+ ],
+ "card": [],
+ "wx": "cloudy"
+}
+YR.err undefined FL 0 errs 0 []

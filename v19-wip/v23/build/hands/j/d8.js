@@ -1,0 +1,1 @@
+await boot();await go(61.6,88,1.0);let y=0,n=0;const R=[];for(let i=0;i<16;i++){await sim(14,0,.06);const s=await ev(`(()=>{const f=x=>{const m=String(x);return m};window.__mf=window.__mf||0;return [G.mode,G.act&&G.act.doing,G.act&&G.act.fx,moS.on?1:0,G.sleep?1:0,mocha.visible?1:0,+G.x.toFixed(0),+G.z.toFixed(0),SNW.far?SNW.far():'-']})()`);R.push(s)}log(R.join('\\n'));

@@ -1,0 +1,3 @@
+const t0=+(await ev('T'));log(await K.tap('One more',8));await W(500);await K.shot();const B=JSON.parse(await ev('JSON.stringify((b=>[b.x,b.z,b.r])(SNW.L.slice().sort((a,b)=>b.r-a.r)[0]))'));const Y=JSON.parse(await ev('JSON.stringify([YOU.x,YOU.z])'));const ux=Y[0]-B[0],uz=Y[1]-B[1],l=Math.hypot(ux,uz)||1;log(B,Y);
+log(await roll_([[B[0]+ux/l*5,B[1]+uz/l*5]],1.0,30,2.2,1),await J());log(await roll_([[B[0],B[1]]],.4,30,2.2,1),await J());
+for(let i=0;i<34;i++){await K.shot();await W(450);if(i==1)await K.up();if(await ev('SNW.ed?1:0')==='1')break}await W(2500);await K.shot('face');log('game seconds',(+(await ev('T'))-t0).toFixed(1),await J());await K.said();

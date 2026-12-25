@@ -1,0 +1,1 @@
+K.tag='b4';log(await p.evaluate(()=>{const e=document.elementFromPoint(362,805);return [e&&e.id,e&&e.className&&String(e.className),document.body.className]}));await tapAt(356,800);await W(1500);await shot('bag');await ui();

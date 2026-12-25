@@ -1,0 +1,5 @@
+cd /tmp/claude-0/s/506499491324/scratchpad/v23/build/body; J=$PWD/${1:-j4}/test; O=$PWD/f/${2:-v1}
+SN="WEATHER.kind='snow';WEATHER.t=9999;try{KR.metNow&&KR.metNow()}catch(e){}"
+CW=250 CH=300 W=330 H=396 PRE=30 node t/ba.js $J $O-cold 2026-12-28 18.5 12 75 "$SN;YOU.x=13.6;YOU.z=6.1;YOU.yaw=Math.PI;stp(500);window.ZP=()=>{const P=__PX.P;(window.ZF||P.filter(p=>!p.on&&!p.role).slice(0,3)).forEach((p,i,a)=>{window.ZF=a;if(!p.on)__PX.put(p,[12.35,14.85,16][i],[6.2,6.15,6.4][i],Math.PI);p.t=200;p.st='view';p.ry1=Math.PI;p.life=9;p.poi={k:'view',x:p.x,z:p.z,ry:Math.PI,by:p}});YOU.x=13.6;YOU.z=6.1;YOU.yaw=Math.PI};ZP();stp(60);1" "ZP()" "14.0,1.65,1.75,14.1,1.2,6.2,52" 6 > $O-cold.log 2>&1
+CW=250 CH=320 W=330 H=422 PRE=30 node t/ba.js $J $O-fire 2026-12-28 18 8 60 "$SN;YOU.x=-33.4;YOU.z=34.8;YOU.yaw=3.9;__mocha.cam({yaw:3.9,tx:-33,tz:35});CTL.h=3.9;stp(1500);1;;__mocha.you(MFI.x-.62,MFI.z-1.02);YOU.yaw=Math.atan2(MFI.x-YOU.x,MFI.z-YOU.z);stp(400);$(cat t/who.txt)" "1" "-34.7,1.9,36.0,-37.75,1.08,38.2,46" 4 > $O-fire.log 2>&1
+X=49 Z=-5 K=20 node t/talk.js $J $O-talk 2026-12-28 14.5 otis 'ask;kind;joke;no' > $O-talk.log 2>&1

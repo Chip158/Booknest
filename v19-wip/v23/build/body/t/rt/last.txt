@@ -1,0 +1,40 @@
+open body/jf/test 2026-12-28T18:06:00 9.7s
+ui: 📬 A package from Mom & Dad just came for Mocha! [15,72,358,51]
+walk 71.3
+{"clk":"18:08:02","you":[-36.8,39],"mode":"walk","in":0,"kr":null,"krd":107.9,"mo":["reading in the armchair","activity",39.4,41.9],"tk":false,"f6":false,"vy":0,"xc":"","hg":"","hh":0,"cam":null,"lv":0}
+NO BUTTON Later 
+[14.6,null,0,2.3,"pant",[]]
+NO BUTTON Later 
+[15.9,null,0,1,"pant",[]]
+NO BUTTON Later 
+[17.6,"fire",1,0.5,"",[]]
+tap Later 265,659,65,44
+[19.3,"fire",1,0.5,"",[]]
+NO BUTTON Later 
+[20.9,"fire",1,0.5,"",[]]
+NO BUTTON Later 
+[22.7,"fire",1,0.5,"",[]]
+NO BUTTON Later 
+[24.2,null,0,4,"",[]]
+NO BUTTON Later 
+[26,null,0,3.6,"",[]]
+NO BUTTON Later 
+[27.6,null,0,2,"",[]]
+NO BUTTON Later 
+[29.2,null,0,0.4,"",[]]
+NO BUTTON Later 
+[31.1,"fire",1,0.5,"",[]]
+    27.1 | toast | 📬 A package from Mom & Dad just came for Mocha!
+    27.1 | toast | 📬 Mocha got a letter!
+    27.1 | toast | 🎁 Mocha opened his present from Mom & Dad: a red holiday hat with a pom-pom, a snow globe with a tiny lighthouse inside and 25 coins
+    31.8 | toast | 🎄 The fire is going, and nobody opened anything without you. Christmas can wait
+    43.8 | ~thought | ooh, Lighthouse Lullaby 📻
+    63.0 | ~thought | boo-doo-doo ♪
+    99.3 | ~thought | Harbor Jazz 91.3, my favorite
+    102.7 | ~thought | it waited for me
+    131.9 | ~thought | one more minute
+    157.1 | ~thought | paper stars in the window. they're trying so hard
+    221.4 | ~thought | mm.
+[0,0,"","",{"fire":2},{"sky":1,"stomp":3,"hum":3,"notice":1,"look":4,"cheek":1,"shiver":2,"sigh":1,"watch":1,"kick":1}]
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v23/build/body/t/rt/p/pl_sheet1.jpg 14
+errs 0 

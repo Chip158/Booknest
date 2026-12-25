@@ -1,0 +1,5 @@
+// node plane.js OUT secs : in the plane over the town: her engine as air built it, through our hook
+const {run}=require('./eng'),fs=require('fs'),V='/tmp/claude-0/s/506499491324/scratchpad/v23/';const [out,secs]=process.argv.slice(2);
+const s=fs.readFileSync(V+'build/air/p3-life.js','utf8'),i=s.indexOf('const snd=on=>'),j=s.indexOf('}}catch(e){}};',i)+13,crowd=n=>({on:1,ready:1,P:Array.from({length:n},(_,i)=>({on:1,x:Math.cos(i*2.4)*(4+i*.9),z:Math.sin(i*2.4)*(3+i*.3)})),TR:{out:1,x:-40,v:0}});
+const extra="var OTR={F:{on:1,y:1.2,vy:0,jr:0,ph:'out',rpm:10,at:0,sn:null}};{const F=OTR.F;"+s.slice(i,j)+";OTR.snd=snd}";
+(async()=>{fs.mkdirSync(out,{recursive:true});await run({secs:+secs,out:out+'/fx',block:V+'build/sound/sound.js',extra:extra+';window.__OTR=OTR;',date:'2027-01-05',hour:'16:20',px:crowd(12),each:(E,P,t)=>{const O=P.window.__OTR,F=O.F;F.rpm=t<17?Math.min(34,10+t*5):28;F.y=1.2+Math.max(0,t-6)*2.2;F.y=Math.min(26,F.y);F.vy=t>6&&t<17?2.2:0;F.ph=t<6?'out':'air';O.snd(1)}});process.exit(0)})();

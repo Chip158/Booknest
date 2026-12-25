@@ -1,0 +1,17 @@
+p='src/body.js';s=open(p,encoding='utf8').read()
+def one(a,b):
+    global s
+    n=s.count(a)
+    if n!=1:raise SystemExit('NOT ONCE %d: %s'%(n,a[:110]))
+    s=s.replace(a,b)
+one("const q=u.wk,F=q.F;if(!F||q.bn!==1||!q.near.visible)return;const A=q.near.geometry.attributes.aF,a=A.array,","const q=u.wk,px=u.px,F=px?q.Ff:q.F;if(!F||!px&&(q.bn!==1||!q.near.visible))return;const A=(px?u.lod1:q.near).geometry.attributes.aF,a=A.array,")
+one("if(p.bO!==p.nm){p.bO=p.nm;p.oX=p.oY=0;","if(p.bO!==p.nm||a[p.b*2]!==p.ux||a[p.b*2+1]!==p.uy){/* somebody drew this eye anew: it stands in the middle again */p.bO=p.nm;p.oX=p.oY=0;")
+one("X=Math.round(X);Y=Math.round(Y);const dx=X-p.oX,dy=Y-p.oY;if(!dx&&!dy)continue;","X=Math.round(X);Y=Math.round(Y);const dx=X-p.oX,dy=Y-p.oY;if(!dx&&!dy){p.ux=a[p.b*2];p.uy=a[p.b*2+1];continue}")
+one("a[k]+=dx;a[k+1]+=dy}lo=","a[k]+=dx;a[k+1]+=dy}p.ux=a[p.b*2];p.uy=a[p.b*2+1];lo=")
+one("g=q.near.parent;if(!g)return;if(!q.near.visible){","px=u.px,g=px?px.g:q.near.parent;/* the passers-by share one mesh; their joints are their own */if(!g)return;if(px?!(px.vis&&px.d<17):!q.near.visible){")
+one("G=q.near.geometry;if(q.prG===G)","G=q.near.geometry;if(q.ual.u.px)return[0,0];if(q.prG===G)")
+open(p,'w',encoding='utf8').write(s)
+p='src/hands.js';s=open(p,encoding='utf8').read()
+one("let pois=0,dt_=0;const PQ=[],spots=PX=>{pois=1;","let pois=0;const PQ=[],spots=PX=>{pois=1;for(const p of PX.P)p.u.px=p;/* the layer finds their joints, their eyes and their place by this */{const f=PX.ARMS.talk;PX.ARMS.talk=function(){if(!BDY.on)return f.apply(this,arguments)}}/* the one swinging arm: they talk with both hands now */")
+one("PX.ready&&PX.CA.length>40)","PX.ready&&PX.P.length&&PX.CA.length>40)")
+open(p,'w',encoding='utf8').write(s)

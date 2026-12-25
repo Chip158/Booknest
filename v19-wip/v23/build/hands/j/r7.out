@@ -1,0 +1,22 @@
+open nds/all/test 2027-01-09T19:36:00 9.5s
+10.5
+ui: 🚶 [60,740,44,44] | 2 [360,774,22,22] | 🎣 [174,598,20,20] | Borrow Gus's rod [200,593,124,26]
+tap Borrow 245,608,185,45
+true
+bite after 63.2 ["bite",null,null,null,null,"ling",0,null]
+fight 40.0 ["land",0,1,0.4466577148107117,1.6946026588990826,"ling",0,null]
+ui: Lingcod season in Puget Sound is May 1 to June 15, so outsid [25,654,340,167] | Lingcod [41,668,308,22] | 2 ft 6 · you had never met one [41,692,308,18] | Back he goes [41,764,308,46]
+tap Back he 195,787,308,46
+true
+tap Pack 326,801,94,46
+true
+[0,null,{"ling":30},20270109,[],[]]
+    40.2 | gus | half?
+    44.2 | bea | half
+    47.6 | toast | Gus: "take it! tonight it costs nothing. the fish pay"
+    47.7 | gus | the big half?
+    51.4 | bea | there's no big half
+    55.2 | gus | there's always a big half
+[]
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v23/build/hands/rt/p/r8_sheet4.jpg 20
+(192.5s)

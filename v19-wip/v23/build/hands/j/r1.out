@@ -1,0 +1,6 @@
+errs 0 
+open nds/all/test 2027-01-09T15:18:00 12.2s
+[51.8,61.6,null,0,null,[],null,false,"lmparr",null,null]
+ui: 
+{"clk":"15:19:11","you":[51.8,61.6],"mode":"walk","in":0,"kr":null,"krd":10.6,"mo":["taking the soup to Mabel","travel",34,54],"tk":false,"f6":false,"vy":0,"xc":"","hg":"","hh":0,"cam":"lmparr","lv":0}
+(72.5s)

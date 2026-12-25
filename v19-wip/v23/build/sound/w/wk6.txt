@@ -1,0 +1,131 @@
+YR undefined ["c","tonight","late","evening","w","glow","mark","go","moved"]
+tue 19:42 {
+ "on": [
+  "trivia",
+  true,
+  "Café Trivia",
+  "trivia is on. i can hear rosalind thinking. come with me?"
+ ],
+ "ev": null,
+ "ppl": 0,
+ "open": "records+20 cafe+22 library+20 studio-19 cinema+23",
+ "who": "rosalind:work -38,8 | sol:rest hidden 18,65 | basil:work in records -13,18 | monty:work in cinema 48,12 | juniper:work in cafe -32,18 | mabel:work in bookstore 8,19 | reed:skate 80,26 | barnaby:rest hidden in fogwell 30,-52",
+ "act": null,
+ "pe": 0.025,
+ "asleep": false,
+ "top": [
+  "visiting Mabel 74%",
+  "reading in the armchair 3%",
+  "playing café trivia 3%",
+  "using the library computer (none at home yet) 2%"
+ ],
+ "card": [
+  "shift:juniper | Juniper could use a hand at Drizzle & Bean Café. | walk to Drizzle & Bean Café",
+  "yr:trivia | Café Trivia is on right now, until 9:30pm. | go there"
+ ],
+ "wx": "rain"
+}
+thu 18:42 {
+ "on": [
+  "artwalk",
+  true,
+  "Art Walk",
+  "sol has three pictures out there, and he is pretending not to look. come with me?"
+ ],
+ "ev": null,
+ "ppl": 0,
+ "open": "records+20 cafe+19 library+20 studio+22 cinema+23",
+ "who": "rosalind:work -38,7 | sol:work in studio 47,-32 | basil:work in records -14,18 | monty:work in cinema 47,13 | juniper:work in cafe -32,18 | mabel:work in bookstore 9,19 | reed:skate 80,26 | barnaby:stories -55,-7",
+ "act": null,
+ "pe": 0.1225,
+ "asleep": false,
+ "top": [
+  "finding the window seat warm 21%",
+  "strolling the Art Walk 12%",
+  "checking the mail 6%",
+  "waiting by the first lamp 6%"
+ ],
+ "card": [
+  "shift:juniper | Juniper could use a hand at Drizzle & Bean Café. | walk to Drizzle & Bean Café",
+  "yr:artwalk | Art Walk is on right now, until 9:30pm. | go there"
+ ],
+ "wx": "rain"
+}
+sat 18:30 {
+ "on": [
+  "arcade",
+  true,
+  "The arcade",
+  "too much weather for a walk by the water. the arcade is warm and it goes beep. come with me?"
+ ],
+ "ev": null,
+ "ppl": 0,
+ "open": "records+20 cafe+19 library+20 studio+19 cinema+23",
+ "who": "rosalind:work -37,6 | sol:work in studio 47,-32 | basil:work in records -15,18 | monty:work in cinema 47,13 | juniper:work in cafe -32,18 | mabel:work in bookstore 10,19 | reed:skate 80,26 | barnaby:stories -55,-7",
+ "act": null,
+ "pe": 0,
+ "asleep": false,
+ "top": [
+  "visiting Mabel 74%",
+  "finding the window seat warm 9%",
+  "stocking shelves for Hank 1%",
+  "browsing books 1%"
+ ],
+ "card": [
+  "shift:juniper | Juniper could use a hand at Drizzle & Bean Café. | walk to Drizzle & Bean Café",
+  "yr:arcade | Too much weather tonight. The arcade is warm, loud, and open until eleven. | go there"
+ ],
+ "wx": "rain"
+}
+sun 18:54 {
+ "on": [
+  "openmic",
+  true,
+  "Open Mic",
+  "somebody is singing. it is brave. come with me?"
+ ],
+ "ev": null,
+ "ppl": 0,
+ "open": "records+21 cafe+19 library+20 studio+19 cinema+23",
+ "who": "rosalind:work -37,6 | sol:work in studio 47,-32 | basil:work -20,7 | monty:work in cinema 46,13 | juniper:work in cafe -33,18 | mabel:work in bookstore 10,19 | reed:skate 80,26 | barnaby:stories -55,-7",
+ "act": null,
+ "pe": 0.0275,
+ "asleep": false,
+ "top": [
+  "visiting Rosalind 77%",
+  "at the Open Mic 3%",
+  "reading in the armchair 2%",
+  "hunting for mysteries 1%"
+ ],
+ "card": [
+  "shift:juniper | Juniper could use a hand at Drizzle & Bean Café. | walk to Drizzle & Bean Café",
+  "yr:openmic | Open Mic is on right now, until 8:30pm. | go there"
+ ],
+ "wx": "rain"
+}
+mon 19:00 {
+ "on": [
+  "pier",
+  true,
+  "Reed on the pier",
+  "reed is still on the pier. the big one with the button eye was seen. come with me?"
+ ],
+ "ev": null,
+ "ppl": 0,
+ "open": "records+20 cafe-19 library+20 studio-19 cinema+23",
+ "who": "rosalind:work -37,5 | sol:rest hidden 18,65 | basil:work in records -13,18 | monty:work in cinema 46,14 | juniper:close in cafe -26,16 | mabel:work in bookstore 10,19 | reed:fish -66,18 | barnaby:stories -55,-7",
+ "act": null,
+ "pe": 0.04,
+ "asleep": false,
+ "top": [
+  "reading in the armchair 9%",
+  "shelving books for Mabel 8%",
+  "waiting by the first lamp 7%",
+  "checking the mail 5%"
+ ],
+ "card": [
+  "yr:pier | Reed stays on the pier until ten. The big one with the button eye was seen. | go there"
+ ],
+ "wx": "rain"
+}
+YR.err undefined FL 0 errs 0 []

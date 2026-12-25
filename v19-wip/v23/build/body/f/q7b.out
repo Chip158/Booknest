@@ -1,0 +1,14 @@
+init 1
+pippin -44.4,-6.9 sit near dale 7.5
+clem -42.0,38.2 stand near hollis 9.6
+hollis -42.0,28.6 stand near clem 9.6
+ambrose 34.2,-64.3 stand near birch 81.9
+morel 21.0,93.6 reach near krampus 43.6
+honey -22.2,27.2 stand near marigold 14.8
+reed 79.9,25.8 stand near odalie 4.7
+odalie 84.5,25.0 stand near reed 4.7
+marigold -27.0,41.2 stand near honey 14.8
+dale -36.9,-6.7 stand near pippin 7.5
+birch -24.2,-6.8 reach near dale 12.7
+krampus 42.9,55.9 read near morel 43.6
+nopic 0 err undefined [object Object] 0 0 

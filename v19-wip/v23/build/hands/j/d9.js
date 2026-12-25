@@ -1,0 +1,4 @@
+await boot();await go(67,87,1.57);await sim(14);
+await ev(`SNW.L.slice().forEach(b=>{b.m.visible=false});SNW.L.length=0;SNW.mk(60,87.2,.62);SNW.mk(65,87,.40);1`);log(await ev('[G.mode,G.act&&G.act.doing,G.x,G.z,moS.on,mocha.visible,SNW.far(),placeAt(G.x,G.z)]'));await sim(.3);await fgrab();
+log(await roll([[60,87.2]],{film:8}));for(let i=0;i<16;i++){await sim(.7);await fgrab();log(await ev('[SNW.mo&&SNW.mo.ph,SNW.mo&&SNW.mo.far,+G.x.toFixed(1),+G.z.toFixed(1),mocha.visible,!!SNW.ed,SNW.err,+mocha.position.y.toFixed(2)]'));if((await ev('!!SNW.ed'))==='true')break}
+await sim(1.6);await fgrab();await ev('SNW.ed.n=2;1');await sim(.3);await wt(400);await tap(330,38);await sim(3);await fgrab();for(let i=0;i<6;i++){await sim(1.5);await fgrab();log(await ev('[SNW.mo&&SNW.mo.ph,+G.x.toFixed(1),+G.z.toFixed(1),G.mode,moS.on,mocha.visible,CAM.cur&&CAM.cur.owner]'))}await fend('d9-far',8);await says();

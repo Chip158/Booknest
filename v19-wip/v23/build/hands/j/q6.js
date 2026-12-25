@@ -1,0 +1,1 @@
+log(await ev(`JSON.stringify([SNW.L.map(b=>[b.x,b.z,b.r]),SNW.err,SNW.sd,SNW.lock,eyScene(),!!KR.on,KR.on&&KR.on.k,HH.on,SNW.sc_,SNW.sq,SET.snq,YOU.x,YOU.z,SNW.n,trees.filter(t=>Math.hypot(t.x-55.1,t.z-67.4)<3).map(t=>[t.x,t.z]),YOU.seat?1:0,SK.on])`));K.sheet(8,240);

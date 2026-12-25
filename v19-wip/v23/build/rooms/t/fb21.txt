@@ -1,0 +1,12 @@
+f21-cinema|cinema|snow|21||24
+f21-studio|studio|snow|21||24
+f21-phones|phones|snow|21||24
+f21-bikes|bikes|snow|21||24
+f21-station|station|snow|21||24
+f21-arcade|arcade|snow|21||24
+f21-townhall|townhall|snow|21||24
+f21-bakery|bakery|snow|21||24
+f21-threads|threads|snow|21||24
+f21-nursery|nursery|snow|21||24
+f21-evergreen|evergreen|snow|21||24
+f21-lantern|lantern|snow|21||24

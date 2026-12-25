@@ -1,0 +1,4 @@
+K.tag='f1';await opn(16.2,'2026-12-28',{you:{x:-61.8,z:-12,yaw:-1.57}});K.files=[];
+await K.put(-61.8,-12,1.57);await ev('S.you.gear|=1;1');await W(2500);await K.shot();log(await ev('JSON.stringify(FSH.start({}))'));await W(2500);await K.shot();
+log(await ev(`(()=>{const rc=new THREE.Raycaster();rc.camera=camera;const L={};for(let y=-.6;y<.95;y+=.02)for(let x=-.95;x<=.95;x+=.03){rc.setFromCamera({x,y},camera);for(const h of rc.intersectObjects(scene.children,true)){let v=1;for(let p=h.object;p;p=p.parent)if(!p.visible)v=0;if(!v||h.object.isPoints||h.object.isSprite)continue;const n=(h.object.name||'')+'|'+(h.object.parent&&h.object.parent.name||'')+'|'+(h.object.userData.batch||'')+'|'+h.object.material.type;if(h.distance<24&&h.point.y>1.5){L[n]=L[n]||[0,[]];L[n][0]++;if(L[n][1].length<4)L[n][1].push(h.point.toArray().map(v=>+v.toFixed(1)).join(','))}break}}return JSON.stringify(L)})()`));
+K.sheet(2,380);

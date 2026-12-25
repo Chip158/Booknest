@@ -1,0 +1,1 @@
+K.tag='b3';await tapAt(362,805);await W(1500);await tap('Map',6);await W(1800);await shot('map');await tap('Take me there',6);await W(3500);await shot('there');await look();await W(9000);await shot('t2');await said();

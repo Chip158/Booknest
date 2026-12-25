@@ -1,0 +1,10 @@
+errs 0 
+open nds/all/test 2027-01-09T14:12:00 14.7s
+5/6 60.9
+[61.2,82.9,0.8,53.2,null,[],null,false,null,null,null]
+0/1 8.6
+ui: 🚶 [60,740,44,44] | 2 [360,774,22,22] | ⛄ [36,511,21,21] | Roll it [63,507,41,25]
+[54.4,78.8,null,62.7,null,[],null,false,null,null,null] [0.9599999999999999,0,[[53.7,77.8,0.8],[94.2,41.2,0.25],[-27,75.5,0.25]]]
+[]
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v23/build/hands/rt/p/s2_sheet7.jpg 17
+(175.3s)

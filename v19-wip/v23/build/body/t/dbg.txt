@@ -1,0 +1,5 @@
+WEATHER.kind='cloudy';WEATHER.t=9999;YOU.x=-10;YOU.z=0;YOU.yaw=1.57;stp(500);JSON.stringify([BDY.pq.filter(q=>q.by).map(q=>[q.tc,+q.x.toFixed(1),+q.z.toFixed(1),q.by.i,q.by.st,q.by.walk]),__PX.P.filter(p=>p.on).map(p=>[p.i,p.st,p.walk,!!p.mate,!!p.dog,!!p.seat,!!p.umb,p.u.st.box,!!p.cup,!!p.map,p.leave,p.poi&&p.poi.k,p.role?1:0].join('/')),MFI.err])
+----
+(()=>{const o=[];for(let i=0;i<8;i++){stp(210);o.push(BDY.pq.filter(q=>q.by).map(q=>q.tc+q.by.i+q.by.st+q.by.walk+' '+Math.hypot(q.by.x-q.x,q.by.z-q.z).toFixed(1)+(q.by.u.al&&q.by.u.al.tp?'*':'')+(q.by.th||[]).map(t=>t.kind)).join(','))}return o.join(' | ')})()
+----
+JSON.stringify([BDY.pq.filter(q=>q.tc!=='fire'&&Math.hypot(q.x-YOU.x,q.z-YOU.z)<27).map(q=>[q.tc,+q.x.toFixed(1),+q.z.toFixed(1),__PX.lane(q.x,q.z,0).toFixed?+__PX.lane(q.x,q.z,0).toFixed(1):0]),BDY.W.sc])

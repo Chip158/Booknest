@@ -1,0 +1,2 @@
+K.tag='y1';await opn(14.4,'2027-01-09',{prof:'y1'});K.files=[];await K.tapAt(200,300);await W(1500);await ev('__LMP.arr=3;1');await K.put(54.9,62.6,3.14);await W(2000);await K.shot();log(await J());
+const t0=+(await ev('T'));log(await roll_([[55.1,67.4]],.75,15,0,1),await J());log(await roll_([[55.6,73],[57,78]],1.0,40,2.2,1),await J());log(await roll_([[62,81],[66,86]],1.2,40,2.2),'game seconds',(+(await ev('T'))-t0).toFixed(1),await J());await W(1600);await K.shot();

@@ -1,0 +1,12 @@
+f13-cinema|cinema|snow|13||24
+f13-studio|studio|snow|13||24
+f13-phones|phones|snow|13||24
+f13-bikes|bikes|snow|13||24
+f13-station|station|snow|13||24
+f13-arcade|arcade|snow|13||24
+f13-townhall|townhall|snow|13||24
+f13-bakery|bakery|snow|13||24
+f13-threads|threads|snow|13||24
+f13-nursery|nursery|snow|13||24
+f13-evergreen|evergreen|snow|13||24
+f13-lantern|lantern|snow|13||24

@@ -1,0 +1,3 @@
+K.tag='q6';await opn(19.6,'2027-01-09',{prof:'q5'});K.files=[];await W(6000);await K.tapAt(200,300);await W(1500);await ev('__LMP.arr=3;1');await K.put(-57.6,-12.2,1.57);await W(5000);log(await K.walk(-62.2,-12,.6,25));await W(800);
+const PS=()=>ev(`(()=>{return JSON.stringify([T.toFixed(1),FSH.on,FSH.err,YLD.g&&YLD.g.children.length,YLD.job?1:0])})()`);
+log(await K.tap('Borrow',8));for(let i=0;i<5;i++){await W(1000);log(await PS())}await K.shot();await W(3000);log(await PS());await ev('FSH.end();1');await W(800);log(await PS());await K.shot();await ev('FSH.start({r:FSH.RODS[0],force:1});1');await W(3500);log(await PS());await K.shot();await ev('FSH.end();1');K.sheet(3,380);

@@ -1,0 +1,5 @@
+WEATHER.kind='cloudy';WEATHER.t=9999;try{KR.metNow&&KR.metNow()}catch(e){};__mocha.you(-14,4.5);YOU.yaw=1.57;__mocha.cam({yaw:1.57,tx:-14,tz:4.5});CTL.h=1.57;stp(500);1
+----
+(()=>{const o=[];for(let i=0;i<5;i++){const a=BDY.acc,c=BDY.cnt;stp(120);o.push(((BDY.acc-a)/120).toFixed(2)+' ms, '+((BDY.cnt-c)/120).toFixed(1)+' calls')}return o.join(' | ')})()
+----
+JSON.stringify([FL.err||0,BDY.err,BDY.last,MFI.err,typeof LKX,typeof OTR])

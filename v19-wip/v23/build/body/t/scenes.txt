@@ -1,0 +1,7 @@
+(()=>{visitor.userData.al.tw=0;const r=ZH(600);return 'nothing on: '+r})()
+----
+(()=>{const o=[];for(const k of ['drcine','hrcine','yrcine','fly','snwc','b35fishing','plsing','krcine','skon','lteon']){document.body.classList.add(k);stp(15);o.push(ZH(500));document.body.classList.remove(k)}return o.join('\n')})()
+----
+(()=>{YOU.x=43.4;YOU.z=61.8;S.lmp=S.lmp||[0,0];__LMP.start();stp(20);const o=[];for(let i=0;i<4;i++)o.push(ZH(330));return 'LAMP '+o.join(' | ')})()
+----
+(()=>{stp(300);for(const k of ['krcine','lmpon'])document.body.classList.remove(k);YOU.x=-10;YOU.z=4.5;stp(60);OTR.F.go();stp(30);return 'FLY '+ZH(900)+' / '+OTR.F.ph+' '+OTR.F.on})()

@@ -1,0 +1,17 @@
+open nds/all/test 2027-01-09T15:18:00 3.4s
+0 [0.1,46.8,60.4,[43.4,8.1,54.9],"lmparr",1,null,0,null,null]
+1 [0.1,46.8,60.4,[88.5,31.6,81.5],"lmparr",1,null,0,null,null]
+2 [0.8,46.8,60.4,[88.5,31.6,81.5],"lmparr",1,null,0,null,null]
+3 [2.1,46.8,60.4,[88.5,31.8,81.3],"lmparr",1,null,0,null,null]
+4 [3.1,46.8,60.4,[87.5,31.2,80.3],"lmparr",1,null,3,null,null]
+5 [4,46.8,60.4,[83.3,27.7,78.2],"lmparr",1,null,3,null,null]
+6 [5.4,46.8,60.4,[72.3,17.9,73.4],"lmparr",1,null,3,null,null]
+7 [6.4,46.8,60.4,[64,11.2,69.6],"lmparr",1,null,3,null,null]
+8 [7.3,46.8,60.4,[55.8,5.5,65.9],"lmparr",1,null,3,null,null]
+9 [8.7,46.8,60.4,[52,2.7,64.1],null,2,null,3,null,null]
+10 [9.6,46.8,60.4,[51.8,2.6,64],null,2,null,3,null,null]
+touch 1 [10.1,46.8,60.4,[51.8,2.6,64],null,2,null,3,null,null]
+walk 2/2 9.4 [13.5,51.4,63.4,[56.2,2.7,67],null,2,null,3,null,null]
+to the ball and on 3/3 28.7 [23.2,57.3,76.9,[61.8,5.9,82],null,2,0.8,3,null,null]
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v23/build/hands/rt/p/zz_sheet1.jpg 13
+(83.2s)

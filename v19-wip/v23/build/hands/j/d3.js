@@ -1,0 +1,2 @@
+await boot();await go(61.6,88,1.0);await sim(.6);await manAt(60,87.2);await bring(2.4);await sim(.5);log(await ev('SNW.open(mm)'));await sim(2.4);await fgrab();await face(1);await done();await fend('d3-face-day',6);await says();log(await J1());
+await boot({hour:20.5});await go(61.6,88,1.0);await sim(.6);await manAt(60,87.2);await bring(2.4);await sim(.5);await fgrab();log(await ev('SNW.open(mm)'));await sim(2.4);await fgrab();await wt(1200);await sim(.5);await fgrab();await face(0);await fgrab();await done();await fend('d3-face-night',7);await says();

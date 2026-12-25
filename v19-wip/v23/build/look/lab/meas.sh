@@ -1,0 +1,3 @@
+#!/bin/bash
+# meas.sh DIR OUT cond...
+D=$1;O=$2;shift 2;for c in "$@";do PIC= timeout 600 node /tmp/claude-0/s/506499491324/scratchpad/v23/dir/meas5.js $D $c >> $O 2>&1;done;echo DONE >> $O

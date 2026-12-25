@@ -1,0 +1,3 @@
+K.tag='d1';await open({dir:'/dev/shm/sound/j6/test',date:'2027-01-17',hour:18.7,save:load(S14),prof:'c',fresh:1,dsf:1.5});
+await drag(60,300,330,420,900);await until("BOOT.shown||0",60);await W(9000);await shot('town');for(let i=0;i<30;i++){if(await p.evaluate(()=>window.__ev("camS.mode==='walk'&&!CAM.cur&&!(window.__LMP&&__LMP.arr===1)?1:0")))break;await W(2000)}await W(1500);await shot('street');await look();
+for(let i=0;i<4;i++){await tapAt(356,802);await W(1600);if(await p.evaluate(()=>window.__ev("F2U.fan?1:0")))break}await shot('bag');await tapAt(317,400);await W(1800);await shot('map');await tap('Take me there',6);await W(3500);await shot('mic');await look();await said();

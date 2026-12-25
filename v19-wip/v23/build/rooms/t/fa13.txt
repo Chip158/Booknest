@@ -1,0 +1,12 @@
+f13-home|home|snow|13||24
+f13-cabin|cabin|snow|13||24
+f13-neighbor|neighbor|snow|13||24
+f13-fogwell|fogwell|snow|13||24
+f13-cafe|cafe|snow|13||24
+f13-records|records|snow|13||24
+f13-bookstore|bookstore|snow|13||24
+f13-library|library|snow|13||24
+f13-market|market|snow|13||24
+f13-thrift|thrift|snow|13||24
+f13-grocery|grocery|snow|13||24
+f13-petstore|petstore|snow|13||24

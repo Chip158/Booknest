@@ -1,0 +1,15 @@
+YOU.x=-31;YOU.z=37.5;stp(200);1
+----
+(()=>{const E=[];const N=NAV;let s=Object.keys(N).join(',');return s})()
+----
+(()=>{const L=[];for(let x=-41;x<=-20;x+=.4)for(let z=22;z<=41;z+=.4){let r=.5;while(r<4&&!COL.hit(x,z,r))r+=.1;if(r>1.9)L.push([+x.toFixed(1),+z.toFixed(1),+r.toFixed(1)])}return JSON.stringify(L.sort((a,b)=>b[2]-a[2]).slice(0,60))})()
+----
+JSON.stringify(SEATS.filter(s=>Math.hypot(s.x+30,s.z-33)<12).map(s=>[s.id,s.x,s.z,+s.yaw.toFixed(2),s.h]))
+----
+JSON.stringify(NAV.x?[...NAV.x].map((x,i)=>[i,+x.toFixed(1),+NAV.z[i].toFixed(1)]).filter(q=>Math.hypot(q[1]+30,q[2]-33)<14):0)
+----
+JSON.stringify([navFloor(-60,4),navFloor(-59.5,4),navFloor(-61,4),LM.railZ,RS&&Object.keys(RS).length])
+----
+JSON.stringify(LIGHTSPOTS.filter(l=>/fire|hearth/.test(l.kind)).map(l=>[l.pid,l.lx,l.ly,l.lz,l.kind]))
+----
+JSON.stringify([visitor.userData.wk.B,visitor.userData.wk.al,visitor.userData.wk.L.hs,LAMPS.pts.filter(p=>Math.hypot(p[0]-44,p[1]-63)<3)])

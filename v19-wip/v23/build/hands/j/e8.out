@@ -1,0 +1,11 @@
+loaded 27s mode activity reading in the armchair
+home {"lk":19,"fine":[1,119,449026],"inFine":0,"parts":6,"far":0,"tri":3316,"bad":0,"mx":3.4,"err":null}
+55 66 {"lk":19,"fine":[1,119,580631],"inFine":0,"parts":15,"far":0,"tri":7716,"bad":0,"mx":3.9,"err":null}
+-60 -12 {"lk":19,"fine":[1,119,550139],"inFine":0,"parts":15,"far":0,"tri":7716,"bad":0,"mx":3.9,"err":null}
+61.6 88 {"lk":19,"fine":[1,119,466589],"inFine":0,"parts":22,"far":0,"tri":10456,"bad":0,"mx":3.9,"err":null}
+-101.6 69 {"lk":19,"fine":[1,119,516591],"inFine":0,"parts":22,"far":0,"tri":10456,"bad":0,"mx":3.9,"err":null}
+55 66 {"lk":19,"fine":[1,119,515138],"inFine":0,"parts":22,"far":0,"tri":10456,"bad":0,"mx":3.9,"err":null}
+film e8 3
+[null,null,null,null,null,82]
+errs 0  SNW/FSH/V21 [null,null,0,0]
+(33.0s)

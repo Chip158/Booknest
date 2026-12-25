@@ -1,0 +1,4 @@
+no/test snow west 136/189  east 117/221  corner 94/167  cafe 76/112  fog 96/94  gate 77/99  square 136/256  prom 64/87(yaw 1.2)  needle 47/109  alley 79/153  lookout 163/196(yaw -2.4) [81,{"geometries":1394,"textures":137},513,194] errs 0
+no/test eve west 153/326  east 127/247  corner 101/175  cafe 79/130  fog 99/124  gate 87/126  square 158/303  prom 73/98(yaw 1.2)  needle 56/109  alley 89/188  lookout 170/205(yaw -2.4) [81,{"geometries":1411,"textures":150},511,194] errs 0
+all/test snow west 158/286  east 106/218  corner 97/206  cafe 75/146  fog 97/120  gate 79/126  square 158/296  prom 69/114(yaw 1.2)  needle 52/113  alley 88/198  lookout 165/207(yaw -2.4) [81,{"geometries":1376,"textures":143},513,194] errs 0
+all/test eve west 145/219  east 119/231  corner 97/174  cafe 82/138  fog 99/108  gate 79/112  square 151/305  prom 69/114(yaw 1.2)  needle 52/109  alley 85/180  lookout 167/207(yaw -2.4) [81,{"geometries":1398,"textures":147},512,194] errs 0

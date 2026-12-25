@@ -1,0 +1,7 @@
+6.0
+singing 0
+[0,0,null,"openmic",null,null]
+    144.6 | MOCHA | (reads the mailbox) Sam… so THAT'S his name!
+    148.7 | ~thought | shoes off. well
+    186.8 | ~thought | reading. i could do it all day
+(87.4s)
