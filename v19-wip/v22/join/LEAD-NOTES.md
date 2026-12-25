@@ -18,3 +18,14 @@
 - looks' alpha repair is general (PATCH 'T': every opaque thing writes alpha 1 after the fog piece), so point 1 is covered by code; signs crisp in my pictures (market, cafe, cinema, Fogwell).
 - 9 starts 0 errors, 76 to 81 programs. dl2 x3 GONE 0. Views: only square 264/278k (morn, looking the other way) and 157/295k (eve) are near or over.
 - Seen by me: melting people keep crisp nose/eyes in a brown smear (square eve, Tamarack; gate fall, left edge); mailbox before him on the square; promenade two thirds sky with WATERFRONT cut; bare dark slabs in the snow at (-43.5,3.6).
+
+## 3 Round 2 joined (Dec 25, 10:39 UTC on)
+- all2.sh OUT [more edits.py] = town2.html + fix2/{perf,lens,look2,morn2,first,words,break} + more. fix3/lead/edits.py = my own repairs: jukebox and three other things leave the picture whole; his cabin: "outside" when closer than 55 cm to a side/back wall (OLD fault, same line in v18: the live game has it too); window frames inside the cabin.
+- tools/: alpha.js (scene alpha clean: 0 low points in ten views, eve and fall), melt.js (random walkable places, share of the picture that melts, what melts there; 390 views, 17 over 2.5 %), wallwalk.js (every room against its four walls: in or out), mb.js (one place, four pictures, what stands in the way), svrun.sh (save tests), rt/ (real-time player as shipped).
+- Leftover melting places (for the next round): (-31,23.5) bench/planter behind the notice board, (-32.5,-33.5) yard behind the gum alley, (11,80.5) Wendell's yard at night, (18.5,29.5) maple crown, Needle leg (-1,-77), (-25,89.5) hill.
+- Save tests: known leftovers, all seen before in round 1 too: 'big' (doors list at its cap, 1 oldest text), 'full' (1 of 67 photos when the storage is full), 'deny' (cookie message in the test page).
+
+## 4 TEST LINK 16 (Dec 25, 11:25 UTC)
+- c4 = all2.sh + fix3/lead/edits.py. Live as test artifact version 1798197928-fd16, files index.html + three.min.js + town-a65d7dd66d.js. The platform puts a 546-byte frame round index.html (the same as for link 15); that framed copy starts with 0 errors.
+- Played by me as shipped / with the test door: Christmas morning with two saves made in link 15 (7:54 and 9:15), all presents, Mocha's cup, out of the door, Krampus's BOO, talk, coal with the bow.
+- Seen for the next round: Mocha says "open it. open it. i'm not looking" and "ooh. shake it. no, don't shake it" twice within 15 s; coming out of the cabin the porch beams lie blurred across the picture for a moment; tag "Open the long one" slides 70 px while it grows (a very fast tap misses).
