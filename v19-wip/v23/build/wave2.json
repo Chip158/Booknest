@@ -1,0 +1,390 @@
+[
+ {
+  "key": "corner",
+  "ready": true,
+  "what_he_will_notice": "About Jan 4 he strikes the match as on every evening and the whole town holds its breath. The glass flares up, stumbles, says tk, and goes dark. The town stays dark and waits. Mocha, with big eyes, says \"oh\" and \"it's tired\", then steps under the post himself. After \"no. just brighter\" the light runs out from him down the whole street to the water, and somebody over there lights one back (\"they think i'm a lamp\"). On the mornings after that something new hangs on the post, right where the game opens. On the seventh evening everybody stands there, and at the end nobody wants the old lamp back. After that the first light of the town is his own lantern (\"Light yours\"). Late in the evening Mocha leans out beside his round window, which blinks twice, and his own porch lamp blinks back. Every good night hangs one more paper on a string across the road.",
+  "done": [
+   "The evening it breaks (new file d-break.js) starts only in his hand: after five lit lamps, never on a holiday, only when Mocha is there. Filmed in snow, rain, clear weather and July.",
+   "First real use of the lamp words pre, pause, add, off, src, lab, dim, look, free and mine: all work, also with the second-round lamp. far1 is no longer used by this card.",
+   "All seven evenings looked at as pictures: 2 to 8 in one row, 5 in snow and rain, 6 in rain, 7 in snow, July and landscape.",
+   "Evening 7: the neighbours come at dusk (before, Otis was missing until 19:05) and stand in a half circle so one sees faces. No heads before the plate. Wendell comes last and says 'hm.'. It starts by itself when he just stands there.",
+   "'Light yours': his lantern is dark at dusk and catches from the match, seen from the street. Whoever never hung a lantern lights the small paper ghost.",
+   "Good nights 1, 2, 9 and 10 filmed in snow and rain. The window goes dark and bright beside Mocha; the new paper is shown first, then the string up to him.",
+   "Mocha keeps every answer: S.gn.m, ten digits, and twenty lines that come back at least ten days later when they fit.",
+   "A bug outside this card cured: in the small-door scenes Mocha's own halo lay over his face like fog. It is now set right before each picture. Seen cured in my scenes; the other door scenes were not looked at.",
+   "By the clock Jan 4 to 12: once with every tag pressed, once with only the lamp pressed. Seven evenings in a row, finale included, 0 errors. The runs showed two bugs, both cured: a Krampus scene broke off evening one, and Mocha left the post when he had still been on his way to it. Repeated with card flow, then days 6 to 8 again with the final files.",
+   "Ignored or late: the chapter waits; an old start date moves on by one evening only. Page saved in the middle: evening kept, lamp not counted twice. Stick before the tk: nothing happened, the lamp waits.",
+   "Mocha away: the lamp burns as always. On a day of the chapter he takes no train or ferry; on the seventh evening he waits three days.",
+   "Power cut: the lanterns keep burning, the only light in the street.",
+   "Two phones on one save: evenings, papers and answers of both are united in a direct test of svUnion. A finished save went through the old game and back with nothing lost from hc, gn, lmp or the diary.",
+   "Final files started on Dec 28 18:00, Dec 31 23:58, Jan 6 12:00 (the game's own weather was drizzle), Apr 20 17:30 and Jul 20 new game: 0 console errors, FL.err 0. dup.js prints only 'done 1', tdz.js the same four lines."
+  ],
+  "left_out": [
+   "No small scenes for evenings 2 to 4: only the new thing on the post, the note, and what Mocha and the neighbours say.",
+   "No line on the Today card and no reminder, on purpose.",
+   "The chapter no longer starts without card lamp; the old start by itself was removed.",
+   "The eleven-view measurement (meas5) was not run. Four places on Maple Row were measured with and without my things instead."
+  ],
+  "numbers": "Cost of all things of this card, same place with and without (snow, 20:24, three times each): gate +2 draws / +4k triangles, Maple Row east +5 / +11k, west +5 / +12k, at the post +5 / +12k. The evening it breaks: 76 to 212 draws, 113 to 226k triangles, the sun's own picture counted. Programs 77 to 81, 0 new from this card. Points of light 526 of 640. Page: about +8 KB packed against the trial that was already in the join, about 4 KB more than allowed; measured before the last small changes, not again on the final files. The last joined page (body, look, rooms, speed, lamp, flow, corner) prints 2.82 MB gzip, over the 2.80 limit. Save: only S.gn.m is new, 10 letters.",
+  "best_pictures": [
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/corner/pics/1-evening-one-rain.jpg : the whole evening it breaks, in rain, from the match to 'that's the whole job'",
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/corner/pics/2-the-light-runs-from-him-snow.jpg : low behind Mocha, the light runs down the street, one lights back",
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/corner/pics/3-evening-seven.jpg : lamp mended, Wendell at the plate, 'good evening, everybody'",
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/corner/pics/10-evening-seven-landscape.jpg : the same evening in landscape, papers and plate (its second picture shows a stray bubble that is cured since)",
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/corner/pics/4-light-yours.jpg : his dark lantern catches the light, to the last picture of the two",
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/corner/pics/5-good-night-1-and-10.jpg : window, own porch lamp, Mocha beside his window, papers before the lanterns",
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/corner/pics/6-night-without-power.jpg : everything dark, only the lanterns burn",
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/corner/pics/7-evening-five-your-lantern.jpg : hanging his own lantern",
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/corner/pics/8-evening-six-rain.jpg : 'do they still need me?'",
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/corner/pics/9-evenings-2-to-8.jpg : the post on evenings 2 to 8 side by side"
+  ],
+  "still_wrong": [
+   "About 8 KB packed instead of 4. Cheapest cuts: the twenty remembered lines with their logic about 0.8 KB, the talks between neighbours about 0.65 KB.",
+   "On the first evening the post covers a corner of Mocha's face now and then while he bobs.",
+   "Passers-by can stand at the edge of the picture on evening one and in the first picture of evening seven.",
+   "At a second visit after 20:30 Mocha is sometimes already somewhere else or asleep; chair and lanterns are there.",
+   "In rain his umbrella still covers part of the post and of Mocha in the normal walking view; only in the scenes is it gone.",
+   "If a trip is already under way when the seventh evening comes, the finale waits for another evening."
+  ],
+  "not_proven": [
+   "Nothing ran in real time, on a phone or in Safari. No sound was heard, and there are three new small ones: the tk, a flicker, a soft rising chord.",
+   "The lines he says weeks later: conditions and dates checked, one triggered with forced dice (its words were not seen on the screen), none met in free play.",
+   "'ours don't know there is no power': the text was added after the picture of the power cut and has not been seen in play.",
+   "Good night from 18:30 on: built, not filmed.",
+   "A real switch between two phones: only the function that unites two saves was tested.",
+   "Most pictures are from builds shortly before the final one. After the last filmed scene only the no-trips rule was added.",
+   "Battery saver not looked at. Landscape only on evening 7.",
+   "The dates 14, 21 and 30 of the far lights together with 'Light yours' were not filmed."
+  ],
+  "for_the_lead": "1. Page size needs your decision: the last joined page prints 2.82 MB against 2.80. My card is about 4 KB over its allowance.\n2. Order: corner after lamp and before flow. Both edits I asked flow for are already in two/flow/evening.js: 'corner' in BUSY and HRT.wait() in next(). Without them Mocha's wish fetches the lamp away after about 70 s.\n3. No old line of the game is edited. Wrapped: lampK, svUnion, musCands, arrive, tPlan, tWhere, tripOk, localChoose, say, kSay, wSay, emoteB18, moPose, moPost, fsRender, hhLate, updateW, updateMocha, youUmbShow, b41Frame, BDY.hush, KR.busy, __LMP.pre.\n4. Changed at run time: TSP.krn11 (Krampus on Jan 5 stands about ten steps further west), __LMP.WAY.gate on evenings 2 to 7, __LMP.A and HM from evening 8 on.\n5. To see it quickly: a save with S.lmp=[5,yesterday], S.born at least two days ago, Jan 4 about 17:30. S.hc={i:7,d:1,s:0,c:2,a:1} gives the finale, i:8 gives 'Light yours'.\n6. Tools are in two/corner/t: lab.js with s/*.js films scenes, chapd.js runs the chapter by the clock, dates.js does the five starts. They expect the folder /dev/shm/corner.\n7. v24 owes two answers: who lights one back over the water (the plan says before Jan 25), and who 1926 was. The plate only shows the year and a mitten."
+ },
+ {
+  "key": "speed",
+  "ready": true,
+  "what_he_will_notice": "When the fog on the window goes, almost the whole town is already there: the clock tower, the brick houses round the square, shingles on the roofs, warm light and wet shine on the street. In the first wave the clock tower and those houses were missing or blinked for two to three seconds. Only the neon market sign still comes on about two seconds later. The fog stands much shorter than in the first wave. In the settings, \"How is your phone doing\" now also shows pictures a second right now and in the last flight, whether the sound is on, and what the town gave up to keep pace.",
+  "done": [
+   "The first view is built before the first picture. The start used to make Mocha's living room ready, then go outdoors and prepare the street a second time in unseen pictures. Now it reads the lens of the opening and builds what stands in it.",
+   "All late builders stand in one row (lateGo) instead of many timers firing together. Order: cloths and baking, houses by distance, frost, landmarks, market, gum wall, rooms. Together they get about a quarter of a picture, a third on a slow phone, more while he stands still.",
+   "Cheaper work: landmarks go into the town mesh by mesh, the wave picture is worked out in small pieces, only the shaders of the first view are handed over before the picture, two pictures behind the fog instead of four.",
+   "The brake of the far rule is off during the opening, because it took the clock tower away. The light on the ground stands from the first picture.",
+   "Far shapes give their memory on the chip back after the opening and once a minute: 437 far shapes before one clean-up, 57 after.",
+   "The sun's square moves in steps of 8 units instead of 4: 50 to 58 full redraws per round through town instead of 92 to 98.",
+   "Slow phone, 18 pictures a second on a held clock: the glow goes after 12 to 15 s, then one step about every 6 s. The order was right except the people, who came last because their place was missing in the first wave; town has repaired that in two/body. In a run with one step taken, grass came back about 45 s after the phone recovered and the glow after about 90 s.",
+   "Settings: four new rows in plain words (pictures right now, pictures in the last flight, sound, given up to keep pace).",
+   "Final joined build (body and rooms from this round, the others from the first wave) started without errors on Dec 28 18:00, Dec 31 23:58, Jan 6 (drizzle), Apr 20 and Jul 20 new game. dup.js prints only done 1, tdz.js four lines as before. On a build shortly before it, the shipped page opened without errors and lost graphics came back without errors."
+  ],
+  "left_out": [
+   "Goal 6 as written: the sun's next square is not drawn ahead of time, only about half as often.",
+   "Six times slowed processor: not run, only four times.",
+   "An hour of play: only three rounds through the town, about 4,500 pictures.",
+   "Maple Row was not made cheaper by me. The big otter piece no longer shows up in that view, so I sent air no note."
+  ],
+  "numbers": "Machine never quiet (load 11 to 17), so pairs right after each other; I cannot name a truly quiet pair. Seconds, with the page's own processor time in brackets. Most rows were measured on builds shortly before the final one.\nSTART.JS CASE, Dec 28 13:00: first picture old game 15.8 (2.77), 17.9 (2.69), 15.8 (2.89); now 16.9 (2.86), 19.8 (2.67), 14.3 (2.67); first wave 35.2 (3.49), one run. Difference to old in the three pairs: +1.2, +1.9, -1.5 s, so the limit of +.4 is met only within the noise (mean about +.5; processor time equal). Everything built: old 35.9, 44.0, 38.2; now 35.0, 42.0, 29.9; first wave 66.5. That is inside +4 s.\nJUL 20 14:00 on the software chip, one pair: first picture old 16.1 (2.39), now 23.8 (2.91), first wave 34.0 (3.54). GOAL MISSED by far. Everything built: old 49.3, now 32.9, first wave 71.8.\nJUL 20 like a phone (drawing free, shaders beside), two pairs: first picture old 9.2 and 6.6, now 8.8 and 9.0, first wave 13.9 and 10.1; processor time about +.5 s over old. Everything built: old 17.2 and 14.0, now 17.6 and 18.4 (the second is +4.4).\nDEC 28 WITH THE OPENING, like a phone, processor 4 times slower, final code: first picture old 33.0 and 30.3, now 37.3 and 26.3, first wave 54.3 in an earlier round. Processor time from town built to first picture: old 2.6 and 3.2, now 5.1 and 4.6, first wave 12.6. Everything built: old 81.2 and 68.6, now 81.7 and 54.8.\nSMOOTHNESS, first 9 to 10 s after the fog, film on a held clock at 30 a second: longest picture 66 to 83 ms on the loaded machine, median about 15; the very first picture (150 to 230 ms) and the ones I photographed are not counted in that.\nWALKING, draws / thousand triangles: Dec 24 19:30 west 156/220, east 128/201, corner 105/171, square 140/230, Maple Row 202/217. Dec 31 19:30 west 153/190, square 141/229, Maple Row 189/214. Maple Row over all my runs 189 to 207 draws, limit 195.\nPrograms 81 in winter, 78 else. Shapes on the chip about 1,190 after the opening and thirteen views, limit 950. Memory over three rounds 274, 278, 278 MB, shapes 1,263, 1,351, 1,348.\nPage 2.80 MB packed with body and rooms of this round; my card adds nothing measurable.",
+  "best_pictures": [
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/speed/pic/before-after-opening.jpg: Dec 28 evening, .5 to 2.5 s after the fog; first wave above, now below",
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/speed/pic/july-first-two-seconds.jpg: new game in July, everything stands from the first picture",
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/speed/pic/opening-dec28-day.jpg: the whole opening by day down to the street",
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/speed/pic/settings.png: the rows under How is your phone doing (three wordings were shortened after this picture)"
+  ],
+  "still_wrong": [
+   "Jul 20 first picture on this machine's software chip is about 7.7 s later than the old game under load. My explanation, not measured separately: the old game opened in a room, now the whole town is the first picture and the software chip has to translate its shaders.",
+   "With a four times slowed processor the start still costs 1.4 to 2.5 s more processor time before the first picture than the old game.",
+   "Late pieces are not proven under 8 ms. Only the gum wall was measured as best of four (about 8 ms at most). Under load landmarks, houses and frost took 12 to 20 ms, in single cases up to 49, cloths and rooms up to 50. One rug in the rooms' picture sheet took 42 ms.",
+   "Single pictures of 50 to 80 ms remain in the first ten seconds, mostly in old stages (b41, b19, mocha).",
+   "Maple Row is at or slightly over its limit of 195 draws.",
+   "Shapes on the chip are over 950.",
+   "The opening goes above its budget of 300 thousand triangles for some seconds (up to about 327 in my counts), because I switched the brake off there.",
+   "At the end of the evening opening Mocha stands right behind the player's head (nye's point 9)."
+  ],
+  "not_proven": [
+   "No real phone, no Safari. The phone-like runs pretend a quick chip and shader translation beside the page.",
+   "The lamp ritual and the plane at 18 pictures a second were not watched, only the opening's clock.",
+   "That nothing he holds disappears on a slow phone: I only know the seven steps by name and place, I did not test with rod, ball or stick in hand.",
+   "Steps coming back after the phone fell to the battery level: not seen.",
+   "The rows for the last flight and for a running sound were never seen filled, only their empty state.",
+   "Work per picture while walking: single runs of 9 to 19 ms median on a loaded machine, no clear gain or loss against the first wave.",
+   "The new steps of the sun's square were counted, but I did not compare shadows picture by picture.",
+   "Landscape, High and Ultra, battery saver and starting with 'Mocha' instead of the town from above were not looked at."
+  ],
+  "for_the_lead": "1. Page size: with everybody's working folders of about 20:05 the joined page was 2.82 MB packed, over 2.80. Somebody has to take something out. That build started without errors on Dec 28, Dec 31 and Jul 20.\n2. Order: layer.py must run after all cards and kit.py on the finished page, as with24.sh does. layer.py changes many old lines and stops with a message if one no longer fits. Three lines of other cards are changed only if their text is still there: one of look (frost), two of lamp. If it prints 'speed: not found', the game still works, only the start is slower.\n3. nye has my note: LMP.arr=1 and LMP.L must be set in the first tick, as now, because my start reads the lens from there.\n4. New late work of any card: lateGo('name',fn), where fn does 2 to 4 ms and calls lateGo again. Tests: lateGo.no=1 stops the row, lateGo.log counts.\n5. Please judge the July start on a real phone or a quiet machine before you call goal 1 done; I call it met for Dec 28 within noise and missed for Jul 20.\n6. Useful tools in two/speed/t: sf.js (film of the first seconds on a held clock), pair2.js (pairs with processor time), slow.js (slow phone), views.js (thirteen views), hold.js (one browser place for a whole list of tests)."
+ },
+ {
+  "key": "nye",
+  "ready": true,
+  "what_he_will_notice": "At 23:59:46 on New Year's Eve the lens lifts off the promenade. On \"10\" the Needle goes dark. Then he looks up the whole lit Main Street behind himself and Mocha, and with every number the dark comes one block closer, until Mocha says \"one!\" lit only by candles. On zero a huge gold firework opens over the street, the lens flies back, and the light runs up the town under it. Then it swings past the big wheel to the bay. Every other evening the lamp now ends in one picture: Mocha, white, and him side by side under the burning lamp, the lit street behind them.",
+  "done": [
+   "Midnight on the promenade is new, one single take. The numbers walk down Main Street towards him (10 the Needle, then 9 to 3 the street block by block, 2 the WATERFRONT letters, 1 the lamps at the rail). Sky, snow, shop signs, hearth windows and shop lamps go dark with them. Looked at many times by the stepped clock and once in real time with real touches",
+   "The breath and zero: the letters over the street vanish in the dark, only stars, candles and Mocha are left. The first firework is heard at once, the light comes back from the water. The show, the look past the wheel and the waving ghost follow. The lens stays with it until second 97; a tap or a push of the stick gives him the street back",
+   "From everywhere else: straight up over his roof, then over Main Street. Seen from his street, his door (whole show in real time), Main Street, the ice and the foot of the Needle",
+   "Found by testing: Mocha could be on an overnight train trip on Dec 31. No trip may touch Dec 31 16:00 to Jan 1 1:30 now, and a running one comes home before",
+   "No glyphs over Mocha's or his head from -62 s to +100 s. The names under the numbers have a dark halo. The tails of the fireworks are lines, no longer rows of dots",
+   "At -14 s whatever is open closes (map and diary seen), and a thumb on the stick lets go. Who stands at one of the two outer paper tables is moved to the free middle 18 s before, by one soft cut (both tables seen)",
+   "Opened 12 s before midnight, 5 s after it and at 00:30: they wait for him and count from ten again (all three seen). In his cabin the room darkens with the numbers, and 'Look outside' brings him to the rockets (real time)",
+   "Mocha comes along when he presses 'Go down to the water' beside him. The lamp button waits while that sign is up and in the last 46 seconds of the year",
+   "Sounds measured for a phone speaker, loudest 0.1 s: page turn -41, bursts -35, crackle -49 (was -58), cheer -44 (was -49), bells and horns -45. 0 clicks",
+   "Lamp: every evening ends in one picture of the two of them. Mocha is white beside the glass, no umbrella during the match. Neighbours in front of them are not drawn (proved with and without). Seen in rain, fog, clear weather and on its side",
+   "Lamp on day ten: 8.6 s plus the last picture, with a soft cut to the water, so the answer over there is seen every evening. The long flight comes only on evenings 1, 2, 3, 7, 14, 21, 30",
+   "The opening view in the evening is warmer in his street (six more spots in the painted light, no draw)",
+   "New game: the card 'What should we paint on your mailbox?' lay over the lamp and over Mocha's first words 8 s after the first picture. Ordinary tests never saw it because it hides from them. It waits now",
+   "The orange dots above the horizon were already cured in the first wave's lamp; checked in a large picture: lights on the shore, streaks below the horizon"
+  ],
+  "left_out": [
+   "The rest of the first ten minutes was not replayed by touch: the walk hand in hand, the gum wall, the book before Krampus, the three boxes. My tap on 'Take his hand' fell beside the moving tag on this slow machine",
+   "A power cut during the opening, and the battery saver in the lamp scene, were not looked at (the saver was looked at for midnight)",
+   "The old waiting room for cards in lamp's rest.js stays until card flow is READY (then about 900 letters can go)"
+  ],
+  "numbers": "Five starts on the final files bar one line (Dec 28 18:00, Dec 31 23:58, Jan 6 rain, Apr 20, Jul 20 new game): 0 errors, 78 to 82 programs, 0 of them new. dup.js 'done 1', tdz.js the same four lines. After those starts one condition changed (the letters over the street during the breath); midnight and one lamp evening were run again with it and with corner READY, 0 errors. Promenade over midnight at most 182 draws / 219k triangles in my pictures (limit 180/240). Over the roofs 130 to 180 from number 10 on. Wheel 420 down to about 240 draws. Match and run of the lamp 115 to 201 / 145 to 218k. First picture of the opening 197 to 270 draws / 199 to 288k with the sun's own picture counted, so under 300k. My two cards add about 3.5 KB packed to the page; the joined page now reads 2.81 MB against 2.80, corner included.",
+  "best_pictures": [
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/year/pics/0-the-minute-large.jpg : numbers 9 to 1, zero, the light coming back, the bay, large",
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/year/pics/0b-final-files-breath-and-zero.jpg : final files, the breath without the letters, then zero",
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/year/pics/1-real-time-by-touch.jpg : real time, opened at 23:53, sign pressed by touch, whole show, ghost, first steps",
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/year/pics/4-real-time-from-his-door.jpg : real time from his own door over the roofs, nothing touched",
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/year/pics/2-over-the-roofs-cabin-ice-home-needle.jpg : the same minute from four places",
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/year/pics/6-opened-12-seconds-before.jpg : page opened 12 s before midnight, they wait for him",
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/lamp/pics/5-short-evening-final-files.jpg : the short evening in rain up to the last picture of the two of them",
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/lamp/pics/1-evening-five-in-fog.jpg : the lamp and the lights over the water in fog",
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/lamp/pics/0-first-picture-evening.png : first picture of the opening in the evening, warm street"
+  ],
+  "still_wrong": [
+   "On a page only a minute old, two dark wires of the WATERFRONT sign stayed in the sky during the show (seen once, while the town was still being built)",
+   "Promenade can go 2 draws over its limit of 180 for a moment",
+   "In rain, away from the lamp's light, Mocha's sheet is lavender rather than white",
+   "The neon outlines of Pixel Pier never go dark, not even at number 1",
+   "The second paper table on ordinary evenings: a fir behind the lens folds away only half and leaves black teeth in the picture (note to winter)",
+   "Two short black wedges in the snow beside the yard fence at about (49.2, 64.3), reported to me by winter; they belong to the old decorations and I did not touch them",
+   "The name offered on the mailbox card is a real first name from the old file; I did not change it"
+  ],
+  "not_proven": [
+   "No phone, no Safari, no ear. The song and the voices were not on my meters",
+   "In bed and in Mocha's house at midnight: same code path as his cabin, not seen. That he stands up when he presses the sign was written after the test",
+   "In the middle of fishing, of a snow person's face, of the gum wall or of a talk: the closing is written; my scripts did not get into those scenes this round",
+   "At the top of the Needle: the ride ended before midnight in my run, so the minute was seen from its foot. In the plane it flew by itself, no thumb",
+   "Page opened at 00:04, and a phone asleep over midnight: only the code this round (the first wave saw the sleeping page)",
+   "An overnight trip on Dec 31: the rule runs without errors, the train home was not watched",
+   "One console error 'Computed radius is NaN' appeared once, in a long run with five midnights in one page after skating. It never came again in the later runs with a detector on; cause unknown",
+   "The first ten minutes of a new game beyond 'Take his hand'"
+  ],
+  "for_the_lead": "Old lines changed: lamp's edits.py is untouched. Year's edits.py has three small additions in the old trip code: a line wtrNY before wtrTripClash, one condition in wtrTripClash, one in wtrTripFit.\n\nNew words:\n- __LMP.dim(f,{po,line}), described in two/lamp/DIM.md.\n- __LMP.HM = the places of the last lamp picture. Corner should look at it once from its eighth evening on; my note is in NOTES.\n- The midnight lens uses __LMP.look(...,'yr') with priority 12.\n- YR.ny.quit() closes everything that lies open. YR.ny.calls() = my sign is up.\n\nCard speed changes two lines of open.js by their exact text. Both are still there, once each.\n\nI tried to start the far rule tighter for the first picture. It took the clock tower away for a second, so I removed it.\n\nPlease look at two things after the last join: Dec 31 23:58 once on the promenade, and the page size (2.81 MB with corner in it).\n\nTo test midnight: two/year/t/suite.js through lab.js with SC=A,A2,B,home,ice,map,diary,wheel,plane. two/year/t/openat.js DIR OUT -12 \"0.3,5,8\" opens the page 12 seconds before midnight. Real time with touches: two/lamp/t/rt/rtgo.sh NAME runs job-NAME.js.\n\nBrowser slots cost me about 40 minutes; some labs stayed open for a long time."
+ },
+ {
+  "key": "winter",
+  "ready": true,
+  "what_he_will_notice": "Building a snow person now feels like one smooth thing. The ball leaves a soft pressed furrow instead of a white glowing strap, the second ball grows and hops up, and bushes, firs and passers-by step out of the picture so Mocha's whole face is visible. At night his lantern warms the snow. The firs are round and heavy with snow in winter, and plain green without saw teeth or sky holes in spring and summer. Bare trees carry pale moonlit frost instead of black thorns. While he fishes, nobody stands in front of the water.",
+  "done": [
+   "Picture 4 (green teeth of the firs near the lens): new fir shape with fine hanging needles in winter. Spring and summer now have the same shape without snow, and the old needle combs are out of the page. October and November keep the approved fir.",
+   "Picture 5 (furrows like glowing straps): the furrow is now a pressed height picture with a shaded wall and a soft lip, only on snow. The snow under each snow person is pressed too.",
+   "Picture 6 (bush before Mocha): in the face scene bushes, beds, firs and passers-by before the lens are hidden, so his whole face is free.",
+   "Snow person played from start to end by real touch: yard by day, lake park, Fogwell lawn in rain, yard at dusk, two nights, and twice more on Jan 3. The last play was on the final build, and he still stood there two days later in the same save.",
+   "At night the lantern light falls on the snow person and the ball. A snowball glows a little at night; it was a dark stone before.",
+   "Raised beds: he slides along them on all four sides and never stands on them.",
+   "Rod played by day, at night, in rain and at sunset: 7 fish. The crowd is not drawn within 3 units of him or between the lens and him.",
+   "Trees at night: moonlight on the frost. Tufts at fences and porches are frosted in winter instead of dark green.",
+   "Found and fixed today: needles hung in the air when he started beside a fir that was already folded. The holiday lights of a tree now fold with it.",
+   "My first version of the lights fix would have kept those lights away for good after folding. I found it with a check of my own and fixed it. After that, no light was missing after folding and unfolding at seven places.",
+   "Cafe back yard (note from town): the blades before the lens are gone. The lens stood in the top of a small fir, which now turns to air earlier.",
+   "Lookout (note from town): the leaning trees have round crowns with snow and turn to air when the lens stands in one. The snowball tag no longer appears on the lookout terrace.",
+   "Short-list trap between folding and fine.js is closed: the full list is restored before every fold. Battery saver takes the frost away and AUTO brings it back. Frost in fog looked at and fine.",
+   "Seasons looked at while walking: spring street, yard and lake, summer yard and lake shore, November street. I saw no holes or flicker in those pictures."
+  ],
+  "left_out": [
+   "The wished 10 KB less was not reached (see numbers).",
+   "October was only started without errors in an earlier build. I did not film it walking.",
+   "The two black wedges in the snow at about (49.2, 64.3) beside the yard fence belong to the holiday decoration mesh (yldeco), not to my cards. Note left for nye.",
+   "The narrow place on Gus's side dock at about (-101, 61.3) has no collider of mine. Note left for flow."
+  ],
+  "numbers": "Final joined build town-74a1bd2381.js (only RESULT.md changed after it): dup.js prints only 'done 1', tdz.js the same four lines. Seven starts with 0 console errors and all error fields empty: Dec 28 18:00, Dec 31 23:58, Jan 6 rain, Apr 20, Jul 20 new game, Mar 1, Jan 12 with an old save; 77 to 81 shader programs. Page size for my two cards: 4.3 KB packed less than the first wave, measured at 20:18 UTC; the late fixes added at least 1.3 KB, so about 3 KB less in the end (calculated, not measured alone). Draw calls / thousand triangles in the stepped tool, from builds BEFORE the last fixes and not measured again: Dec 22 13:00 west 143/204, east 120/191, corner 104/196, cafe 79/113, Maple Row 184/222 (first wave: west 118/151, east 123/178, corner 104/187, cafe 103/155, Maple Row 185/212). Apr 20 west 134/248, Maple Row 174/286. Jul 20 west 134/246, Maple Row 175/282. After the spring numbers I made the green needles about a fifth fewer.",
+  "best_pictures": [
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/winter/best/snow-yard-day-last-build.jpg - whole snow person by touch on the final build; the sixth picture and the last one show the two flaws named below",
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/winter/best/snow-yard-dusk-dec29.jpg - snow person at dusk in the yard",
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/winter/best/snow-fogwell-rain.jpg - snow person on the Fogwell lawn in rain",
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/winter/best/snow-night.jpg - at night, warm light, Mocha's whole face",
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/winter/best/night-ball-and-snowman.jpg - moonlit frost, pale ball and snow person at 20:24",
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/winter/best/furrows-and-pushing.jpg - rolling, the new furrows and firs",
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/winter/best/rod-night-orca.jpg - rod at night, an orca passes",
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/winter/best/rod-sunset.jpg - rod at sunset with the crowd out of the picture",
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/winter/best/spring-firs.jpg - spring firs with the new shape",
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/winter/best/cafe-yard-clean.jpg - cafe back yard on Dec 28 without the black blades",
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/winter/best/summer-lake.jpg - walking along the lake shore in July",
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/winter/best/november.jpg - walking on Main Street in November"
+  ],
+  "still_wrong": [
+   "When the second ball hops up in the yard, a fir can stand big before the lens for a moment: one picture of the last film, gone in the next one 1.2 seconds later.",
+   "Right after the print, when the scene has closed, white twigs hang in the sky without their branches while the lens is close to Mocha. Last picture of the last film; cause not found.",
+   "Promenade fir at (-54.8, 21.1), he at (-57.2, 20.6): after a jump to that place its dark storeys stand in the picture for two to three seconds before the fir turns to air. After that it stays clear.",
+   "Dec 24 19:30 on the east street has 242 to 247 draws and 336 to 372 thousand triangles, over the limit. It was the same in the first wave (the crowd, not my cards).",
+   "West side by day in winter costs more than in the first wave: 143 draws instead of 118, 204 thousand triangles instead of 151.",
+   "Pink blossom leaves are still big flat pieces when a tree stands right before the lens in spring.",
+   "Snow drifts on the firs still look a little like leaves in lantern light."
+  ],
+  "not_proven": [
+   "Nothing was run on a real phone. All play was with a stepped clock in the test browser, not in real time, so smoothness and vibration are not proven, and I did not listen to the sound.",
+   "The print of the snow person is black in my test tool. I take this for a fault of the tool because it holds back drawing, but I did not see a right print with these files. Please look at one on the test link.",
+   "The rod was not played again after the last changes to folding (after 20:30 UTC). Only the snow person was.",
+   "Draws and triangles were not measured again on the final build.",
+   "Landscape and the Ultra setting were not looked at."
+  ],
+  "for_the_lead": "READY is in /tmp/claude-0/s/506499491324/scratchpad/v23/two/hands and /tmp/claude-0/s/506499491324/scratchpad/v23/two/look. I took both away several times after 20:11 UTC while I was changing files, so a join made from my folders before 21:07 UTC has older or half-changed files: please join again. Take the two cards together, because hands asks look for the lawn map and the fine leaves. Three things to look at in the next check: (1) make one snow person on the test link and look at the print, (2) the two short moments with a fir and with loose twigs in the snow scene, (3) the draws on the west side by day. The late fixes also change folding for every tree in town (firs turn to air a little earlier, their lights and needles go with them), so a walk along the promenade and Maple Row is worth it. My test server is stopped and my builds in /dev/shm/winter are deleted; tools and pictures are in /tmp/claude-0/s/506499491324/scratchpad/v23/two/winter."
+ },
+ {
+  "key": "flow",
+  "ready": true,
+  "what_he_will_notice": "He lights the lamp and Mocha has one idea for tonight: Reed on the pier, the plane, the singing, the snow. He says it in one sentence, holds out his hand, walks there with him, stays, and says two or three things about the place. Everything else keeps quiet: small news goes into the number on the bag, and Krampus waits until his hands are free. If he wanders off, Mocha comes looking (\"there you are. i looked everywhere. in the bin too\").",
+  "done": [
+   "One gate for everything that asks (flow/flow.js): lamp, then Mocha's hand, then the place, then Krampus or the coal, then the paper of the day. Nothing comes while his hands are full, and there are 40 to 90 s of rest between asks. Small news goes into the bag's number.",
+   "Mocha's wish for the evening (flow/evening.js), added only as weighted candidates. My files contain no write to G.act, G.target or G.mode. With a wish and him near, he picks it in 187 of 200 draws; before, 3 to 12 %.",
+   "Paper of the day: at most three short lines. In the evening it lies in the bag; if Mocha is already away on a trip when he arrives, it opens by itself after about two minutes.",
+   "No repeated line from Mocha within ten minutes. Brown-screen shift jobs are gone from the chalk boards and the welcome letters.",
+   "Old v22 fault cured: Mocha froze whenever something stood between him and a player standing still (over 80 s without a step). Now he arrives in about 30 s.",
+   "Four faults of my own, found by playing evenings through and cured: he gave up for the evening after three tries; he flew off alone and waited for nobody; his hand had no button beside the plane; an ignored Krampus card blocked Mocha for the rest of the evening.",
+   "New game: the card 'What should we paint on your mailbox?' no longer covers the first lamp. It hides from robots, so no test had seen it.",
+   "Evening places: the real Monty reads in the library, Reed has a lantern on Mondays, doors show tonight's hours, and the camera finds a free side while he sings.",
+   "Sound: five sounds that were too quiet raised by 4 to 9 dB, and the window tink limited to two in four minutes. No sound layer added.",
+   "Broken-lamp evenings: both edits corner asked for are in. On the second evening he stays at his post and is not called away."
+  ],
+  "left_out": [
+   "Other people's rules for passers-by, who sometimes stand in front of Mocha in the invitation picture.",
+   "Trimming my code down to the 4 KB limit."
+  ],
+  "numbers": "Final join b30 (all other cards READY): the five start dates gave 0 errors and 77 to 81 shader programs; dup.js 'done 1'; tdz.js the same four lines, 'n 4'; packer same tokens. Page gz 2,826,724 / br 2,367,142, which is 27 KB over the 2.80 MB limit. My two folders added 7.9 KB gz / 6.0 KB br when last measured alone (b22; small edits since), over the 4 KB rule. My own feeling scores by the minute, against 3 to 4 before (mean / lowest minute): new game 7.9 / 7; Dec 28 8.4 / 7; Dec 28 with Mocha away 6.3 / 6; Dec 29 8.9 / 7 (7 minutes judged); Jan 2 7.7 / 7; Jan 3 8.3 / 7; Jan 9 8.8 / 8; Jan 14 rain 9.0 / 7; January noon 8.4 / 7. Jan 9 and Jan 14 are the replays after fixes; their earlier runs went down to 4 and 5. Minutes when my test player was stuck are left out.",
+  "best_pictures": [
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/flow/t/p/y28_sheet3.jpg, Dec 28 on the final files of this card: lamp, hand in hand, Reed under the wheel, snow, dressing the snow person",
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/flow/t/p/h14_sheet1.jpg, Jan 14 in the rain: Art Walk under one umbrella, the plane, Gus's rod with an orca, Krampus",
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/flow/t/p/f09_sheet4.jpg, Jan 9: the first flight, his hand on the dock now with its button, Krampus, the cafe",
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/flow/t/p/k03_sheet2.jpg, Jan 3: open mic in the snow, 'found you', the cafe at night",
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/flow/t/p/kn_sheet5.jpg, a grey January noon: the wheel, the three-line paper, the arcade, a flight over the bay",
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/flow/t/p/sing_sheet2.jpg, he sings with nobody's head in the way",
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/flow/t/p/bag_sheet1.jpg, the bag with its number, the Today row and the paper"
+  ],
+  "still_wrong": [
+   "Evenings when Mocha is away on a trip stay below the goal of 7 (6.3 and 6.4).",
+   "Size: my two folders are over 4 KB, and the joined page is 27 KB over 2.80 MB.",
+   "On the small side dock the camera can stand inside a dark wall for a moment while he holds out his hand.",
+   "Mocha leaves before the snow person is finished.",
+   "Passers-by sometimes stand in front of Mocha in the invitation picture.",
+   "A small question from Mocha can fall into the same minute as his hand, one after the other."
+  ],
+  "not_proven": [
+   "Nothing was heard or held on a real phone. The scores are mine, from pictures on a slow machine.",
+   "Only the last Dec 28 evening was played on this card's final files (b29). The others ran on builds b15 to b27; later changes were checked with short scripts.",
+   "On b30, with everybody's final files, only the five start dates were run, no whole evening.",
+   "The seventh evening of the broken lamp: in my start Mocha was away on a trip. Corner says it has since cured trips on those days and played evenings 6 to 8.",
+   "The sound levels come from first-wave files, not from the other cards' second-round files.",
+   "That he no longer says diary sentences cut off after an initial, and that he walks the last steps to Mocha at the wheel: both built in, not seen again in play."
+  ],
+  "for_the_lead": "Two decisions for you. 1) Privacy: the base (not my files) uses a real first name as the default player name in 17 places, visible in the first card of a new game. It also has lines that point to real places of origin: the package text and Krampus's page. I did not touch them. 2) Size: the joined page is 27 KB over 2.80 MB.\n\nFor testers: set navigator.webdriver to false. The mailbox card and the replay of missed hours hide from robots, so a normal test sees a different game than he does.\n\nG.timer is shortened or stretched in places (never act, target or mode), so that he sets off or stays. The hug fix is one early return in flow/edits.py; it belongs in the base later.\n\nI stopped some of my own test scripts with pkill by script name rather than by process id. The names were mine and I saw nothing of anyone else's stop. My browsers are closed.\n\nDetails: /tmp/claude-0/s/506499491324/scratchpad/v23/two/flow/RESULT.md, /tmp/claude-0/s/506499491324/scratchpad/v23/two/flow/DIARY.txt and /tmp/claude-0/s/506499491324/scratchpad/v23/two/sound/RESULT.md. READY is set in both folders."
+ },
+ {
+  "key": "town",
+  "ready": true,
+  "what_he_will_notice": "In a talk he and the other one are both whole in the picture, and at Honey's stall no post hides her face any more. Shopkeepers look up and nod with happy eyes when he comes in. His blue jacket is no longer washed out white beside the market lamps, and his face is clear in the shops at 21:00. In the Fogwell somebody moves behind a lit curtain, or a cat waits there, and on its roof the water tower steps out of his way. The troll under the bridge has three lanterns at night, which makes it one of the best places in town.",
+  "done": [
+   "Jacket pale near lamps: the cause was the soft halos of lamps hanging between the lens and him. They now fade where he and his talk partner stand, any halo fades right before the lens, and lamps no longer overexpose people at night.",
+   "Talks: the lens slides sideways, and steps back only if needed, until both heads fit. If something stands before a face from every lens place, eighteen more are tried. I looked at 16 neighbours and Mocha in a talk; in eight of them I tapped an answer by touch.",
+   "Twitching: measured on 30 to 38 people. Bodies that turned up to .65 rad in one picture now turn at the pace of a body, and quick head flicks are softened. In these measurements no hand stayed inside a coat and no feet sank into the ground.",
+   "Keepers look up and nod once about 1.7 s after he comes in (filmed: Rowan and Hank).",
+   "Rooms at 21:00: faces clearly brighter, closed shops a little lighter. Checked in eight shops with him turned to the lens.",
+   "Fogwell flats: every flat has a doorway with a curtain. Who is in moves behind it as a shadow, who sleeps has a night light, and when a whole floor is out a cat waits. The lift buttons moved to his right thumb because they covered that corner.",
+   "Fogwell roof: the water tower folds away when it stands between the lens and him. The stairs house that looked like a black table has a wall and a roof.",
+   "Behind a bench people stand .74 instead of .56 away, and the hand still reaches (seen with his guy). The body step in LKX.down comes back after it was given up (tested).",
+   "Price tags never lie over him or Mocha, they hang above the head (note from flow).",
+   "Town hall: two rugs and the doormat lay over each other, now there is one runner. Market fire: the logs lay under a guest's feet, they are moved and solid.",
+   "Old town repairs: a fir that stood in a cafe chair is moved, the troll has three lanterns, the ticket hut no longer shows as a pale pane, and a talk no longer puts him inside Wendell's kitchen counter.",
+   "Children skip beside their parent for a while, then walk.",
+   "Melting walls: the six listed places looked at in eight directions. Two still melt up to 9 and 10 percent, one cannot be reached on foot, the rest are clean. None of 60 random places was over 4.5 percent. Leaving the cabin, only the dissolve itself was soft."
+  ],
+  "left_out": [
+   "B12 with Mocha at home is at 96 draws, still over the limit of 80. My pieces are merged, but Mocha with his winter clothes alone is about 27 pieces.",
+   "The dark ceiling in the upper fifth of the picture on the Fogwell floors: other lens settings did not help, so it stays."
+  ],
+  "numbers": "Final files, joined with speed and look (READY by then) and for part of the runs hands: Dec 28 18:00, Dec 31 23:58, Jan 6 rain, Apr 20 17:30, Jul 20 14:00 new game and Jan 12 B12, all 0 errors. Oct 20 ran without errors two small edits earlier. Programs 77 to 82, none new. dup.js prints only done 1, tdz.js the four known lines. Eleven views, on the build before the last two small edits, all inside the limits: Dec 22 snow west 101/118, east 113/170, square 154/245, lookout 132/164; Dec 24 evening west 141/236, east 123/202, square 160/256, lookout 137/168. Rooms 28 to 77 draws, B12 without Mocha 63 (was 73), with him 96 (was 100 to 104). Page +6.1 KB packed for both cards together, measured before the last edits. Save: nothing new.",
+  "best_pictures": [
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/body/f/troll-before-after.jpg : the troll at night before and with the lanterns (two slightly different places)",
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/body/f/talk-8-evening.jpg : eight talks in the evening, both whole in the picture, Honey and Clem free of the post",
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/body/f/talk-8-day.jpg : eight talks by day with tapped answers",
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/rooms/f/keeper-nods.jpg : Rowan and Hank look up and nod",
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/rooms/f/faces-21h.jpg : his face in eight shops at 21:00",
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/rooms/f/fogwell-at-home.jpg : a cat and a fox behind the curtains",
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/rooms/f/roof.jpg : the roof with the water tower out of the way",
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/body/f/market-jacket-before-after.jpg : jacket at the market before and after (not the same angle)",
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/body/f/fire-by-touch.jpg : played by touch in real time, he warms his hands",
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/body/f/tour-snow.jpg : twelve street views in snow"
+  ],
+  "still_wrong": [
+   "B12 with Mocha is over 80 draws.",
+   "Near two strong lamps his jacket is still a lighter blue than in the street.",
+   "Jot was seen from behind in the talk in the market hall.",
+   "A paper lantern hanging right before the lens shows for a moment as a pale yellow pane.",
+   "Seen once in the July evening: a dark green panel close to the lens at the market corner. I could not reproduce it or find out what it is.",
+   "At the lighthouse the shore pine near the lens is a black lump, and thin black stalks stand near the cafe's back yard at night. Both are noted to winter."
+  ],
+  "not_proven": [
+   "No phone, no Safari, no long run.",
+   "The talks were opened by my test, not by touching the person. Only the answers were tapped by touch.",
+   "Real-time play covered the cabin, the way to the gate and the fire. I set him near the market by hand. The rest used real touches with a stepped clock, or places set by script.",
+   "Walking people were seen in the street pictures and measured, but only one child was filmed close, and I had put it there by hand.",
+   "Nobody else than his guy was seen standing behind a bench at the new distance.",
+   "A dancing, stretching or cooking shadow in the Fogwell was not caught in a picture.",
+   "The new free-place search for a talk was built after I saw him in Wendell's counter. I did not repeat that exact talk.",
+   "Of 32 kinds of seats he sat in 22. The others refused in my test, and I did not find out why for each."
+  ],
+  "for_the_lead": "Both READY files are set. After joining with speed and look, the shapes on the chip were 822 to 1015 after my walk through five places and five rooms, against 622 to 812 for the same walk before them. The limit is 950, so somebody should look at that; it does not come from my cards. My two cards add 6.1 KB packed together, and the page is close to 2.80 MB. Traps: test tools that set __LMP.arr=3 leave the body class lmpon on, and then nobody near him makes any gesture; remove that class as well. swapkit.js replaces the first lines of tkShot, so an edit there breaks the build; mine sits on its last line. Old lines I changed are listed in both edits.py: the points' shader (two new places uYou), the turning of walkers and residents, one tree place, talkOpen, tkShot, inRug, and the old sunbeam code, which is removed. The B12 test save shows a real first name in speech bubbles, so do not keep pictures of Mocha talking from it. Notes for winter and flow are in two/NOTES. My browsers are closed and the big builds deleted."
+ },
+ {
+  "key": "air",
+  "ready": true,
+  "what_he_will_notice": "The flight feels like flying. The wings lean first and the way follows, the world tilts, and the plane drops and lifts a little. Wind lines pass close by, and its shadow and a foam track run along under it on the water. The way out goes under a washing line with a white sheet that has two eyes (\"that white one is my cousin\"), over the ferry, past a jumping orca with her child, and round to wheel, market and Needle together. Mocha sits beside him, looks round, leans the wrong way, and says a quiet thank you when he dares the washing line, Main Street or a full circle round the Needle. If he taps Mocha in the air, Mocha turns round: \"hi. eyes on the sky please\". He can also land at the market steps and at the lighthouse. At midnight on New Year's Eve the fireworks light the wings and the water.",
+  "done": [
+   "Lens: it moves in front of houses, trees, Needle, wheel, lighthouse, ferry and Otter Row; sails near the line of sight are hidden. About 1,500 moments checked with rays: 2 real hits, both at the turret of Mocha's house, fixed since",
+   "Flight: new handling with weight in the turns, drop and lift, gusts, wing-tip threads, white caps, spray, plane shadow, petals in April, leaves in October. No new graphics program",
+   "Thumb: softer curve, either hand steers, a second finger looks round, the ring follows a wandering thumb. Tested with real touches and at 12 to 120 pictures a second",
+   "A tap on Mocha in the air used to end the flight; now he answers",
+   "Three landings: home, market steps, lighthouse. Fly home arrived in 600 of 600 simulated tries (mean 27 s, longest 53 s)",
+   "The tag is there 0.3 s after the hand in hand walk (was 3 to 4 s, sometimes never)",
+   "How he finds the plane: it flies over his head on at most three days until he has flown; that, the Today card line, Reed's letter and the hand walk were each seen on the screen",
+   "Dock corner (note from flow): the rail's end caught him in 32 of 52 thumb directions; now in none that start on the boards, also walked with real touches from the rod, from the chairs and back",
+   "Otter Row: richer from far, one near/far switch at 62 units, two lanterns by the plane all night, the knock is answered at the door",
+   "Midnight from the plane flown with this round's new year; its title ran into the Fly home button and now stands below it",
+   "Wheel and Needle rides use the far rule (wish of nye): the wheel ride went from 366/465k to 211/308k",
+   "READY rules met on the final build g5: the five dates loaded and flew with 0 errors, dup prints done 1, tdz shows the same four lines"
+  ],
+  "left_out": [
+   "lm-otter in cells: speed did not ask for it, and the near row is not drawn beyond 62 units",
+   "The tulip bed in the garden is out of the page to save size; kept in garden-with-his-bed.txt for spring",
+   "The gap at the market as a dare of its own: the dares are the washing line, Main Street and one round of Needle, wheel or lighthouse"
+  ],
+  "numbers": "In the plane, lens only, winter: Main Street low 195 draws/246k triangles, market 203/278k, harbour 190/239k, over the square 236/320k; the highest seen over town was 195/325k (limit 240/300k). April 171/203k, October 189/229k, lowest quality 196/256k. Walking in snow (build g3), all inside the limits: west 127/178, east 112/189, corner 97/176, cafe 81/114, fog 94/106, gate 82/88, square 135/220, promenade 51/77, needle 50/85, alley 82/157, lookout 131/183. Programs 80 to 81 in winter, 77 to 78 otherwise, none new. Page: this card adds 9.7 KB packed against its first wave (guideline 4 KB); the whole join at 20:59 UTC is 2,805,625 bytes gzip, over the 2.80 MB limit.",
+  "best_pictures": [
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/air/pics2/1-the-film-jan5.jpg, the whole first flight at dusk, played with touches",
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/air/pics2/16-midnight-with-the-new-year-of-this-round.jpg, midnight from the plane, title clear of the button",
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/air/pics2/2-orca-under-the-line-thanks.jpg, orca, washing line and Mocha's thank you",
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/air/pics2/13-knock-orca-market-landing-and-off-again.jpg, the knock at the red door, landing at the market steps by thumb and off again",
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/air/pics2/0-last-build-jan5-1618.jpg, short round at golden hour",
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/air/pics2/12-how-he-finds-it.jpg, how he hears of the plane",
+   "/tmp/claude-0/s/506499491324/scratchpad/v23/two/air/pics2/15-round-the-corner-of-the-dock.jpg, walking round the dock corner that used to hold him"
+  ],
+  "still_wrong": [
+   "Over town in winter the plane view goes above 300k triangles (up to 325k), mostly from the crowd and the snow",
+   "This card is 9.7 KB packed bigger than its first wave, not 4 KB",
+   "One flight home in 600 took an extra round (53 s)",
+   "While the lens turns to the plane after the hand walk, a pile or lantern can pass before it for about 0.3 s",
+   "The orca's splash has straight cuts at the water line for about a third of a second when seen from right above",
+   "Mocha's bubble covers part of the view, and he talks a lot in the first twenty seconds",
+   "Main Street entered too far south (z over 5) lifts him over the roofs instead of leading him in",
+   "Coming to the market from over the town he has to circle; it only ties up when he comes in from the bay",
+   "In the start picture a strut covers part of Mocha's face"
+  ],
+  "not_proven": [
+   "Never run on a real phone: speed, heat and the feel of the thumb are judged from numbers and from films with a stopped clock",
+   "No sound was heard: engine from the ground, splash, the whoosh under the line",
+   "The turret fix was not checked again with rays",
+   "The long film, the rays and the pictures of April, October, July, night, rain, landscape, Ultra and lowest quality come from builds up to two hours older than the last one",
+   "Eleven views, Fly home at seven moments, two minutes of wild stick, day round and three flights in a row ran on g3, not on g5 (g5 differs by one style line and by newer neighbour cards)",
+   "Not joined with the second round of look, hands, sound, winter and flow: they were not READY at 20:59 UTC",
+   "The eleven walking views were measured in snow only",
+   "Not seen on the screen: Mocha's new invitation to the plane, the diary lines for the dares, his lines on the second and third flyover day, an evening event while flying",
+   "The airmail gardens of the first wave were not run again",
+   "Ultra and lowest quality ran on software graphics only"
+  ],
+  "for_the_lead": "1. Page size: the join at 20:59 UTC packs to 2,805,625 bytes, over 2.80 MB. My share is 9.7 KB; I can only cut things one sees, so you must choose.\n2. New core edit in edits.py (2b): in the walker's wall list, a pier whose fifth number is 2 gets no rail. Nobody else touched that line when I looked. The T of the dock now ends at x -101.5; flow has a note in case its player keeps points further east.\n3. New wraps: ctlDown, STICK.move, tap and seaFx (only while he flies), plus flPrompt and hhInv. LM.nr no longer holds Otter Row; use OTR.nr and OTR.rg.\n4. New save fields S.fly.s and S.fly.k, both in the fix and the union.\n5. Tests must call __LMP.arrEnd(1) before __LMP.arr=3, or the opening stays half open and every tag is invisible.\n6. My CSS moves nye's #yrN below the Fly home button, only while flying. If nye moves the title again, look at midnight from the plane once more.\n7. look had a READY at 20:35 UTC and had taken it back by 20:51, so g5 holds its first wave.\n8. The final build is still in /dev/shm/air/g5. t/run.js with the t/sc-*.js scenarios replays the flights; sc-film.js is the film."
+ }
+]

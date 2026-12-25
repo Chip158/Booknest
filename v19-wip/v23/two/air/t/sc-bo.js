@@ -1,0 +1,3 @@
+module.exports=async C=>{const{X,p,ev,step,stick,film,shot,at,go,log,find}=C;await go();await step(200);await at(-60,22,40,2.4,.6);await ev("OTR.F.said={ctl:1,town:1,gulls:1};1");
+for(let i=0;i<3;i++){const q=await ev("(()=>{const v=mocha.position.clone();v.y+=.25;v.project(camera);return [(v.x*.5+.5)*innerWidth,(.5-v.y*.5)*innerHeight]})()");await X.tapAt(q[0],q[1]);await step(12);log('tapped',q.map(Math.round),await ev('[OTR.F.on,OTR.F.ph,camS.mode,+OTR.F.bk.toFixed(1)]'));await shot('boop');await step(20);await shot('boop')}
+await X.tapAt(200,640);await step(5);log('tapped the air',await ev('[OTR.F.on,camS.mode]'));await at(-110,20,10,-.6,.3);await film(3,.5,'end')};

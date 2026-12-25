@@ -1,0 +1,3 @@
+await boot({hour:12.5,date:'2027-01-06',dsf:1,wait:1500});await ev("window.zr=setInterval(()=>{WEATHER.kind='rain'},300);1");await go(-61.2,-12,1.57);await sim(3);await fgrab();log(await tag('Borrow|Fish here',4));await sim(2);await fgrab();
+for(let k=0;k<2;k++){await cast(k===0,100);await fight(k===0);await sim(1.9);await wt(300);await fgrab();await btn('Back he');await sim(1.2);await sim(1.4)}
+await btn('Pack up');await sim(1.4);await fgrab();await fend('r3',7);await says(1500);log(await ev('[WEATHER.kind,SNW.err,FSH.err,FL.err,EYE.err,V21.err,S.you.day.fish,document.body.className]'));await shut_();

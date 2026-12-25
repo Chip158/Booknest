@@ -1,0 +1,2 @@
+(()=>{window.__rf=1;const F=FGW.F,m=F.children.find(o=>o.isMesh&&o.material.name==='FWATL'),P=m.geometry.attributes.position;let n=0;for(let i=0;i<P.count;i++)if(P.getZ(i)<-13){P.setXYZ(i,0,-30,0);n++}P.needsUpdate=true;
+STYLE.skyHooks.push(()=>{if(!window.__rf||!IN.on||FGW.cur!==6){return}WORLD.visible=true;camera.far=190;camera.updateProjectionMatrix();scene.fog.near=60;scene.fog.far=175;scene.fog.color.set(nightAmt>.5?'#232C66':'#BFD0E4');hemi.color.set(nightAmt>.5?'#7C90EE':'#DCE8FA');hemi.intensity=nightAmt>.5?.6:.95});return n+' '+P.count})()

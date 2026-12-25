@@ -1,0 +1,7 @@
+K.tag=TAG;await K.open({dir:'/dev/shm/flow/'+B+'/test',date:DATE,hour:HOUR,save:SAVE,dsf:1.5});
+await K.start();await K.until('BOOT.el?0:1',30);for(let i=0;i<3;i++){await K.adv(3);await K.shot()}
+if(await K.ev('__LMP.un')==='1'){await K.until('__LMP.bo',30);await K.adv(1.5);await K.shot('lamp');await K.tap('Light');await K.adv(2);await K.shot();await K.until('!__LMP.on',40)}
+for(let i=0;i<26;i++){await K.adv(1.5);if(await K.ev('HH.inv?1:0')==='1'){await K.adv(2);await K.shot('inv');await K.tap('Take his hand');break}if(i%4===3)await K.shot()}
+for(let i=0;i<30;i++){await K.adv(4);if(i%3===0)await K.shot();if(await K.ev('HH.on?1:0')==='0')break}
+for(let i=0;i<14;i++){await K.adv(i<8?3:7);await K.shot()}
+await K.look();log(await K.ev('JSON.stringify(__mocha.flow())'));K.sheet(8,240);await K.asks();

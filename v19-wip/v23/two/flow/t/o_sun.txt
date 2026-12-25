@@ -1,0 +1,58 @@
+errs 0 
+open 2027-01-10T18:42:00 13.2s
+open at 20.6
+tap Light 195,661,196,50
+tap Take his hand 127,626,160,45
+{"clk":"18:44:53","you":[-19,2.9],"yaw":2.93,"mode":"walk","in":0,"kr":null,"mo":["at the Open Mic","activity",-18.4,1.8],"d":1.3,"tk":false,"f6":false,"hh":0,"cam":null,"un":0,"on":0,"arr":2}
+{"w":"","st":"place","full":false,"n":2,"q":[],"still":44.4,"since":78,"err":"","wish":["openmic",1,1],"at":"openmic","log":[[1799635400061,"wish openmic"],[1799635426775,"bag 🎤 Open Mic at Rain City Records, until "]]}
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v23/two/flow/t/p/sun_sheet5.jpg 9
+18:43:20 +0.4s #bubble "there! there you are!" 19,353,157,32
+18:43:21 +2.0s #bubble "*squish* …one more second" 53,379,212,32
+18:43:24 +2.8s #bubble "you took a while. it was a nice while" 12,315,229,49
+18:43:26 +0.4s .v22tag "💬Mocha" 137,694,115,46
+18:43:32 +2.8s #bubble "somebody is singing. it is brave. come with me?" 46,328,221,48
+18:43:32 +2.8s .v22tag "🤝Take his hand" 35,613,160,45
+18:43:35 +2.4s #bubble "best way to go anywhere" 53,352,190,32
+18:43:40 +4.0s #bubble "i can see your breath. i can't see mine. rude" 10,321,229,49
+18:43:40 +1.6s #b9ban "Mocha's House 13 Maple Row" 119,11,151,60
+18:43:50 +2.0s #bubble "i had tea with wendell" 141,346,165,31
+18:44:00 +0.8s #b9ban "Downtown Main Street and the shops" 107,10,174,59
+18:44:02 +0.8s #bubble "big step. well. big float" 107,339,173,32
+18:44:07 +0.0s #bubble "nod. just nod. that's what neighbors do" 149,354,230,50
+18:44:07 +0.8s #b9ban "open till 9pm" 148,9,92,32
+18:44:08 +3.6s #bubble "oh, already? i'd have gone around the block" 144,346,230,50
+18:44:14 +5.2s .v22tag "🎤Sing something" 108,760,173,45
+18:44:16 +3.7s .v22tag "💬" 158,749,38,38
+18:44:17 +3.2s #bubble "you could sing. i would clap. nobody hears it, but i would" 61,409,232,50
+18:44:20 +19.7s .v22tag "💬Mocha" 147,684,110,44
+18:44:27 +3.6s #bubble "whoever that is, they are brave. or cold. or both" 61,402,232,50
+18:44:40 +9.6s .v22tag "🎤Sing something" 146,675,174,45
+18:44:41 +8.4s .v22tag "💬" 158,745,38,38
+18:44:50 +2.8s... .v22tag "💬Mocha" 147,671,110,44
+    18:42:19 M oh hi! (not shown)
+    18:42:46 M you will like this one. there is somebody new on maple row 
+    18:42:49 M someone moved into the log cabin across the street ✨ the windows are all warm (not shown)
+    18:42:54 ~ ooh, Chiptune Arcade 📻 
+    18:42:57 M (reads the mailbox) Sam… so THAT'S his name! 
+    18:42:57 toast 📰 Jot left the Rain City Gazette in your mailbox · Neighbor Dividend +20 🪙 
+    18:42:59 M this one is ours. you do it. i'll hold my breath 
+    18:43:05 M the other day, i checked my mailbox and found a package from Mom and Dad! ✨ 
+    18:43:12 ~ i said thank you to a crow. it looked pleased 
+    18:43:20 M there! there you are! 
+    18:43:21 M *squish* …one more second 
+    18:43:21 M did you see that? somebody lit one back (not shown)
+    18:43:24 M you took a while. it was a nice while 
+    18:43:31 M somebody is singing. it is brave. come with me? 
+    18:43:35 M best way to go anywhere 
+    18:43:40 M i can see your breath. i can't see mine. rude 
+    18:43:46 toast 🎤 Open Mic at Rain City Records, until 8:30pm 
+    18:43:49 M i had tea with wendell 
+    18:44:01 M big step. well. big float 
+    18:44:06 M nod. just nod. that's what neighbors do 
+    18:44:08 M oh, already? i'd have gone around the block 
+    18:44:15 M you could sing. i would clap. nobody hears it, but i would 
+    18:44:20 ~ good evening, lamps (not shown)
+    18:44:26 M whoever that is, they are brave. or cold. or both 
+    18:44:33 M the other day, i got back from Leavenworth! i brought home a little cuckoo-clock magnet for my treasure shelf. i missed the drizzle a tiny b (not shown)
+    18:44:35 M the other day, i checked my mailbox and found a letter from Mom and Dad! inside: 11 coins. i read the letter three times. ✨ (not shown)
+(78.2s)

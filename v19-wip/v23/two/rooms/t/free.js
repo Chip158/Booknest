@@ -1,0 +1,1 @@
+(()=>{const p=byId.home,o=[];for(let z=-6.75;z<3.4;z+=.4){let r=z.toFixed(1).padStart(5)+' ';for(let x=-6;x<=4.2;x+=.3){const w=toWorld(p,x,z);r+=youFree(w.x,w.z)?'.':'#'}r+='   ';for(let x=-6;x<=4.2;x+=.5){const i=Math.floor((x+p.w/2)/.5),j=Math.floor((z+p.d/2)/.5);r+=p.grid[j*p.gw+i]?'#':'.'}o.push(r)}return '\n'+o.join('\n')})()

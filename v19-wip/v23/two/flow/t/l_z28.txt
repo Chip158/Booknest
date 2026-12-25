@@ -1,0 +1,49 @@
+open 2026-12-28T18:12:00 3.9s
+open at 20.6
+weather ["cloudy","rain","cloudy","drizzle","clear","drizzle","cloudy","rain","cloudy","drizzle","clear","rain","cloudy","cloudy","drizzle","rain","clear","cloudy","cloudy","snow","cloudy","drizzle","cloudy","cloudy","cloudy","cloudy"]
+tap Light 195,661,196,50
+today: taps 🎣Reed stays on the pier until ten.
+{"clk":"18:27:47","you":[-57.5,2.8],"yaw":2.14,"mode":"walk","in":0,"kr":null,"mo":["away on a trip","trip",155,-2],"d":212.5,"tk":false,"f6":false,"hh":0,"cam":null,"un":0,"on":0,"arr":2}
+{"w":"","st":"","full":true,"n":0,"q":[],"still":498,"since":487,"err":"","log":[[1798510772098,"kr"]]}
+asks per minute 0:lamp 4 | 1:today 8 | 2: | 3: | 4: | 5: | 6:card 5 | 7: | 8: | 9: | 10: | 11: | 12: | 13: | 14: | 15:
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v23/two/flow/t/p/z28_sheet5.jpg 57
+18:13:23 +8.8s .v22tag "📬1 new" 146,747,101,44
+18:13:40 +0.4s .v22tag "📬1 new" 28,529,101,44
+18:14:08 +4.8s #f6card "Monday, December 28 ✕ 🎣 Reed stays on the pier until ten. ✈️ A yellow plane has tied itself to the end of Maple Row. 🔔 Somebody " 21,522,348,254
+18:14:26 +1.2s #b9ban "Downtown Main Street and the shops" 108,7,172,59
+18:14:31 +2.0s #b9ban "Rain City Records open till 8pm" 105,8,178,59
+18:14:44 +6.0s .v22tag "❄️Roll a snowball" 147,661,168,45
+18:15:38 +8.0s .v22tag "💬Willa" 9,712,98,44
+18:15:45 +1.2s #bubble3 "don't mind me, I'm only looking at the lamps" 16,448,217,47
+18:16:01 +2.0s #b9ban "Rain City Records open till 8pm" 105,7,178,59
+18:16:02 +0.4s #bubble3 "today's special is that i am in a good mood" 15,406,225,48
+18:16:03 +0.4s #bubble3 "today's special is that i am in a good mood" 78,346,217,47
+18:16:05 +0.0s #b9ban "Drizzle & Bean Café open till 7pm" 96,7,196,59
+18:16:05 +2.0s #b9ban "open till 7pm" 149,8,90,32
+18:16:17 +0.8s #bubble3 "welcome in! the usual?" 39,467,172,31
+18:16:18 +1.2s #bubble3 "nice to see you" 137,474,124,32
+18:16:36 +2.0s #b9ban "Lantern Square the heart of town" 117,6,154,59
+18:16:40 +8.0s .v22tag "🪑Sit" 238,671,81,43
+18:17:03 +0.0s #b9ban "Beeswax Candles Honey is minding the stall · hand-dipped beeswax candles" 13,59,363,75
+18:17:03 +1.6s #b9ban "Puddle & Crumb Bakery closed · opens at 6am" 74,9,241,59
+18:17:05 +2.8s #b9ban "Fern & Moss Nursery closed · opens at 8am" 88,12,212,60
+18:17:07 +1.6s #toast "🔒 Closed, opens at 8am" 97,72,194,33
+18:17:34 +0.0s #b9ban "Lantern Square" 117,6,154,41
+18:17:35 +2.8s #b9ban "open till 7pm" 147,9,95,34
+18:17:37 +1.6s #bubble3 "there's no wrong size of scarf" 90,393,215,31
+18:17:41 +2.4s #b9ban "Gingerbread Hearts Pippin is minding the stall · iced gingerbread hearts on ribbons" 13,59,363,75
+18:17:54 +0.0s .v22tag "💬Wren" 177,690,100,44
+18:17:54 +6.0s .v22tag "💬Tamarack" 247,641,133,45
+18:18:32 +8.0s .v22tag "🚋Wait for the tram" 147,661,181,46
+18:18:55 +0.0s .v22tag "🚋Wait for the tram" 145,672,181,46
+18:18:56 +2.4s #b9ban "Waterfront Promenade a quiet spot" 84,7,220,59
+18:19:34 +492.7s... .p21ask "Somebody with horns is standing outside your cabin. He has a very big book. Go and look Later" 238,507,152,224
+    18:12:10 M oh hi! (not shown)
+    18:12:55 toast 📰 Jot left the Rain City Gazette in your mailbox · Neighbor Dividend +21 🪙 
+    18:15:56 mabel hi! nice day for a sit 
+    18:16:01 juniper today's special is that i am in a good mood 
+    18:17:06 toast 🔒 Closed, opens at 8am 
+    18:17:33 tamarack evening. *jingle* 
+save s_z28 72818
+errs 0 
+(91.1s)

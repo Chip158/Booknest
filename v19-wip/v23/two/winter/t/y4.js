@@ -1,0 +1,2 @@
+await boot({hour:20.4,date:'2027-01-09',dsf:1.5,wait:1500});await go(55.8,69.5,3.0);await sim(3);await fgrab();
+await ev("window.mm={x:58.5,z:71,ry:0,b:[.7,.46,.38],it:[['coal',2,-.36,.24,0],['coal',2,.36,.24,0],['carrot',2,0,0,0],['stick',1,-1.45,.2,0],['stick',1,1.45,.3,0],['scarf',1,0,.7,0],['hat',2,.15,1.4,0]],dr:[],n:'Frank',d:20270109,dn:1e9};SNW.men.push(mm);SNW.build(mm);1");await go(58,75.5,.1);await sim(3);await fgrab();await go(52,66.2,1.0+3.14);await sim(3);await fgrab();await fend('y4',3);

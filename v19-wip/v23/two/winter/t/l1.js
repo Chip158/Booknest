@@ -1,0 +1,3 @@
+await boot({hour:14,date:'2026-12-28',dsf:1.5,wait:2500});
+await go(-56,-103,1.57);await sim(3);await fgrab();await go(-46,-112,-.6);await sim(2);await fgrab();await go(-38,-113,2.24);await sim(2);await fgrab();log(await ev("JSON.stringify([LM.mad,FLX.L.filter(p=>p.id==='lens:mad').map(p=>[p.on,p.st,p.parts.length]),FL.err||0,LKX.err])"));
+log('dock',await ev("(()=>{const L=[];for(let j=0;j<COL.nc;j++)if(Math.hypot(COL.CX[j]+101,COL.CZ[j]-61.3)<3)L.push([+COL.CX[j].toFixed(1),+COL.CZ[j].toFixed(1),+COL.CR[j].toFixed(2)]);return JSON.stringify([L,V21.circ.filter(c=>Math.hypot(c[0]+101,c[1]-61.3)<3)])})()"));await fend('l1',3);

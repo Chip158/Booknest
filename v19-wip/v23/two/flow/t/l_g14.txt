@@ -1,0 +1,136 @@
+open 2027-01-14T18:24:00 10.4s
+open at 20.6
+weather ["cloudy","rain","cloudy","drizzle","clear","drizzle","cloudy","rain","cloudy","drizzle","clear","rain","cloudy","cloudy","drizzle","rain","clear","cloudy","cloudy","snow","cloudy","drizzle","cloudy","cloudy","cloudy","cloudy"]
+tap Light 195,661,196,50
+tap Take his hand 260,634,160,45
+225s does: Roll a snowball
+tap Roll a snowball 214,681,167,45
+answers card: Go and look
+talk: Hello, Krampus
+talk: Read me my page
+stuck at 24.0 52.4 to [-0.8,53.7]
+667s does: One more, for on top
+tap One more, for on top 159,762,207,46
+stuck at 24.0 33.1 to [19,32.6]
+stuck at 24.0 33.1 to [-0.8,32.5]
+stuck at 24.1 33.0 to [-0.8,4.3]
+stuck at 24.0 33.1 to [19,32.6]
+stuck at 24.0 33.1 to [-0.8,32.5]
+{"clk":"18:39:54","you":[24.1,33],"yaw":1.48,"mode":"walk","in":0,"kr":null,"mo":["browsing the stacks","travel",-82.5,63.7],"d":110.9,"tk":false,"f6":false,"hh":0,"cam":null,"un":0,"on":0,"arr":2}
+{"w":"","st":"","full":true,"n":2,"q":[],"still":0.1,"since":491,"err":"","wish":["plane",0,1],"at":null,"log":[[1799979922822,"wish artwalk"],[1799979946068,"bag 🎨 Art Walk at Lantern Square and the st"],[1799980295772,"kr"],[1799980511316,"wish plane"]]}
+asks per minute 0:lamp 4+hand 5 | 1: | 2: | 3: | 4: | 5: | 6:card 7 | 7: | 8: | 9: | 10: | 11: | 12: | 13: | 14:
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v23/two/flow/t/p/g14_sheet1.jpg 61
+18:24:50 +0.4s #bubble "there! there you are!" 162,383,147,30
+18:24:51 +2.0s #bubble "mmf. hello" 160,388,92,32
+18:24:55 +2.4s #bubble "right. where was i. oh yes. here. with you" 116,337,231,50
+18:25:26 +1.2s #bubble "there is somebody over there. hello, somebody" 9,338,231,50
+18:25:36 +2.8s #bubble "sol has three pictures out there, and he is pretending not to look. come with me?" 53,312,231,68
+18:25:36 +2.8s .v22tag "🤝Take his hand" 153,709,166,47
+18:25:39 +2.8s #bubble "good. i only know half the way" 94,354,225,32
+18:25:44 +3.6s #bubble "did you see their face? they saw our hands" 9,315,232,50
+18:25:44 +2.0s #b9ban "Mocha's House 13 Maple Row" 119,12,151,60
+18:25:48 +2.8s #bubble "red looks good on us" 23,342,161,31
+18:25:52 +2.4s #bubble "don't let go at the crossing. that's the rule" 49,325,224,48
+18:25:59 +2.0s #bubble "i walked the plant tables at fern & moss" 9,270,232,50
+18:26:01 +0.8s #b9ban "Lantern Square the heart of town" 117,9,155,59
+18:26:08 +0.8s #b9ban "Puddle & Crumb Bakery closed · opens at 6am" 74,9,240,59
+18:26:09 +2.0s #bubble "that was the nicest way to get here" 130,321,230,50
+18:26:13 +95.0s .v22tag "💬Mocha" 198,671,110,44
+18:26:17 +1.2s #bubble "that one is a bun. or a king" 144,411,198,32
+18:26:28 +2.0s #bubble3 "i'm not looking. i'm checking the weather" 149,383,230,50
+18:26:37 +1.6s #bubble "sol is watching us look. look harder" 138,387,225,48
+18:27:09 +2.4s #bubble "saving up for a cruiser with a basket… 50/130 🪙" 135,382,230,50
+18:28:06 +7.6s #uiGo "Go to Mocha out in town" 203,408,126,51
+18:28:28 +0.0s .v22tag "❄️Roll a snowball" 129,659,168,45
+18:28:48 +19.3s .v22tag "⛄Roll it" 9,627,101,44
+18:29:35 +8.8s .v22tag "💬Willa" 27,631,98,44
+18:29:43 +0.4s #bubble3 "a whole hour with nothing in it. imagine" 10,372,229,49
+18:29:53 +0.4s .v22tag "💬Willa" 145,649,98,44
+18:29:53 +2.0s #b9ban "Rain City Records open till 8pm" 105,65,179,59
+18:30:15 +2.4s #b9ban "Lantern Square the heart of town" 117,62,154,59
+18:30:24 +0.8s .v22tag "📌Read" 216,780,97,44
+18:30:26 +0.4s .v22tag "💬Jot" 145,775,84,43
+18:30:27 +22.1s .v22tag "📌Read" 187,738,97,44
+18:30:50 +2.8s #b9ban "Fern & Moss Nursery closed · opens at 8am" 90,8,209,59
+18:31:13 +5.6s .v22tag "🖼Look closer" 240,657,139,44
+18:31:37 +4.8s .p21ask "Somebody with horns is standing outside your cabin. He has a very big book. Go and look Later" 232,507,151,224
+18:32:01 +0.0s #talkCard "Krampus × i am K Hello, Krampus Are you a goat? Nice tongue Bye" 8,628,374,205
+18:32:01 +0.0s #talkCard "Krampus × i am Krampus. i came d Hello, Krampus Are you a goat? Nice tongue Bye" 8,628,374,205
+18:32:02 +0.0s #talkCard "Krampus × i am Krampus. i came down on december Hello, Krampus Are you a goat? Nice tongue Bye" 8,628,374,205
+18:32:02 +2.4s #talkCard "Krampus × i am Krampus. i came down on december fifth to frighte Hello, Krampus Are you a goat? Nice tongue Bye" 8,628,374,205
+18:32:05 +0.0s #talkCard "Krampus × good Read me my page Climb in the basket What's new? More… Say something… Bye" 8,576,374,257
+18:32:05 +0.0s #talkCard "Krampus × good. manners. i wil Read me my page Climb in the basket What's new? More… Say something… Bye" 8,576,374,257
+18:32:06 +0.0s #talkCard "Krampus × good. manners. i will write that in Read me my page Climb in the basket What's new? More… Say something… Bye" 8,576,374,257
+18:32:06 +3.6s #talkCard "Krampus × good. manners. i will write that in the other book. Read me my page Climb in the basket What's new? More… Say something…" 8,576,374,257
+18:32:14 +176.0s #krpage "the other side. not finished. took a lump of coal from a stranger. said thank you to the coal left the porch sign on 'welcome'. so" 0,354,390,489
+18:35:12 +10.4s .v22tag "👻Go see Mocha" 147,660,162,45
+18:35:13 +1.2s #toast "🪨 A lump of good coal is in your pocket" 47,70,294,33
+18:35:30 +2.0s #b9ban "Mocha's House 13 Maple Row" 119,10,150,59
+18:35:48 +4.0s .v22tag "❄️One more, for on top" 56,738,207,46
+18:36:11 +9.2s .v22tag "❄️One more, for on top" 96,643,207,46
+18:38:12 +11.2s .v22tag "❄️One more, for on top" 146,681,207,46
+18:38:47 +11.2s .v22tag "❄️One more, for on top" 153,669,207,46
+18:39:22 +11.6s .v22tag "❄️One more, for on top" 150,700,207,46
+18:39:47 +1.2s #bubble "i like how this street bends. it's in no hurry" 128,261,217,47
+    18:24:16 M oh hi! (not shown)
+    18:24:42 M oh! hello! there is somebody new on maple row 
+    18:24:45 ~ boo-doo-doo ♪ (not shown)
+    18:24:46 M someone moved into the log cabin across the street ✨ the windows are all warm (not shown)
+    18:24:49 M (reads the mailbox) Sam… so THAT'S his name! (not shown)
+    18:24:49 M there! there you are! 
+    18:24:50 M this one is ours. you do it. i'll hold my breath (not shown)
+    18:24:51 M mmf. hello 
+    18:24:54 M right. where was i. oh yes. here. with you 
+    18:25:00 toast 📦 a care package from a friend in Kansas City came with the Gazette! barbecue sauce and a fountain postcard 
+    18:25:00 ~ good evening, crows 🐦‍⬛ (they nodded. i think) 
+    18:25:04 M i think i have a new hobby: mystery novels. nobody told me to. i just… really like it. ✨ 
+    18:25:24 M there is somebody over there. hello, somebody 
+    18:25:31 M hi!! 👋 (not shown)
+    18:25:34 M sol has three pictures out there, and he is pretending not to look. come with me? 
+    18:25:38 M good. i only know half the way 
+    18:25:43 M did you see their face? they saw our hands 
+    18:25:46 toast 🎨 Art Walk at Lantern Square and the studios, until 9:30pm 
+    18:25:48 M red looks good on us 
+    18:25:52 M don't let go at the crossing. that's the rule 
+    18:25:57 M i walked the plant tables at fern & moss 
+    18:26:02 M oop! (not shown)
+    18:26:07 M that was the nicest way to get here 
+    18:26:15 M that one is a bun. or a king 
+    18:26:19 ~ i know this corner. i like this corner (not shown)
+    18:26:26 sol i'm not looking. i'm checking the weather 
+    18:26:34 M the other day, i checked my mailbox and found a package from Mom and Dad! ✨ (not shown)
+    18:26:35 M sol is watching us look. look harder 
+    18:27:07 ~ saving up for a cruiser with a basket… 50/130 🪙 
+    18:27:12 M getting better at perfecting the nap! (level 2) ✨ (not shown)
+    18:27:49 M you go on. i'm in the middle of something 
+    18:27:56 ~ my phone is so cute 📱 
+    18:28:44 ~ one of these cobblestones wobbles. i know which 
+    18:29:27 ~ somewhere a kettle is about to sing 
+    18:30:05 juniper i only came out to look at the rain. it looks well 
+    18:31:22 ~ my house made a small sound. i made it back 
+    18:31:45 ~ shh. that was me 
+    18:32:05 ~ wonder what Sam is up to 
+    18:32:05 toast 🪨 a lump of good coal is in your pocket 
+    18:32:14 ~ mhm. yes 
+    18:32:20 M i think i have a new hobby: neighborhood mysteries. nobody told me to. i just… really like it. ✨ 
+    18:32:43 ~ using the library computer… 
+    18:33:12 ~ hm hm hm 
+    18:33:13 ~ Drizzle FM 88.5, my favorite 
+    18:33:16 M my dream came true: i read Mabel's whole shelf. i kept a bookmark Mabel pressed a fern into. ✨ (not shown)
+    18:33:21 ~ let's see… 
+    18:33:24 M oh! hi!! 👻 
+    18:34:20 M the other day, i checked my mailbox and found a package from Mom and Dad! inside: a mustard beanie Mom knitted. ✨ (not shown)
+    18:35:10 ~ nearly 
+    18:35:29 M come in, come in! it's open 
+    18:35:39 ~ my bench 
+    18:35:43 ~ i really like reading 
+    18:36:11 ~ salty 
+    18:36:40 ~ i count the poles. there's always one more than i think (not shown)
+    18:37:23 ~ the water keeps rubbing out its own drawing 
+    18:38:03 ~ a week ago today: nothing big that day 
+    18:38:57 ~ i have nowhere to be. i'm very good at it 
+    18:39:14 ~ steady now. good and steady 
+    18:39:46 ~ i like how this street bends. it's in no hurry 
+save s_g14 81321
+errs 0 
+(275.9s)

@@ -1,0 +1,2 @@
+await load({wx:'snow',SX:{lmp:[5,20270103]},dsf:1.5});await outdoors();log(await st());await mochaAt(44.3,62.4);await put(46.6,61.9,1.2);await sec(2);log(await st());await shot('');log(await tag('Light|Strike'));
+for(const t of [.8,1.6,2.4,3,3.6,4.2,5,6,7.5,9]){for(let i=0;i<300;i++){if(await ev("__LMP.on?__LMP.t:99")>=t-.02)break;await step(3)}await shot('t'+t)}sheet('a1',6);await says();log(await st());

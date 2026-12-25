@@ -1,0 +1,114 @@
+open 2027-01-15T12:00:00 7.1s
+open at 20.6
+today: taps 🎬Film Night at 7:30: "Nosferatu".
+stuck at -10.6 6.9 to [-21.5,4.3]
+stuck at -10.6 6.9 to [-24,4]
+stuck at -24.0 6.5 to [-22.2,8]
+stuck at -24.3 6.6 to [-22.2,19.6]
+stuck at -24.3 6.6 to [-23.6,22.9]
+tap Take his hand 89,656,160,45
+332s does: Fly the seaplane
+tap Fly the seaplane 237,743,178,46
+{"clk":"12:15:47","you":[4.5,18.2],"yaw":-1.42,"mode":"walk","in":0,"kr":null,"mo":["away on a trip","trip",155,-2],"d":151.9,"tk":false,"f6":false,"hh":0,"cam":"plane","un":0,"on":0,"arr":2}
+{"w":"","st":"","full":true,"n":1,"q":[],"still":583.5,"since":595,"err":"","wish":["plane",1,1],"at":null,"log":[[1800043265267,"wish snow"],[1800043515229,"wish plane"],[1800044122623,"bag 🚆 Mocha left on a trip to Tacoma! back "]]}
+asks per minute 0: | 1:today 8 | 2: | 3: | 4:hand 5+q 2 | 5:q 7 | 6: | 7: | 8: | 9: | 10: | 11: | 12: | 13: | 14: | 15:
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v23/two/flow/t/p/jn_sheet2.jpg 61
+12:00:53 +1.2s .v22tag "👻Go see Mocha" 113,774,162,45
+12:01:07 +1.6s #bubble "hello. it is one of those days that look like a sock. ›" 72,388,231,50
+12:01:09 +1.2s #bubble "i like it better now" 125,406,140,32
+12:01:10 +0.4s .v22tag "💬Mocha" 187,658,111,44
+12:02:37 +6.0s #f6card "Friday, January 15 ✕ 🎬 Film Night at 7:30: "Nosferatu". 📬 6 letters are waiting in your mailbox. ☕ Wren would like a rose. She w" 21,525,348,250
+12:02:55 +1.6s #b9ban "Downtown Main Street and the shops" 107,11,175,60
+12:02:59 +1.6s #b9ban "Rainy Day Books open till 8pm" 110,11,169,60
+12:03:01 +0.0s .v22tag "🚋Wait for the tram" 158,667,181,46
+12:03:05 +0.8s #b9ban "open till 11pm" 144,12,101,34
+12:03:10 +1.2s #bubble3 "every morning i win. every noon the wind wins" 115,281,229,49
+12:04:26 +2.4s #b9ban "open till 8pm" 146,6,96,33
+12:04:57 +2.4s #b9ban "Drizzle & Bean Café open till 7pm" 96,63,197,59
+12:05:16 +3.2s #bubble "found you. you are very good at being somewhere" 9,399,231,50
+12:05:16 +2.8s .v22tag "💬Mocha" 46,632,110,44
+12:05:20 +3.2s #bubble "you do the big one. i do the head. i am very good at heads" 42,386,232,50
+12:05:23 +4.0s #bubble "the sky is empty and the yellow plane is awake. come with me?" 149,440,232,50
+12:05:24 +4.0s .v22tag "🤝Take his hand" 131,749,165,47
+12:05:28 +3.6s #bubble "last time we walked to the waterfront. i remember" 9,334,232,50
+12:05:34 +3.2s #bubble "juniper drew a ghost in the foam for me. true story" 23,287,230,50
+12:05:34 +0.4s #b9ban "Lantern Square the heart of town" 117,9,155,59
+12:05:41 +0.8s #b9ban "Town Hall" 141,9,106,41
+12:05:42 +2.8s #b9ban "Drizzle Threads open till 7pm" 115,12,158,60
+12:05:44 +7.2s #bubble "do you like rain?" 208,278,131,32
+12:05:56 +1.2s #bubble "you walk, i float. it evens out" 36,311,209,31
+12:06:04 +1.6s #bubble "here it is. thank you for walking me" 154,318,221,48
+12:06:08 +0.0s .v22tag "💬Mocha" 213,677,110,44
+12:06:08 +0.0s .v22tag "✈️" 165,721,38,38
+12:06:09 +8.0s .v22tag "✈️Fly the seaplane" 66,714,178,45
+12:06:09 +8.0s .v22tag "💬" 238,658,38,38
+12:06:10 +2.8s #bubble "it has two seats. i counted twice" 151,379,211,45
+12:06:17 +4.8s #flsay "wait. are we. is this a PLANE" 110,472,211,32
+12:06:34 +2.4s #flsay "wait. YOU are flying this??" 115,430,197,32
+12:06:42 +2.4s #flsay "somebody iced the whole town" 98,431,230,32
+12:06:52 +2.4s #flsay "gulls!! they want to know if we have chips" 100,413,232,50
+12:07:34 +3.6s #flsay "the wheel is waving. i am waving back" 84,419,232,50
+12:07:48 +3.6s #flsay "we could just stay up here. we could get mail up here" 118,408,232,50
+12:07:55 +5.6s #flsay "a train! from up here it is a caterpillar" 98,414,232,50
+12:08:10 +4.4s #flsay "hello up there! ...hello US up there" 115,419,232,50
+12:08:37 +2.8s #flsay "i can smell the market from here. salmon and flowers" 98,414,232,50
+12:08:50 +3.6s #flsay "good evening, lighthouse. you are doing great" 98,414,231,50
+12:10:21 +3.6s #flsay "my house!! it looks like a cupcake. i left the light on" 98,414,232,50
+12:12:12 +4.4s #flsay "the whole lake fits in my eye" 108,432,210,32
+12:12:59 +6.4s #flsay "that is YOUR roof. you should see it. well. you are seeing it" 98,415,232,50
+    12:00:13 M oh hi! (not shown)
+    12:00:44 M so. i pressed my face near the glass case at puddle & crumb 
+    12:00:45 ~ Drizzle FM 88.5, my favorite (not shown)
+    12:00:53 ~ *clicks on the radio* Harbor Jazz… 
+    12:01:02 ~ everybody's breath has a shape today 
+    12:01:02 M the other day, getting better at perfecting the nap! (level 3) ✨ 
+    12:01:05 ~ hm hm hm 
+    12:01:05 M hello. it is one of those days that look like a sock. i like it better now 
+    12:02:05 ~ saving up for a cruiser with a basket… 68/130 🪙 (not shown)
+    12:02:36 ~ this one? 
+    12:02:49 ~ the ducks are standing on one leg. they take turns 
+    12:03:09 mabel every morning i win. every noon the wind wins 
+    12:03:19 ~ ooh 
+    12:03:49 ~ i really like cooking 
+    12:04:34 ~ a bus shelter is just a very small house 
+    12:05:15 ~ my bench (not shown)
+    12:05:15 M found you. you are very good at being somewhere 
+    12:05:20 M you do the big one. i do the head. i am very good at heads 
+    12:05:23 M the sky is empty and the yellow plane is awake. come with me? 
+    12:05:28 M last time we walked to the waterfront. i remember 
+    12:05:33 M juniper drew a ghost in the foam for me. true story 
+    12:05:35 pippin i only came out to look at the rain. it looks well 
+    12:05:40 M oop! (not shown)
+    12:05:43 M do you like rain? 
+    12:05:54 M you walk, i float. it evens out 
+    12:06:02 M here it is. thank you for walking me 
+    12:06:10 M it has two seats. i counted twice 
+    12:06:14 ~ the Drizzle Club: a sandwich i just made up (not shown)
+    12:06:15 M ooh, a spout! whales! 🐋 (not shown)
+    12:06:44 ~ oh, look at this 
+    12:07:09 ~ somebody is baking. i can smell the butter from here 
+    12:07:35 ~ back you go 
+    12:07:49 ~ i count the poles. there's always one more than i think 
+    12:08:22 ~ too big. or i'm too small 
+    12:08:35 dot come in, come in! 
+    12:08:44 ~ whoever invented pockets: thank you. i don't have any 
+    12:09:33 ~ note to self: be nice to self 
+    12:09:48 basil today's special is that i am in a good mood 
+    12:09:49 ~ busy today 
+    12:09:53 toast 🌿 sword fern frond · new sticker! 📚 +4 · Each leaflet of a sword fern has a little bump at its base, like the hilt of a sword. 
+    12:10:23 ~ i should write that down. what was it 
+    12:10:59 krampus ...oh. that was good 
+    12:11:24 M wendell!! hi 
+    12:11:27 ~ a week ago today: stepped off at paradise and just stared 
+    12:11:32 ~ right on time. for what? 
+    12:12:11 ~ *checks phone* 📱 
+    12:12:20 dot somebody kissed the window again. high up. very tall somebody 
+    12:12:49 ~ i was told not to ring the bell. i'm thinking about the bell 
+    12:12:50 toast 🔹 green sea glass · new sticker! 📚 +4 · Green sea glass often started life as an old soda, beer or wine bottle. 
+    12:13:37 ~ everybody walks so loud. tap tap tap 
+    12:14:42 ~ the clock and rowan agree again. of course they do 
+    12:15:22 M bye for now! 👋 
+    12:15:22 toast 🚆 Mocha left on a trip to Tacoma! back around 2:11pm 
+save s_jn 103579
+errs 0 
+(162.3s)

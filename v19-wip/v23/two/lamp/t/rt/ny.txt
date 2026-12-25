@@ -1,0 +1,89 @@
+open nye/cur/test 2026-12-31T23:53:00 10.3s
+shown ["23:53:39",-381.6,1,1,null,null,null,"",51.8,61.6,null,"idle",21,0,0,{"y":0,"b":0,"w":"","r":0},"",0,"popOff show","big neighbor news. wendell and",0]
+["23:54:40",-320.1,2,1,null,null,null,"",51.8,61.6,"lmpw","travel",15,0,0,{"y":0,"b":0,"w":"","r":0},"",0,"popOff show","someone moved into the log cab",0]
+ui: 🚶 [60,740,44,44] | 2 [360,774,22,22] | Light the first lamp [96,636,196,50]
+ui: 🚶 [60,740,44,44] | 2 [360,774,22,22] | Go down to the water [80,630,229,64] | everybody is on the way there [102,662,185,21]
+tap Go down to the water 195,662,229,64
+["23:56:05",-235.1,2,1,null,null,null,"",51.8,61.6,"lmpw","activity",8,0,0,{"y":0,"b":0,"w":"","r":0},"",0,"popOff","i just… really like it. ✨",0] true
+["23:56:12",-227.5,2,1,null,null,null,"",-57.2,-1.6,"lmpw","activity",119,24,24,{"y":0,"b":0,"w":"","r":0},"",0,"popOff","i just… really like it. ✨",0]
+["23:59:17",-42.5,2,1,null,null,null,"",-57.2,-1.6,"nyp","activity",1,24,24,{"y":0,"b":0,"w":"","r":0},"",0,"popOff","inside: a little jar of sand f",0]
+["23:59:49",-11,2,1,"A",null,null,"scene A/dim",-57.2,-1.6,"nyp","activity",1,24,24,{"y":0,"b":0,"w":"","r":0},"",0,"popOff","hold on to something. i have t",0]
+["23:59:51",-9,2,1,"A",2,null,"scene A/dim",-57.2,-1.6,"nyp","activity",1,24,24,{"y":0,"b":0,"w":"","r":0},"",0,"popOff","hold on to something. i have t",0]
+["23:59:54",-5.8,2,1,"A",5,null,"scene A/dim",-57.2,-1.6,"nyp","activity",1,24,24,{"y":0,"b":0,"w":"","r":0},"",0,"popOff","hold on to something. i have t",0]
+["23:59:57",-2.7,2,1,"A",8,null,"scene A/dim",-57.2,-1.6,"nyp","activity",1,24,24,{"y":0,"b":0,"w":"","r":0},"",0,"popOff","hold on to something. i have t",0]
+["00:00:01",1,2,1,"A",10,1,"scene A/dim",-57.2,-1.6,"nyp","activity",1,24,24,{"y":0,"b":0,"w":"","r":0},"",0,"show","one!",1]
+["00:00:05",5.3,2,1,"A",10,1,"scene A/dim",-57.2,-1.6,"nyp","activity",1,24,24,{"y":0,"b":0,"w":"","r":0},"",0,"show polSide","HAPPY NEW YEAR. i said one! di",1]
+["00:00:07",7.4,2,1,"A",10,1,"scene A/dim/seen",-57.2,-1.6,"nyp","activity",1,24,24,{"y":2027,"b":0,"w":"","r":0},"",0,"show popOff","HAPPY NEW YEAR. i said one! di",0]
+["00:00:10",10.3,2,1,"A",10,1,"scene A/dim/seen",-57.2,-1.6,"nyp","activity",1,24,24,{"y":2027,"b":0,"w":"","r":0},"",0,"show polSide","HAPPY NEW YEAR. i said one! di",1]
+["00:00:13",13.1,2,1,"A",10,1,"scene A/dim/seen",-57.2,-1.6,"nyp","activity",1,24,24,{"y":2027,"b":0,"w":"","r":0},"",0,"show","HAPPY NEW YEAR. i said one! di",1]
+["00:00:15",15.3,2,1,"A",10,1,"scene A/dim/seen",-57.2,-1.6,"nyp","activity",1,24,24,{"y":2027,"b":0,"w":"","r":0},"",0,"show","HAPPY NEW YEAR. i said one! di",1]
+["00:00:17",17,2,1,"A",10,1,"scene A/dim/seen",-57.2,-1.6,"nyp","activity",1,24,24,{"y":2027,"b":0,"w":"","r":0},"",0,"show","HAPPY NEW YEAR. i said one! di",1]
+["00:00:19",18.9,2,1,"A",10,1,"scene A/dim/seen",-57.2,-1.6,"nyp","activity",1,24,24,{"y":2027,"b":0,"w":"","r":0},"",0,"show","HAPPY NEW YEAR. i said one! di",1]
+["00:00:20",20.7,2,1,"A",10,1,"scene A/dim/seen",-57.2,-1.6,"nyp","activity",1,24,24,{"y":2027,"b":0,"w":"","r":0},"",0,"popOff","HAPPY NEW YEAR. i said one! di",0]
+["00:00:22",22.3,2,1,"A",10,1,"scene A/dim/seen",-57.2,-1.6,"nyp","activity",1,24,24,{"y":2027,"b":0,"w":"","r":0},"",0,"show","a heart! who did that. was tha",1]
+["00:00:24",24,2,1,"A",10,1,"scene A/dim/seen",-57.2,-1.6,"nyp","activity",1,24,24,{"y":2027,"b":0,"w":"","r":0},"",0,"show","a heart! who did that. was tha",1]
+["00:00:26",26,2,1,"A",10,1,"scene A/dim/seen",-57.2,-1.6,"nyp","activity",1,24,24,{"y":2027,"b":0,"w":"","r":0},"",0,"show","an umbrella!! they KNOW us",1]
+["00:00:27",27.6,2,1,"A",10,1,"scene A/dim/seen",-57.2,-1.6,"nyp","activity",1,24,24,{"y":2027,"b":0,"w":"","r":0},"",0,"show","an umbrella!! they KNOW us",1]
+["00:00:29",29.3,2,1,"A",10,1,"scene A/dim/seen",-57.2,-1.6,"nyp","activity",1,24,24,{"y":2027,"b":0,"w":"","r":0},"",0,"show","an umbrella!! they KNOW us",1]
+["00:00:31",31.3,2,1,"A",10,1,"scene A/dim/seen",-57.2,-1.6,"nyp","activity",1,24,24,{"y":2027,"b":0,"w":"","r":0},"",0,"show","an umbrella!! they KNOW us",1]
+["00:00:32",32.9,2,1,"A",10,1,"scene A/dim/seen",-57.2,-1.6,"nyp","activity",1,24,24,{"y":2027,"b":0,"w":"","r":0},"",0,"popOff","an umbrella!! they KNOW us",0]
+["00:00:34",34.5,2,1,"A",10,1,"scene A/dim/seen",-57.2,-1.6,"nyp","activity",1,24,24,{"y":2027,"b":0,"w":"","r":0},"",0,"popOff","an umbrella!! they KNOW us",0]
+["00:00:36",36,2,1,"A",10,1,"scene A/dim/seen",-57.2,-1.6,"nyp","activity",1,24,24,{"y":2027,"b":0,"w":"","r":0},"",0,"popOff","an umbrella!! they KNOW us",0]
+["00:00:37",37.6,2,1,"A",10,1,"scene A/dim/seen",-57.2,-1.6,"nyp","activity",1,24,24,{"y":2027,"b":0,"w":"","r":0},"",0,"popOff","an umbrella!! they KNOW us",0]
+["00:00:39",39.1,2,1,"A",10,1,"scene A/dim/seen",-57.2,-1.6,"nyp","activity",1,24,24,{"y":2027,"b":0,"w":"","r":0},"",0,"popOff","an umbrella!! they KNOW us",0]
+["00:00:40",40,2,1,"A",10,1,"scene A/dim/seen",-57.2,-1.6,"nyp","activity",1,24,24,{"y":2027,"b":0,"w":"","r":0},"",0,"popOff","an umbrella!! they KNOW us",0]
+["00:00:41",41.3,2,1,"A",10,1,"scene A/dim/seen",-57.2,-1.6,"nyp","activity",1,24,24,{"y":2027,"b":0,"w":"","r":0},"",0,"popOff","an umbrella!! they KNOW us",0]
+["00:00:42",42.6,2,1,"A",10,1,"scene A/dim/seen",-57.2,-1.6,"nyp","activity",1,24,24,{"y":2027,"b":0,"w":"","r":0},"",0,"popOff","an umbrella!! they KNOW us",0]
+["00:00:43",43.5,2,1,"A",10,1,"scene A/dim/seen",-57.2,-1.6,"nyp","activity",1,24,24,{"y":2027,"b":0,"w":"","r":0},"",0,"show","gold rain. you do not need an ",1]
+["00:00:45",45.2,2,1,"A",10,1,"scene A/dim/seen",-57.2,-1.6,"nyp","activity",1,24,24,{"y":2027,"b":0,"w":"","r":0},"",0,"show","gold rain. you do not need an ",1]
+["00:00:46",46.5,2,1,"A",10,1,"scene A/dim/seen",-57.2,-1.6,"nyp","activity",1,24,24,{"y":2027,"b":0,"w":"","r":0},"",0,"show","gold rain. you do not need an ",1]
+["00:00:48",48.1,2,1,"A",10,1,"scene A/dim/seen",-57.2,-1.6,"nyp","activity",1,24,24,{"y":2027,"b":0,"w":"","r":0},"",0,"show","gold rain. you do not need an ",1]
+["00:00:49",49.4,2,1,"A",10,1,"scene A/dim/seen",-57.2,-1.6,"nyp","activity",1,24,24,{"y":2027,"b":0,"w":"","r":0},"",0,"show","gold rain. you do not need an ",1]
+["00:00:50",50.5,2,1,"A",10,1,"scene A/dim/seen",-57.2,-1.6,"nyp","activity",1,24,24,{"y":2027,"b":0,"w":"","r":0},"",0,"show","gold rain. you do not need an ",1]
+["00:00:52",52,2,1,"A",10,1,"scene A/dim/seen",-57.2,-1.6,"nyp","activity",1,24,24,{"y":2027,"b":0,"w":"","r":0},"",0,"popOff","gold rain. you do not need an ",0]
+["00:00:53",53.7,2,1,"A",10,1,"scene A/dim/seen",-57.2,-1.6,"nyp","activity",1,24,24,{"y":2027,"b":0,"w":"","r":0},"",0,"popOff","gold rain. you do not need an ",0]
+["00:00:55",55.2,2,1,"A",10,1,"scene A/dim/seen",-57.2,-1.6,"nyp","activity",1,24,24,{"y":2027,"b":0,"w":"","r":0},"",0,"popOff","gold rain. you do not need an ",0]
+["00:00:56",56.8,2,1,"A",10,1,"scene A/dim/seen",-57.2,-1.6,"nyp","activity",1,24,24,{"y":2027,"b":0,"w":"","r":0},"",0,"popOff","gold rain. you do not need an ",0]
+["00:00:58",58.4,2,1,"A",10,1,"scene A/dim/seen",-57.2,-1.6,"nyp","activity",1,24,24,{"y":2027,"b":0,"w":"","r":0},"",0,"popOff","gold rain. you do not need an ",0]
+["00:01:00",60.3,2,1,"A",10,1,"scene A/dim/seen",-57.2,-1.6,"nyp","activity",1,24,24,{"y":2027,"b":0,"w":"","r":0},"",0,"popOff","gold rain. you do not need an ",0]
+["00:01:01",61.9,2,1,"A",10,1,"scene A/dim/seen",-57.2,-1.6,"nyp","activity",1,24,24,{"y":2027,"b":0,"w":"","r":0},"",0,"popOff","gold rain. you do not need an ",0]
+["00:01:23",83.5,2,1,"A",10,1,"scene A/dim/seen",-57.2,-1.6,"nyp","activity",1,24,24,{"y":2027,"b":0,"w":"","r":0},"",0,"popOff","gold rain. you do not need an ",0]
+["00:01:26",86.5,2,1,"A",10,1,"scene A/dim/seen",-57.2,-1.6,"nyp","activity",1,24,24,{"y":2027,"b":0,"w":"","r":0},"",0,"show","is that. is that ME",0]
+["00:01:30",89.9,2,1,"A",10,1,"scene A/dim/seen",-57.2,-1.6,"nyp","activity",1,24,24,{"y":2027,"b":0,"w":"","r":0},"",0,"show","is that. is that ME",1]
+["00:01:33",93,2,1,"A",10,1,"scene A/dim/seen",-57.2,-1.6,"nyp","activity",1,24,24,{"y":2027,"b":0,"w":"","r":0},"",0,"show","i am waving back. i am waving ",1]
+["00:01:36",96.3,2,1,"A",10,1,"scene A/dim/seen",-57.2,-1.6,"nyp","activity",1,24,24,{"y":2027,"b":0,"w":"","r":0},"",0,"show","i am waving back. i am waving ",1]
+["00:01:39",99.8,2,1,"A",10,1,"scene A/dim/seen",-57.2,-1.6,"nyp","activity",1,24,24,{"y":2027,"b":0,"w":"","r":0},"",0,"show polSide","i am waving back. i am waving ",1]
+["00:01:45",105.5,2,1,null,10,1,"scene A/dim/seen",-57.2,-1.6,"nyp","activity",1,24,24,{"y":2027,"b":0,"w":"","r":0},"",0,"popOff","i am waving back. i am waving ",0]
+["00:01:50",110.7,2,1,null,10,1,"scene A/dim/seen",-59.9,-0.6,"nyp","activity",3,24,24,{"y":2027,"b":0,"w":"","r":0},"",0,"popOff","i am waving back. i am waving ",0]
+    17.8 | MOCHA | oh hi!
+    33.2 | MOCHA | big neighbor news. wendell and i are friends now
+    42.2 | ~thought | Drizzle FM 88.5, my favorite
+    62.7 | ~thought | boo-doo-doo ♪
+    70.4 | toast | 🖍 Mocha drew a doodle of his day
+    92.4 | MOCHA | someone moved into the log cabin across the street ✨ the windows are all warm
+    105.7 | MOCHA | you're here! you're here!
+    110.9 | MOCHA | (reads the mailbox) Sam… so THAT'S his name!
+    115.6 | MOCHA | *squish* …there
+    129.5 | MOCHA | i was just thinking about you. well. about soup. then you
+    138.9 | ~thought | home
+    138.9 | MOCHA | you're here! i didn't touch it
+    155.6 | MOCHA | i think i have a new hobby: mystery novels. nobody told me to. i just… really like it. ✨
+    249.8 | MOCHA | did you see that?? a shooting star!
+    289.4 | MOCHA | wendell and i are friends now. Wendell is gentle and steady. ✨ …and 4 more things!
+    296.4 | MOCHA | saved you a piece of rail. it is the good piece
+    305.7 | MOCHA | christmas morning! sat by my little tree in the morning light. ✨
+    337.7 | MOCHA | the other day, i checked my mailbox and found a package from Mom and Dad! inside: a little jar of sand from the coast. ✨
+    385.3 | MOCHA | my dream came true: i read Mabel's whole shelf. i kept a bookmark Mabel pressed a fern into. ✨
+    386.2 | MOCHA | hold on to something. i have the rail and your sleeve
+    395.5 | MOCHA | the other day, i checked my mailbox and found a package from Mom and Dad! ✨
+    419.3 | MOCHA | one!
+    423.5 | MOCHA | HAPPY NEW YEAR. i said one! did you hear me say one
+    441.2 | MOCHA | a heart! who did that. was that you
+    444.6 | MOCHA | an umbrella!! they KNOW us
+    453.8 | MOCHA | at midnight the whole town went dark, one street for every number. then it all came back at once. i was standing next to Sam. ✨
+    463.1 | MOCHA | gold rain. you do not need an umbrella for this one
+    506.3 | MOCHA | is that. is that ME
+    511.1 | MOCHA | i am waving back. i am waving at me
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v23/two/lamp/t/rt/p/ny_sheet1.jpg 53
+errs 0 
+(571.6s)

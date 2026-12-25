@@ -1,0 +1,7 @@
+// new game, rain: who stands before them after the lamp, and is he drawn
+const fs=require('fs');(0,eval)(fs.readFileSync('pre.js','utf8'));await place(ev,step);
+await ev("S.lmp=[0,1];S.r16=1;__LMP.lit=0;__LMP.b=0;1");await step(30);await ev("YOU.x=46.6;YOU.z=61.9;__LMP.start();1");for(let i=0;i<160&&await ev("__LMP.on");i++)await step(8);
+await ev("window.__dr=[];{const f=fsRender;fsRender=function(){const r=f.apply(this,arguments);return r}}{const R=renderer.render.bind(renderer);}1");
+await ev("window.__keep=1;{const A=TOWN.set.filter(t=>t.c.obj&&t.c.id!=='krampus').slice(0,2);window.__A=A;V21.tick.push(()=>{if(!window.__keep)return;__A.forEach((t,i)=>{t.n.x=45.5+i*2.5;t.n.z=61.9-i*.6;t.n.hide=0;t.n.inP=null;t.c.obj.position.x=t.n.x;t.c.obj.position.z=t.n.z;t.c.obj.visible=true})})}1");
+const st="JSON.stringify([T.toFixed(1),(__LMP.qt||0).toFixed(1),__LMP.err,YOU.moving,camera.position.x.toFixed(1),camera.position.z.toFixed(1),YOU.x.toFixed(1),YOU.z.toFixed(1),G.x.toFixed(1),G.z.toFixed(1),__A.map(t=>[t.c.id,t.c.obj.visible,t.c.lod&&t.c.lod.lvl,t.c.obj.matrixWorld.elements[12].toFixed(1),t.c.obj.matrixWorld.elements[14].toFixed(1),CHARLOD.L.some(q=>q.obj===t.c.obj)])])";
+await step(60);log(await ev(st));log(await shot('a'));await ev("__LMP.qt=0;1");await step(20);log(await ev(st));log(await shot('without'));await ev("__LMP.qt=T+20;1");await step(20);log(await ev(st));log(await shot('with'));

@@ -1,0 +1,32 @@
+open 2027-01-14T15:00:00 6.2s
+open at 20.6
+full 12 s {"d":70.4,"act":"flwh","mode":"idle","come":2,"cn":1,"wish":["x",1,1],"inv":false,"nw":1,"full":true,"cam":null,"rest":0,"arr":2,"may":true}
+full 24 s {"d":13,"act":"flwh","mode":"travel","come":2,"cn":1,"wish":["x",1,1],"inv":false,"nw":1,"full":true,"cam":null,"rest":0,"arr":2,"may":true}
+full 36 s {"d":13,"act":"flwh","mode":"travel","come":2,"cn":1,"wish":["x",1,1],"inv":false,"nw":1,"full":true,"cam":null,"rest":0,"arr":2,"may":true}
+full 48 s {"d":13,"act":"flwh","mode":"travel","come":2,"cn":1,"wish":["x",1,1],"inv":false,"nw":1,"full":true,"cam":null,"rest":0,"arr":2,"may":true}
+full 60 s {"d":13,"act":"flwh","mode":"travel","come":2,"cn":1,"wish":["x",1,1],"inv":false,"nw":1,"full":true,"cam":null,"rest":0,"arr":2,"may":true}
+full 72 s {"d":13,"act":"flwh","mode":"travel","come":2,"cn":1,"wish":["x",1,1],"inv":false,"nw":1,"full":true,"cam":null,"rest":0,"arr":2,"may":false}
+full 84 s {"d":13,"act":"flwh","mode":"travel","come":2,"cn":1,"wish":["x",1,1],"inv":false,"nw":1,"full":true,"cam":null,"rest":0,"arr":2,"may":false}
+full 96 s {"d":13,"act":"flwh","mode":"travel","come":2,"cn":1,"wish":["x",1,1],"inv":false,"nw":1,"full":true,"cam":null,"rest":0,"arr":2,"may":false}
+full 108 s {"d":13,"act":"flwh","mode":"travel","come":2,"cn":1,"wish":["x",1,1],"inv":false,"nw":1,"full":true,"cam":null,"rest":0,"arr":2,"may":true}
+full 120 s {"d":13,"act":"flwh","mode":"travel","come":2,"cn":1,"wish":["x",1,1],"inv":false,"nw":1,"full":true,"cam":null,"rest":0,"arr":2,"may":true}
+free 10 s {"d":13,"act":"flwh","mode":"travel","come":2,"cn":0,"wish":["plane",0,0],"inv":false,"nw":2,"full":false,"cam":null,"rest":0,"arr":2,"may":true}
+free 20 s {"d":14.1,"act":"flwh","mode":"travel","come":2,"cn":0,"wish":["plane",0,0],"inv":false,"nw":2,"full":true,"cam":null,"rest":0,"arr":2,"may":false}
+free 30 s {"d":1.5,"act":"flwh","mode":"activity","come":2,"cn":0,"wish":["plane",0,0],"inv":false,"nw":2,"full":true,"cam":null,"rest":0,"arr":2,"may":false}
+free 40 s {"d":1.5,"act":"flwh","mode":"idle","come":2,"cn":0,"wish":["plane",0,0],"inv":false,"nw":2,"full":true,"cam":null,"rest":0,"arr":2,"may":false}
+free 50 s {"d":26.5,"act":"plane","mode":"travel","come":2,"cn":0,"wish":["plane",0,0],"inv":false,"nw":2,"full":true,"cam":null,"rest":0,"arr":2,"may":false}
+free 60 s {"d":86.9,"act":"plane","mode":"activity","come":2,"cn":0,"wish":["plane",0,0],"inv":false,"nw":2,"full":true,"cam":null,"rest":0,"arr":2,"may":false}
+free 70 s {"d":78,"act":null,"mode":"travel","come":2,"cn":0,"wish":["plane",0,0],"inv":false,"nw":2,"full":true,"cam":null,"rest":0,"arr":2,"may":false}
+free 80 s {"d":76.7,"act":null,"mode":"idle","come":2,"cn":0,"wish":["plane",0,0],"inv":false,"nw":2,"full":true,"cam":null,"rest":0,"arr":2,"may":false}
+free 90 s {"d":35.3,"act":"flwh","mode":"travel","come":2,"cn":0,"wish":["plane",0,0],"inv":false,"nw":2,"full":true,"cam":null,"rest":0,"arr":2,"may":false}
+free 100 s {"d":2.8,"act":"flwh","mode":"activity","come":2,"cn":0,"wish":["plane",0,0],"inv":false,"nw":2,"full":true,"cam":null,"rest":0,"arr":2,"may":false}
+free 110 s {"d":2.8,"act":"flwh","mode":"activity","come":2,"cn":0,"wish":["plane",0,0],"inv":false,"nw":2,"full":true,"cam":null,"rest":0,"arr":2,"may":false}
+free 120 s {"d":12.6,"act":null,"mode":"idle","come":2,"cn":0,"wish":["plane",0,0],"inv":false,"nw":2,"full":true,"cam":null,"rest":0,"arr":2,"may":false}
+free 130 s {"d":18,"act":"flwh","mode":"travel","come":2,"cn":0,"wish":["plane",0,0],"inv":false,"nw":2,"full":true,"cam":null,"rest":0,"arr":2,"may":false}
+free 140 s {"d":1.8,"act":"flwh","mode":"activity","come":2,"cn":0,"wish":["plane",0,0],"inv":false,"nw":2,"full":true,"cam":null,"rest":0,"arr":2,"may":false}
+free 150 s {"d":1.8,"act":"flwh","mode":"activity","come":2,"cn":0,"wish":["plane",0,0],"inv":false,"nw":2,"full":true,"cam":null,"rest":0,"arr":2,"may":false}
+free 160 s {"d":20.6,"act":"plane","mode":"travel","come":2,"cn":0,"wish":["plane",0,0],"inv":false,"nw":2,"full":true,"cam":null,"rest":0,"arr":2,"may":false}
+free 170 s {"d":74.3,"act":"plane","mode":"travel","come":2,"cn":0,"wish":["plane",0,0],"inv":false,"nw":2,"full":true,"cam":null,"rest":0,"arr":2,"may":false}
+free 180 s {"d":86.9,"act":"flwh","mode":"travel","come":2,"cn":0,"wish":["plane",0,0],"inv":false,"nw":2,"full":true,"cam":null,"rest":0,"arr":2,"may":false}
+errs 0 
+(38.7s)

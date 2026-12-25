@@ -1,0 +1,95 @@
+open 2026-12-28T18:12:00 9.8s
+open at 20.6
+weather ["cloudy","rain","cloudy","drizzle","clear","drizzle","cloudy","rain","cloudy","drizzle","clear","rain","cloudy","cloudy","drizzle","rain","clear","cloudy","cloudy","snow","cloudy","drizzle","cloudy","cloudy","cloudy","cloudy"]
+tap Light 195,661,196,50
+stuck at -49.0 6.9 to [-27.7,4.3]
+stuck at -49.0 6.9 to [-24,4]
+350s does: Roll a snowball
+tap Roll a snowball 231,720,168,45
+answers card: Go and look
+talk: Hello, Krampus
+talk: Look at the coal
+tap Tap it 147,636,86,52
+tap Keep it 246,637,98,52
+stuck at 59.5 52.4 to [61.8,53.7]
+stuck at 59.4 52.4 to [61.8,53.7]
+stuck at 59.4 52.5 to [61.8,58]
+stuck at 59.4 52.5 to [61.8,62.3]
+stuck at -21.7 24.9 to [-23.6,29.8]
+stuck at -21.7 24.9 to [-21.5,29]
+stuck at -21.7 24.9 to [-21.5,38.2]
+stuck at -21.7 24.9 to [-22,40.1]
+{"clk":"18:27:35","you":[-57.1,20.1],"yaw":-3.12,"mode":"walk","in":0,"kr":null,"mo":["away on a trip","trip",155,-2],"d":213.2,"tk":false,"f6":false,"hh":0,"cam":null,"un":0,"on":0,"arr":2}
+{"w":"","st":"","full":false,"n":2,"q":[],"still":3.9,"since":490,"err":"","log":[[1798510328341,"bag 📬 A package from Mom & Dad just came fo"],[1798510758138,"kr"]]}
+asks per minute 0:lamp 4 | 1: | 2: | 3: | 4: | 5: | 6:card 7 | 7: | 8: | 9: | 10: | 11: | 12: | 13: | 14: | 15:
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v23/two/flow/t/p/e28_sheet2.jpg 61
+18:14:13 +1.2s #b9ban "Downtown Main Street and the shops" 108,7,172,59
+18:14:53 +2.0s #b9ban "Rain City Records open till 8pm" 105,8,178,59
+18:15:17 +2.0s #b9ban "Lantern Square the heart of town" 117,7,154,59
+18:15:24 +19.2s .v22tag "💬Jot" 152,695,84,43
+18:15:42 +0.8s #bubble3 "hmph. mind the ice." 8,524,154,32
+18:15:44 +2.4s #b9ban "Beeswax Candles Honey is minding the stall · hand-dipped beeswax candles" 14,58,361,74
+18:15:56 +1.2s #b9ban "Puddle & Crumb Bakery closed · opens at 6am" 76,6,237,59
+18:15:58 +1.6s #b9ban "Fern & Moss Nursery closed · opens at 8am" 88,12,212,60
+18:16:00 +0.8s #b9ban "closed · opens at 8am" 120,12,149,33
+18:16:19 +1.2s #b9ban "Lantern Square" 117,8,155,41
+18:16:21 +0.4s #b9ban "Drizzle Threads open till 7pm" 115,12,158,60
+18:16:22 +2.0s #b9ban "open till 7pm" 149,12,91,33
+18:16:25 +1.2s #b9ban "Glass Ornaments Hollis is minding the stall · glass baubles and tin stars" 24,59,341,59
+18:16:27 +2.8s #b9ban "Gingerbread Hearts Pippin is minding the stall · iced gingerbread hearts on ribbons" 10,64,370,76
+18:16:28 +0.8s #bubble3 "my feet found the way here on their own" 71,353,221,48
+18:16:34 +10.0s .v22tag "🪑Sit" 33,609,81,43
+18:16:58 +0.8s #b9ban "Waterfront piers, ferries and gulls" 120,6,149,59
+18:16:59 +2.4s #b9ban "Waterfront Promenade a quiet spot" 82,11,224,60
+18:17:51 +1.2s #b9ban "Waterfront Promenade a quiet spot" 83,9,222,59
+18:18:21 +2.8s .v22tag "❄️Roll a snowball" 147,697,168,45
+18:18:43 +2.0s #toast "🐚 Moon snail shell · new sticker! 📚 +4" 49,71,291,33
+18:18:43 +9.2s .v22tag "⛄Roll it" 11,648,100,44
+18:18:46 +5.2s #toast "A clam shell with a neat round hole was probably drilled by a moon snail." 15,72,358,51
+18:19:03 +0.4s .v22tag "⛄Roll it" 9,620,101,44
+18:19:03 +2.0s #toast "🪵 Driftwood · new sticker! 📚 +4" 69,71,250,33
+18:19:06 +6.0s #toast "Big driftwood logs can roll in the waves, so beachcombers stay off logs at the waterline." 15,72,358,51
+18:19:08 +2.0s #b9ban "Waterfront Promenade a quiet spot" 84,7,220,59
+18:19:10 +1.6s #b9ban "open till 7pm" 146,12,96,34
+18:19:12 +2.4s #b9ban "Rain City Records open till 8pm" 104,12,181,60
+18:19:19 +4.8s .p21ask "Somebody with horns is standing outside your cabin. He has a very big book. Go and look Later" 232,507,152,224
+18:19:43 +0.0s #talkCard "Krampus × i am Krampus. Hello, Krampus Are you a goat? Nice tongue Bye" 8,628,374,205
+18:19:43 +0.0s #talkCard "Krampus × i am Krampus. i came down on d Hello, Krampus Are you a goat? Nice tongue Bye" 8,628,374,205
+18:19:44 +0.0s #talkCard "Krampus × i am Krampus. i came down on december fifth to Hello, Krampus Are you a goat? Nice tongue Bye" 8,628,374,205
+18:19:44 +2.5s #talkCard "Krampus × i am Krampus. i came down on december fifth to frighten this t Hello, Krampus Are you a goat? Nice tongue Bye" 8,628,374,205
+18:19:47 +0.0s #talkCard "Krampus × good. manners. Look at the coal Read me my page Climb in the basket More… Say something… Bye" 8,576,374,257
+18:19:47 +0.0s #talkCard "Krampus × good. manners. i will write th Look at the coal Read me my page Climb in the basket More… Say something… Bye" 8,576,374,257
+18:19:48 +0.0s #talkCard "Krampus × good. manners. i will write that in the other Look at the coal Read me my page Climb in the basket More… Say something… " 8,576,374,257
+18:19:48 +3.6s #talkCard "Krampus × good. manners. i will write that in the other book. here. coal Look at the coal Read me my page Climb in the basket More" 8,576,374,257
+18:19:53 +0.0s #krcoal "a lump of coal with a red bow. it is only coal. why would you open coal. Tap it Later" 0,0,390,844
+18:19:53 +1.6s #krcoal "the bow comes off by itself. it is warm. it is getting warmer Tap it Later" 0,0,390,844
+18:19:55 +4.5s #krcoal "it is hollow. inside, wrapped in straw, is something small: a brass bell with a red thread Tap it Later" 0,0,390,844
+18:20:03 +0.8s #toast "🪨 A lump of good coal is in your pocket" 47,72,294,33
+18:20:04 +2.4s #b9ban "Mocha's House 13 Maple Row" 120,6,148,59
+18:20:04 +2.4s #toast "🔒 Locked… Mocha is out" 94,74,200,33
+18:20:23 +10.0s .v22tag "❄️Roll a snowball" 174,651,168,45
+18:23:01 +2.4s #b9ban "Mocha's House 13 Maple Row" 120,6,148,59
+18:24:39 +0.8s #b9ban "Downtown Main Street and the shops" 108,8,173,59
+18:25:00 +10.0s .v22tag "💬Willa" 7,666,98,44
+18:25:19 +2.0s #b9ban "Rain City Records open till 8pm" 105,7,178,59
+18:25:19 +0.0s .v22tag "💬Pearl" 145,647,99,44
+18:25:42 +2.0s #b9ban "Lantern Square the heart of town" 116,9,156,59
+18:25:48 +18.8s .v22tag "📌Read" 44,752,97,44
+18:26:05 +1.2s #bubble3 "that tree is straight. I checked." 12,538,217,31
+18:26:09 +32.9s .v22tag "💬Honey" 93,638,108,44
+18:26:46 +0.4s #b9ban "Rain City Records open till 8pm" 105,9,179,59
+18:26:47 +2.4s #b9ban "Drizzle & Bean Café open till 7pm" 94,11,200,60
+18:26:51 +8.8s .v22tag "🚋Wait for the tram" 45,762,181,46
+18:27:09 +0.0s #b9ban "Waterfront piers, ferries and gulls" 120,7,149,59
+18:27:09 +2.8s #b9ban "Waterfront Promenade a quiet spot" 84,8,221,59
+    18:12:16 M oh hi! (not shown)
+    18:12:43 toast 📰 Jot left the Rain City Gazette in your mailbox · Neighbor Dividend +21 🪙 
+    18:15:40 tamarack hmph. mind the ice. 
+    18:18:36 toast 🐚 moon snail shell · new sticker! 📚 +4 · A clam shell with a neat round hole was probably drilled by a moon snail. 
+    18:19:02 toast 🪵 driftwood · new sticker! 📚 +4 · Big driftwood logs can roll in the waves, so beachcombers stay off logs at the waterline. 
+    18:19:47 toast 🪨 a lump of good coal is in your pocket 
+    18:20:04 toast 🔒 locked… Mocha is out 
+    18:26:04 tamarack that tree is straight. I checked. 
+save s_e28 73687
+errs 0 
+(185.6s)

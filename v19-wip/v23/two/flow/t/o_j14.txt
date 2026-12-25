@@ -1,0 +1,159 @@
+open 2027-01-14T18:24:00 11.3s
+open at 20.6
+tap Light 195,661,196,50
+71s does: Roll a snowball
+tap Roll a snowball 159,680,168,45
+tap Take his hand 106,644,160,45
+tap Take his hand 258,643,160,45
+694s does: Climb into the seaplane
+tap Climb into the seaplane 262,705,229,47
+{"clk":"18:39:47","you":[80.2,-29.2],"yaw":-0.1,"mode":"walk","in":0,"kr":null,"mo":["looking at the yellow plane","activity",-102.1,62.2],"d":203.9,"tk":false,"f6":false,"hh":0,"cam":"plane","un":0,"on":0,"arr":2}
+{"w":"","st":"","full":true,"n":3,"q":[],"still":220.1,"since":272,"err":"","wish":["plane",1,1],"at":"plane","log":[[1799979851256,"bag 🎟 7 stamps on your cozy card! the Janua"],[1799980000112,"wish artwalk"],[1799980443040,"wish plane"],[1799980553246,"bag 🔹 white sea glass · new sticker! 📚 +4 "]]}
+asks per minute 0:lamp 4 | 1: | 2: | 3:hand 5 | 4: | 5: | 6: | 7: | 8: | 9: | 10:hand 5 | 11: | 12: | 13: | 14: | 15:
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v23/two/flow/t/p/j14_sheet1.jpg 61
+18:25:09 +3.6s #uiGo "Go to Mocha on his way to the bookshop" 127,398,202,51
+18:25:13 +3.6s #uiGo "Go to Mocha at the bookshop" 195,397,134,51
+18:25:29 +3.2s #toast "🎨 Art Walk at Lantern Square and the studios, until 9:30pm" 15,70,358,51
+18:25:54 +2.8s .v22tag "❄️Roll a snowball" 74,657,168,45
+18:26:17 +11.2s .v22tag "❄️Roll a snowball" 144,776,168,45
+18:27:02 +2.0s #b9ban "Downtown Main Street and the shops" 107,10,174,60
+18:27:04 +10.0s .v22tag "💬Willa" 34,625,98,44
+18:27:23 +2.0s #b9ban "Rain City Records open till 8pm" 105,9,179,59
+18:27:48 +2.0s #b9ban "Lantern Square the heart of town" 117,8,155,59
+18:27:50 +10.0s .v22tag "🪑Sit" 253,710,81,43
+18:28:09 +0.4s .v22tag "🪑Sit" 273,590,81,43
+18:28:10 +2.0s #b9ban "Puddle & Crumb Bakery closed · opens at 6am" 74,65,241,59
+18:28:16 +0.4s #b9ban "Fern & Moss Nursery closed · opens at 8am" 90,79,209,59
+18:28:17 +1.2s #b9ban "closed · opens at 8am" 120,83,149,33
+18:28:18 +1.6s #toast "🔒 Closed, opens at 6am" 97,120,194,33
+18:28:19 +1.6s .v22tag "🖼Look closer" 145,769,140,45
+18:28:21 +10.0s .v22tag "🪑Sit" 278,667,81,43
+18:28:21 +10.0s .v22tag "🖼" 167,660,39,39
+18:28:39 +2.8s #bubble "sol has three pictures out there, and he is pretending not to look. come with me?" 69,312,232,68
+18:28:39 +3.2s .v22tag "🤝Take his hand" 7,566,160,45
+18:28:42 +2.8s #bubble "last time we walked to the waterfront. i remember" 9,336,232,50
+18:28:45 +3.2s #bubble "here it is. thank you for walking me" 15,323,232,50
+18:28:50 +96.2s .v22tag "💬Mocha" 149,780,110,44
+18:28:50 +95.4s .v22tag "🪑" 58,751,38,38
+18:28:54 +2.0s #bubble "that one is a bun. or a king" 131,403,198,32
+18:29:14 +2.4s #bubble "sol is watching us look. look harder" 113,377,231,50
+18:30:32 +2.4s #b9ban "Rain City Records open till 8pm" 106,7,177,59
+18:31:05 +2.4s #b9ban "Waterfront Promenade a quiet spot" 83,10,223,59
+18:32:10 +0.4s #b9ban "Drizzle & Bean Café open till 7pm" 96,7,197,59
+18:32:10 +1.6s #b9ban "open till 7pm" 149,11,91,33
+18:32:31 +0.8s #b9ban "Rain City Records open till 8pm" 105,81,179,59
+18:32:32 +1.6s #bubble3 "I walked past my own shop. it looks nice from here" 90,259,217,47
+18:32:32 +1.2s #b9ban "open till 8pm" 148,12,93,33
+18:32:53 +0.8s #b9ban "Rainy Day Books open till 8pm" 110,8,168,59
+18:32:55 +0.8s #b9ban "open till 8pm" 148,12,93,33
+18:33:15 +0.0s #b9ban "Rain City Cinema open till 11pm" 108,6,173,59
+18:33:16 +2.0s #b9ban "open till 11pm" 147,11,95,33
+18:33:43 +3.2s #bubble "reading. i could do it all day" 49,359,189,29
+18:33:44 +6.8s .v22tag "❄️Roll a snowball" 114,651,168,45
+18:34:01 +2.0s #b9ban "Maple Row home sweet home" 132,10,125,60
+18:34:43 +1.6s .v22tag "📝Read the note" 220,656,159,45
+18:34:45 +0.8s .v22tag "💬Mocha" 271,526,110,44
+18:35:04 +1.6s #bubble "*checks phone* 📱" 111,383,145,30
+18:35:12 +2.8s #bubble "the sky is empty and the yellow plane is awake. come with me?" 137,318,211,45
+18:35:12 +2.8s .v22tag "🤝Take his hand" 161,691,162,46
+18:35:15 +2.4s #bubble "oh! your hand is so warm" 107,326,190,32
+18:35:19 +0.8s #b9ban "Mocha's House 13 Maple Row" 120,7,148,59
+18:35:20 +3.6s #bubble "the lamps go on one by one. like yawning" 9,281,232,50
+18:35:24 +3.6s #bubble "your red umbrella! i knew it was for this" 9,309,232,50
+18:35:28 +2.4s #bubble "big step. well. big float" 41,326,173,32
+18:35:34 +3.2s #bubble "i walked the plant tables at fern & moss. true story" 17,276,227,49
+18:35:34 +1.6s #b9ban "Lantern Square the heart of town" 117,8,155,59
+18:35:40 +1.2s #b9ban "closed · opens at 6am" 121,7,146,32
+18:35:45 +1.2s #bubble "i counted your fingers. all there" 125,224,223,31
+18:35:45 +0.8s #b9ban "Town Hall" 142,7,105,41
+18:35:47 +2.4s #b9ban "Drizzle Threads open till 7pm" 115,11,158,60
+18:35:55 +0.0s #bubble "ooh, the white sea glass! ›" 87,326,193,31
+18:35:56 +3.2s #bubble "that goes in the field notes for sure 📓" 34,307,227,49
+18:35:59 +2.8s #bubble "if i sneeze, hold on" 54,294,148,32
+18:36:06 +2.4s #bubble "oh, already? i'd have gone around the block" 142,318,229,49
+18:36:10 +0.8s .v22tag "💬Mocha" 221,650,110,44
+18:36:10 +0.8s .v22tag "✈️" 123,720,38,38
+18:36:11 +8.9s .v22tag "✈️Climb into the seaplane" 143,713,238,48
+18:36:11 +8.9s .v22tag "💬" 244,653,39,39
+18:36:14 +2.0s #bubble "it has two seats. i counted twice" 137,379,227,49
+18:36:21 +5.6s #flsay "wait. are we. is this a PLANE" 110,431,211,32
+18:36:37 +1.6s #flsay "wait. YOU are flying this??" 115,432,197,32
+18:36:45 +2.4s #flsay "all the windows are on. i can see who is still awake" 98,412,232,50
+18:36:54 +5.6s #flsay "the rain is coming from the front today" 98,414,232,50
+18:37:36 +5.6s #flsay "the wheel is waving. i am waving back" 77,425,232,50
+18:37:52 +2.8s #flsay "we could just stay up here. we could get mail up here" 119,410,232,50
+18:37:59 +3.6s #flsay "a train! from up here it is a caterpillar" 98,414,232,50
+18:38:13 +3.6s #flsay "hello up there! ...hello US up there" 120,414,232,50
+18:38:21 +6.4s #flsay "my house!! it looks like a cupcake. i left the light on" 98,414,232,50
+18:38:41 +4.4s #flsay "i can smell the market from here. salmon and flowers" 98,414,232,50
+18:39:43 +3.6s... #flsay "that is YOUR roof. you should see it. well. you are seeing it" 98,414,232,50
+    18:24:11 toast 🎟 7 stamps on your cozy card! the January special: Snowman 
+    18:24:17 M oh hi! (not shown)
+    18:24:44 M big neighbor news. wendell knitted me a scarf 
+    18:24:47 ~ boo-doo-doo ♪ (not shown)
+    18:24:55 toast 📦 a care package from a friend in Kansas City came with the Gazette! barbecue sauce and a fountain postcard 
+    18:25:12 ~ you can hear the ferry if you stop humming 
+    18:25:14 ~ hello, spines 
+    18:25:27 toast 🎨 Art Walk at Lantern Square and the studios, until 9:30pm 
+    18:26:04 ~ i really like reading 
+    18:26:39 ~ rain's picking up 
+    18:26:49 ~ somebody laughed in the next room. i laughed too, to be polite 
+    18:27:24 juniper careful, coming through with the good ones 
+    18:27:35 ~ today i'd like to get better at perfecting the nap 
+    18:28:17 toast 🔒 Closed, opens at 6am 
+    18:28:22 M you're here! you're here! 
+    18:28:25 ~ good evening, crows 🐦‍⬛ (they nodded. i think) (not shown)
+    18:28:28 M i saw the lamp go on, from all the way over there. so i came 
+    18:28:35 M i think Sundays at Cascade Mobile with Dot is a Thing now. we didn't decide. it just happened. ✨ (not shown)
+    18:28:37 M sol has three pictures out there, and he is pretending not to look. come with me? 
+    18:28:42 M last time we walked to the waterfront. i remember 
+    18:28:44 ~ busy today (not shown)
+    18:28:45 M here it is. thank you for walking me 
+    18:28:53 M that one is a bun. or a king 
+    18:29:04 sol i'm not looking. i'm checking the weather 
+    18:29:05 M my dream came true: i baked a real pie. i kept Pippin's old pie tin. ✨ …and 5 more things! (not shown)
+    18:29:13 M sol is watching us look. look harder 
+    18:29:17 ~ is it quiet, or are we just good at it? (not shown)
+    18:29:53 M one step closer to my dream: learn how pie works at the bakery. ✓ Next: bake one for Wendell's birthday. ✨ …and 4 more things! (not shown)
+    18:30:05 M i think i have a new hobby: watercolor painting. nobody told me to. i just… really like it. ✨ (not shown)
+    18:30:15 ~ a week ago today: checked my mailbox and found a package from mom and dad! (not shown)
+    18:30:39 juniper careful, coming through with the good ones 
+    18:30:55 ~ that window is still up. hello, window 
+    18:31:52 ~ four benches. i like the second 
+    18:32:30 ~ ooh 
+    18:32:37 ~ being small is mostly looking up 
+    18:33:02 ~ mm. 
+    18:33:43 ~ reading. i could do it all day 
+    18:34:05 gus you're late 
+    18:34:09 bea the line was long 
+    18:34:13 gus for soup? 
+    18:34:16 bea it's good soup 
+    18:34:22 ~ the gutters are singing today 
+    18:34:27 ~ it's raining on the rain 
+    18:34:42 M oop! 
+    18:34:45 M the other day, getting better at neighborhood mysteries! (level 2) ✨ (not shown)
+    18:35:02 ~ *checks phone* 📱 
+    18:35:05 M the other day, wendell and i are close friends now. Wendell is gentle and steady and chatty. ✨ (not shown)
+    18:35:10 M the sky is empty and the yellow plane is awake. come with me? 
+    18:35:15 M oh! your hand is so warm 
+    18:35:20 M the lamps go on one by one. like yawning 
+    18:35:24 M your red umbrella! i knew it was for this 
+    18:35:28 M big step. well. big float 
+    18:35:33 M i walked the plant tables at fern & moss. true story 
+    18:35:43 M i counted your fingers. all there 
+    18:35:53 M oop! (not shown)
+    18:35:53 toast 🔹 white sea glass · new sticker! 📚 +4 · Most sea glass is white, green or brown: old bottles and jars tumbled smooth by the waves. 
+    18:35:53 M ooh, the white sea glass! that goes in the field notes for sure 📓 
+    18:35:59 M if i sneeze, hold on 
+    18:36:04 ~ salty (not shown)
+    18:36:05 M oh, already? i'd have gone around the block 
+    18:36:13 M it has two seats. i counted twice 
+    18:36:17 ~ if we stand still long enough somebody will ask us for directions (not shown)
+    18:36:20 M is that… an orca? hi orca!! 👋🐋 (not shown)
+    18:36:33 ~ steady now. good and steady (not shown)
+    18:37:11 ~ i wonder what wednesdays taste like 
+    18:38:01 ~ somebody left one glove on the fence. it's waving 
+    18:39:05 ~ the awnings are full. any second now… there 
+save s_j14 102714
+errs 0 
+(265.3s)

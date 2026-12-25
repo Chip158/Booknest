@@ -1,0 +1,9 @@
+// lab.js DIR OUT DATE HOUR SCRIPT.js [w h dsf] : opens the game, brings him to the promenade, runs SCRIPT (module.exports=async({ev,p,shot,o})=>{})
+const {open}=require('./lib');const fs=require('fs');const S='/tmp/claude-0/s/506499491324/scratchpad/';
+(async()=>{const [dir,out,date,h,script,w,hh,dsf]=process.argv.slice(2);const s14=JSON.parse(fs.readFileSync(S+'wt-feat/harness-bundle-v19/round2/tests/feel3/save14.json','utf8'));const o=await open({dir,hour:+h,date,w:180,h:300,dsf:+dsf||1.5,save:process.env.NEW?null:s14.state?JSON.parse(s14.state):s14});
+const ev=x=>o.p.evaluate(z=>{try{const r=window.__ev(z);return typeof r==='string'?r:JSON.stringify(r)}catch(e){return 'ERR '+e.message}},x);const t0=Date.now();
+await o.p.waitForFunction(()=>window.__mocha&&window.__mocha.S,null,{timeout:120000});if(!process.env.RAW){for(let i=0;i<90;i++){await ev("try{if(__LMP.arr===1)CAM.pop('lmparr');__LMP.arr=3;document.body.classList.remove('krcine');1}catch(e){0}");if(await ev("LM.built?1:0")==='1')break;await o.p.waitForTimeout(500)}
+await ev("try{KR.metNow&&KR.metNow()}catch(e){}try{F6.on&&f6Close();F6.pend=0;f6Due=()=>false}catch(e){}1")}
+await o.p.setViewportSize({width:+w||390,height:+hh||844});await o.p.waitForTimeout(1500);console.log('ready',((Date.now()-t0)/1e3).toFixed(1));let n=0;const shot=async(name,opt)=>{const f=out+'-'+(name||String(n++).padStart(2,'0'))+'.png';await o.p.screenshot({path:f,...(opt||{})});return f};
+try{await require(require('path').resolve(script))({ev,p:o.p,shot,o,out})}catch(e){console.log('SCRIPT',e.message.slice(0,300))}
+console.log('errs',o.errs.length,o.errs.slice(0,6).join(' | ').slice(0,900),'FL',await ev("typeof FL!=='undefined'&&FL.err?String(FL.err):'0'"));await o.close();process.exit(0)})().catch(e=>{console.log('FAIL',e.message.slice(0,300));process.exit(1)})

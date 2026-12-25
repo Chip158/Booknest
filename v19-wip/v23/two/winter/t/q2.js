@@ -1,0 +1,3 @@
+await boot({hour:14.2,date:'2027-01-09',dsf:1,wait:1500});
+const quick=async(x,z,yaw)=>{await ev(`SNW.L.slice().forEach(b=>{b.m.visible=false});SNW.L.length=0;SNW.mk(${x},${z},.62);SNW.mk(${x}-2.4,${z}+.3,.42);1`);await go(x-3.9,z+.5,yaw);await sim(1);log(await roll([[x,z]],{max:4}));await sim(1.5)};
+await quick(58,71.5,3.3);await fgrab();log(await ev(`JSON.stringify([SNW.dbg().STG.map(P=>[P.x.toFixed(1),P.z.toFixed(1),P.hw,P.y1,P.st,P.on,P.k,P.parts.length,P.hid.length,P.ms&&P.ms.length]),SNW.dbg().stg.size,!!SNW.sc,LKV.B.filter(b=>Math.hypot(b.x-58,b.z-71.5)<5).map(b=>[b.x,b.z])])`));await fend('q2',2);

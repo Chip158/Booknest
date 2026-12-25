@@ -1,0 +1,2 @@
+module.exports=async C=>{const{X,p,ev,step,stick,film,shot,list,at,go,to,log,find}=C;await go();await step(200);
+for(const [x,z,h] of [[-190,-70,.9],[-150,-90,-.2]]){await at(x,5,z,h,.1);await ev("OTR.F.y=4.2;OTR.F.said={ctl:1,town:1};OTR.F.lo=0;SEA.ev=null;SEA.pend=null;1");for(let i=0;i<40;i++){await step(6);const q=await ev("[!!OTR.F.said.orca,SEA.ev&&SEA.ev.t]");if(q[0]){log('it comes',i*.2,q);break}}for(let i=0;i<12;i++){await step(8);await shot('orca');await p.waitForTimeout(150)}}};

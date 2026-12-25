@@ -1,0 +1,65 @@
+errs 0 
+open 2026-12-28T18:12:00 10.3s
+open at 20.6
+tap Light 195,661,196,50
+tap Take his hand 261,629,160,45
+{"clk":"18:15:13","you":[-63.6,17.8],"yaw":1.18,"mode":"walk","in":0,"kr":null,"mo":["watching Reed not catch anything","activity",-64,16.6],"d":1.2,"tk":false,"f6":false,"hh":0,"cam":null,"un":0,"on":0,"arr":2}
+{"w":"","st":"place","full":false,"n":1,"q":[],"still":44,"since":90,"err":"","wish":["pier",1,1],"at":"pier","log":[[1798510406670,"wish pier"]]}
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v23/two/flow/t/p/mon_sheet9.jpg 9
+18:12:54 +0.4s #bubble "oh good. it's you" 193,383,130,31
+18:12:55 +2.0s #bubble "*squish* …there" 143,390,131,32
+18:12:59 +2.0s #bubble "okay. now the day can start" 107,385,202,31
+18:13:29 +2.0s #bubble "did you see that? somebody lit one back" 14,342,221,48
+18:13:40 +0.8s #bubble "reed is still on the pier. ›" 9,352,180,31
+18:13:40 +3.2s .v22tag "🤝Take his hand" 7,616,160,45
+18:13:41 +1.6s #bubble "the big one with the button eye was seen. come with me?" 135,321,232,50
+18:13:43 +3.2s #bubble "good. i only know half the way" 136,345,225,32
+18:13:49 +3.2s #bubble "i can be the lamp, you be the feet" 81,308,229,49
+18:13:49 +0.8s #b9ban "Mocha's House 13 Maple Row" 120,8,149,59
+18:14:01 +2.0s #bubble "i had tea with wendell. true story" 106,316,229,49
+18:14:07 +0.8s #b9ban "Downtown Main Street and the shops" 108,9,173,59
+18:14:11 +0.0s #bubble "nobody's coming. we wait anyway. we're polite" 11,328,232,50
+18:14:15 +2.4s #bubble "basil hummed a song all afternoon and couldn't name it" 70,305,232,50
+18:14:15 +2.8s #b9ban "Drizzle & Bean Café open till 7pm" 94,11,200,60
+18:14:23 +1.6s #b9ban "Waterfront Promenade a quiet spot" 82,11,224,60
+18:14:27 +0.0s #bubble "i glow a bit. you're welcome" 29,337,207,32
+18:14:28 +3.2s #bubble "here it is. thank you for walking me" 19,319,230,50
+18:14:35 +38.2s... .v22tag "💬Reed" 147,734,97,43
+18:14:37 +2.8s #bubble "there he is. he has not moved since it got dark" 124,478,221,48
+18:14:47 +2.8s #bubble3 "sit. or stand. she does not mind either" 9,478,232,50
+18:14:57 +2.4s #bubble "she only comes when nobody says her name. so i won't" 123,491,225,48
+    18:12:16 M oh hi! (not shown)
+    18:12:46 M so. there is somebody new on maple row 
+    18:12:49 ~ *clicks on the radio* Drizzle FM… (not shown)
+    18:12:49 ~ boo-doo-doo ♪ (not shown)
+    18:12:50 M someone moved into the log cabin across the street ✨ the windows are all warm (not shown)
+    18:12:53 M (reads the mailbox) Sam… so THAT'S his name! (not shown)
+    18:12:53 M oh good. it's you 
+    18:12:54 M this one is ours. you do it. i'll hold my breath (not shown)
+    18:12:55 M *squish* …there 
+    18:12:58 M okay. now the day can start 
+    18:13:03 M i think i have a new hobby: mystery novels. nobody told me to. i just… really like it. ✨ 
+    18:13:03 toast 📰 Jot left the Rain City Gazette in your mailbox · Neighbor Dividend +21 🪙 
+    18:13:14 ~ that tree has a star on top. somebody climbed for that 
+    18:13:28 M did you see that? somebody lit one back 
+    18:13:33 M oh! hi 👋 (not shown)
+    18:13:35 M i think i have a new hobby: neighborhood mysteries. nobody told me to. i just… really like it. ✨ …and 5 more things! (not shown)
+    18:13:39 M reed is still on the pier. the big one with the button eye was seen. come with me? 
+    18:13:43 M good. i only know half the way 
+    18:13:48 M oop! (not shown)
+    18:13:48 M i can be the lamp, you be the feet 
+    18:13:59 M i had tea with wendell. true story 
+    18:14:08 M nobody's coming. we wait anyway. we're polite 
+    18:14:13 M basil hummed a song all afternoon and couldn't name it 
+    18:14:23 M oop! (not shown)
+    18:14:26 M i glow a bit. you're welcome 
+    18:14:27 ~ hello, water (not shown)
+    18:14:28 M here it is. thank you for walking me 
+    18:14:33 M the other day, i checked my mailbox and found a package from Mom and Dad! ✨ (not shown)
+    18:14:35 M there he is. he has not moved since it got dark 
+    18:14:40 ~ 3 days until new year's eve! 🥂 (not shown)
+    18:14:46 reed sit. or stand. she does not mind either 
+    18:14:55 M she only comes when nobody says her name. so i won't 
+    18:15:02 M *tiny wave* (not shown)
+    18:15:11 M the other day, i checked my mailbox and found a letter from Mom and Dad! inside: 18 coins. Dad put a joke in it again. it was terrible. ✨ (not shown)
+(55.0s)

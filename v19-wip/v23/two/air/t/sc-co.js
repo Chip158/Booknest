@@ -1,0 +1,2 @@
+module.exports=async C=>{const{X,ev,step,stick,shot,log}=C;const go=async(n,x,z,yaw,sx,sy)=>{await X.put(x,z,yaw+Math.PI);await ev('G.x=-50;G.z=20;1');await step(10);await ev(`CTL.h=camS.yaw=${yaw};1`);await step(2);await stick(sx,sy);const t=[];for(let i=0;i<7;i++){await step(14);t.push(await ev('YOU.x.toFixed(1)+","+YOU.z.toFixed(1)'));if(i%2)await shot(n)}await stick(0,0);await step(4);log(n,t.join('  '))};
+await go('from-rod',-101.7,69.5,0,.5,-.85);await go('from-chairs',-101.7,57,Math.PI,-.5,-.85);await go('to-rod',-97,63.5,Math.PI/2,-.6,-.8)};

@@ -1,0 +1,5 @@
+// three good nights in the snow: the first, the second (string, one paper), the tenth (with an answer from yesterday)
+await load({wx:'snow',SX:{lmp:[11,20270111],hc:{i:8,d:20829,s:1,c:2,a:1}},date:'2027-01-11',dsf:1.5,hour:20.7});await outdoors();
+const home=()=>ev(`(()=>{G.act=null;G.mode='idle';G.timer=200;G.sleep=false;G.biking=false;const q=toWorld(byId.home,-1,2.5);G.x=q.x;G.z=q.z;mocha.position.x=G.x;mocha.position.z=G.z;G.target=null;G.route=null;return JSON.stringify([inHome(G.x,G.z),gnHr(),gnAw()])})()`);
+log(await home());await put(41,59.6,-.35);await sec(4);await shot('');log(await st(),await ev("[GN.k,gnPole(YOU.x,YOU.z)].join()"));log(await tag('Blink back'));for(let i=0;i<9;i++){await sec(1.25);await shot('')}await sec(3);await shot('');sheet('g1a',6);await says();log(await st());
+await ev("S.gn.d-=1;GN.kb='';1");await home();await sec(1);await put(38.4,61.4,-.5);await sec(3);await shot('');log(await tag('Say good night'));for(let i=0;i<5;i++){await sec(1.5);await shot('')}log(await tag('^the rain'));for(let i=0;i<6;i++){await sec(1.4);await shot('')}await sec(3);await shot('');sheet('g1b',7);await says();log(await st());

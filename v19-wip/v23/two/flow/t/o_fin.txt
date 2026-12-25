@@ -1,0 +1,58 @@
+open 2027-01-09T18:24:00 10.5s
+open at 20.6
+dock map (z down 55..64, x -104..-94)
+55.0 #####################
+55.6 ##.....##############
+56.2 ##.....##############
+56.8 ##.....##############
+57.4 ##.....##############
+58.0 ##.....##############
+58.6 ##.....##############
+59.2 ##.....##############
+59.8 ##.....##############
+60.4 ##.....##############
+61.0 ##...################
+61.6 ##...################
+62.2 ##...................
+62.8 ##...................
+63.4 ##...................
+
+near: d 1.2369316876853018 choice with a wish: {"WISH":187,"lmpw":3,"hang":5,"library":1,"job":1,"home":1,"gumwall":1,"recbuy":1}
+plane tag alone: 
+invited false hand tag  plane tag 
+NO BUTTON Take his hand 
+holding hands 0
+errs 0 
+open 2026-12-28T18:00:00 10.2s
+open at 20.6
+save s_trip 71448
+errs 0 
+open 2026-12-28T18:36:00 10.3s
+open at 20.6
+away when he comes: mode ["trip",true]
+tap Light 195,661,196,50
+today: taps 🎣Reed stays on the pier until ten.
+139s does: Roll a snowball
+tap Roll a snowball 231,685,168,45
+18:38:06 +5.6s #f6card "Monday, December 28 ✕ 🎣 Reed stays on the pier until ten. ✈️ A yellow plane has tied itself to the end of Maple Row. 🔔 Somebody " 21,513,348,254
+18:38:19 +1.6s #b9ban "Downtown Main Street and the shops" 108,8,173,59
+18:38:24 +0.8s #bubble3 "mind the icy bit by the step" 26,444,202,32
+18:38:25 +1.2s #b9ban "Rain City Records open till 8pm" 104,11,181,60
+18:38:27 +2.4s #b9ban "Drizzle & Bean Café open till 7pm" 94,12,200,60
+18:38:32 +1.6s #bubble3 "heavier than it looks. like me" 11,275,207,31
+18:38:49 +3.2s .v22tag "❄️Roll a snowball" 147,662,168,45
+18:39:12 +9.2s .v22tag "⛄Roll it" 47,576,101,44
+18:39:31 +0.8s .v22tag "⛄Roll it" 260,650,100,43
+18:39:42 +8.8s .v22tag "💬Willa" 148,679,98,44
+18:39:43 +1.2s #bubble3 "I walked past my own shop. it looks nice from here" 9,397,232,50
+18:40:00 +0.0s #b9ban "Rain City Records open till 8pm" 105,9,179,59
+18:40:00 +0.4s .v22tag "💬Pearl" 62,591,98,43
+18:40:01 +1.6s #b9ban "open till 8pm" 148,11,92,33
+18:40:24 +2.0s #b9ban "Lantern Square the heart of town" 117,7,154,59
+18:40:27 +5.6s... .v22tag "🪑Sit" 254,708,81,43
+    18:36:43 toast 📰 Jot left the Rain City Gazette in your mailbox · Neighbor Dividend +21 🪙 
+    18:38:31 basil heavier than it looks. like me 
+[20261228,[]]
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v23/two/flow/t/p/fin_sheet3.jpg 19
+errs 0 
+(294.6s)

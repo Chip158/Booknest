@@ -1,0 +1,20 @@
+open 2026-12-28T18:12:00 4.5s
+open at 20.6
+tap Light 195,661,196,50
+tap Take his hand 300,638,160,45
+card after 0 {"why":"|flcalm.walk.v22c.v22g.v22rest","still":287,"who":"","kr":["null","undefined","undefined"],"yo":[-64.1,16.1,0],"mode":"walk","ask":null,"book":""}
+2 {"why":"|flcalm.walk.v22c.v22g.v22rest","still":289,"who":"","kr":["null","undefined","undefined"],"yo":[-64.1,16.1,0],"mode":"walk","ask":null,"book":""}
+4 {"why":"|flcalm.walk.v22c.v22g.v22rest","still":291,"who":"","kr":["null","undefined","undefined"],"yo":[-64.1,16.1,0],"mode":"walk","ask":null,"book":""}
+6 {"why":"|flcalm.walk.v22c.v22g.v22rest","still":293,"who":"","kr":["null","undefined","undefined"],"yo":[-64.1,16.1,0],"mode":"walk","ask":null,"book":""}
+8 {"why":"|flcalm.walk.v22c.v22g.v22rest","still":295,"who":"","kr":["null","undefined","undefined"],"yo":[-64.1,16.1,0],"mode":"walk","ask":null,"book":""}
+10 {"why":"|flcalm.walk.v22c.v22g.v22rest","still":297,"who":"","kr":["null","undefined","undefined"],"yo":[-64.1,16.1,0],"mode":"walk","ask":null,"book":""}
+12 {"why":"|flcalm.walk.v22c.v22g.v22rest","still":299,"who":"","kr":["null","undefined","undefined"],"yo":[-64.1,16.1,0],"mode":"walk","ask":null,"book":""}
+14 {"why":"|flcalm.walk.v22c.v22g.v22rest","still":301,"who":"","kr":["null","undefined","undefined"],"yo":[-64.1,16.1,0],"mode":"walk","ask":null,"book":""}
+16 {"why":"|flcalm.walk.v22c.v22g.v22rest","still":303,"who":"","kr":["null","undefined","undefined"],"yo":[-64.1,16.1,0],"mode":"walk","ask":null,"book":""}
+walked {"why":"|flcalm.walk.v22c.v22g.fiWalk","still":0,"who":"","kr":["null","undefined","undefined"],"yo":[-58.5,6.3,0.2],"mode":"walk","ask":null,"book":""}
+later {"why":"|flcalm.walk.v22c.v22g.v22rest.flwask.v22t","still":20,"who":"","kr":["null","undefined","undefined"],"yo":[-58.6,6.3,0],"mode":"walk","ask":null,"book":""}
+later {"why":"|flcalm.walk.v22c.v22g.v22rest","still":40,"who":"","kr":["null","undefined","undefined"],"yo":[-58.6,6.3,0],"mode":"walk","ask":null,"book":""}
+later {"why":"|flcalm.walk.v22c.v22g.hhiv.flwask","still":60,"who":"hand","kr":["null","undefined","undefined"],"yo":[-58.6,6.3,0],"mode":"walk","ask":null,"book":""}
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v23/two/flow/t/p/book_sheet7.jpg 17
+errs 0 
+(50.4s)

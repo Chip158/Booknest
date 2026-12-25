@@ -1,0 +1,174 @@
+open 2027-01-02T18:30:00 9.4s
+open at 20.6
+weather ["cloudy","rain","cloudy","drizzle","clear","drizzle","cloudy","rain","cloudy","drizzle","clear","rain","cloudy","cloudy","drizzle","rain","clear","cloudy","cloudy","snow","cloudy","drizzle","cloudy","cloudy","cloudy","cloudy"]
+tap Light 195,661,196,50
+tap Take his hand 126,630,160,45
+tap Take his hand 127,653,160,45
+542s does: Roll a snowball
+tap Roll a snowball 296,668,168,45
+{"clk":"18:45:51","you":[60.7,49.9],"yaw":-2.63,"mode":"walk","in":0,"kr":null,"mo":["coming over to say hello","travel",62.3,25.9],"d":24.1,"tk":false,"f6":false,"hh":0,"cam":null,"un":0,"on":0,"arr":2}
+{"w":"","st":"","full":false,"n":2,"q":[],"still":12,"since":436,"err":"","wish":["square",0,1],"at":null,"log":[[1798943408159,"bag 💛 Mocha and Rosalind are now regulars"],[1798943492306,"wish arcade"],[1798943786596,"wish snow"],[1798944083600,"wish square"]]}
+asks per minute 0:lamp 7+hand 4 | 1:hand 1+q 3 | 2: | 3:q 9 | 4: | 5:hand 5 | 6: | 7:q 10 | 8: | 9: | 10: | 11: | 12: | 13: | 14: | 15:
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v23/two/flow/t/p/k02_sheet1.jpg 61
+18:31:02 +0.4s #bubble "*squish* …there" 55,336,130,31
+18:31:04 +2.4s #bubble "i saved you a spot. it was the whole street" 132,328,232,50
+18:31:07 +2.8s #bubble "you're here! i didn't touch it" 121,556,205,32
+18:31:34 +2.8s #bubble "i counted. one more than last time" 9,341,232,50
+18:31:46 +0.8s #bubble "too much weather for a walk by the water. ›" 24,333,227,49
+18:31:46 +2.9s .v22tag "🤝Take his hand" 132,717,160,45
+18:31:47 +1.2s #bubble "the arcade is warm and it goes beep. come with me?" 11,337,232,50
+18:31:49 +3.6s #bubble "last time we walked to the waterfront. i remember" 11,317,232,50
+18:31:54 +2.4s #bubble "what if fog is just shy rain" 9,338,192,32
+18:31:54 +1.2s #b9ban "Mocha's House 13 Maple Row" 119,11,151,60
+18:31:58 +4.0s #bubble "you brought it! it's big enough, i measured" 28,328,229,49
+18:32:07 +2.0s #bubble "i brought the soup back to wendell" 152,300,225,48
+18:32:13 +0.8s #b9ban "Downtown Main Street and the shops" 108,8,173,59
+18:32:15 +0.8s #bubble "don't let go at the crossing. that's the rule" 76,317,231,50
+18:32:19 +2.4s #bubble "everybody is looking at us. good" 20,234,232,50
+18:32:19 +0.0s #b9ban "Rain City Records open till 8pm" 104,12,181,60
+18:32:20 +0.4s #b9ban "open till 8pm" 148,12,93,33
+18:32:21 +1.6s #b9ban "Drizzle & Bean Café open till 7pm" 94,12,200,60
+18:32:23 +0.8s #b9ban "open till 7pm" 149,12,91,33
+18:32:27 +2.0s #b9ban "Waterfront Promenade a quiet spot" 82,12,224,60
+18:32:31 +1.6s #bubble "it's darker than it was. good thing we're two" 69,316,232,50
+18:32:37 +1.2s #bubble "found a shortcut!" 171,343,136,32
+18:32:39 +0.8s #bubble "would you be a ghost for a day?" 10,309,229,49
+18:32:41 +0.0s #bubble "would you be a ghost for a day?" 121,674,224,48
+18:32:41 +0.4s #b9ban "open till 11pm" 146,12,96,33
+18:32:42 +2.4s #b9ban "Pixel Pier Arcade Chip & Mocha are in · open till 11pm · ✨ first visit" 36,64,317,60
+18:32:43 +3.2s #bubble "okay. i need both hands for this part" 69,587,211,45
+18:32:47 +2.0s .v22tag "🛍Shop" 147,675,94,44
+18:32:52 +3.6s #bubble "the one with the fish. you have to do the one with the fish" 121,313,231,50
+18:32:53 +105.8s .v22tag "💬Mocha" 117,586,110,44
+18:32:53 +105.0s .v22tag "🛍" 8,440,38,38
+18:33:03 +2.8s #bubble "my hands go through the buttons. you be my hands" 110,307,232,50
+18:34:12 +7.6s #bubble "do i look different today?" 133,329,185,31
+18:34:48 +6.0s #toast "🔹 Brown sea glass · new sticker! 📚 +4 · Brown sea glass often came from old beer and medicine bottles." 15,70,358,68
+18:34:50 +2.0s #b9ban "Waterfront Promenade a quiet spot" 84,8,221,59
+18:34:55 +3.2s #toast "🌿 Bull kelp · new sticker! 📚 +4" 74,68,240,33
+18:34:58 +6.4s #toast "A bull kelp stalk can grow tens of feet in a single summer, held up by a gas-filled float." 15,72,358,51
+18:35:15 +0.4s #b9ban "Rain City Records open till 8pm" 104,10,180,60
+18:35:16 +1.2s #b9ban "open till 8pm" 148,12,93,33
+18:35:31 +7.6s #uiGo "Go to Mocha at the arcade" 203,440,126,51
+18:36:13 +9.2s .v22tag "💬Willa" 9,705,98,44
+18:36:23 +1.2s #bubble3 "somebody else is minding the kettle. feels strange" 10,446,229,49
+18:36:27 +2.8s #bubble "there you are. i looked everywhere. in the bin too" 59,401,225,48
+18:36:34 +8.0s .v22tag "🤝Take his hand" 149,682,160,45
+18:36:35 +5.2s #bubble "i have been saving my best idea for this snow. come with me?" 19,315,232,68
+18:36:43 +1.6s #bubble "best way to go anywhere" 51,344,188,31
+18:36:47 +3.2s #bubble "mystery novels: still a beginner" 9,308,228,32
+18:36:51 +2.8s #bubble "red looks good on us" 12,327,163,32
+18:36:54 +2.4s #bubble "big step. well. big float" 50,308,173,32
+18:37:00 +2.4s #bubble "one, two, three… whee. you have to say it too" 148,315,232,50
+18:37:08 +0.8s #b9ban "Maple Row home sweet home" 133,7,123,59
+18:37:13 +1.6s #bubble "here it is. thank you for walking me" 34,331,225,48
+18:37:15 +2.0s .v22tag "💬Mocha" 266,695,116,46
+18:37:15 +2.0s .v22tag "⛄" 118,784,38,38
+18:37:18 +93.8s .v22tag "⛄Roll it" 279,683,101,44
+18:37:18 +93.8s .v22tag "💬" 238,736,39,39
+18:37:20 +3.2s #bubble "you do the big one. i do the head. i am very good at heads" 65,373,230,50
+18:37:30 +2.4s #bubble "just walk. it does the rest" 86,403,188,32
+18:38:05 +3.6s #bubble "ooh, the bull kelp! that goes in the field notes for sure 📓" 66,384,229,49
+18:38:27 +7.6s #bubble "is today a good one?" 105,406,150,30
+18:38:35 +2.4s #bubble "that one looked at me" 96,389,168,32
+18:38:56 +8.8s .v22tag "⛄Roll it" 173,680,101,44
+18:38:56 +8.8s .v22tag "💬" 132,605,38,38
+18:39:22 +7.6s .v22tag "⛄Roll it" 14,613,101,44
+18:39:22 +7.6s .v22tag "💬" 101,665,37,37
+18:39:23 +0.0s #bubble "oh, you're nice" 177,421,121,32
+18:39:50 +2.1s .v22tag "❄️Roll a snowball" 212,645,168,45
+18:40:11 +12.4s .v22tag "⛄Roll it" 47,577,101,44
+18:43:22 +2.0s #b9ban "Waterfront Promenade a quiet spot" 85,6,219,59
+18:43:44 +0.4s #b9ban "Drizzle & Bean Café open till 7pm" 96,7,196,59
+18:43:45 +1.2s #b9ban "open till 7pm" 149,10,91,33
+18:44:05 +0.0s #b9ban "Rain City Records open till 8pm" 105,7,178,59
+18:44:06 +2.0s #bubble3 "i moved it here yesterday. today i move it back" 19,300,211,45
+18:44:06 +2.0s #b9ban "open till 8pm" 148,9,92,32
+18:44:28 +1.2s #b9ban "Rainy Day Books open till 8pm" 111,7,167,59
+18:44:29 +0.8s #b9ban "open till 8pm" 148,12,93,33
+18:44:51 +2.0s #b9ban "Rain City Cinema open till 11pm" 106,10,176,60
+18:45:19 +6.8s .v22tag "❄️Roll a snowball" 46,657,168,45
+18:45:35 +2.0s #b9ban "Maple Row home sweet home" 132,11,125,60
+    18:30:15 M oh hi! (not shown)
+    18:30:48 M you missed it. wendell gave me a spare key to his cottage, on a red tag that says w 
+    18:30:51 ~ boo-doo-doo ♪ (not shown)
+    18:30:55 ~ ooh, Ukulele Sunday 📻 (not shown)
+    18:30:58 M oh!! it's you! 
+    18:31:00 M *squish* …there 
+    18:31:03 M i saved you a spot. it was the whole street 
+    18:31:06 M you're here! i didn't touch it 
+    18:31:09 toast 📰 Jot left the Rain City Gazette in your mailbox · Neighbor Dividend +21 🪙 
+    18:31:12 M getting better at perfecting the nap! (level 3) ✨ 
+    18:31:17 ~ somebody ate the gingerbread roof. i didn't. i watched 
+    18:31:23 gus you're late 
+    18:31:26 bea the line was long 
+    18:31:30 gus for soup? 
+    18:31:33 M i counted. one more than last time 
+    18:31:33 bea it's good soup 
+    18:31:34 M the other day, wendell and i are friends now. Wendell is gentle and steady. ✨ (not shown)
+    18:31:44 M too much weather for a walk by the water. the arcade is warm and it goes beep. come with me? 
+    18:31:49 M last time we walked to the waterfront. i remember 
+    18:31:54 M what if fog is just shy rain 
+    18:31:58 M you brought it! it's big enough, i measured 
+    18:32:06 M i brought the soup back to wendell 
+    18:32:14 M don't let go at the crossing. that's the rule 
+    18:32:18 basil careful, coming through with the good ones 
+    18:32:19 M everybody is looking at us. good 
+    18:32:29 M it's darker than it was. good thing we're two 
+    18:32:35 M oop! (not shown)
+    18:32:36 M found a shortcut! 
+    18:32:39 M would you be a ghost for a day? 
+    18:32:42 M okay. i need both hands for this part 
+    18:32:44 chip psst. back wall, on the right. FISH LADDER. one button 
+    18:32:47 M oh! Chip, this is Sam! Sam's from portland 👻 (not shown)
+    18:32:51 M the one with the fish. you have to do the one with the fish 
+    18:32:56 ~ i have nowhere to be. i'm very good at it (not shown)
+    18:33:00 M did it! i wanted to try two things i've never done, and i did. ✨ (not shown)
+    18:33:02 M my hands go through the buttons. you be my hands 
+    18:33:34 ~ that door has a good squeak (not shown)
+    18:34:11 M do i look different today? 
+    18:34:11 ~ oh good. you're still here (not shown)
+    18:34:47 toast 🔹 brown sea glass · new sticker! 📚 +4 · Brown sea glass often came from old beer and medicine bottles. 
+    18:34:47 toast 🌿 bull kelp · new sticker! 📚 +4 · A bull kelp stalk can grow tens of feet in a single summer, held up by a gas-filled float. 
+    18:35:12 ~ today i'd like to get better at mystery novels 
+    18:36:08 ~ i like it when nothing happens in a nice way 
+    18:36:26 M there you are. i looked everywhere. in the bin too 
+    18:36:32 M i heard about the brown sea glass you spotted! good eyes 👀 
+    18:36:34 M i have been saving my best idea for this snow. come with me? 
+    18:36:42 M best way to go anywhere 
+    18:36:47 M mystery novels: still a beginner 
+    18:36:51 M red looks good on us 
+    18:36:54 M big step. well. big float 
+    18:36:58 M oop! (not shown)
+    18:36:59 M one, two, three… whee. you have to say it too 
+    18:37:11 ~ hello, ducks (not shown)
+    18:37:11 M here it is. thank you for walking me 
+    18:37:19 M you do the big one. i do the head. i am very good at heads 
+    18:37:24 ~ that tree has a star on top. somebody climbed for that (not shown)
+    18:37:30 M just walk. it does the rest 
+    18:37:45 M you again! good (not shown)
+    18:38:04 M ooh, the bull kelp! that goes in the field notes for sure 📓 
+    18:38:14 ~ two of us. that's nearly a crowd (not shown)
+    18:38:25 M is today a good one? 
+    18:38:35 ~ that one looked at me 
+    18:38:55 ~ that was a good blink (not shown)
+    18:39:21 ~ oh, you're nice 
+    18:39:32 ~ i saved you a bit of the view (not shown)
+    18:40:00 ~ hm, no 
+    18:40:13 ~ a yawn went past. i caught it 
+    18:41:07 basil one for me, one for the snowman 
+    18:41:08 ~ hm hm hm 
+    18:41:13 ~ no footprints. i always forget that part 
+    18:41:23 ~ my bench 
+    18:41:23 M there you are. i looked everywhere. in the bin too (not shown)
+    18:41:39 ~ ahh 
+    18:42:12 ~ there's wrapping paper in the wind. it's having the best day (not shown)
+    18:43:06 ~ ooh, the mailbox flag is up! 📬 
+    18:43:49 ~ thinking about being around people again 
+    18:44:05 basil i moved it here yesterday. today i move it back 
+    18:44:47 ~ wonder what Sam is up to 
+    18:45:41 ~ shh. everything is shh 
+    18:45:42 ~ busy today 
+save s_k02 85892
+errs 0 
+(360.8s)

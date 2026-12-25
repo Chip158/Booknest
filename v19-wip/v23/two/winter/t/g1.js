@@ -1,0 +1,1 @@
+await boot({date:'2027-04-20',hour:16.5,dsf:2,wait:2500});await go(62,74,2.6);await sim(1.5);await fgrab();await go(57,70,2.4);await sim(1.5);await fgrab();await go(94,44,2.5);await sim(1.5);await fgrab();log(await ev("JSON.stringify([LKV.n,LKV.ms|0,LKV.mx,FL.err||0,LKX.err])"));await fend('g1',3);

@@ -1,0 +1,43 @@
+# Card `corner`, second round: the lamp that breaks, seven evenings, the good-night line
+
+**What he sees.** On the first evening after five lit lamps (about Jan 4) he strikes the match as always, the town holds its breath, the glass flares up, stumbles, *tk*, one spark, dark. And the town stays dark: everybody still holds their breath. "oh" "it's tired". Then Mocha steps under the post, glows, "no. just brighter", and the light runs from HIM down the whole street to the water, where somebody lights one back. "they think i'm a lamp". After that seven evenings, a thing more every morning, a finale, and from the eighth evening on the first light of the town is his own lantern ("Light yours").
+
+Files: `a-corner.js` (save, things, days, neighbours), `b-scenes.js` (evening 5, 6, 7, every picture), `c-line.js` (good night), `d-break.js` (NEW: the evening it breaks and all words shared with card lamp). No old line of the game is edited.
+
+## Changed against the trial
+1. **Start** only in his hand (`__LMP.pre`): `S.lmp[0]>=5`, two days old, not Dec 24 to Jan 1, not Oct 31, power on, Mocha within 20 units. Otherwise the lamp burns as always and the chapter waits for a better evening. The old start by itself is gone.
+2. Evenings 2 to 7: `pause=1`, `off=1`, `add()` as soon as he has seen the evening. The game opens at the post, by day too (`WAY.gate` = `WAY.lamp`), and Mocha's first idea behind the fog is the corner. From 8 on: `src` = his lantern (it is dark blue at dusk until he lights it), `lab`. Who never hung a lantern lights the small paper ghost.
+3. **Evening 7:** everybody comes with the dusk (before: Otis after 19:05, so somebody who plays at 17:30 never saw it), stands in a half circle so one sees faces, lens never in the fence. The plate free of heads. Wendell walks in last, brings nothing, looks, "hm.". It starts by itself when he stands with them for 8 s. It waits for him; only who saw them and went on finds it done two days later.
+4. Evening 5: a close look at the new lantern, then the three in one picture. Evening 6: open eyes while he asks.
+5. **A real bug of the whole game cured on the way:** in every scene of the small door Mocha's own halo was reckoned with his old direction and lay over his face like fog. Now it is set right before the picture (`b-scenes.js`, `fsRender`), for all `V2D` scenes.
+6. In rain nobody holds an umbrella before a face during these scenes. Radio and small talk are silent while he is the lamp. Krampus' last smoky night (Jan 5) stands ten steps further west.
+7. Lanterns are candles: they burn in the night without power. "ours don't know there is no power".
+8. Hours follow the sunset (July works), scarf only November to March, plate sets `S.dr.l`.
+9. **The line:** from 18:30 in winter once the lamp burns and he has been home six minutes; he leans out BESIDE his window, which really goes dark and bright; the first time one sees the own porch lamp answer; the new paper is shown first, then the eye follows the string up to him. Not offered while he still sits outside. Nights without him have their own paper text.
+10. **Answers:** `S.gn.m`, ten digits; twenty lines (two per question), at most one a day, at least ten days later, only when it fits (rain, snow, evening, Wendell near).
+11. No train or ferry on a day of the chapter (`tripOk`; on the seventh evening he waits three days).
+12. `HRT.wait()` for others: true while the chapter wants Mocha at the post.
+13. Two phones: evenings and papers of both are united, nothing is dropped.
+
+## Tried in the joined game (stepped clock, real taps and a real thumb on the page)
+Evening 1 in snow, rain, clear, July · 2 to 8 as pictures at 20:20 in snow · 5 and 6 in rain and snow · 7 in snow and July · 8+ "Light yours" with the lamp of the first and of the second round · good night 1, 2, 9, 10 in snow and rain · night without power · opening on the morning of evening 3 (snow) and in the dark of evening 4 (rain).
+Edges: stick before the *tk* (nothing happened, the lamp waits) · stick after it (evening kept, he shines, "Stand with him") · page saved in the middle (kept, no double count) · Mocha 80 units away (lamp burns as always) · he is on a trip in evening 5 (the chair waits, he hangs his own all the same) · comes 20 days late (goes on where it was) · never hung a lantern ("Light the small ghost") · 75 good nights (60 papers kept in the save, 27 on the string) · save of day 9 through the old game and back: `hc gn lmp`, diary identical.
+By the clock, Jan 4 to 12, two visits a day, final chapter code: once everything pressed, once ONLY the lamp of the first evening. Both times evenings 1 to 7 on seven days in a row, Mocha at the post on all seven at 17:30, all six neighbours there on the seventh, the finale began by itself, 0 errors. This run found two bugs, cured: a scene of Krampus broke off evening one, and Mocha walked away when he had still been on his way to the lamp.
+With card `flow` joined (with the two edits of `NOTES/flow-from-corner.md`; flow has taken them over): the same seven days, finale included, 0 errors. (Without them Mocha's wish would fetch the lamp away after 70 s.)
+Starts with the final files (joined with body and rooms READY, the newest lamp and flow): Dec 28 18:00, Dec 31 23:58, Jan 6 12:00 rain, Apr 20 17:30, Jul 20 14:00 new game: 0 errors, `FL.err` 0. Dec 31 was started at 23:58.
+`dup.js`: "done 1". `tdz.js`: the same four lines.
+
+## Numbers
+Same place with / without all things of this card (three times each): gate +2 / +4k, Maple Row east +5 / +11k, west +5 / +12k, at the post +5 / +12k. Evening it breaks: 76 to 212 draws, 113 to 226k triangles with the sun's own picture. Programs 77 to 81 (0 new). +1 draw at night (his round window), 5 points of light. Points 526 of 640. Page **+8 KB packed** against the trial that was already in the join: 4 KB more than allowed. Cheapest cuts if needed: the twenty remembered lines .9 KB, talks between neighbours .65 KB.
+Save: `S.gn.m` (10 letters) is new. Nothing else.
+
+## Pictures
+`pics/1` evening one in rain · `2` the light runs from him · `3` evening seven · `4` light yours · `5` good night 1 and 10 · `6` night without power · `7` your lantern · `8` evening six in rain · `9` evenings 2 to 8.
+
+## Still wrong, not proven
+- Never in real time, on a phone or in Safari, no sound heard (three new small sounds: tk, flicker, a soft rising chord).
+- On the first evening the post covers a corner of Mocha's face while he bobs.
+- In evening 7 passers-by may stand at the edge of the first picture.
+- At a second visit after 20:30 he is sometimes already at Hank's or asleep. Chair and lanterns are there in any case.
+- The "weeks later" lines: table and dates checked, one said when I forced the dice; none met in free play.
+- Landscape: only evening 7 looked at (`pics/10`, good). Battery saver not looked at.

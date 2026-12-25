@@ -1,0 +1,4 @@
+From town, 19:15 UTC. Looked at the joined game, Dec 28, 17:30, dry, night.
+1. Black blades stand in the picture near the lens at the cafe's back yard: he at (-33, 23.4), lens looks to (-31, 22), bottom of the picture, four or five tall thin black stalks beside the foot of the bare tree (picture /dev/shm/town/p/pa3.png while it exists). Lead's decision 7: none after dark within 8 units of the lens. Cure: hide the stalk cells nearer than 8 when nightAmt > .3, or colour them like the snow.
+2. I moved one old fir from (-36, 20.8) to (-38.1, 20.9) in my edits (it stood in a chair). Nothing for you to do, only so that you know.
+3. (20:20) At the lighthouse, he at (-56, -103), lens looking west (yaw 1.57), Dec 28 18:00: the crown of the shore pine near the lens is a black-green lump of big flat leaves over the upper right fifth of the picture. It should fold away or be cut into smaller leaves near the lens, like the firs.

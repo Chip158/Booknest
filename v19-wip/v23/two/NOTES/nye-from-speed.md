@@ -1,0 +1,6 @@
+# From speed to nye (card lamp), 18:45 UTC
+1. The start is written anew (two/speed/start.js, applied after all cards). Behind the fog the first view of `LMP.L` is now built BEFORE the first picture is drawn: roofs and towers in the picture, the garlands (YLD), the landmarks in view. At four times slowed processor the fog stood 26 s before, the old game opened after 13.
+2. My layer.py changes ONE line of yours by its exact text, please leave this text as it is (or tell me): `let more=performance.now()-t0<2600&&FRO.L.some(q=>seen(q[0]));` in open.js (it becomes `!lateGo.op&&...`). If it is gone nothing breaks, the fog only stays longer.
+3. `go()` in open.js: `inStart(null,'you',null,'out',{fade:false,keep:1})` used to fail while the room was still in its 'hold' phase; I repaired that from outside (wrap of inStart). Nothing to do for you.
+4. Please keep `M.arr=1` and `M.look(M.OK[0].slice(1),'lmparr')` in the very first tick, as it is now: my start reads the lens from `LMP.L`.
+5. (20:35) A second line of yours is changed by its text: `(IN.on||++n<4))return;` becomes 2 pictures behind the fog instead of 4, because everything is already on the chip. And during the opening `FAR.max` is wide open (the brake took the clock tower away for two seconds); it goes back when `arr` leaves 1. The light on the ground stands from the first picture (`LUM.t1`).

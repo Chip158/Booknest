@@ -1,0 +1,3 @@
+// the opening on the morning after evening 2 (natural), and in the dark of evening 4
+await load({open:1,wx:'snow',SX:{lmp:[7,20270105],hc:{i:2,d:20823,s:1,c:0,a:0}},date:'2027-01-06',dsf:1.5,hour:9.2,rest:7000});log(await st(),await ev("JSON.stringify([__LMP.arr,__LMP.kind,YOU.x,YOU.z,camS.yaw,G.x,G.z,G.act&&G.act.doing])"));await sec(1);await shot('');await sec(4);await shot('');
+await load({open:1,wx:'rain',SX:{lmp:[8,20270106],hc:{i:3,d:20824,s:1,c:0,a:0}},date:'2027-01-07',dsf:1.5,hour:17.4,rest:7000});log(await st(),await ev("JSON.stringify([__LMP.arr,__LMP.kind,YOU.x,YOU.z,camS.yaw,G.x,G.z,G.act&&G.act.doing])"));await sec(1);await shot('');await sec(5);await shot('');await sec(4);await shot('');sheet('o1',5);await says();log(await st());

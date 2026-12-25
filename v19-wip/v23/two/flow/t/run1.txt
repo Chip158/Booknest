@@ -1,0 +1,65 @@
+16:56:41 +75.2s... #f6card "Today Monday, December 28 ✕ 🌟 Mocha is quietly proud of himself, going to Reed on the pier at Waterfront Wheel. While you were aw" 10,357,370,419
+{"clk":"16:59:17","you":[-68.8,18.5],"yaw":2.9,"mode":"walk","in":0,"kr":null,"mo":["getting tea at the café (no stove yet)","activity",-28.7,12.8],"d":40.6,"tk":false,"f6":false,"hh":0,"cam":null,"un":0,"on":0,"arr":2}
+{"clk":"17:00:43","you":[-55.8,8.6],"yaw":3.84,"mode":"walk","in":0,"kr":null,"mo":["getting tea at the café (no stove yet)","activity",-28.7,12.8],"d":27.5,"tk":false,"f6":false,"hh":0,"cam":null,"un":0,"on":0,"arr":2}
+{"clk":"17:01:16","you":[-39.5,6],"yaw":-1.61,"mode":"walk","in":0,"kr":null,"mo":["getting tea at the café (no stove yet)","activity",-28.7,12.8],"d":12.8,"tk":false,"f6":false,"hh":0,"cam":null,"un":0,"on":0,"arr":2}
+{"clk":"17:01:44","you":[-21.7,3],"yaw":-1.49,"mode":"walk","in":0,"kr":null,"mo":["getting tea at the café (no stove yet)","activity",-28.7,12.8],"d":12,"tk":false,"f6":false,"hh":0,"cam":null,"un":0,"on":0,"arr":2}
+{"clk":"17:02:16","you":[-19.2,23.2],"yaw":3.46,"mode":"walk","in":0,"kr":null,"mo":["getting tea at the café (no stove yet)","activity",-28.7,12.8],"d":14.1,"tk":false,"f6":false,"hh":0,"cam":null,"un":0,"on":0,"arr":2}
+{"clk":"17:02:52","you":[-30,28.7],"yaw":2.05,"mode":"walk","in":0,"kr":null,"mo":["getting tea at the café (no stove yet)","activity",-28.7,12.8],"d":16,"tk":false,"f6":false,"hh":0,"cam":null,"un":0,"on":0,"arr":2}
+stuck at -21.2 26.5 to [-24.3,24.4]
+{"clk":"17:04:19","you":[-15.9,2.5],"yaw":-1.73,"mode":"walk","in":0,"kr":null,"mo":["writing back to Mom and Dad","activity",34.6,40.4],"d":63.2,"tk":false,"f6":false,"hh":0,"cam":null,"un":0,"on":0,"arr":2}
+stuck at 1.9 8.0 to [19.6,4.3]
+stuck at 1.9 8.0 to [20,5]
+{"clk":"17:05:44","you":[1.9,8],"yaw":-1.53,"mode":"walk","in":0,"kr":null,"mo":["writing back to Mom and Dad","activity",34.6,40.4],"d":46,"tk":false,"f6":false,"hh":0,"cam":null,"un":0,"on":0,"arr":2}
+{"clk":"17:06:28","you":[46.4,56.3],"yaw":-3.65,"mode":"walk","in":0,"kr":null,"mo":["sorting records for Basil","travel",29.8,53.1],"d":16.8,"tk":false,"f6":false,"hh":0,"cam":null,"un":0,"on":0,"arr":2}
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v23/two/flow/t/p/a_sheet4.jpg 19
+16:56:41 +75.2s #f6card "Today Monday, December 28 ✕ 🌟 Mocha is quietly proud of himself, going to Reed on the pier at Waterfront Wheel. While you were aw" 10,357,370,419
+16:58:00 +7.6s #uiGo "Go to Mocha at the café" 61,341,126,51
+17:00:46 +8.0s .v22tag "👻Go see Mocha" 147,716,162,45
+17:01:10 +2.0s #b9ban "Waterfront Promenade a quiet spot" 85,6,219,59
+17:01:18 +8.8s .v22tag "🚋Wait for the tram" 46,652,181,46
+17:01:40 +1.2s #bubble3 "oh, hello!" 15,392,80,30
+17:01:42 +312.0s... .p21ask "Somebody with horns is standing outside your cabin. He has a very big book. Go and look Later" 230,507,152,224
+17:01:44 +2.0s #b9ban "Drizzle & Bean Café open till 7pm" 95,9,198,59
+17:01:48 +0.4s .v22tag "👻" 176,664,38,38
+17:01:48 +7.2s .v22tag "👻Go see Mocha" 113,661,162,45
+17:02:12 +2.4s #b9ban "Rain City Records open till 8pm" 105,7,178,59
+17:02:18 +0.4s .v22tag "👻Go see Mocha" 147,774,162,45
+17:02:18 +8.4s .v22tag "❄️Roll a snowball" 147,712,168,45
+17:02:43 +2.0s #b9ban "Puddle & Crumb Bakery closed · opens at 6am" 75,7,238,59
+17:02:45 +0.4s .v22tag "💬" 176,698,37,37
+17:02:46 +2.4s #b9ban "Beeswax Candles Honey is minding the stall · hand-dipped beeswax candles" 10,64,370,76
+17:02:51 +0.8s #bubble3 "good boots, those." 222,220,138,30
+17:02:54 +10.0s .v22tag "🪙Make a wish" 7,662,150,45
+17:03:23 +4.8s .v22tag "💬Honey" 96,780,108,44
+17:03:31 +2.0s #b9ban "Rain City Records open till 8pm" 105,8,178,59
+17:06:22 +2.4s #b9ban "Mocha's House 13 Maple Row" 120,63,149,59
+    16:58:06 ~ if i were a teapot i'd be a round one 
+    16:58:50 ~ the spoon goes round and nothing gets lost 
+    16:59:39 ~ 3 days until new year's eve! 🥂 
+    16:59:46 reed one big fella! 
+    17:00:17 ~ i really like being around people 
+    17:01:20 ~ plants like facts. probably 
+    17:01:39 birch oh, hello! 
+    17:01:46 basil somebody kissed the window again. high up. very tall somebody 
+    17:02:10 ~ my sheet is nearly dry. nearly 
+    17:02:33 ~ listen to it come down 
+    17:02:39 odalie one salmon, please. overhead. 
+    17:02:42 reed one coho! mind the hats! 
+    17:02:50 tamarack good boots, those. 
+    17:03:03 M the other day, i checked my mailbox: a big box from Mom and Dad that says "DO NOT OPEN UNTIL CHRISTMAS MORNING!" i shook it a tiny bit. ✨ 
+    17:03:14 ~ somebody ate the gingerbread roof. i didn't. i watched 
+    17:03:14 ~ ooh, Rainy Lo-fi 📻 
+    17:03:45 ~ that was a big drop 
+    17:03:50 ~ told a fern about otters. it seemed interested 
+    17:04:28 ~ careful… 
+    17:04:32 ~ paper stars in the window. they're trying so hard 
+    17:04:33 basil i only came out to look at the rain. it looks well 
+    17:04:45 basil right behind you 
+    17:05:08 ~ patience, me 
+    17:05:24 ~ a week ago today: i found somewhere new: bubblegum alley! 
+    17:06:00 ~ wonder what Sam is up to 
+    17:06:22 M it's open! come in! 
+    17:06:27 M the other day, i checked my mailbox and found a package from Mom and Dad! inside: a cherry red beanie Mom knitted. i read the letter three t 
+    17:06:41 ~ mind the crates 
+    17:06:44 ~ today i'd like to get better at mystery novels 
+(57.0s)

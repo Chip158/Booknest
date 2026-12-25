@@ -1,0 +1,160 @@
+open 2027-01-14T18:24:00 8.6s
+open at 20.6
+weather ["cloudy","rain","cloudy","drizzle","clear","drizzle","cloudy","rain","cloudy","drizzle","clear","rain","cloudy","cloudy","drizzle","rain","clear","cloudy","cloudy","snow","cloudy","drizzle","cloudy","cloudy","cloudy","cloudy"]
+tap Light 195,661,196,50
+tap Take his hand 128,639,160,45
+197s does: Roll a snowball
+tap Roll a snowball 231,727,168,45
+286s does: One more, for on top
+tap One more, for on top 196,679,207,46
+tap Take his hand 129,726,160,45
+stuck at -21.7 24.9 to [-23.6,29.8]
+stuck at -21.7 24.9 to [-21.5,29]
+stuck at -21.7 24.9 to [-21.5,38.2]
+stuck at -21.7 24.9 to [-24,40]
+{"clk":"18:39:44","you":[39.2,60.2],"yaw":1.31,"mode":"walk","in":0,"kr":null,"mo":["looking at the yellow plane","activity",-102.3,62.2],"d":141.6,"tk":false,"f6":false,"hh":0,"cam":null,"un":0,"on":0,"arr":2}
+{"w":"","st":"","full":false,"n":3,"q":[],"still":1,"since":486,"err":"","wish":["plane",0,1],"at":"plane","log":[[1799979848868,"bag 🎟 7 stamps on your cozy card! the Janua"],[1799979907950,"wish artwalk"],[1799979932796,"bag 🎨 Art Walk at Lantern Square and the st"],[1799980196054,"wish cafe"],[1799980535008,"wish plane"]]}
+asks per minute 0:lamp 4+hand 5 | 1: | 2: | 3: | 4: | 5:hand 5 | 6:q 8 | 7: | 8: | 9: | 10: | 11: | 12: | 13: | 14: | 15:
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v23/two/flow/t/p/k14_sheet4.jpg 61
+18:24:49 +1.2s #bubble "it's you! it's really you!" 148,381,156,29
+18:25:09 +3.2s #bubble "they're up late over there too" 9,376,213,32
+18:25:13 +3.6s #bubble "every puddle has a small town in it. upside down" 9,362,232,50
+18:25:21 +2.4s #bubble "sol has three pictures out there, and he is pretending not to look. come with me?" 32,313,229,67
+18:25:21 +2.8s .v22tag "🤝Take his hand" 138,701,159,45
+18:25:24 +3.6s #bubble "last time we walked to the café. i remember" 13,329,232,50
+18:25:29 +3.2s #bubble "there's room for two under here" 36,302,229,49
+18:25:31 +0.4s #b9ban "Mocha's House 13 Maple Row" 119,10,150,59
+18:25:33 +3.6s #bubble "your red umbrella! i knew it was for this" 9,312,232,50
+18:25:41 +1.2s #bubble "look left, look right, look at me" 153,334,222,32
+18:25:45 +4.4s #bubble "the windows are all warm. can you see somebody's soup?" 154,309,218,47
+18:25:49 +0.8s #b9ban "Lantern Square the heart of town" 117,8,155,59
+18:25:55 +1.2s #b9ban "Puddle & Crumb Bakery closed · opens at 6am" 74,10,241,60
+18:25:57 +1.2s #bubble "here it is. thank you for walking me" 19,333,232,50
+18:26:01 +95.8s .v22tag "💬Mocha" 210,688,110,44
+18:26:05 +1.6s #bubble "that one is a bun. or a king" 146,412,198,32
+18:26:15 +2.4s #nb1 "i'm not looking. i'm checking the weather" 152,387,225,48
+18:26:25 +2.0s #bubble "sol is watching us look. look harder" 138,392,229,49
+18:27:43 +2.0s #b9ban "Puddle & Crumb Bakery closed · opens at 6am" 74,9,240,59
+18:27:57 +2.1s .v22tag "❄️Roll a snowball" 147,704,168,45
+18:28:18 +9.2s .v22tag "⛄Roll it" 7,495,101,44
+18:28:55 +6.0s #uiGo "Go to Mocha out in town" 203,406,126,51
+18:29:25 +2.9s .v22tag "❄️One more, for on top" 147,685,207,46
+18:29:38 +1.2s #b9ban "Rainy Day Books Mabel is in · open till 8pm · ✨ first visit" 67,10,255,60
+18:29:40 +0.0s .v22tag "🛍Shop" 134,425,95,44
+18:29:56 +0.0s .v22tag "💬Mocha" 131,723,112,45
+18:29:58 +2.0s #bubble "there you are. i looked everywhere. in the bin too" 151,450,225,48
+18:30:09 +0.4s .v22tag "💬Willa" 52,652,98,44
+18:30:12 +1.6s #bubble "one warm cup. two if they are small. come with me?" 48,350,229,49
+18:30:12 +2.0s .v22tag "🤝Take his hand" 7,578,160,45
+18:30:14 +2.4s #bubble "okay! this way" 83,359,118,32
+18:30:18 +1.2s #b9ban "Rain City Records open till 8pm" 105,7,178,59
+18:30:21 +1.6s #bubble "i folded napkins into little boats for juniper" 150,312,227,49
+18:30:22 +0.8s #b9ban "open till 7pm" 149,8,90,32
+18:30:23 +0.0s #bubble "i folded napkins into little boats for juniper" 149,273,232,50
+18:30:24 +3.2s #bubble "okay. i need both hands for this part" 12,350,232,50
+18:30:26 +0.8s #b9ban "Drizzle & Bean Café Juniper & Mocha are in · open till 7pm" 72,10,245,60
+18:30:30 +99.4s .v22tag "💬Mocha" 269,665,110,44
+18:30:30 +0.8s .v22tag "🛍" 333,471,37,37
+18:30:31 +2.4s #bubble3 "oh, mocha! look, we fixed up the inside: a fresh coat of paint behind the counter!" 149,249,230,68
+18:30:33 +66.2s .v22tag "🪑" 190,691,38,38
+18:30:33 +67.8s .v22tag "🛍" 199,402,38,38
+18:30:34 +2.8s #bubble "you could draw something in the milk. i always get a cloud" 145,390,232,50
+18:30:45 +1.6s #bubble "people go by like a very slow film" 146,396,225,48
+18:31:32 +6.0s #bubble "are you good at waiting?" 168,416,180,31
+18:31:38 +1.2s #bubble "EEP" 153,408,49,32
+18:31:40 +2.0s #bubble "is the tray okay?" 78,391,131,32
+18:31:41 +28.1s .v22tag "🪑" 204,627,38,38
+18:31:43 +2.4s #bubble "thank you for being wider than me" 136,392,232,50
+18:31:44 +24.9s .v22tag "🛍" 160,739,38,38
+18:32:04 +1.2s #bubble3 "fresh pot just brewed" 90,277,164,32
+18:32:44 +0.0s #bubble3 "somebody kissed the window again. high up. very tall somebody" 31,351,211,62
+18:32:45 +2.0s #b9ban "open till 8pm" 145,11,98,34
+18:32:51 +9.2s .v22tag "🪑Sit" 283,625,81,43
+18:33:47 +0.8s .v22tag "🚋Wait for the tram" 126,661,181,46
+18:33:50 +0.0s .v22tag "🚋Wait for the tram" 198,453,181,46
+18:33:51 +0.4s .v22tag "🚋Wait for the tram" 193,703,181,46
+18:33:53 +1.6s .v22tag "🚋Wait for the tram" 134,729,181,46
+18:33:56 +12.4s .v22tag "🚋Wait for the tram" 198,718,181,46
+18:34:17 +0.4s .v22tag "🚋Wait for the tram" 8,682,180,45
+18:34:18 +0.4s #b9ban "Waterfront piers, ferries and gulls" 120,6,149,59
+18:34:19 +2.4s #b9ban "Waterfront Promenade a quiet spot" 82,12,224,60
+18:34:21 +4.4s .v22tag "💬" 8,780,38,38
+18:34:26 +4.0s .v22tag "💬Clem" 8,776,98,44
+18:34:39 +0.4s .v22tag "💬" 176,698,37,37
+18:35:23 +0.0s #b9ban "Drizzle & Bean Café open till 7pm" 96,6,196,59
+18:35:24 +2.0s #b9ban "open till 7pm" 149,8,90,32
+18:35:44 +2.4s #b9ban "Rain City Records open till 8pm" 106,93,177,59
+18:35:46 +0.0s .v22tag "💬Willa" 41,546,98,44
+18:37:44 +2.4s #b9ban "Rainy Day Books open till 8pm" 111,7,166,59
+18:38:07 +2.4s #b9ban "Rain City Cinema open till 11pm" 107,9,175,59
+18:38:34 +8.0s .v22tag "❄️Roll a snowball" 89,652,168,45
+18:38:53 +2.0s #b9ban "Maple Row home sweet home" 132,9,124,59
+    18:24:08 toast 🎟 7 stamps on your cozy card! the January special: Snowman 
+    18:24:14 M oh hi! (not shown)
+    18:24:41 M big neighbor news. wendell knitted me a scarf 
+    18:24:44 ~ boo-doo-doo ♪ (not shown)
+    18:24:48 M it's you! it's really you! 
+    18:24:49 ~ mhm. yes (not shown)
+    18:24:49 M you're here! i didn't touch it (not shown)
+    18:24:57 toast 📦 a care package from a friend in Kansas City came with the Gazette! barbecue sauce and a fountain postcard 
+    18:24:59 M i think i have a new hobby: watercolor painting. nobody told me to. i just… really like it. ✨ …and 6 more things! 
+    18:25:03 M the other day, getting better at perfecting the nap! (level 4) ✨ 
+    18:25:09 M they're up late over there too 
+    18:25:13 ~ every puddle has a small town in it. upside down 
+    18:25:19 M sol has three pictures out there, and he is pretending not to look. come with me? 
+    18:25:24 M last time we walked to the café. i remember 
+    18:25:29 M there's room for two under here 
+    18:25:32 toast 🎨 Art Walk at Lantern Square and the studios, until 9:30pm 
+    18:25:33 M your red umbrella! i knew it was for this 
+    18:25:40 M look left, look right, look at me 
+    18:25:45 M the windows are all warm. can you see somebody's soup? 
+    18:25:51 M oop! (not shown)
+    18:25:55 ~ strolling the Art Walk… (not shown)
+    18:25:55 M here it is. thank you for walking me 
+    18:26:03 M that one is a bun. or a king 
+    18:26:09 ~ that chimney is telling a long story (not shown)
+    18:26:14 sol i'm not looking. i'm checking the weather 
+    18:26:23 M sol is watching us look. look harder 
+    18:26:33 M the other day, one step closer to my dream: learn how pie works at the bakery. ✓ Next: bake one for Wendell's birthday. ✨ (not shown)
+    18:27:03 M the other day, i checked my mailbox and found a package from Mom and Dad! inside: a tiny driftwood boat Dad carved. ✨ (not shown)
+    18:27:14 ~ avoiding cracks today. ghost rules (not shown)
+    18:27:37 M bye! i'll finish this first 
+    18:27:57 ~ mittens on a string. somebody thought of everything 
+    18:28:03 M i think Sundays at Cascade Mobile with Dot is a Thing now. we didn't decide. it just happened. ✨ (not shown)
+    18:28:43 ~ note to self: be nice to self 
+    18:29:38 ~ that window is still up. hello, window 
+    18:29:55 M my dream came true: i baked a real pie. i kept Pippin's old pie tin. ✨ 
+    18:29:56 M there you are. i looked everywhere. in the bin too 
+    18:30:03 M the other day, wendell and i are close friends now. Wendell is gentle and steady and chatty. ✨ (not shown)
+    18:30:09 M one warm cup. two if they are small. come with me? 
+    18:30:14 M okay! this way 
+    18:30:19 M i folded napkins into little boats for juniper 
+    18:30:24 M okay. i need both hands for this part 
+    18:30:32 M you could draw something in the milk. i always get a cloud 
+    18:30:37 ~ today i'd like to get better at mystery novels (not shown)
+    18:30:43 M people go by like a very slow film 
+    18:31:30 M are you good at waiting? 
+    18:31:30 ~ it's warm enough in here to think slowly (not shown)
+    18:31:38 M EEP 
+    18:31:40 M is the tray okay? 
+    18:31:43 M thank you for being wider than me 
+    18:32:24 ~ there's a song in my head. it only has the middle 
+    18:32:44 basil somebody kissed the window again. high up. very tall somebody 
+    18:33:21 ~ thinking about reading again 
+    18:34:27 ~ the spoon goes round and nothing gets lost 
+    18:35:21 ~ somebody wrote a whole letter at that table. i can feel it 
+    18:35:58 ~ i said excuse me to a mailbox. it felt right 
+    18:36:02 ~ salty 
+    18:36:27 mabel heavier than it looks. like me 
+    18:36:35 ~ wonder what Sam is up to (not shown)
+    18:37:32 ~ i wonder what wednesdays taste like 
+    18:38:10 ~ i like how this street bends. it's in no hurry 
+    18:38:53 ~ a boat went by with one light on. good night, boat 
+    18:39:08 gus you're late 
+    18:39:11 bea the line was long 
+    18:39:15 gus for soup? 
+    18:39:18 bea it's good soup 
+    18:39:30 ~ i should get groceries… 
+save s_k14 104030
+errs 0 
+(183.8s)

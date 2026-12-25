@@ -1,0 +1,222 @@
+open 2027-01-09T18:24:00 8.9s
+open at 20.6
+weather ["cloudy","rain","cloudy","drizzle","clear","drizzle","cloudy","rain","cloudy","drizzle","clear","rain","cloudy","cloudy","drizzle","rain","clear","cloudy","cloudy","snow","cloudy","drizzle","cloudy","cloudy","cloudy","cloudy"]
+tap Light 195,661,196,50
+tap Take his hand 300,640,160,45
+161s does: Climb into the seaplane
+tap Climb into the seaplane 262,703,229,47
+tap Fly home 195,38,100,48
+flies home
+310s does: Borrow Gus's rod
+tap Borrow Gus's rod 171,761,185,46
+tap Take his hand 126,715,160,45
+443s does: Roll a snowball
+tap Roll a snowball 231,718,168,45
+answers card: Go and look
+talk: Hello, Krampus
+talk: Read me my page
+stuck at 24.0 52.4 to [-0.8,53.7]
+tap Take his hand 257,638,160,45
+{"clk":"18:39:44","you":[-31.2,12.9],"yaw":3.22,"mode":"walk","in":"cafe","kr":null,"mo":["at the café window","activity",-32.7,13],"d":1.5,"tk":false,"f6":false,"hh":0,"cam":"room","un":0,"on":0,"arr":2}
+{"w":"","st":"place","full":false,"n":3,"q":[],"still":67.9,"since":8,"err":"","wish":["cafe",1,1],"at":"cafe","log":[[1799547926265,"bag 🪙 Mocha earned 74 coins"],[1799547961129,"wish plane"],[1799548016539,"bag 🔹 white sea glass · new sticker! 📚 +4 "],[1799548244801,"wish snow"],[1799548432231,"kr"],[1799548647825,"wish cafe"]]}
+asks per minute 0:lamp 4 | 1:hand 5+q 1 | 2:q 9 | 3: | 4: | 5: | 6:hand 5 | 7: | 8: | 9:card 7 | 10: | 11: | 12: | 13:hand 5 | 14:q 9 | 15:
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v23/two/flow/t/p/f09_sheet4.jpg 67
+18:26:07 +2.4s #bubble "okay. now the day can start" 174,351,203,31
+18:26:10 +8.0s .v22tag "💬Mocha" 145,673,110,44
+18:26:20 +2.8s #bubble "it is clear until ten, reed says. the yellow plane is awake. come with me?" 151,322,227,67
+18:26:20 +3.2s .v22tag "🤝Take his hand" 222,639,160,45
+18:26:23 +2.8s #bubble "oh! your hand is so warm" 171,349,190,32
+18:26:26 +2.4s #bubble "stripes! only the white ones. go" 32,312,230,32
+18:26:33 +2.8s #bubble "right there. i walked the plant tables at fern & moss" 82,279,230,49
+18:26:34 +0.8s #b9ban "Lantern Square the heart of town" 117,7,154,59
+18:26:43 +8.0s #bubble "should we wave at that house?" 11,311,223,31
+18:26:46 +0.8s #b9ban "Town Hall" 142,9,105,41
+18:26:47 +2.8s #b9ban "Drizzle Threads open till 7pm" 116,11,157,60
+18:26:51 +3.2s #bubble "you walk, i float. it evens out" 150,315,211,32
+18:27:01 +3.6s #bubble "i heard about the white sea glass you spotted! good eyes 👀" 155,284,217,64
+18:27:05 +2.4s #bubble "i usually do this street by myself" 15,309,229,49
+18:27:08 +3.2s #bubble "we're here! that was a good walk" 139,310,232,50
+18:27:13 +0.4s .v22tag "💬Mocha" 250,642,110,44
+18:27:13 +0.4s .v22tag "✈️" 24,503,38,38
+18:27:14 +8.8s .v22tag "✈️Climb into the seaplane" 5,750,238,48
+18:27:14 +8.8s .v22tag "💬" 225,649,39,39
+18:27:17 +1.6s #bubble "it has two seats. i counted twice" 140,373,225,48
+18:27:23 +5.2s #flsay "wait. are we. is this a PLANE" 109,467,211,32
+18:27:39 +2.4s #flsay "wait. YOU are flying this??" 123,428,197,32
+18:28:10 +2.4s #flsay "all the windows are on. i can see who is still awake" 107,409,232,50
+18:28:54 +4.0s #flsay "we could just stay up here. we could get mail up here" 87,416,232,50
+18:29:26 +0.0s #flsay "back to the water. my favorite floor" 93,412,232,50
+18:29:27 +6.0s #flsay "my sheet is louder than the engine" 105,395,231,50
+18:29:52 +0.0s #bubble "again. later. now i need to feel the floor for a bit" 128,426,230,50
+18:29:53 +1.6s #toast "📸 The town from above: in your album" 50,72,288,33
+18:29:53 +0.0s .v22tag "🎣Borrow Gus's rod" 78,738,185,46
+18:30:40 +8.8s .v22tag "🎣Borrow Gus's rod" 190,591,194,48
+18:30:53 +2.0s #bubble "the snow is the good kind tonight. it squeaks. come with me?" 15,310,227,67
+18:30:53 +2.0s .v22tag "🤝Take his hand" 49,608,159,45
+18:30:55 +2.4s #bubble "okay! this way" 91,351,118,32
+18:30:59 +2.4s #bubble "hold on. up we go!" 11,350,141,31
+18:31:02 +3.2s #bubble "i glow a bit. you're welcome" 18,310,208,32
+18:31:16 +2.0s #bubble "nod. just nod. that's what neighbors do" 11,223,227,49
+18:31:16 +0.0s #b9ban "Lantern Square the heart of town" 117,8,155,59
+18:31:16 +0.4s #b9ban "Drizzle Threads open till 7pm" 116,8,156,59
+18:31:17 +0.4s #b9ban "open till 7pm" 149,10,91,33
+18:31:18 +2.4s #b9ban "Town Hall" 141,12,107,42
+18:31:25 +2.0s #bubble "night smells like cold stones and bakery" 10,282,229,49
+18:31:33 +3.6s #bubble "i bought a little trailing planter at fern & moss nursery" 139,307,221,48
+18:31:45 +2.0s #bubble "one, two, three… whee. you have to say it too" 12,310,225,48
+18:31:48 +1.2s #b9ban "Maple Row home sweet home" 132,9,124,59
+18:31:53 +2.0s #bubble "here it is. thank you for walking me" 51,322,230,50
+18:31:57 +0.4s .v22tag "💬Mocha" 206,692,110,44
+18:31:57 +0.4s .v22tag "❄️" 196,759,38,38
+18:31:58 +8.1s .v22tag "❄️Roll a snowball" 139,748,167,45
+18:31:58 +8.1s .v22tag "💬" 189,786,37,37
+18:32:01 +2.8s #bubble "you do the big one. i do the head. i am very good at heads" 24,375,230,50
+18:32:26 +65.8s .v22tag "⛄Roll it" 7,495,101,44
+18:33:54 +4.8s .p21ask "Somebody with horns is standing outside your cabin. He has a very big book. Go and look Later" 233,507,152,224
+18:34:17 +0.0s #talkCard "Krampus × i am Kra Hello, Krampus Are you a goat? Nice tongue Bye" 8,628,374,205
+18:34:18 +0.0s #talkCard "Krampus × i am Krampus. i came dow Hello, Krampus Are you a goat? Nice tongue Bye" 8,628,374,205
+18:34:18 +0.0s #talkCard "Krampus × i am Krampus. i came down on december fi Hello, Krampus Are you a goat? Nice tongue Bye" 8,628,374,205
+18:34:18 +2.4s #talkCard "Krampus × i am Krampus. i came down on december fifth to frighten Hello, Krampus Are you a goat? Nice tongue Bye" 8,628,374,205
+18:34:21 +0.0s #talkCard "Krampus × good. ma Read me my page Climb in the basket What's new? More… Say something… Bye" 8,576,374,257
+18:34:22 +0.0s #talkCard "Krampus × good. manners. i will wr Read me my page Climb in the basket What's new? More… Say something… Bye" 8,576,374,257
+18:34:22 +0.0s #talkCard "Krampus × good. manners. i will write that in the Read me my page Climb in the basket What's new? More… Say something… Bye" 8,576,374,257
+18:34:23 +3.6s #talkCard "Krampus × good. manners. i will write that in the other book. here Read me my page Climb in the basket What's new? More… Say somet" 8,576,374,257
+18:34:32 +174.8s #krpage "the other side. not finished. took a lump of coal from a stranger. said thank you to the coal let a large animal finish his senten" 0,490,390,489
+18:37:28 +10.4s .v22tag "👻Go see Mocha" 147,774,162,45
+18:37:29 +1.6s #toast "🪨 A lump of good coal is in your pocket" 47,67,294,33
+18:37:46 +2.0s #b9ban "Mocha's House 13 Maple Row" 119,11,151,60
+18:37:55 +4.0s .v22tag "🤝Take his hand" 174,547,166,47
+18:37:57 +1.6s #bubble "one warm cup. two if they are small. come with me?" 140,325,227,49
+18:37:59 +2.8s #bubble "best way to go anywhere" 166,323,190,32
+18:38:04 +2.0s #bubble "walls are only a suggestion. hop!" 105,345,229,49
+18:38:06 +3.6s #bubble "i asked wendell about e. true story" 9,304,232,50
+18:38:18 +3.2s #bubble "are you scared? me neither. squeeze if you are" 133,324,217,47
+18:38:20 +0.4s #b9ban "Downtown Main Street and the shops" 108,9,173,59
+18:38:22 +2.4s #bubble "don't let go at the crossing. that's the rule" 14,318,232,50
+18:38:26 +0.4s #b9ban "open till 8pm" 148,12,93,33
+18:38:26 +0.0s #b9ban "Drizzle & Bean Café open till 7pm" 94,12,200,60
+18:38:27 +2.4s #b9ban "open till 7pm" 149,12,91,33
+18:38:28 +2.0s #bubble "everybody is looking at us. good" 117,307,232,50
+18:38:31 +2.8s #bubble "thank you for bringing me. look around!" 38,324,232,50
+18:38:32 +1.2s #b9ban "Drizzle & Bean Café Juniper & Mocha are in · open till 7pm · ✨ first visit" 30,61,328,59
+18:38:36 +69.0s... .v22tag "💬Mocha" 270,594,110,44
+18:38:36 +0.8s .v22tag "🛍" 252,436,37,37
+18:38:39 +65.8s... .v22tag "🛍" 223,421,38,38
+18:38:40 +2.8s #bubble "you could draw something in the milk. i always get a cloud" 148,379,232,50
+18:38:45 +0.8s #bubble3 "hi mocha! oat milk today?" 105,291,179,30
+18:38:51 +1.6s #bubble "people go by like a very slow film" 146,365,229,49
+18:39:11 +2.0s #bubble "is the tray okay?" 122,392,131,32
+18:39:14 +2.4s #bubble "okay. brave again" 56,409,140,32
+18:39:29 +6.8s #bubble "do you talk to plants?" 48,402,154,30
+    18:24:15 M oh hi! (not shown)
+    18:24:42 M oh! hello! there is somebody new on maple row 
+    18:24:44 ~ boo-doo-doo ♪ (not shown)
+    18:24:45 M someone moved into the log cabin across the street ✨ the windows are all warm (not shown)
+    18:24:53 toast 📰 Jot left the Rain City Gazette in your mailbox · Neighbor Dividend +20 🪙 
+    18:24:53 M (reads the mailbox) Sam… so THAT'S his name! 
+    18:25:07 ~ that was a good blink 
+    18:25:21 ~ ooh 
+    18:25:26 toast 🪙 Mocha earned 74 coins 
+    18:25:49 ~ hello, house 
+    18:26:02 M oh good. it's you 
+    18:26:03 ~ busy today (not shown)
+    18:26:03 M *squish* …one more second 
+    18:26:06 ~ today i'd like to find a little treasure (not shown)
+    18:26:07 M okay. now the day can start 
+    18:26:11 M my dream came true: i read Mabel's whole shelf. i kept a bookmark Mabel pressed a fern into. ✨ …and 4 more things! (not shown)
+    18:26:18 M it is clear until ten, reed says. the yellow plane is awake. come with me? 
+    18:26:23 M oh! your hand is so warm 
+    18:26:26 M stripes! only the white ones. go 
+    18:26:31 M right there. i walked the plant tables at fern & moss 
+    18:26:42 M should we wave at that house? 
+    18:26:51 M you walk, i float. it evens out 
+    18:26:56 toast 🔹 white sea glass · new sticker! 📚 +4 · Most sea glass is white, green or brown: old bottles and jars tumbled smooth by the waves. 
+    18:26:57 M oop! (not shown)
+    18:26:59 M i heard about the white sea glass you spotted! good eyes 👀 
+    18:27:05 M i usually do this street by myself 
+    18:27:07 ~ hello, water (not shown)
+    18:27:08 M we're here! that was a good walk 
+    18:27:15 M it has two seats. i counted twice 
+    18:27:19 ~ a week ago today: nothing big that day (not shown)
+    18:27:21 M psst, whales out there 🌊 (not shown)
+    18:27:41 ~ oh, you're nice (not shown)
+    18:28:01 ~ wonder what Sam is up to 
+    18:28:40 ~ i really like cozy things 
+    18:28:50 M a shooting star! i made a wish 
+    18:29:00 sol the leaves and i have an agreement. they break it 
+    18:29:27 ~ the water keeps rubbing out its own drawing 
+    18:29:51 M again. later. now i need to feel the floor for a bit 
+    18:29:51 toast 📸 the town from above: in your album 
+    18:29:55 M the other day, getting better at perfecting the nap! (level 2) ✨ 
+    18:30:03 M i think i have a new hobby: mystery novels. nobody told me to. i just… really like it. ✨ (not shown)
+    18:30:03 ~ the town is quieter in the dark. me too 
+    18:30:07 M oh! hi 👋 (not shown)
+    18:30:43 M the other day, i checked my mailbox and found a letter from Mom and Dad! inside: 19 coins. the envelope smells a little like the ocean. ✨ (not shown)
+    18:30:50 M the snow is the good kind tonight. it squeaks. come with me? 
+    18:30:55 M okay! this way 
+    18:30:59 M hold on. up we go! 
+    18:31:01 M i glow a bit. you're welcome 
+    18:31:04 M is that… an orca? hi orca!! 👋🐋 (not shown)
+    18:31:08 M oop! (not shown)
+    18:31:12 gus half? 
+    18:31:14 M nod. just nod. that's what neighbors do 
+    18:31:16 bea half 
+    18:31:19 gus the big half? 
+    18:31:23 bea there's no big half 
+    18:31:23 M night smells like cold stones and bakery 
+    18:31:26 gus there's always a big half 
+    18:31:32 M i bought a little trailing planter at fern & moss nursery 
+    18:31:37 M oop! (not shown)
+    18:31:43 M one, two, three… whee. you have to say it too 
+    18:31:52 M here it is. thank you for walking me 
+    18:31:59 M you do the big one. i do the head. i am very good at heads 
+    18:32:03 M the other day, i checked my mailbox and found a package from Mom and Dad! ✨ (not shown)
+    18:32:04 ~ i saved you a bit of the view (not shown)
+    18:33:04 ~ my phone is so cute 📱 
+    18:33:16 ~ that one looked at me 
+    18:34:21 toast 🪨 a lump of good coal is in your pocket 
+    18:34:55 ~ oh, look at this 
+    18:35:23 M *ring ring*… 
+    18:35:27 M come over? a floor picnic? 
+    18:35:47 M come in, come in! 
+    18:36:00 M i made sandwiches! 
+    18:36:08 M the floor is a picnic now 
+    18:36:15 M mhm 
+    18:36:23 M this is the best 
+    18:36:32 M i was just thinking that 
+    18:36:40 M i could stay till the lamps go out 
+    18:36:48 M i love this 
+    18:36:58 M yes. this 
+    18:37:07 M one more and then one more 
+    18:37:16 M this is a good sit 
+    18:37:24 M it smells like tea in here. good 
+    18:37:27 krampus keep walking. slower. that is ice 
+    18:37:34 M i like your ceiling 
+    18:37:41 M i'm keeping this one 
+    18:37:46 M door's open! make yourself at home 
+    18:37:48 M night, wendell! 👋 
+    18:37:51 ~ mittens on a string. somebody thought of everything 
+    18:37:51 M hi wendell! 
+    18:37:53 M one warm cup. two if they are small. come with me? 
+    18:37:59 M best way to go anywhere 
+    18:38:03 M walls are only a suggestion. hop! 
+    18:38:06 M i asked wendell about e. true story 
+    18:38:17 M are you scared? me neither. squeeze if you are 
+    18:38:21 M don't let go at the crossing. that's the rule 
+    18:38:24 basil right behind you 
+    18:38:26 M everybody is looking at us. good 
+    18:38:30 M thank you for bringing me. look around! 
+    18:38:30 ~ my corner is free (not shown)
+    18:38:30 M oh! Juniper, this is Sam! Sam's from portland 👻 (not shown)
+    18:38:38 M you could draw something in the milk. i always get a cloud 
+    18:38:43 ~ i have nowhere to be. i'm very good at it (not shown)
+    18:38:49 M people go by like a very slow film 
+    18:39:09 M *eep* 
+    18:39:11 M is the tray okay? 
+    18:39:14 M okay. brave again 
+    18:39:16 ~ where was i… (not shown)
+    18:39:27 M do you talk to plants? 
+    18:39:27 ~ i straightened one book. the shelf looks proud (not shown)
+save s_f09 78498
+errs 0 
+(164.9s)

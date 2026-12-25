@@ -1,0 +1,4 @@
+await load({wx:'rain',SX:{lmp:[5,20270103]},dsf:1.5,hour:18.3});await outdoors();await mochaAt(44.3,62.4);await put(46.6,61.9,1.2);await sec(2);log(await tag('Light|Strike'));
+const to=async t=>{for(let i=0;i<900;i++){const n=await ev("V2D.on?V2D.t:999");if(n>=t-.02)break;await step(Math.max(1,Math.min(20,Math.floor((t-n)*30))))}};
+for(const t of [2.7,3.9,7,11.6,17,22.8,27.4,29.4,33,41,49]){await to(t);await shot('t'+t)}await sec(5);await shot('');sheet('r1',6);
+await ev("HRT.did=0;1");await put(46.4,60.4,2.6);await sec(2);log(await ev("JSON.stringify([hrOn(),HRT.did,HRT.sh,nightAmt,hrTag()&&hrTag()[1],HRT.qf,V2D.on,HH.on,V21.act.filter(a=>a.id==='hrc').map(a=>a.near(YOU.x,YOU.z)),G.act&&G.act.fx,G.mode])"));log(await tag('Stand with'));await sec(2);await shot('');await to(28);await shot('');sheet('r1b',2);await says();log(await st());

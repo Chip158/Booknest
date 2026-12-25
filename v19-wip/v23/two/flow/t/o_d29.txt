@@ -1,0 +1,169 @@
+open 2026-12-29T17:00:00 11.8s
+open at 20.6
+tap Light 195,661,196,50
+103s does: Roll a snowball
+tap Roll a snowball 219,675,168,45
+stuck at -21.7 24.9 to [-23.6,29.8]
+stuck at -21.7 24.9 to [-21.5,29]
+stuck at -21.7 24.9 to [-21.5,38.2]
+stuck at -21.7 24.9 to [-22,40.1]
+answers card: Look at it
+tap Tap it 147,636,86,52
+tap Keep it 246,637,98,52
+{"clk":"17:15:53","you":[-23.8,4.2],"yaw":1.96,"mode":"walk","in":0,"kr":null,"mo":["at the café window","activity",-32.7,12.6],"d":12.3,"tk":false,"f6":false,"hh":0,"cam":null,"un":0,"on":0,"arr":2}
+{"w":"","st":"","full":false,"n":2,"q":[],"still":0,"since":429,"err":"","wish":["cafe",0,1],"at":"cafe","log":[[1798592491739,"wish plane"],[1798592821593,"wish arcade"],[1798592917785,"coal"],[1798593142279,"wish cafe"],[1798593144879,"bag 🪙 Mocha earned 80 coins"]]}
+asks per minute 0:lamp 4 | 1: | 2: | 3: | 4: | 5: | 6: | 7:card 7 | 8: | 9: | 10: | 11: | 12: | 13: | 14:
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v23/two/flow/t/p/d29_sheet1.jpg 60
+17:01:00 +0.8s #bubble "*squish*" 96,345,81,32
+17:01:02 +2.4s #bubble "i was just thinking about you. well. about soup. then you" 141,323,229,49
+17:01:33 +8.8s .v22tag "👻Go see Mocha" 147,760,162,45
+17:01:55 +10.0s .v22tag "👻Go see Mocha" 147,660,162,45
+17:02:32 +2.8s .v22tag "❄️Roll a snowball" 135,652,168,45
+17:02:54 +20.1s .v22tag "⛄Roll it" 48,577,101,44
+17:03:14 +0.0s #b9ban "Beeswax Candles Honey is minding the stall · hand-dipped beeswax candles" 12,60,365,75
+17:03:15 +2.4s #b9ban "Puddle & Crumb Bakery closed · opens at 6am" 73,12,243,60
+17:03:51 +2.0s #b9ban "Downtown Main Street and the shops" 109,6,171,59
+17:03:53 +8.8s .v22tag "👻Go see Mocha" 147,738,162,45
+17:04:11 +0.0s #b9ban "Rain City Records open till 8pm" 104,10,180,60
+17:04:12 +1.6s #b9ban "open till 8pm" 148,12,93,33
+17:04:35 +2.4s #b9ban "Lantern Square the heart of town" 117,8,155,59
+17:04:38 +8.8s .v22tag "🪑Sit" 288,677,81,43
+17:04:39 +7.6s .v22tag "❄️" 277,688,38,38
+17:04:57 +33.3s .v22tag "💬Honey" 91,635,108,44
+17:05:34 +2.4s #b9ban "Rain City Records open till 8pm" 105,7,178,59
+17:05:39 +9.2s .v22tag "🚋Wait for the tram" 55,767,181,46
+17:05:57 +0.4s #b9ban "Waterfront piers, ferries and gulls" 120,7,149,59
+17:05:58 +2.8s #b9ban "Waterfront Promenade a quiet spot" 82,12,224,60
+17:06:19 +2.4s #toast "🌿 Bull kelp · new sticker! 📚 +4" 74,64,240,33
+17:06:22 +6.0s #toast "A bull kelp stalk can grow tens of feet in a single summer, held up by a gas-filled float." 15,72,358,51
+17:06:25 +14.0s .v22tag "👻Go see Mocha" 113,660,162,45
+17:06:43 +8.8s .v22tag "👻Go see Mocha" 147,660,162,45
+17:07:03 +0.4s .v22tag "🚋Wait for the tram" 173,626,181,46
+17:07:04 +0.0s #b9ban "Drizzle & Bean Café open till 10pm" 94,11,200,60
+17:07:04 +1.6s #b9ban "open till 10pm" 145,12,99,33
+17:07:06 +8.8s .v22tag "👻Go see Mocha" 147,694,162,45
+17:07:24 +0.4s #b9ban "Rain City Records open till 8pm" 105,8,178,59
+17:07:25 +1.2s #b9ban "open till 8pm" 148,12,93,33
+17:07:47 +0.8s #b9ban "Rainy Day Books open till 8pm" 110,10,169,59
+17:07:48 +0.8s #b9ban "open till 8pm" 148,12,93,33
+17:08:09 +0.0s #b9ban "Rain City Cinema open till 11pm" 108,6,173,59
+17:08:09 +2.4s #b9ban "open till 11pm" 147,10,95,32
+17:08:14 +8.8s .v22tag "💬Birch" 277,667,99,44
+17:08:39 +4.8s .p21ask "The lump of coal in your pocket has gone warm. Something in it is ringing. Look at it Later" 230,507,152,224
+17:08:44 +0.8s #krcoal "a lump of coal with a red bow. it is only coal. why would you open coal. Tap it Later" 0,0,390,844
+17:08:45 +1.2s #krcoal "the bow comes off by itself. it is warm. it is getting warmer Tap it Later" 0,0,390,844
+17:08:47 +4.5s #krcoal "it is hollow. inside, wrapped in straw, is something small: a brass bell with a red thread Tap it Later" 0,0,390,844
+17:09:05 +2.0s #b9ban "Maple Row home sweet home" 132,9,124,59
+17:09:42 +10.4s .v22tag "📬3 new" 9,500,104,44
+17:10:47 +6.8s .v22tag "❄️Roll a snowball" 70,657,168,45
+17:11:27 +2.0s #b9ban "Downtown Main Street and the shops" 108,8,173,59
+17:11:29 +8.8s .v22tag "👻Go see Mocha" 147,738,162,45
+17:11:47 +0.0s #b9ban "Rain City Records open till 8pm" 104,10,180,60
+17:11:47 +1.6s #b9ban "open till 8pm" 148,11,93,33
+17:11:50 +8.8s .v22tag "👻Go see Mocha" 113,657,162,45
+17:12:09 +2.4s #b9ban "Lantern Square the heart of town" 117,7,154,59
+17:12:12 +9.6s .v22tag "🪑Sit" 286,700,81,43
+17:12:14 +7.6s .v22tag "❄️" 235,729,38,38
+17:12:32 +5.6s .v22tag "💬Honey" 96,659,108,44
+17:12:38 +0.0s #b9ban "Beeswax Candles Honey is minding the stall · hand-dipped beeswax candles" 11,62,367,76
+17:12:38 +1.6s #b9ban "closed · opens at 6am" 116,12,157,34
+17:12:40 +2.8s #b9ban "Cocoa Cabin Marigold is minding the stall · hot cocoa with a cinnamon stick" 10,64,370,76
+17:12:41 +0.0s #bubble3 "somebody kissed the window again. high up. very tall somebody" 19,317,211,62
+17:12:46 +40.1s .v22tag "💬Marigold" 230,606,125,44
+17:13:26 +1.2s #b9ban "Cocoa Cabin Marigold is minding the stall · hot cocoa with a cinnamon stick" 12,60,364,75
+17:13:27 +2.0s .v22tag "💬" 176,664,37,37
+17:13:29 +41.7s .v22tag "💬Marigold" 254,636,125,44
+17:14:11 +0.8s #b9ban "Cocoa Cabin Marigold is minding the stall · hot cocoa with a cinnamon stick" 13,60,363,75
+17:14:12 +1.6s #b9ban "Lantern Square" 116,12,157,42
+17:14:14 +0.8s #b9ban "Drizzle Threads open till 7pm" 115,12,158,60
+17:14:15 +1.6s #b9ban "open till 7pm" 149,12,91,33
+17:14:17 +0.4s #bubble3 "*jingle* ... ignore that" 220,204,153,30
+17:14:21 +2.0s #b9ban "Drizzle & Bean Café open till 10pm" 95,10,199,59
+17:14:21 +0.4s .v22tag "🚋Hop on the tram" 204,435,175,45
+17:14:23 +0.4s .v22tag "🚋Hop on the tram" 204,413,175,45
+17:14:25 +0.0s .v22tag "👻Go see Mocha" 147,738,162,45
+17:14:25 +0.8s .v22tag "🚋Hop on the tram" 107,738,175,45
+17:14:27 +8.0s .v22tag "🚋Wait for the tram" 67,740,181,46
+17:14:44 +0.4s .v22tag "🚋Wait for the tram" 198,658,181,46
+17:14:45 +2.8s #b9ban "Waterfront Promenade a quiet spot" 84,7,220,59
+17:14:47 +8.8s .v22tag "👻Go see Mocha" 113,656,162,45
+17:15:11 +8.8s .v22tag "👻Go see Mocha" 147,733,162,45
+17:15:30 +2.0s #b9ban "Waterfront Promenade a quiet spot" 85,6,219,59
+17:15:32 +8.8s .v22tag "👻Go see Mocha" 147,660,162,45
+17:15:52 +0.0s... #b9ban "Drizzle & Bean Café open till 10pm" 95,9,198,59
+17:15:53 +0.0s... #b9ban "open till 10pm" 145,11,98,33
+    17:00:18 M oh hi! (not shown)
+    17:00:50 M i have been very professional. i read the help-wanted signs in lantern square 
+    17:00:51 ~ ooh, Rainy Lo-fi 📻 (not shown)
+    17:00:53 ~ boo-doo-doo ♪ (not shown)
+    17:00:57 ~ shoes off. well (not shown)
+    17:00:57 M you're here! i didn't touch it (not shown)
+    17:00:57 M oh good. it's you (not shown)
+    17:00:59 M *squish* 
+    17:01:02 M i was just thinking about you. well. about soup. then you 
+    17:01:09 toast 📰 Jot left the Rain City Gazette in your mailbox · Neighbor Dividend +21 🪙 
+    17:01:09 ~ today i'd like to get better at perfecting the nap 
+    17:01:11 M wendell!! yes, come in! 
+    17:01:12 M i left the light on at home. i think. bye! 
+    17:01:18 M … 
+    17:01:26 M i love this 
+    17:01:34 M can we be quiet some more? 
+    17:01:35 M i think about that all the time 
+    17:01:42 M hehe 
+    17:01:51 M nothing! just a good part 
+    17:01:59 M yes. this 
+    17:02:08 M *happy wiggle* 
+    17:02:18 M this is the best 
+    17:02:25 M can we do this tomorrow too? 
+    17:02:32 M this is a good sit 
+    17:02:41 M it smells like tea in here. good 
+    17:02:46 M night, wendell! 👋 
+    17:02:48 ~ thinking about cozy things again 
+    17:02:49 M wendell!! hi 
+    17:03:05 ~ hi, everybody 
+    17:03:30 ~ that tree has a star on top. somebody climbed for that 
+    17:04:09 krampus your bells are very small. 
+    17:04:11 reed one sockeye! going north! 
+    17:04:12 juniper is it stopping? it is not stopping 
+    17:04:12 tamarack your bells are very loud. 
+    17:04:16 krampus you swept this step. 
+    17:04:19 tamarack twice. 
+    17:04:23 krampus i walked on it. for you. 
+    17:04:26 tamarack ...cocoa? 
+    17:04:29 ~ note to self: be nice to self 
+    17:04:35 tamarack the step was snowy. now it isn't. 
+    17:05:19 ~ i forgot what i was doing. i'm doing it well, though 
+    17:06:15 ~ 2 days until new year's eve! 🥂 
+    17:06:18 toast 🌿 bull kelp · new sticker! 📚 +4 · A bull kelp stalk can grow tens of feet in a single summer, held up by a gas-filled float. 
+    17:07:02 ~ a week ago today: bought a ticket from rowan (34 coins) and caught the 9:25am train to leavenworth! (not shown)
+    17:07:06 ~ rain's picking up 
+    17:07:33 mabel careful, coming through with the good ones 
+    17:07:39 dale who took the good pencil? 
+    17:07:43 birch it's behind your ear 
+    17:07:46 dale it is not behind my ear 
+    17:07:50 birch …the other ear 
+    17:07:53 dale hm. good pencil 
+    17:08:02 ~ wonder what Sam is up to 
+    17:09:00 ~ drops race on the window. i'm for the small one 
+    17:09:39 ~ the days between are like the inside of a cookie 
+    17:09:43 ~ and the other one 
+    17:10:23 ~ the bells went ding. i went ding back 
+    17:11:27 ~ no new messages… 📱 
+    17:11:32 ~ done? done 
+    17:12:13 M the bull kelp! i love that you notice things too 
+    17:12:24 toast 🪙 Mocha earned 80 coins 
+    17:12:29 ~ hm hm hm 
+    17:12:33 ~ that door has a good squeak (not shown)
+    17:12:40 willa somebody kissed the window again. high up. very tall somebody 
+    17:13:09 ~ that's nice (not shown)
+    17:13:12 tamarack hmph. mind the ice. 
+    17:13:26 ~ i dusted a shelf by floating past it 
+    17:14:01 ~ cozy 
+    17:14:04 ~ cooking. i could do it all day 
+    17:14:15 krampus *jingle* ... ignore that 
+    17:14:45 ~ reading. i could do it all day 
+    17:15:35 ~ today feels like a soup day 
+    17:15:41 ~ where was i… 
+save s_d29 79750
+errs 0 
+(275.8s)

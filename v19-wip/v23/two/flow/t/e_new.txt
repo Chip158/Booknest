@@ -1,0 +1,4 @@
+const MIN=15;const OPT={};
+K.tag=TAG;K.files=[];K.did={};K.cnt=[];K.si=0;await K.open({dir:'/dev/shm/flow/'+B+'/test',date:DATE,hour:HOUR,save:SAVE,dsf:1.5});await K.start();await K.until('BOOT.el?0:1',30);K.t=0;
+log("weather",await K.ev("JSON.stringify([...Array(26)].map((_,i)=>WX.at(+new Date(2027,0,3+i,12))))"));await K.live(MIN,typeof OPT==='undefined'?{}:OPT);await K.look();log(await K.ev('JSON.stringify(__mocha.flow())'));log('asks per minute',K.cnt.map((c,i)=>i+':'+(c?Object.entries(c.a).map(x=>x.join(' ')).join('+'):'')).join(' | '));K.sheet(12,150);await K.asks();await K.dump('s_'+TAG);
+await K.close();

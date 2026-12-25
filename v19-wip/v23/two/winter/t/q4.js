@@ -1,0 +1,2 @@
+const I=()=>ev("(()=>{const r=SNW.dbg().STG[0].parts[0].o.geometry.index;return JSON.stringify([r.version,r.updateRange,SNW.dbg().STG[0].on])})()");
+log(await I());await fgrab();log(await I());await ev("SNW.dbg().STG[0].parts[0].o.visible=false;1");await fgrab();log(await I());await ev("SNW.dbg().STG[0].parts[0].o.visible=true;SNW.dbg().STG[0].parts[0].o.geometry.index.needsUpdate=true;1");await fgrab();log(await I());await fend('q2',3);

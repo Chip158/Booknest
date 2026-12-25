@@ -1,0 +1,1 @@
+await boot({hour:17.6,date:'2026-12-28',dsf:1.5,wait:2000});await go(52,66.2,4.14);await sim(3);await fgrab();await go(-33,23.4,-2.18);await sim(3);await fgrab();await go(-33,23.4,.4);await sim(2);await fgrab();await fend('y5',3);

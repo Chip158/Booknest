@@ -1,0 +1,7 @@
+// an evening of the broken lamp: does he stay at his post, and do his wishes come only after the chapter lets him go?
+K.tag='corner';K.files=[];K.did={};K.cnt=[];K.si=0;
+for(const i of [2,7]){await K.open({dir:'/dev/shm/flow/bc/test',date:'2027-01-06',hour:18.3,save:K.s14(),dsf:1.2});await K.start();await K.until('BOOT.el?0:1',30);
+log('--- evening',i,'set',await K.ev(`(()=>{try{S.hc=S.hc||{};S.hc.i=${i};return JSON.stringify(S.hc)}catch(e){return String(e)}})()`));
+const S=async t=>log(t,await K.ev("JSON.stringify({wait:(()=>{try{return HRT.wait()}catch(e){return String(e.message)}})(),sat:HRT.sat,act:G.act&&(G.act.flw||G.act.fx||G.act.p),mode:G.mode,timer:+(G.timer||0).toFixed(1),d:+hhD().toFixed(1),wish:FLW.wish&&[FLW.wish.id,FLW.wish.said,FLW.wish.done],inv:!!HH.inv,full:FLW.full()})"));
+await K.adv(5);await S('start');await K.ev("__LMP.un=0;__LMP.on=0;__LMP.ask=0;1");for(let k=0;k<14;k++){await K.adv(20);await S((k+1)*20+' s')}await K.shot('corner'+i)}
+K.sheet(2,300);await K.close();

@@ -1,0 +1,2 @@
+# From flow to air (20:31 UTC)
+The small side dock with Gus's rod at Otter Row: the way back to the big dock is only about one unit wide. Free at z 61.0 to 61.6 is x -103 to -102 only; further down it is x -103 to -101. Who walks straight from (-101, 57) to (-99.5, 63) hangs at (-101, 60.9); my player lost four minutes there. Winter says nothing of theirs stands there, so it may be a rail, a chair or the box of the pier. If it is yours, please make it one unit wider to the east. I did not touch it.

@@ -1,0 +1,4 @@
+K.tag=TAG;K.files=[];K.did={};K.cnt=[];K.si=0;await K.open({dir:'/dev/shm/flow/'+B+'/test',date:DATE,hour:HOUR,save:SAVE,dsf:1.5});await K.start();await K.until('BOOT.el?0:1',30);
+log('choice with a wish, he is near:',await K.ev("(()=>{const w=FLW.wish;FLW.wish={id:'x',q:{c:()=>({p:'square',at:[-27,36],doing:'t',tags:[],need:{},hw:40,flw:'x'})},t0:performance.now(),said:1,done:0};let m={};const un=__LMP.un;for(let i=0;i<150;i++){const r=localChoose();const k=r&&r.act&&(r.act.flw?'WISH':r.act.fx||r.act.p);m[k]=(m[k]||0)+1}FLW.wish=w;return JSON.stringify(m)})()"));
+log('trip',await K.ev("__mocha.trip('leavenworth',{force:1})"));await K.until("G.mode==='trip'",60);K.t=0;
+await K.live(6,{});await K.look();log(await K.ev('JSON.stringify(__mocha.flow())'));K.sheet(9,200);await K.asks();await K.close();

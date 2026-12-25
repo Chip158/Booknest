@@ -1,0 +1,156 @@
+open 2026-12-28T18:12:00 9.6s
+open at 20.6
+tap Light 195,661,196,50
+tap Take his hand 259,630,160,45
+304s does: Roll a snowball
+tap Roll a snowball 162,680,168,45
+answers card: Go and look
+talk: Hello, Krampus
+talk: Look at the coal
+{"clk":"18:27:49","you":[40.7,60.2],"yaw":-0.25,"mode":"walk","in":0,"kr":null,"mo":["shelving books for Mabel","activity",14.7,18.9],"d":48.8,"tk":false,"f6":false,"hh":0,"cam":null,"un":0,"on":0,"arr":2}
+{"w":"","st":"","full":true,"n":4,"q":[],"still":296.9,"since":298,"err":"","wish":["snow",0,1],"at":null,"log":[[1798510328878,"bag 🎁 Mocha opened his present from Mom & D"],[1798510405556,"wish pier"],[1798510727238,"bag 📸 Mocha posted a photo"],[1798510743620,"wish snow"],[1798510757252,"bag 💬 Mocha: posted a selfie! 📸"],[1798510964100,"kr"],[1798511178390,"bag 📸 Mocha posted a photo"]]}
+asks per minute 0:lamp 4+hand 5 | 1: | 2: | 3: | 4: | 5: | 6: | 7: | 8: | 9:card 3 | 10:card 4 | 11: | 12: | 13: | 14: | 15:
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v23/two/flow/t/p/d28_sheet1.jpg 73
+18:12:54 +2.0s #bubble "*squish* …there" 156,397,131,32
+18:12:57 +2.8s #bubble "you took a while. it was a nice while" 147,300,229,49
+18:13:28 +2.0s #bubble "did you see that? somebody lit one back" 121,349,232,50
+18:13:32 +2.0s #bubble "hello, you 👋" 121,373,109,32
+18:13:39 +1.2s #bubble "reed is still on the pier. ›" 65,336,182,32
+18:13:40 +2.0s .v22tag "🤝Take his hand" 174,607,160,45
+18:13:41 +1.2s #bubble "the big one with the button eye was seen. come with me?" 141,323,232,50
+18:13:42 +2.4s #bubble "okay! this way" 170,350,118,32
+18:13:48 +2.8s #bubble "ghosts are supposed to like this part. i do now" 9,291,232,50
+18:13:48 +0.8s #b9ban "Mocha's House 13 Maple Row" 119,11,151,60
+18:14:00 +2.4s #bubble "oh! gingerbread evening with wendell. in there!" 105,320,231,50
+18:14:06 +0.8s #b9ban "Downtown Main Street and the shops" 107,9,174,59
+18:14:08 +2.0s #bubble "that window knows what i want to read next" 20,311,229,49
+18:14:14 +0.4s #b9ban "open till 8pm" 148,9,92,32
+18:14:15 +1.6s #b9ban "Drizzle & Bean Café open till 7pm" 94,11,200,60
+18:14:17 +0.8s #bubble "oh, a new hand. hello, new hand" 148,295,231,50
+18:14:17 +0.4s #b9ban "open till 7pm" 149,12,91,33
+18:14:22 +1.6s #b9ban "Waterfront Promenade a quiet spot" 82,11,224,60
+18:14:23 +2.0s #bubble "what if fog is just shy rain" 153,336,192,32
+18:14:30 +1.2s #bubble "oh, already? i'd have gone around the block" 147,323,231,50
+18:14:33 +50.2s .v22tag "💬Mocha" 58,756,110,44
+18:14:37 +2.8s #bubble "there he is. he has not moved since it got dark" 55,384,232,50
+18:14:47 +3.2s #bubble3 "sit. or stand. she does not mind either" 147,382,232,50
+18:14:57 +2.8s #bubble "she only comes when nobody says her name. so i won't" 56,389,229,49
+18:15:27 +1.6s #bubble "gus left his rod by the rail, over there. ›" 150,442,227,49
+18:15:29 +2.4s #bubble "we could also catch nothing" 164,463,209,32
+18:15:42 +2.0s #bubble "one of the bulbs blinks a bit late. i wait for it" 152,454,225,48
+18:16:59 +0.4s .v22tag "💬Mocha" 56,707,110,44
+18:17:01 +2.0s #b9ban "Waterfront Promenade a quiet spot" 84,7,220,59
+18:17:17 +7.6s #uiGo "Go to Mocha out in town" 61,395,126,51
+18:17:36 +3.2s #bubble "3 days until new year's eve! 🥂" 118,364,223,31
+18:17:36 +0.4s #b9ban "Drizzle & Bean Café open till 7pm" 96,7,197,59
+18:17:37 +0.0s #b9ban "open till 7pm" 149,11,91,33
+18:17:37 +0.8s #b9ban "Rain City Records open till 8pm" 104,12,181,60
+18:17:39 +1.2s #b9ban "open till 8pm" 148,12,93,33
+18:17:51 +0.0s .v22tag "❄️Roll a snowball" 78,657,168,45
+18:18:10 +9.2s .v22tag "⛄Roll it" 49,574,101,44
+18:18:30 +0.4s .v22tag "⛄Roll it" 9,614,101,44
+18:19:12 +10.0s .v22tag "💬Willa" 127,756,98,44
+18:19:31 +2.0s #b9ban "Rain City Records open till 8pm" 105,8,178,59
+18:19:31 +0.4s .v22tag "💬Pearl" 145,689,99,44
+18:19:54 +2.4s #b9ban "Lantern Square the heart of town" 117,7,154,59
+18:20:00 +0.0s .v22tag "🪑Sit" 279,674,81,43
+18:20:01 +9.6s .v22tag "📌Read" 144,694,101,45
+18:20:02 +8.0s .v22tag "🪑" 287,634,38,38
+18:20:21 +5.2s .v22tag "💬Honey" 95,656,108,44
+18:20:27 +0.0s #b9ban "Beeswax Candles Honey is minding the stall · hand-dipped beeswax candles" 13,59,362,75
+18:20:27 +0.0s #b9ban "Puddle & Crumb Bakery closed · opens at 6am" 73,11,242,60
+18:20:28 +1.6s #b9ban "closed · opens at 6am" 120,11,149,33
+18:20:30 +2.8s #b9ban "Fern & Moss Nursery closed · opens at 8am" 88,12,212,60
+18:20:53 +2.4s #b9ban "Cocoa Cabin Marigold is minding the stall · hot cocoa with a cinnamon stick" 12,60,365,75
+18:20:54 +2.0s #toast "🔒 Closed, opens at 6am" 97,144,194,33
+18:20:57 +2.4s #b9ban "Lantern Square" 117,7,154,41
+18:20:57 +0.4s .v22tag "🪙Make a wish" 232,593,149,45
+18:20:58 +0.4s .v22tag "🪑Sit" 301,620,80,43
+18:20:59 +2.4s .v22tag "💬Tamarack" 181,704,131,44
+18:21:01 +0.8s .v22tag "🪙Make a wish" 157,653,155,47
+18:21:03 +2.4s #b9ban "Roasted Chestnuts Dale is minding the stall · warm paper cones of chestnuts" 12,60,365,75
+18:21:08 +10.0s .v22tag "🪑Sit" 280,633,81,43
+18:21:26 +0.4s .v22tag "🪑Sit" 299,676,80,43
+18:21:32 +1.2s #b9ban "Town Hall" 142,7,104,41
+18:21:34 +2.4s #b9ban "Glass Ornaments Hollis is minding the stall · glass baubles and tin stars" 21,64,347,60
+18:21:38 +2.0s #b9ban "Gingerbread Hearts Pippin is minding the stall · iced gingerbread hearts on ribbons" 10,63,368,76
+18:22:02 +2.4s #b9ban "Drizzle Threads open till 7pm" 116,8,156,59
+18:22:36 +0.8s #b9ban "Waterfront piers, ferries and gulls" 119,80,151,59
+18:22:37 +2.4s #b9ban "Waterfront Promenade a quiet spot" 82,12,224,60
+18:22:45 +4.8s .p21ask "Somebody with horns is standing outside your cabin. He has a very big book. Go and look Later" 233,507,151,224
+18:23:09 +0.0s #talkCard "Krampus × i am Hello, Krampus Are you a goat? Nice tongue Bye" 8,628,374,205
+18:23:09 +0.0s #talkCard "Krampus × i am Krampus. i came Hello, Krampus Are you a goat? Nice tongue Bye" 8,628,374,205
+18:23:09 +0.0s #talkCard "Krampus × i am Krampus. i came down on decembe Hello, Krampus Are you a goat? Nice tongue Bye" 8,628,374,205
+18:23:10 +2.4s #talkCard "Krampus × i am Krampus. i came down on december fifth to frigh Hello, Krampus Are you a goat? Nice tongue Bye" 8,628,374,205
+18:23:13 +0.0s #talkCard "Krampus × go Look at the coal Read me my page Climb in the basket More… Say something… Bye" 8,576,374,257
+18:23:13 +0.0s #talkCard "Krampus × good. manners. i w Look at the coal Read me my page Climb in the basket More… Say something… Bye" 8,576,374,257
+18:23:13 +0.0s #talkCard "Krampus × good. manners. i will write that i Look at the coal Read me my page Climb in the basket More… Say something… Bye" 8,576,374,257
+18:23:14 +3.6s #talkCard "Krampus × good. manners. i will write that in the other book Look at the coal Read me my page Climb in the basket More… Say someth" 8,576,374,257
+18:23:20 +268.3s... #krcoal "a lump of coal with a red bow. it is only coal. why would you open coal. Tap it Later" 0,0,390,844
+    18:12:16 M oh hi! (not shown)
+    18:12:45 M psst. there is somebody new on maple row 
+    18:12:48 ~ boo-doo-doo ♪ (not shown)
+    18:12:48 M someone moved into the log cabin across the street ✨ the windows are all warm (not shown)
+    18:12:52 M (reads the mailbox) Sam… so THAT'S his name! (not shown)
+    18:12:52 M you're here! you're here! 
+    18:12:53 M this one is ours. you do it. i'll hold my breath (not shown)
+    18:12:54 M *squish* …there 
+    18:12:57 M you took a while. it was a nice while 
+    18:13:02 toast 📰 Jot left the Rain City Gazette in your mailbox · Neighbor Dividend +21 🪙 
+    18:13:04 M i think i have a new hobby: mystery novels. nobody told me to. i just… really like it. ✨ 
+    18:13:12 ~ a week ago today: i found somewhere new: bubblegum alley! 
+    18:13:27 M did you see that? somebody lit one back 
+    18:13:31 M hello, you 👋 
+    18:13:38 M reed is still on the pier. the big one with the button eye was seen. come with me? 
+    18:13:42 M okay! this way 
+    18:13:47 M oop! (not shown)
+    18:13:47 M ghosts are supposed to like this part. i do now 
+    18:13:59 M oh! gingerbread evening with wendell. in there! 
+    18:14:07 M that window knows what i want to read next 
+    18:14:15 M oh, a new hand. hello, new hand 
+    18:14:21 M what if fog is just shy rain 
+    18:14:27 ~ watching Reed not catch anything… (not shown)
+    18:14:27 M oh, already? i'd have gone around the block 
+    18:14:34 M the other day, i checked my mailbox and found a package from Mom and Dad! ✨ (not shown)
+    18:14:35 M there he is. he has not moved since it got dark 
+    18:14:40 ~ that tree and i have an understanding (not shown)
+    18:14:46 reed sit. or stand. she does not mind either 
+    18:14:55 M she only comes when nobody says her name. so i won't 
+    18:15:04 M i think i have a new hobby: baking bread. nobody told me to. i just… really like it. ✨ (not shown)
+    18:15:05 M oh! hi 👋 (not shown)
+    18:15:25 M gus left his rod by the rail, over there. we could also catch nothing 
+    18:15:40 ~ one of the bulbs blinks a bit late. i wait for it 
+    18:15:52 M i checked my mailbox and found a package from Mom and Dad! inside: a lavender beanie Mom knitted. i read the letter three times. ✨ (not shown)
+    18:16:04 M the other day, i checked my mailbox: a big box from Mom and Dad that says "DO NOT OPEN UNTIL CHRISTMAS MORNING!" i shook it a tiny bit. ✨ (not shown)
+    18:16:32 ~ i saved you a bit of the view (not shown)
+    18:16:40 M my dream came true: i read Mabel's whole shelf. i kept a bookmark Mabel pressed a fern into. ✨ (not shown)
+    18:17:36 ~ 3 days until new year's eve! 🥂 
+    18:18:06 ~ the light moved 
+    18:18:27 ~ a yawn went past. i caught it 
+    18:18:47 ~ *click* 📸 
+    18:18:47 toast 📸 Mocha posted a photo 
+    18:19:12 ~ here we are 
+    18:19:17 toast 💬 Mocha: posted a selfie! 📸 
+    18:20:39 tamarack hmph. mind the ice. 
+    18:20:50 ~ this is nice 
+    18:20:53 toast 🔒 Closed, opens at 6am 
+    18:21:48 ~ listen 
+    18:21:54 tamarack the step was snowy. now it isn't. 
+    18:22:38 ~ i really like cooking 
+    18:22:40 ~ hello, ducks 
+    18:23:13 toast 🪨 a lump of good coal is in your pocket 
+    18:23:21 ~ i had a thought. it was round. it rolled off 
+    18:24:12 ~ hm… hm! 
+    18:24:20 ~ no new messages… 📱 
+    18:24:50 ~ that one looked at me 
+    18:25:20 ~ there's wrapping paper in the wind. it's having the best day 
+    18:25:26 ~ oh, look at this 
+    18:26:05 ~ i should tell Sam about the thing. what was the thing 
+    18:26:18 ~ *click* 📸 
+    18:26:18 toast 📸 Mocha posted a photo 
+    18:26:47 ~ saving up for a cruiser with a basket… 112/130 🪙 
+    18:27:15 ~ hm hm hm 
+    18:27:40 ~ i opened it in the middle. everybody was already in trouble 
+save s_d28 74085
+errs 0 
+(210.5s)

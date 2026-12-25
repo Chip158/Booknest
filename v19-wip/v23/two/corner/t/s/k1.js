@@ -1,0 +1,2 @@
+await load({wx:'snow',SX:{lmp:[12,20270112],hc:{i:7,d:1,s:0,c:2,a:1}},dsf:1.5,date:'2027-01-12',hour:17.5});await outdoors();await sec(2);await corner();await put(45.4,60.2,3.3);await sec(1);await ev("npcSay('gus','i was here before the scene',9);1");await sec(.4);await shot('');log(await tag('Stand with'));
+const to=async t=>{for(let i=0;i<1200;i++){const n=await ev("V2D.on?V2D.t:999");if(n>=t-.02)break;await step(Math.max(1,Math.min(20,Math.floor((t-n)*30))))}};for(const t of [1,2.4,6,12.4,18.2]){await to(t);await shot('t'+t)}sheet('k1',7);log(await st());

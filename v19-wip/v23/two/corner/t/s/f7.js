@@ -1,0 +1,4 @@
+await load({wx:'snow',SX:{lmp:[10,20270110],hc:{i:7,d:1,s:0,c:2,a:1}},date:'2027-01-10',dsf:1.5,hour:17.4});await outdoors();await ev("bubbleT=0;1");log(await st());await sec(3);log(await ev("JSON.stringify(__mocha.hrt())"));await corner();await put(45.4,60.2,3.3);await sec(1);log(await ev("JSON.stringify([hrAll(),hrFree(),drFree(),hrTag()&&hrTag()[1]])"));await shot('');log(await tag('Stand with'));
+const to=async t=>{for(let i=0;i<1200;i++){const n=await ev("V2D.on?V2D.t:999");if(n>=t-.02)break;await step(Math.max(1,Math.min(20,Math.floor((t-n)*30))))}};await sec(.5);log(await st());
+for(const t of [2,5.8,9,15,18.5,26,28.4,37.5,43.5,45.4]){await to(t);await shot('t'+t)}sheet('f7a',5);
+for(const t of [46.4,47.4,49,51.4,53.4,56]){await to(t);await shot('t'+t)}await sec(3);await shot('');sheet('f7b',7);await says();log(await st());

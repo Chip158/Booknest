@@ -1,0 +1,72 @@
+open 2027-01-05T19:36:00 15.3s
+open at 20.6
+cafe door [[6,22],true]
+errs 0 
+open 2027-01-06T18:48:00 9.6s
+open at 20.6
+monty {"plan":[[12,23,"in","cinema","t1","work"],[18.166666666666668,20.2,"in","library","back","rest"]],"n":[34.6,-27.8,true,"library",false,"rest"]}
+choice with a wish, he is near: [121.22376004727786,{"station":1,"hang":17,"research":2,"home":12,"ask":12,"job":39,"tev":16,"paint":6,"cafe":4,"movie":3,"bookstore":5,"library":7,"acquire":5,"writeback":3,"decor":1,"ferry":1,"lantern":1,"lighthouse":1,"cinema":2,"groceries":1,"bikeshop":3,"records":3,"ride":1,"troll":1,"threads":2,"closet":1}]
+errs 0 
+open 2026-12-28T18:12:00 9.9s
+open at 20.6
+trip 
+TIMEOUT G.mode==='trip' false
+tap Light 195,661,196,50
+tap Light 195,661,196,50
+stuck at -21.7 24.9 to [-23.6,29.8]
+stuck at -21.7 24.9 to [-21.5,29]
+stuck at -21.7 24.9 to [-21.5,38.2]
+stuck at -21.7 24.9 to [-22,40.1]
+stuck at -49.0 6.9 to [-27.7,4.3]
+stuck at -49.0 6.9 to [-24,4]
+331s does: Roll a snowball
+tap Roll a snowball 231,733,168,45
+{"w":"","st":"","full":false,"n":3,"q":[],"still":12,"since":355,"err":"","log":[[1798510328657,"bag 📬 Mocha got a letter!"],[1798510522686,"bag 🚆 Mocha left on a trip to Leavenworth! "],[1798510561450,"bag 💬 Mocha: on the train to leavenworth!! "]]}
+18:15:28 +1.2s #b9ban "Downtown Main Street and the shops" 107,11,175,60
+18:15:50 +8.8s .v22tag "💬Willa" 147,759,97,44
+18:16:08 +0.4s .v22tag "💬Willa" 175,644,98,44
+18:16:08 +2.0s #b9ban "Rain City Records open till 8pm" 105,7,178,59
+18:16:09 +2.4s #bubble3 "today's special is that i am in a good mood" 11,420,229,49
+18:16:30 +1.6s #b9ban "Lantern Square the heart of town" 116,9,156,59
+18:16:32 +2.8s #b9ban "Beeswax Candles Honey is minding the stall · hand-dipped beeswax candles" 10,64,370,76
+18:16:45 +10.0s .v22tag "🪑Sit" 252,687,81,43
+18:17:04 +0.4s .v22tag "🪑Sit" 261,628,81,43
+18:17:05 +1.2s #bubble3 "that tree is straight. I checked." 13,400,214,30
+18:17:06 +32.9s .v22tag "💬Honey" 91,665,108,44
+18:17:45 +9.2s .v22tag "🚋Wait for the tram" 143,682,190,48
+18:18:04 +0.0s #b9ban "Waterfront piers, ferries and gulls" 120,6,149,59
+18:18:04 +2.4s #b9ban "Waterfront Promenade a quiet spot" 83,9,222,59
+18:19:19 +2.9s .v22tag "❄️Roll a snowball" 147,710,168,45
+18:19:41 +2.4s #toast "🐚 Moon snail shell · new sticker! 📚 +4" 49,72,291,33
+18:19:41 +9.6s... .v22tag "🪑Sit" 57,652,80,43
+18:19:41 +9.6s... .v22tag "⛄" 75,726,37,37
+18:19:44 +5.2s #toast "A clam shell with a neat round hole was probably drilled by a moon snail." 15,71,358,51
+    18:12:16 M oh hi! (not shown)
+    18:12:49 M news from out of town! i stood at the overlook at snoqualmie falls 
+    18:13:08 ~ that chimney is telling a long story 
+    18:13:56 toast 📰 Jot left the Rain City Gazette in your mailbox · Neighbor Dividend +21 🪙 
+    18:14:03 ~ there's wrapping paper in the wind. it's having the best day 
+    18:14:56 ~ i was told not to ring the bell. i'm thinking about the bell 
+    18:15:22 M all aboard! 🚆 
+    18:15:22 toast 🚆 Mocha left on a trip to Leavenworth! back around 8:40am tomorrow 
+    18:16:01 toast 💬 Mocha: on the train to leavenworth!! 🚆 window seat obviously 
+    18:16:09 juniper today's special is that i am in a good mood 
+    18:17:04 tamarack that tree is straight. I checked. 
+    18:19:34 toast 🐚 moon snail shell · new sticker! 📚 +4 · A clam shell with a neat round hole was probably drilled by a moon snail. 
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v23/two/flow/t/p/last_sheet1.jpg 25
+errs 0 
+open 2027-01-09T18:24:00 9.8s
+open at 20.6
+dock to -99.5 63 -> [-99.5,63]
+dock to -90 63 -> [-90.1,63]
+dock to -101 57 -> [-101,56.8]
+stuck at -101.1 60.9 to [-99.5,63]
+stuck at -101.0 60.8 to [-90,63]
+dock to -90 63 -> [-101,60.8]
+TIMEOUT HH.inv?1:0 0
+hand on the dock 
+NO BUTTON Take his hand 
+0
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v23/two/flow/t/p/last_sheet2.jpg 2
+errs 0 
+(296.5s)

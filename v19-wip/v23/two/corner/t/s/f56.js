@@ -1,0 +1,5 @@
+// evening 6 (sit with him, answer) and evening 5 (hang your own), rain
+await load({wx:'rain',SX:{lmp:[9,20270109],hc:{i:6,d:20828,s:0,c:2,a:0}},date:'2027-01-09',dsf:1.5,hour:17.6});await outdoors();await sec(4);log(await st());await corner();await put(46.4,60.2,3.0);await sec(1.5);await shot('');log(await tag('Sit with'));
+const to=async t=>{for(let i=0;i<1200;i++){const n=await ev("V2D.on?V2D.t:999");if(n>=t-.02)break;await step(Math.max(1,Math.min(20,Math.floor((t-n)*30))))}};await sec(.5);log(await st());
+for(const t of [2,5.4,8,9.2]){await to(t);await shot('t'+t)}await sec(1.6);await shot('ask');log(await tag('come for you'));for(let i=0;i<4;i++){await sec(2.1);await shot('')}await sec(3);await shot('end');sheet('f6',6);await says();log(await st());
+await setEve(5,0,1);await corner();await put(45.4,60.4,3.1);await sec(3);await shot('');log(await tag('Hang your'));await sec(.7);await shot('');log(await tag('yellow lantern'));for(let i=0;i<5;i++){await sec(1.7);await shot('')}await sec(3);await shot('');sheet('f5',8);await says();log(await st());

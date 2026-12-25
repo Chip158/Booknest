@@ -1,0 +1,139 @@
+open 2027-01-09T18:24:00 10.4s
+open at 20.6
+tap Light 195,661,196,50
+180s does: Roll a snowball
+tap Roll a snowball 250,718,168,45
+tap Take his hand 128,620,167,47
+900s does: Whisper good night
+tap Whisper good night 249,735,203,46
+{"clk":"18:39:46","you":[-75.3,62.7],"yaw":3.34,"mode":"walk","in":0,"kr":null,"mo":["being quiet for the otters","activity",-76.4,62.9],"d":1.1,"tk":false,"f6":false,"hh":0,"cam":null,"un":0,"on":0,"arr":2}
+{"w":"","st":"place","full":false,"n":4,"q":[],"still":15.5,"since":16,"err":"","wish":["otters",1,1],"at":"otters","log":[[1799547849529,"bag 💛 Mocha and Rosalind are now regulars"],[1799547850738,"bag 🌟 Mocha's dream came true: make my hous"],[1799547911720,"wish plane"],[1799548201160,"wish snow"],[1799548204560,"bag 🪵 driftwood · Big driftwood logs can ro"],[1799548461622,"wish cafe"],[1799548730166,"wish otters"]]}
+asks per minute 0:lamp 4 | 1: | 2: | 3: | 4: | 5: | 6: | 7: | 8: | 9: | 10: | 11: | 12: | 13: | 14:hand 5+q 7 | 15:
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v23/two/flow/t/p/j09_sheet2.jpg 60
+18:24:52 +1.6s #bubble "*squish* …one more second" 158,318,212,32
+18:24:55 +2.8s #bubble "i was just thinking about you. well. about soup. then you" 149,311,232,50
+18:25:13 +3.2s #bubble "i counted. one more than last time" 9,345,232,50
+18:25:31 +0.0s #bubble "*clicks on the radio* Drizzle FM…" 11,362,232,50
+18:25:38 +8.0s #uiGo "Go to Mocha out in town" 61,414,126,51
+18:26:19 +1.2s #b9ban "Downtown Main Street and the shops" 107,12,175,60
+18:26:41 +8.8s .v22tag "💬Willa" 16,653,98,44
+18:26:55 +1.6s #bubble3 "good to see you out here" 45,457,188,32
+18:26:59 +0.4s .v22tag "💬" 146,710,37,37
+18:26:59 +2.4s #b9ban "Rain City Records open till 8pm" 105,7,178,59
+18:27:23 +2.0s #b9ban "Lantern Square the heart of town" 117,7,154,59
+18:27:41 +2.8s .v22tag "❄️Roll a snowball" 166,696,168,45
+18:28:03 +9.6s .v22tag "⛄Roll it" 7,505,101,44
+18:28:23 +0.4s .v22tag "⛄Roll it" 7,603,105,45
+18:28:42 +10.4s .v22tag "❄️Roll a snowball" 147,664,168,45
+18:28:58 +0.4s #b9ban "Drizzle Threads open till 7pm" 117,6,154,59
+18:28:59 +2.4s #b9ban "Town Hall" 141,11,106,42
+18:29:15 +10.0s .v22tag "🪑Sit" 244,586,81,43
+18:29:38 +0.8s #b9ban "Waterfront piers, ferries and gulls" 119,8,150,59
+18:29:40 +2.4s #b9ban "Waterfront Promenade a quiet spot" 82,12,224,60
+18:29:40 +6.4s #toast "🪵 Driftwood · Big driftwood logs can roll in the waves, so beachcombers stay off logs at the waterline." 15,71,358,68
+18:29:45 +10.0s .v22tag "💬Clem" 155,767,98,44
+18:30:02 +1.2s #bubble "i was somewhere else. then it got bright. ›" 45,422,225,48
+18:30:16 +1.2s #bubble "mittens on a string. somebody thought of everything" 92,344,232,50
+18:30:26 +0.8s #bubble3 "half?" 11,277,50,29
+18:30:26 +2.0s #b9ban "Waterfront Promenade a quiet spot" 85,6,219,59
+18:32:18 +2.4s #b9ban "Drizzle & Bean Café open till 7pm" 96,7,197,59
+18:32:41 +2.4s #b9ban "Rain City Records open till 8pm" 104,10,180,60
+18:33:03 +2.4s #b9ban "Rainy Day Books open till 8pm" 111,6,166,59
+18:33:29 +2.0s #b9ban "Rain City Cinema open till 11pm" 106,11,177,60
+18:33:57 +6.8s .v22tag "❄️Roll a snowball" 118,651,168,45
+18:34:13 +2.4s #b9ban "Maple Row home sweet home" 132,8,124,59
+18:37:36 +2.0s #b9ban "Downtown Main Street and the shops" 108,8,173,59
+18:37:59 +0.8s .v22tag "💬" 28,775,37,38
+18:38:01 +8.0s .v22tag "💬Willa" 147,774,97,43
+18:38:05 +0.4s #bubble3 "don't mind me, I'm only looking at the lamps" 11,448,227,49
+18:38:18 +2.4s #b9ban "open till 8pm" 146,9,97,34
+18:38:18 +0.4s .v22tag "💬Willa" 116,696,98,44
+18:38:42 +2.0s #b9ban "Lantern Square the heart of town" 117,8,155,59
+18:39:03 +3.2s .v22tag "🤝Take his hand" 45,715,160,45
+18:39:04 +1.6s #bubble "two otters sleep on the last dock. we have to be very quiet. come with me?" 11,315,231,68
+18:39:06 +3.6s #bubble "last time we walked to the café. i remember" 15,320,232,50
+18:39:12 +2.4s #bubble "dale let me tap the last nail in" 28,295,216,32
+18:39:15 +0.8s #b9ban "Town Hall" 142,8,105,41
+18:39:16 +2.4s #b9ban "Drizzle Threads open till 7pm" 115,12,158,60
+18:39:24 +5.6s #bubble "what does your hand usually hold?" 111,589,230,50
+18:39:30 +3.2s #bubble "that was the nicest way to get here" 72,305,232,50
+18:39:35 +0.8s .v22tag "💬Mocha" 32,666,110,44
+18:39:36 +4.0s .v22tag "🦦Whisper good night" 93,760,203,46
+18:39:37 +8.8s... .v22tag "💬" 234,738,38,38
+18:39:39 +2.0s #bubble "they hold hands so nobody drifts away" 151,324,227,49
+18:39:41 +0.8s .v22tag "🦦" 202,768,38,38
+18:39:42 +4.0s... .v22tag "🦦Whisper good night" 147,713,202,46
+    18:24:10 toast 🌟 Mocha's dream came true: make my house feel like me 
+    18:24:16 M oh hi! (not shown)
+    18:24:43 M guess who went somewhere. i got back from mount rainier! 
+    18:24:44 ~ *clicks on the radio* Harbor Jazz… (not shown)
+    18:24:46 ~ boo-doo-doo ♪ (not shown)
+    18:24:50 ~ it waited for me 
+    18:24:50 M you're here! i didn't touch it 
+    18:24:50 M you're here! you're here! 
+    18:24:51 M *squish* …one more second 
+    18:24:55 M i was just thinking about you. well. about soup. then you 
+    18:25:01 toast 📰 Jot left the Rain City Gazette in your mailbox · Neighbor Dividend +20 🪙 
+    18:25:04 M the other day, getting better at baking bread! (level 4) ✨ 
+    18:25:11 ~ thinking about reading again 
+    18:25:13 M i counted. one more than last time 
+    18:25:29 ~ *clicks on the radio* Drizzle FM… 
+    18:25:30 ~ hello, house (not shown)
+    18:25:32 M one more page, then maybe 
+    18:26:01 ~ you can hear the ferry if you stop humming 
+    18:26:39 ~ i wonder what wednesdays taste like 
+    18:27:21 basil every morning i win. every noon the wind wins 
+    18:27:39 ~ today i'd like to get better at perfecting the nap 
+    18:28:44 ~ supper smells coming out of every door 
+    18:29:22 ~ that chimney is telling a long story 
+    18:29:40 toast 🪵 driftwood · Big driftwood logs can roll in the waves, so beachcombers stay off logs at the waterline. 
+    18:30:01 ~ okay! 
+    18:30:01 M i was somewhere else. then it got bright. i thought: that is him 
+    18:30:04 M the other day, did it! i wanted to get better at baking bread, and i did. ✨ (not shown)
+    18:30:04 toast 🪵 driftwood · Big driftwood logs can roll in the waves, so beachcombers stay off logs at the waterline. 
+    18:30:13 M the snow is the good kind tonight. it squeaks. come with me? 
+    18:30:13 M i'll tell you all about it 
+    18:30:16 ~ mittens on a string. somebody thought of everything 
+    18:30:26 gus half? 
+    18:30:29 bea half 
+    18:30:33 gus the big half? 
+    18:30:33 ~ fresh air 
+    18:30:36 bea there's no big half 
+    18:30:40 gus there's always a big half 
+    18:30:53 ~ i'm glowing a bit. excuse me (not shown)
+    18:31:02 ~ that one looked at me (not shown)
+    18:31:24 bea hi! nice day for a sit 
+    18:31:54 ~ somebody left one glove on the fence. it's waving 
+    18:32:20 juniper every morning i win. every noon the wind wins 
+    18:32:34 ~ *checks phone* 📱 
+    18:32:50 ~ this one? 
+    18:33:03 mabel right behind you 
+    18:33:34 ~ hm, no 
+    18:33:39 ~ i know this corner. i like this corner 
+    18:34:23 ~ oh, you're nice 
+    18:34:28 M one warm cup. two if they are small. come with me? 
+    18:34:28 M okay! see you there, maybe 
+    18:34:40 ~ if you float slowly the street gets longer 
+    18:34:45 ~ my corner is free 
+    18:35:17 ~ i straightened one book. the shelf looks proud (not shown)
+    18:35:58 ~ i had a thought. it was round. it rolled off 
+    18:36:46 ~ being small is mostly looking up 
+    18:37:39 ~ the milk makes a cloud in there. a small one, on purpose 
+    18:37:43 ~ this is nice 
+    18:38:29 ~ i'll stay a bit 
+    18:38:42 ~ somebody wrote a whole letter at that table. i can feel it 
+    18:39:01 M two otters sleep on the last dock. we have to be very quiet. come with me? 
+    18:39:04 M the other day, i checked my mailbox and found a package from Mom and Dad! inside: a postcard of the lighthouse at sunset. ✨ (not shown)
+    18:39:06 M last time we walked to the café. i remember 
+    18:39:11 M dale let me tap the last nail in 
+    18:39:22 M oop! (not shown)
+    18:39:23 M what does your hand usually hold? 
+    18:39:29 ~ salty (not shown)
+    18:39:30 M that was the nicest way to get here 
+    18:39:36 M did it! i wanted to learn more about mystery, and i did. ✨ …and 4 more things! (not shown)
+    18:39:38 M they hold hands so nobody drifts away 
+    18:39:42 ~ the water keeps rubbing out its own drawing (not shown)
+    18:39:45 M they hold paws so nobody floats away 
+save s_j09 96837
+errs 0 
+(225.6s)

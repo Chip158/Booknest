@@ -1,0 +1,55 @@
+errs 0 
+open 2027-01-07T18:24:00 22.6s
+open at 20.6
+tap Light 195,661,196,50
+tap Take his hand 261,609,160,45
+{"clk":"18:27:06","you":[-21.4,32.4],"yaw":2.39,"mode":"walk","in":0,"kr":null,"mo":["strolling the Art Walk","activity",-22.5,32.1],"d":1.2,"tk":false,"f6":false,"hh":0,"cam":null,"un":0,"on":0,"arr":2}
+{"w":"","st":"place","full":false,"n":2,"q":[],"still":42.4,"since":70,"err":"","wish":["artwalk",1,1],"at":"artwalk","log":[[1799375139488,"wish artwalk"],[1799375163702,"bag 🎨 Art Walk at Lantern Square and the st"]]}
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v23/two/flow/t/p/thu_sheet11.jpg 9
+18:25:07 +0.8s #bubble "oh good. it's you" 194,384,134,32
+18:25:08 +1.6s #bubble "*squish* …one more second" 155,340,212,32
+18:25:11 +2.4s #bubble "okay. i'm okay. hi" 174,353,129,30
+18:25:41 +2.8s #bubble "there is somebody over there. hello, somebody" 126,372,231,50
+18:25:54 +1.6s #bubble "sol has three pictures out there, and he is pretending not to look. come with me?" 116,311,232,68
+18:25:54 +2.0s .v22tag "🤝Take his hand" 222,597,159,45
+18:25:56 +2.8s #bubble "hold on tight. i drift" 185,338,148,32
+18:26:01 +2.4s #bubble "if i sneeze, hold on" 170,331,148,32
+18:26:01 +1.6s #b9ban "Mocha's House 13 Maple Row" 119,9,150,59
+18:26:11 +0.4s #bubble "big step. well. big float" 165,355,170,31
+18:26:14 +3.6s #bubble "i walked the plant tables at fern & moss" 157,313,214,46
+18:26:17 +1.2s #b9ban "Lantern Square the heart of town" 117,8,155,59
+18:26:25 +1.6s #bubble "here it is. thank you for walking me" 24,330,232,50
+18:26:29 +37.0s... .v22tag "💬Mocha" 204,658,110,44
+18:26:32 +1.6s #bubble "that one is a bun. or a king" 149,393,198,32
+18:26:43 +2.0s #bubble3 "take your time. they dried for a week" 87,391,225,48
+18:26:52 +2.0s #bubble "sol is watching us look. look harder" 133,374,225,48
+    18:24:27 M oh hi! (not shown)
+    18:24:59 M there you are! the lights went out, and i was the lamp 
+    18:25:00 ~ *clicks on the radio* Drizzle FM… (not shown)
+    18:25:02 ~ boo-doo-doo ♪ (not shown)
+    18:25:02 M someone moved into the log cabin across the street ✨ the windows are all warm (not shown)
+    18:25:05 M (reads the mailbox) Sam… so THAT'S his name! (not shown)
+    18:25:06 M oh good. it's you 
+    18:25:07 ~ ooh (not shown)
+    18:25:07 M this one is ours. you do it. i'll hold my breath (not shown)
+    18:25:08 M *squish* …one more second 
+    18:25:11 M okay. i'm okay. hi 
+    18:25:16 toast 📰 Jot left the Rain City Gazette in your mailbox · Neighbor Dividend +21 🪙 
+    18:25:28 ~ i like how this street bends. it's in no hurry 
+    18:25:37 M i think i have a new hobby: mystery novels. nobody told me to. i just… really like it. ✨ 
+    18:25:40 M there is somebody over there. hello, somebody 
+    18:25:52 M sol has three pictures out there, and he is pretending not to look. come with me? 
+    18:25:56 M hold on tight. i drift 
+    18:26:01 M if i sneeze, hold on 
+    18:26:03 toast 🎨 Art Walk at Lantern Square and the studios, until 9:30pm 
+    18:26:08 M big step. well. big float 
+    18:26:13 M i walked the plant tables at fern & moss 
+    18:26:18 M oop! (not shown)
+    18:26:22 ~ okay. colors (not shown)
+    18:26:23 M here it is. thank you for walking me 
+    18:26:30 M that one is a bun. or a king 
+    18:26:35 ~ thinking about reading again (not shown)
+    18:26:41 sol take your time. they dried for a week 
+    18:26:50 M sol is watching us look. look harder 
+    18:26:55 M the other day, i got back from Tacoma! i brought home a glass sea-star ornament for my treasure shelf. travelling is wonderful. ✨ …and 5 mor (not shown)
+(100.1s)

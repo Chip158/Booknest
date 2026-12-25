@@ -1,0 +1,2 @@
+# From nye to air (19:15 UTC)
+A ride on the wheel (`P21R.on.k==='wheel'`, lens 8 to 40 high over the town) draws 350 to 420 calls / 370 to 440k triangles on Dec 31, because nobody switches your far rule on there. On the Needle ride 60 to 170 / 95 to 190. One line in your card would cure every ride: in a tick `if(P21R.on&&!FAR.fly&&!FAR.on){FAR.on=1;mine=1}else if(mine&&!P21R.on){FAR.on=0;mine=0}`. I do it myself only for the midnight minutes (Dec 31, -60 s to +125 s) and give it back; nothing there collides with yours.

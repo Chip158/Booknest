@@ -1,0 +1,1 @@
+await room('fogwell',40);await ev('FGW.yf=6;fgwShow(6)');await step(60);for(const [x,z] of (K.rp||[[-7,-3],[-7,1],[-5,4],[-1,-2],[5,-3],[7,0],[7,4],[0,4]])){await ev('(()=>{const w=toWorld(byId.fogwell,'+x+','+z+');YOU.x=w.x;YOU.z=w.z;__mocha.you(w.x,w.z);return 1})()');await step(60);await shot('rf'+x+z,0)}log(await stat(),await ev('RDX.rf.err'));sheet('rf',4,390)

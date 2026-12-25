@@ -1,0 +1,26 @@
+open nye/cur/test 2026-12-31T23:58:00 5.5s
+["23:58:42",-78,"cabin",null,0,0,"",40,74,"nye",46,0,0,0,""]
+["23:58:47",-73,"cabin",null,0,0,"",40,74,"nye",60,0,0,0,""]
+ui: 🚶 [60,740,44,44] | 2 [360,774,22,22] | 🛋 [154,631,16,20] | Decorate [176,627,65,25] | Go down to the water [89,630,211,64] | one minute to midnight [111,662,167,21]
+["23:59:51",-8.8,"cabin",null,2,0,"dim",40,74,"nye",146,0,0,0,""]
+["23:59:52",-7.3,"cabin",null,3,0,"dim",40,74,"nye",146,0,0,0,""]
+["23:59:54",-5.7,"cabin",null,5,0,"dim",40,74,"nye",146,0,0,0,""]
+["23:59:56",-4.1,"cabin",null,6,0,"dim",40,74,"nye",146,0,0,0,""]
+["23:59:57",-2.5,"cabin",null,8,0,"dim",40,74,"nye",146,0,0,0,""]
+["23:59:59",-0.8,"cabin",null,10,0,"dim",40,74,"nye",146,0,0,0,""]
+["00:00:00",0.7,"cabin",null,10,1,"dim",40,74,"nye",146,0,0,0,""]
+["00:00:03",2.9,"cabin",null,10,1,"dim",40,74,"nye",146,0,0,0,""]
+ui: 🚶 [60,740,44,44] | 2 [360,774,22,22] | Look outside [122,630,145,64] | the sky is on [144,662,101,21]
+tap Look outside 195,662,145,64
+["00:00:06",6.4,"cabin",null,10,1,"dim",40,74,"nye",146,0,0,0,""] true
+["00:00:11",11.6,0,null,10,1,"dim",-57.2,-1.6,"nye",92,0,0,0,""]
+["00:00:13",13.1,0,null,10,1,"dim",-57.2,-1.6,"nye",92,0,0,0,""]
+    12.8 | MOCHA | oh hi!
+    15.6 | MOCHA | perfect timing. there is somebody new on maple row
+    26.0 | ~thought | boo-doo-doo ♪
+    26.7 | MOCHA | someone moved into the log cabin across the street ✨ the windows are all warm
+    33.0 | MOCHA | Leavenworth in December is a snow globe you can walk around in. ✨
+    65.2 | toast | 🖍 Mocha drew a doodle of his day
+    85.9 | ~thought | waiting for the midnight fireworks…
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v23/two/lamp/t/rt/p/rm3_sheet1.jpg 16
+errs 0 

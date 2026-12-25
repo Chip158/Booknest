@@ -1,0 +1,10 @@
+open 2027-01-02T18:30:00 14.4s
+open at 20.6
+tap Light 195,661,196,50
+tap Take his hand 105,647,160,45
+{"clk":"18:33:10","you":[-92.2,-24.9],"yaw":1.27,"mode":"walk","in":"arcade","kr":null,"mo":["at the arcade","activity",-92.7,-23.6],"d":1.5,"tk":false,"f6":true,"hh":0,"cam":"room","un":0,"on":0,"arr":2}
+{"w":"today","st":"place","full":true,"n":0,"q":["kr"],"still":12.2,"since":0,"err":"","wish":["arcade",1,1],"at":"arcade","log":[[1798943492753,"wish arcade"]]}
+choice with a wish, he is near: {"job":19,"WISH":93,"acquire":2,"home":3,"trip":2,"bikeshop":1}
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v23/two/flow/t/p/bag_sheet1.jpg 4
+errs 0 
+(119.9s)

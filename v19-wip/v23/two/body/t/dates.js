@@ -1,0 +1,6 @@
+// node dates.js DIR 'date hour wx save;...' : errors, programs, draws, cost
+const {run,S}=require('./rig');const fs=require('fs');const [dir,list]=process.argv.slice(2);const B12=()=>JSON.parse(fs.readFileSync(S+'look/build-sys/out-base/B12.save.json','utf8'));
+(async()=>{for(const q of list.split(';')){const [date,hour,wx,sv]=q.split(' ');let s=undefined;if(sv==='new')s=null;else if(sv==='b12'){s=B12();if(s.state)s=typeof s.state==='string'?JSON.parse(s.state):s.state}
+await run({dir,hour:+hour,date,w:390,h:844,dsf:1,save:s},async R=>{console.log('=====',q);await R.ev(`${wx&&wx!=='-'?`WEATHER.kind='${wx}';WEATHER.t=9999;`:''}try{KR.metNow&&KR.metNow()}catch(e){};1`);
+for(const [x,z,y,n] of [[-14,4.5,1.57,420],[-33,35,3.7,420],[-57.5,5,1.57,300],[43.6,61.9,0,300]])console.log(x,z,await R.ev(`YOU.x=${x};YOU.z=${z};YOU.yaw=${y};__mocha.cam({yaw:${y},tx:${x},tz:${z}});CTL.h=${y};CTL.oy=CTL.oyc=0;stp(${n});settle(2)`),await R.ev(`JSON.stringify([GFX.calls,Math.round(GFX.tris/1000),renderer.info.programs.length])`));
+console.log(await R.ev(`JSON.stringify({fl:FL.err||0,bdy:BDY.err,last:BDY.last,mfi:MFI.err,lum:LUM.err,us:Math.round(BDY.acc/BDY.cnt*1000),n:BDY.L.length,tch:BDY.tch,hab:Object.keys(BDY.hab).length,save:JSON.stringify(S).length})`))})}})();

@@ -1,0 +1,197 @@
+open 2026-12-30T17:12:00 8.2s
+open at 20.6
+weather ["cloudy","rain","cloudy","drizzle","clear","drizzle","cloudy","rain","cloudy","drizzle","clear","rain","cloudy","cloudy","drizzle","rain","clear","cloudy","cloudy","snow","cloudy","drizzle","cloudy","cloudy","cloudy","cloudy"]
+tap Light 195,661,196,50
+tap Take his hand 130,625,160,45
+260s does: Roll a snowball
+tap Roll a snowball 296,728,168,45
+tap Take his hand 147,724,160,45
+{"clk":"17:27:32","you":[0.4,47.7],"yaw":-1.28,"mode":"walk","in":0,"kr":null,"mo":["browsing the stacks","activity",17.8,-22.9],"d":72.7,"tk":false,"f6":false,"hh":0,"cam":null,"un":0,"on":0,"arr":2}
+{"w":"","st":"","full":false,"n":3,"q":[],"still":3.9,"since":305,"err":"","wish":["cafe",1,1],"at":null,"log":[[1798679583168,"wish snow"],[1798679709756,"bag 📬 A package from Mom & Dad just came fo"],[1798679838926,"wish plane"],[1798680131970,"wish cafe"],[1798680153216,"bag 🧭 Mocha discovered Bubblegum Alley!"],[1798680337336,"bag 💎 Mocha found a gumball (unchewed, than"]]}
+asks per minute 0:lamp 4+hand 5 | 1: | 2: | 3:q 10 | 4: | 5: | 6: | 7: | 8: | 9:hand 5 | 10: | 11: | 12: | 13: | 14: | 15:
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v23/two/flow/t/p/new_sheet1.jpg 58
+17:12:38 +2.4s #bubble "hi! i'm mocha. i just moved in. this lamp is ours. you do it. ›" 97,374,232,50
+17:12:41 +0.0s #bubble "i'll hold my breath" 188,366,141,32
+17:13:06 +2.0s #bubble "did you see that? somebody lit one back" 9,379,231,50
+17:13:17 +2.4s #bubble "the snow is the good kind tonight. it squeaks. come with me?" 18,318,232,68
+17:13:17 +2.8s .v22tag "🤝Take his hand" 137,703,160,45
+17:13:20 +4.4s #bubble "i was hoping you'd say that. you didn't say it. still" 15,345,232,50
+17:13:25 +3.6s #bubble "here it is. thank you for walking me" 12,358,232,50
+17:13:30 +0.8s .v22tag "💬Mocha" 145,758,110,44
+17:13:30 +0.8s .v22tag "⛄" 334,574,38,38
+17:13:31 +191.6s .v22tag "⛄Roll it" 222,628,102,44
+17:13:31 +93.8s .v22tag "💬" 152,739,38,38
+17:13:34 +3.2s #bubble "you do the big one. i do the head. i am very good at heads" 43,408,221,48
+17:13:45 +1.6s #bubble "just walk. it does the rest" 60,434,188,32
+17:13:56 +2.4s #bubble "monty reads at half past six. we could go after" 41,409,225,48
+17:15:08 +22.1s .v22tag "💬" 117,652,38,38
+17:15:33 +44.1s .v22tag "💬" 160,682,38,38
+17:15:50 +7.6s #bubble "do you save the best bite for last?" 9,408,230,50
+17:16:47 +2.9s .v22tag "❄️Roll a snowball" 212,705,168,45
+17:16:50 +0.8s #bubble "ooh, the mailbox flag is up! 📬" 8,429,224,32
+17:17:09 +20.1s .v22tag "⛄Roll it" 7,540,101,44
+17:17:10 +8.0s #uiGo "Go to Mocha out in town" 203,387,126,51
+17:17:48 +1.2s #bubble "one of the bulbs blinks a bit late. i wait for it" 19,345,232,50
+17:19:56 +2.0s #bubble "i count the poles. there's always one more than i think" 21,390,232,50
+17:19:56 +0.0s .v22tag "🪑Sit" 23,646,81,43
+17:19:56 +0.0s .v22tag "📌" 296,534,38,38
+17:19:56 +17.6s .v22tag "📌Read" 276,572,97,44
+17:19:56 +17.6s .v22tag "🪑" 29,666,37,37
+17:20:31 +2.4s #b9ban "Cocoa Cabin Marigold is minding the stall · hot cocoa with a cinnamon stick" 10,64,370,76
+17:20:31 +18.0s .v22tag "💬Marigold" 256,637,125,44
+17:20:31 +17.6s .v22tag "🪑" 158,636,38,38
+17:20:50 +2.0s #b9ban "closed · opens at 6am" 121,7,146,32
+17:20:54 +0.4s .v22tag "🪙Make a wish" 72,664,150,45
+17:20:54 +2.0s #b9ban "Glass Ornaments Hollis is minding the stall · glass baubles and tin stars" 23,61,343,59
+17:21:09 +10.0s .v22tag "❄️Roll a snowball" 147,704,168,45
+17:21:27 +0.8s #b9ban "Waterfront piers, ferries and gulls" 120,6,149,59
+17:21:28 +2.8s #b9ban "Waterfront Promenade a quiet spot" 82,12,224,60
+17:22:21 +5.2s #bubble "the window seat at the café is free. that never happens. come with me?" 53,355,217,64
+17:22:22 +5.2s .v22tag "🤝Take his hand" 145,597,158,45
+17:22:27 +2.8s #bubble "hold on tight. i drift" 101,360,148,32
+17:22:30 +1.2s #b9ban "Waterfront Promenade a quiet spot" 82,12,224,60
+17:22:33 +3.6s #bubble "clem let me hold the tambourine for one whole sea shanty" 38,332,232,68
+17:22:37 +2.4s #bubble "look left, look right, look at me" 148,370,221,31
+17:22:41 +1.6s #toast "🔹 White sea glass · new sticker! 📚 +4" 50,71,289,33
+17:22:43 +4.8s #bubble "i heard about the white sea glass you spotted! good eyes 👀" 148,321,232,68
+17:22:45 +4.4s #toast "Most sea glass is white, green or brown: old bottles and jars tumbled smooth by the waves." 15,64,358,51
+17:22:49 +3.2s #bubble "that was the nicest way to get here" 142,314,232,50
+17:22:49 +0.8s #b9ban "The Ghostlight" 120,10,148,41
+17:22:54 +17.6s .v22tag "💬Mocha" 147,769,110,44
+17:22:54 +9.6s .v22tag "❄️" 80,731,38,38
+17:23:16 +2.0s #b9ban "Waterfront Promenade a quiet spot" 84,8,221,59
+17:23:51 +2.0s #b9ban "Rain City Records open till 8pm" 105,9,179,59
+17:24:22 +2.0s #b9ban "Rainy Day Books open till 8pm" 110,11,169,60
+17:24:24 +2.4s #nb1 "who took the good pencil?" 104,396,193,31
+17:24:28 +1.2s #bubble3 "it's behind your ear" 139,400,141,30
+17:24:30 +2.8s #bubble3 "it is not behind my ear" 127,396,166,31
+17:24:34 +2.8s #bubble3 "…the other ear" 149,397,121,32
+17:24:38 +2.8s #bubble3 "hm. good pencil" 146,395,128,31
+17:24:45 +2.0s #b9ban "Rain City Cinema open till 11pm" 107,9,175,59
+17:24:49 +17.6s .v22tag "💬Dale" 148,739,93,44
+17:25:08 +0.4s .v22tag "💬Dale" 61,593,93,44
+17:25:27 +10.4s .v22tag "❄️Roll a snowball" 190,629,168,45
+17:25:43 +2.4s #b9ban "Maple Row home sweet home" 133,77,123,59
+    17:12:08 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:08 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:08 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:09 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:09 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:09 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:09 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:10 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:10 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:10 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:10 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:11 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:11 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:11 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:11 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:12 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:12 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:12 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:12 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:13 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:13 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:13 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:13 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:14 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:14 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:14 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:14 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:15 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:15 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:15 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:15 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:16 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:16 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:16 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:16 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:17 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:17 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:17 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:17 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:18 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:18 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:18 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:18 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:19 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:19 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:19 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:19 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:20 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:20 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:20 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:20 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:21 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:21 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:21 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:21 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:22 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:22 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:22 M hi! i'm mocha 👻 i just moved in! (not shown)
+    17:12:22 M hi! i'm mocha 👻 i just moved in! 
+    17:12:30 ~ ooh, Lighthouse Lullaby 📻 
+    17:12:36 M hi! i'm mocha. i just moved in. this lamp is ours. you do it. i'll hold my breath 
+    17:12:58 ~ one of these cobblestones wobbles. i know which 
+    17:13:04 M did you see that? somebody lit one back 
+    17:13:15 M the snow is the good kind tonight. it squeaks. come with me? 
+    17:13:20 M i was hoping you'd say that. you didn't say it. still 
+    17:13:25 M here it is. thank you for walking me 
+    17:13:33 M you do the big one. i do the head. i am very good at heads 
+    17:13:44 M just walk. it does the rest 
+    17:13:54 ~ i bet there's more city out past the trees… (not shown)
+    17:13:55 M monty reads at half past six. we could go after 
+    17:14:51 ~ tomorrow is new year's eve! 🥂 (not shown)
+    17:14:53 M oh! hi 👋 (not shown)
+    17:15:09 toast 📬 A package from Mom & Dad just came for Mocha! 
+    17:15:49 M do you save the best bite for last? 
+    17:15:49 ~ every window has its own color of evening (not shown)
+    17:16:31 ~ who made you? (not shown)
+    17:16:47 ~ ooh, the mailbox flag is up! 📬 
+    17:17:45 ~ one of the bulbs blinks a bit late. i wait for it 
+    17:17:58 ~ salty 
+    17:18:31 ~ i wonder what i'd look like in a hat (not shown)
+    17:19:07 ~ that chimney is telling a long story 
+    17:19:54 ~ i count the poles. there's always one more than i think 
+    17:20:15 tamarack I swept it twice. it likes that. 
+    17:20:17 ~ oh, you're nice 
+    17:20:18 willa somebody kissed the window again. high up. very tall somebody 
+    17:20:21 willa after you! 
+    17:20:59 ~ there's wrapping paper in the wind. it's having the best day 
+    17:21:39 odalie whichever one is ready. 
+    17:21:41 reed one sockeye! going north! 
+    17:21:47 ~ still humming those three notes. they're good notes 
+    17:22:11 M there you are. i looked everywhere. in the bin too 
+    17:22:21 M the window seat at the café is free. that never happens. come with me? 
+    17:22:27 M hold on tight. i drift 
+    17:22:32 M clem let me hold the tambourine for one whole sea shanty 
+    17:22:33 toast 🧭 Mocha discovered Bubblegum Alley! 
+    17:22:33 M whoa… what is this place?! (not shown)
+    17:22:37 M look left, look right, look at me 
+    17:22:39 toast 🔹 white sea glass · new sticker! 📚 +4 · Most sea glass is white, green or brown: old bottles and jars tumbled smooth by the waves. 
+    17:22:43 M i heard about the white sea glass you spotted! good eyes 👀 
+    17:22:48 ~ hello, pink (not shown)
+    17:22:49 M oop! (not shown)
+    17:22:49 M that was the nicest way to get here 
+    17:23:01 ~ i'm the same weight as a good idea (not shown)
+    17:23:12 M one more page, then maybe 
+    17:23:30 ~ not today 
+    17:24:03 ~ the days between are like the inside of a cookie 
+    17:24:23 dale who took the good pencil? 
+    17:24:27 birch it's behind your ear 
+    17:24:29 ~ back you go 
+    17:24:30 dale it is not behind my ear 
+    17:24:34 birch …the other ear 
+    17:24:37 dale hm. good pencil 
+    17:24:41 reed king salmon! window seat! 
+    17:25:00 ~ a yawn went past. i caught it 
+    17:25:26 ~ hm, no 
+    17:25:37 toast 💎 Mocha found a gumball (unchewed, thank goodness) 
+    17:25:53 ~ you can hear the ferry if you stop humming 
+    17:25:59 ~ right then 
+    17:26:42 ~ hm… hm! 
+    17:26:50 ~ i like it when nothing happens in a nice way 
+save s_new 12800
+errs 0 
+(408.9s)

@@ -1,0 +1,4 @@
+const O=JSON.parse((typeof OPT!=='undefined'&&OPT)||'{}');await load({wx:'snow',SX:{lmp:[5,20270103]},dsf:1.5,hour:17.8});await outdoors();await mochaAt(44.3,62.4);await put(46.6,61.9,1.2);await sec(2);log(await st());log(await tag('Light|Strike'));
+const to=async t=>{for(let i=0;i<900;i++){const n=await ev("V2D.on?V2D.t:999");if(n>=t-.02)break;await step(Math.max(1,Math.min(20,Math.floor((t-n)*30))))}};
+for(const t of [.8,2.7,3.9,5.6,6.9,8.8,11,13.4,16,19,22,24.4]){await to(t);await shot("t"+t)}log(await st());sheet("a3a",6);
+for(const t of [25.6,26.6,27.6,28.6,29.6,30.8,32.4,33.2,35.4,37.8,40,43,46.4,49.2,51]){await to(t);await shot("t"+t)}await sec(1.2);await shot("");log(await ev("JSON.stringify([hrOn(),HRT.sh,HRT.k,G.act&&G.act.fx,G.mode,G.x,G.z])"));await sec(5);await shot("");log(await ev("JSON.stringify([hrOn(),HRT.sh,HRT.k,G.act&&G.act.fx,G.mode,G.x,G.z])"));sheet("a3b",6);await says();log(await st());

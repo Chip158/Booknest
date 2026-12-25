@@ -1,0 +1,9 @@
+// helpers in the page's own words
+const put=(x,z,yaw)=>ev(`YOU.x=${x};YOU.z=${z};__mocha.you(${x},${z});YOU.yaw=${yaw}+Math.PI;camS.yaw=CTL.h=ctlN(${yaw});CTL.oy=CTL.oyc=0;FL.snap=1;1`);
+const outdoors=async()=>{await ev("setCamMode('walk');1");await step(10);await ev("if(IN.on)inStart(null,'you',null,'out',{fade:false,keep:1});CAM.S.slice().forEach(e=>CAM.pop(e.owner));if(G.mode==='trip'){S.trip=null;G.mode='idle';G.act=null;G.x=43;G.z=60}mocha.visible=true;S.tripLast=Date.now();try{HG.seen=Date.now()}catch(e){}1");await step(10)};
+// test door: he already stands under the dark lamp (what he chooses himself behind the fog)
+const mochaAt=(x,z,fx)=>ev(`{const c={p:'home',at:[${x},${z}],doing:'waiting by the first lamp',tags:['cozy'],need:{social:22},fx:'${fx||'lmpw'}',hw:5,face:{obj:visitor}};G.path&&(G.path=null);G.x=${x};G.z=${z};mocha.position.x=${x};mocha.position.z=${z};G.act=c;G.mode='activity';G.timer=120;}1`);
+const st=()=>ev("JSON.stringify({hc:S.hc,gn:S.gn,lmp:S.lmp,un:__LMP.un,on:__LMP.on,pause:__LMP.pause,off:__LMP.off,k:+LWV.k[__LMP.i].toFixed(2),v2:V2D.on&&V2D.id,t:+(V2D.t||0).toFixed(1),err:[HRT.err,V2D.err||'',__LMP.err,FL.err||0]})");
+// Mocha takes the corner by his own offer, neighbours at their places
+const corner=async()=>{await ev(`(()=>{for(const T of TOWN.set){const b=blockAt(tPlan(T.c.id,Date.now()),townHour());if(b&&b[5]==='corner'){T.n.b=b;tWhere(T,b);tSnap(T);T.n.verb=null}}G.x=43;G.z=61.5;const a=hrCand(Date.now());if(a){G.act=null;G.biking=false;startAct(a);G.x=G.target.x;G.z=G.target.z-.3;mocha.position.x=G.x;mocha.position.z=G.z}return 1})()`);for(let k=0;k<9;k++){await sec(1);if(await ev('hrOn()?1:0'))break}};
+const setEve=(i,c,s)=>ev(`(()=>{const q=hrS();Object.assign(q,{i:${i},d:drDay(),s:${s?1:0},c:${c||0}});HRT.did=0;HRT.kb='';hrBuild();TPC.clear();HRT.di=99;return 1})()`);

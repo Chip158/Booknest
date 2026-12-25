@@ -1,0 +1,6 @@
+const B='b25';
+K.tag='krwait';K.files=[];K.did={};K.cnt=[];K.si=0;await K.open({dir:'/dev/shm/flow/'+B+'/test',date:'2027-01-14',hour:15,save:K.s14(),dsf:1.2});await K.start();await K.until('BOOT.el?0:1',30);await K.adv(6);
+await K.ev("FLW.hi=1;FLW.wish={id:'x',q:{t:[]},t0:performance.now()-4e5,said:1,done:1};FLW.nw=1;FLW.cn=0;FLW.ht=-1e9;const f0=FLW.full;window.__ff=1;FLW.full=()=>!!window.__ff||f0();YOU.x=-20;YOU.z=33;G.x=20;G.z=33;mocha.position.x=20;mocha.position.z=33;1");
+await K.adv(2);await K.ev("FLW.come=2;G.timer=1;1");
+const S=async t=>log(t,await K.ev("JSON.stringify({d:+hhD().toFixed(1),act:G.act&&(G.act.flw||G.act.fx||G.act.p),mode:G.mode,come:FLW.come,cn:FLW.cn,wish:FLW.wish&&[FLW.wish.id,FLW.wish.said,FLW.wish.done],inv:!!HH.inv,nw:FLW.nw})"));
+for(let i=0;i<10;i++){await K.adv(12);await S('full '+(i+1)*12+' s')}await K.ev('window.__ff=0;1');for(let i=0;i<18;i++){await K.adv(10);await S('free '+(i+1)*10+' s');if(String(await K.ev('HH.inv?1:0'))==='1')break}await K.shot('kw');await K.close();

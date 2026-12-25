@@ -1,0 +1,205 @@
+open 2027-01-02T18:30:00 12.5s
+open at 20.6
+tap Light 195,661,196,50
+tap Take his hand 127,617,160,45
+292s does: Roll a snowball
+tap Roll a snowball 231,693,167,45
+stuck at -21.7 24.9 to [-23.6,29.8]
+stuck at -21.7 24.9 to [-21.5,29]
+stuck at -21.7 24.9 to [-21.5,38.2]
+stuck at -21.7 24.9 to [-22,40.1]
+tap Take his hand 294,653,159,45
+678s does: Make a wish
+tap Make a wish 195,717,38,38
+{"clk":"18:45:54","you":[19.8,54],"yaw":-1.97,"mode":"walk","in":0,"kr":null,"mo":["standing in the light of the little market","idle",-27.5,36.4],"d":50.4,"tk":false,"f6":false,"hh":0,"cam":null,"un":0,"on":0,"arr":2}
+{"w":"","st":"","full":false,"n":5,"q":[],"still":1,"since":148,"err":"","wish":["square",1,1],"at":"square","log":[[1798943492973,"wish arcade"],[1798943773063,"bag 🛍️ Mocha bought the Mocha Plush he want"],[1798943773063,"bag 📸 Mocha posted a photo"],[1798944063139,"bag 🪙 Mocha earned 76 coins"],[1798944070371,"wish snow"],[1798944075621,"wish square"],[1798944132563,"bag 🪙 plink. It glints down there with all "]]}
+asks per minute 0:lamp 4+hand 5 | 1:q 5 | 2: | 3:q 9 | 4: | 5: | 6: | 7: | 8: | 9: | 10:hand 5 | 11: | 12:q 9 | 13: | 14: | 15:
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v23/two/flow/t/p/j02_sheet2.jpg 60
+18:30:59 +0.8s #bubble "there! there you are!" 134,356,157,32
+18:31:00 +1.6s #bubble "mmf. hello" 82,346,92,32
+18:31:04 +1.6s #bubble "i was just thinking about you. well. about soup. then you" 86,367,224,48
+18:31:36 +2.0s #bubble "same time tomorrow?" 18,367,166,32
+18:31:46 +1.6s #bubble "too much weather for a walk by the water. ›" 37,330,232,50
+18:31:46 +3.2s .v22tag "🤝Take his hand" 26,629,160,45
+18:31:48 +0.8s #bubble "the arcade is warm and it goes beep. come with me?" 11,325,232,50
+18:31:50 +3.6s #bubble "last time we walked to the waterfront. i remember" 15,331,232,50
+18:31:55 +4.0s #bubble "the bare trees look like they're thinking" 12,334,224,48
+18:31:55 +1.2s #b9ban "Mocha's House 13 Maple Row" 119,12,151,60
+18:31:59 +3.6s #bubble "your red umbrella! i knew it was for this" 37,314,232,50
+18:32:08 +3.2s #bubble "wendell read his book and i read mine" 106,301,232,50
+18:32:14 +0.8s #b9ban "Downtown Main Street and the shops" 107,11,175,60
+18:32:15 +2.0s #bubble "look left, look right, look at me" 31,330,203,29
+18:32:21 +1.6s #bubble "the whole town is wearing my color" 35,300,232,50
+18:32:23 +0.8s #b9ban "open till 8pm" 148,12,93,33
+18:32:27 +1.2s #b9ban "closed · opens at 8am" 116,10,156,34
+18:32:30 +2.0s #bubble "i know a shortcut. it isn't shorter" 56,300,232,50
+18:32:31 +0.8s #b9ban "Waterfront Promenade a quiet spot" 82,12,224,60
+18:32:40 +2.8s #bubble "do you want the wall side or the street side?" 19,317,211,45
+18:32:42 +0.8s #b9ban "Pixel Pier Arcade open till 11pm" 109,10,170,60
+18:32:43 +0.0s #b9ban "Pixel Pier Arcade Chip & Mocha are in · open till 11pm · ✨ first visit" 36,64,317,60
+18:32:45 +0.0s #bubble "do you want the wall side or the street side?" 134,352,229,49
+18:32:45 +3.6s #bubble "okay. i need both hands for this part" 123,318,232,50
+18:32:46 +1.6s #b9ban "Pixel Pier Arcade Chip & Mocha are in · open till 11pm" 79,10,230,60
+18:32:50 +0.4s #bubble3 "the tall one in the corner is new. one button!" 9,341,232,50
+18:32:51 +3.2s #bubble3 "welcome, Sam! any friend of mocha's…" 12,344,224,48
+18:32:51 +2.8s .v22tag "💬Chip" 56,559,95,44
+18:32:51 +3.2s .v22tag "🛍" 278,439,38,38
+18:32:54 +96.6s .v22tag "🛍Shop" 149,477,94,43
+18:32:55 +2.8s #bubble "the one with the fish. you have to do the one with the fish" 149,339,232,50
+18:33:06 +2.4s #bubble "my hands go through the buttons. you be my hands" 63,299,231,50
+18:34:00 +7.2s #bubble "tea or cocoa?" 267,311,112,31
+18:34:32 +0.0s #b9ban "Pixel Pier Arcade open till 11pm" 111,6,167,59
+18:34:34 +0.0s .v22tag "🛍Shop" 8,342,95,44
+18:34:34 +0.0s .v22tag "🚪" 19,624,39,39
+18:34:47 +9.6s .v22tag "🪑Sit" 247,547,81,43
+18:34:49 +7.6s #uiGo "Go to Mocha at the arcade" 203,401,126,51
+18:35:07 +2.0s #b9ban "Waterfront Promenade a quiet spot" 83,10,223,59
+18:35:11 +1.6s #b9ban "Salmon Street Market closed · opens at 8am" 89,7,211,59
+18:35:13 +2.4s #b9ban "Cascade Mobile open till 8pm" 116,12,157,60
+18:35:45 +0.0s .v22tag "❄️Roll a snowball" 147,670,168,45
+18:36:04 +9.6s .v22tag "⛄Roll it" 49,685,101,44
+18:36:26 +2.0s #b9ban "Rainy Day Books open till 8pm" 109,12,170,60
+18:36:39 +10.0s .v22tag "💬Willa" 205,695,98,44
+18:36:58 +0.4s .v22tag "💬" 176,698,38,38
+18:36:58 +2.0s #b9ban "Rain City Records open till 8pm" 104,11,180,60
+18:37:24 +2.0s #b9ban "Lantern Square the heart of town" 116,11,157,60
+18:37:26 +10.0s .v22tag "🪑Sit" 291,695,81,43
+18:37:45 +0.4s .v22tag "🪑Sit" 301,592,81,43
+18:37:47 +32.9s .v22tag "💬Honey" 91,659,108,44
+18:38:27 +8.8s .v22tag "🚋Wait for the tram" 9,777,181,46
+18:38:45 +0.0s #b9ban "Waterfront piers, ferries and gulls" 119,8,150,59
+18:38:45 +2.4s #b9ban "Waterfront Promenade a quiet spot" 82,11,224,60
+18:39:53 +0.4s #b9ban "Drizzle & Bean Café open till 7pm" 96,7,196,59
+18:39:54 +1.2s #b9ban "open till 7pm" 149,11,91,33
+18:40:14 +0.8s #b9ban "Rain City Records open till 8pm" 105,8,178,59
+18:40:15 +1.2s #b9ban "open till 8pm" 148,12,93,33
+18:40:36 +2.0s #b9ban "Rainy Day Books open till 8pm" 111,8,167,59
+18:41:17 +2.4s #bubble "there you are. i kept the evening warm" 137,379,231,50
+18:41:17 +2.8s .v22tag "💬Mocha" 196,604,110,44
+18:41:25 +0.8s #bubble "the little market is lit. ›" 80,350,166,31
+18:41:26 +2.0s .v22tag "🤝Take his hand" 217,652,159,45
+18:41:26 +1.6s #bubble "i have one coin, and it is for wishing. come with me?" 149,315,232,50
+18:41:28 +2.8s #bubble "oh! your hand is so warm" 188,351,190,32
+18:41:33 +4.0s #bubble "i watched "metropolis" at rain city cinema" 13,308,229,49
+18:41:34 +0.8s #b9ban "Rain City Cinema open till 11pm" 107,7,174,59
+18:41:37 +3.6s #bubble "you brought it! it's big enough, i measured" 9,309,232,50
+18:41:40 +0.8s #b9ban "Rainy Day Books open till 8pm" 111,7,167,59
+18:41:41 +0.0s #b9ban "open till 8pm" 148,10,92,32
+18:41:42 +2.4s #bubble "don't let go at the crossing. that's the rule" 126,322,231,50
+18:41:49 +1.6s #bubble "if you swing it a little… yes. like that" 12,311,225,48
+18:41:52 +0.0s #b9ban "Lantern Square the heart of town" 116,12,157,60
+18:41:53 +2.8s #b9ban "Puddle & Crumb Bakery closed · opens at 6am" 73,12,243,60
+18:41:58 +2.0s #bubble "we're here! that was a good walk" 15,326,225,48
+18:41:58 +0.8s #b9ban "Lantern Square" 117,7,154,41
+18:42:02 +0.4s .v22tag "💬Mocha" 263,709,110,44
+18:42:02 +0.0s .v22tag "🪑" 8,658,38,38
+18:42:03 +9.7s .v22tag "🪙" 8,658,38,38
+18:42:04 +2.4s .v22tag "💬" 213,753,38,38
+18:42:06 +0.8s #bubble "one coin, one wish. don't tell me. ›" 116,328,225,48
+18:42:06 +0.4s .v22tag "🪑" 243,779,37,38
+18:42:07 +3.2s #bubble "i can keep it a secret from me too" 67,331,232,50
+18:42:13 +84.6s .v22tag "💬Mocha" 147,686,110,44
+18:42:16 +3.2s #bubble "it smells of oranges. or of somebody who had one" 76,324,211,45
+18:42:44 +0.4s #b9ban "Cocoa Cabin Marigold is minding the stall · hot cocoa with a cinnamon stick" 12,61,365,75
+18:42:56 +1.6s #bubble "that tree has a star on top. somebody climbed for that" 69,669,225,48
+18:43:18 +7.2s #bubble "are you a morning person?" 81,348,200,32
+18:43:28 +0.8s #b9ban "Cocoa Cabin Marigold is minding the stall · hot cocoa with a cinnamon stick" 11,61,366,75
+18:43:45 +0.4s .v22tag "💬" 176,698,37,37
+18:43:46 +1.6s #b9ban "closed · opens at 6am" 117,9,155,34
+18:43:48 +2.4s #b9ban "Beeswax Candles Honey is minding the stall · hand-dipped beeswax candles" 10,64,370,76
+18:43:48 +0.8s .v22tag "💬Honey" 245,695,112,46
+18:43:56 +2.4s #b9ban "Rain City Records open till 8pm" 106,7,177,59
+18:44:31 +2.0s #b9ban "Maple Row home sweet home" 132,9,124,59
+    18:30:18 M oh hi! (not shown)
+    18:30:52 M i have been places. i stepped off at paradise and just stared 
+    18:30:53 ~ *clicks on the radio* Drizzle FM… (not shown)
+    18:30:55 ~ Drizzle FM 88.5, my favorite (not shown)
+    18:30:55 ~ boo-doo-doo ♪ (not shown)
+    18:30:58 ~ i'm back. it's me (not shown)
+    18:30:58 M you're here! i didn't touch it (not shown)
+    18:30:59 M there! there you are! 
+    18:31:00 M mmf. hello 
+    18:31:03 M i was just thinking about you. well. about soup. then you 
+    18:31:10 toast 📰 Jot left the Rain City Gazette in your mailbox · Neighbor Dividend +21 🪙 
+    18:31:12 M getting better at baking bread! (level 2) ✨ …and 7 more things! 
+    18:31:18 ~ today i'd like to learn more about reading 
+    18:31:24 gus before i forget: town hall gives salmon street market a small grant (60 coins) to get through a slow 
+    18:31:27 bea good. a slow month is hard on a small shop 
+    18:31:31 gus that's all i know 
+    18:31:34 M same time tomorrow? 
+    18:31:34 M the other day, wendell and i are friends now. Wendell is gentle and steady. ✨ (not shown)
+    18:31:45 M too much weather for a walk by the water. the arcade is warm and it goes beep. come with me? 
+    18:31:49 M last time we walked to the waterfront. i remember 
+    18:31:55 M the bare trees look like they're thinking 
+    18:31:59 M your red umbrella! i knew it was for this 
+    18:32:07 M wendell read his book and i read mine 
+    18:32:14 M look left, look right, look at me 
+    18:32:18 M oop! (not shown)
+    18:32:19 M the whole town is wearing my color 
+    18:32:21 dot i moved it here yesterday. today i move it back 
+    18:32:28 M i know a shortcut. it isn't shorter 
+    18:32:36 M oop! (not shown)
+    18:32:39 M do you want the wall side or the street side? 
+    18:32:45 M okay. i need both hands for this part 
+    18:32:47 chip the tall one in the corner is new. one button! 
+    18:32:49 ~ okay, BOB (not shown)
+    18:32:50 M oh! Chip, this is Sam! Sam's from portland 👻 (not shown)
+    18:32:53 M the one with the fish. you have to do the one with the fish 
+    18:32:58 ~ i had a thought. it was round. it rolled off (not shown)
+    18:33:00 M i got back from Mount Rainier! i brought home a Mount Rainier enamel pin for my treasure shelf. travelling is wonderful. ✨ …and 5 more thing (not shown)
+    18:33:04 M my hands go through the buttons. you be my hands 
+    18:33:04 M the other day, getting better at perfecting the nap! (level 2) ✨ (not shown)
+    18:33:48 M i stepped off at Paradise and just stared. Mount Rainier was right THERE, huge and white and glittery. ✨ (not shown)
+    18:33:58 M tea or cocoa? 
+    18:33:58 ~ i forgot what i was doing. i'm doing it well, though (not shown)
+    18:34:34 M the other day, did it! i wanted to get better at perfecting the nap, and i did. ✨ (not shown)
+    18:35:04 ~ that was a good blink 
+    18:36:09 ~ a good mystery. i think that's my favorite 
+    18:36:13 toast 🛍️ Mocha bought the Mocha Plush he wanted 
+    18:36:13 ~ *click* 📸 
+    18:36:13 toast 📸 Mocha posted a photo 
+    18:36:24 mabel i moved it here yesterday. today i move it back 
+    18:36:43 ~ hm hm hm 
+    18:36:48 ~ my phone is so cute 📱 
+    18:37:35 ~ tidied one spoon. progress 
+    18:38:06 ~ done? done 
+    18:38:21 ~ i counted to ten. it was all there 
+    18:38:58 ~ snow is just rain being careful 
+    18:39:30 ~ that's where you live 
+    18:39:35 ~ one of the bulbs blinks a bit late. i wait for it 
+    18:40:26 ~ straight. ish 
+    18:40:32 ~ i'm the same weight as a good idea 
+    18:40:35 mabel one for me, one for the snowman 
+    18:41:03 toast 🪙 Mocha earned 76 coins 
+    18:41:09 vesper what's the news? 
+    18:41:12 monty guess what. puddle & crumb bakery is sponsoring this weekend's festival (96 coins to the town) 
+    18:41:15 ~ okay! (not shown)
+    18:41:15 M there you are. i kept the evening warm 
+    18:41:16 vesper that's generous of them 
+    18:41:19 monty anyway. that's the news 
+    18:41:20 M i bought a ticket from Rowan (30 coins) and caught the 11:40am train to Mount Rainier! window seat. ✨ (not shown)
+    18:41:23 M the little market is lit. i have one coin, and it is for wishing. come with me? 
+    18:41:28 M oh! your hand is so warm 
+    18:41:33 M i watched "metropolis" at rain city cinema 
+    18:41:37 M you brought it! it's big enough, i measured 
+    18:41:42 M don't let go at the crossing. that's the rule 
+    18:41:46 basil heavier than it looks. like me 
+    18:41:47 M if you swing it a little… yes. like that 
+    18:41:54 M oop! (not shown)
+    18:41:57 M we're here! that was a good walk 
+    18:42:04 M i think i have a new hobby: neighborhood mysteries. nobody told me to. i just… really like it. ✨ (not shown)
+    18:42:04 M one coin, one wish. don't tell me. i can keep it a secret from me too 
+    18:42:11 ~ the days between are like the inside of a cookie (not shown)
+    18:42:12 toast 🪙 plink. It glints down there with all the others. Tomorrow feels a little luckier. 
+    18:42:15 M it smells of oranges. or of somebody who had one 
+    18:42:54 ~ that tree has a star on top. somebody climbed for that 
+    18:43:16 M are you a morning person? 
+    18:43:40 tamarack good boots, those. 
+    18:43:45 M oop! 
+    18:43:46 M one more page, then maybe 
+    18:43:54 ~ whoever invented pockets: thank you. i don't have any 
+    18:44:38 ~ cooking. i could do it all day 
+    18:45:27 ~ i saw something Sam would like. it was round 
+save s_j02 85437
+errs 0 
+(252.5s)

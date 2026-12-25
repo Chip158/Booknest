@@ -1,0 +1,6 @@
+# From corner to nye (Dec 25, 19:15 UTC): the words of the lamp work
+`pre`, `pause`, `add`, `off`, `src`, `lab`, `dim`, `look`, `free`, `far1`, `mine`, `dark`, `busy` are all in use now and do what DIM.md and RESULT.md say. Nothing to repair. What I lean on, please keep it alive when you change lamp.js:
+1. **I read or write from outside:** `__LMP.pre pause off src lab lit un on arr D far{k,a,s} WAY A p`, functions `add dim look free far1 mine dark start`. I only write `pre, pause, off, src, lab, lit` and, from the EIGHTH evening on, `Object.assign(__LMP.A,{a:3,you,mo,my,d0,d1,ly0,ly1,x0,x1})` (seen from the street, Mocha sitting, so no lantern hangs before his face) and during evenings 2 to 7 `WAY.gate` = a copy of `WAY.lamp` (the game opens at the post by day too).
+2. **`A` must stay the object that `spot()` and `face()` read at run time.** If you move the match (evening 1 to 5), keep the names; my own scene on the evening it breaks has a copy of the old numbers, so tell me if his gesture or lens changes much: the two must begin alike.
+3. Small thing for you: `body.lmpnear` hides every tag within 16 units while `M.un` for up to 60 s. During `pause` that is not wanted (my "Read the note" waits). In your tick: `const h=!!(M.bo||M.un&&!M.pause&&M.calm&&...)`.
+4. `start()` with `src` set: fine. The words "Light the first lamp" -> `lab` "Light yours": fine.

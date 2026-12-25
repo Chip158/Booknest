@@ -1,0 +1,153 @@
+open 2026-12-28T18:12:00 3.3s
+open at 20.6
+weather ["cloudy","rain","cloudy","drizzle","clear","drizzle","cloudy","rain","cloudy","drizzle","clear","rain","cloudy","cloudy","drizzle","rain","clear","cloudy","cloudy","snow","cloudy","drizzle","cloudy","cloudy","cloudy","cloudy"]
+tap Light 195,661,196,50
+tap Take his hand 263,651,160,45
+tap Take his hand 258,633,160,45
+531s does: Roll a snowball
+tap Roll a snowball 296,669,168,45
+{"clk":"18:27:47","you":[54.4,67.9],"yaw":-3.13,"mode":"walk","in":0,"kr":null,"mo":["stocking shelves for Hank","activity",82.9,-16.9],"d":89.4,"tk":false,"f6":false,"hh":0,"cam":"snw","un":0,"on":0,"arr":2}
+{"w":"","st":"","full":true,"n":2,"q":["kr"],"still":352.9,"since":502,"err":"","wish":["snow",1,1],"at":null,"log":[[1798510363956,"bag 🎁 Mocha opened his present from Mom & D"],[1798510406620,"wish pier"],[1798510704610,"wish snow"]]}
+asks per minute 0:lamp 4+hand 5 | 1: | 2: | 3:q 10 | 4: | 5:hand 5 | 6:q 3 | 7: | 8: | 9: | 10: | 11: | 12: | 13: | 14: | 15:
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v23/two/flow/t/p/y28_sheet3.jpg 62
+18:12:52 +2.0s #bubble "you're so warm. how do you do that" 101,372,232,50
+18:12:56 +2.4s #bubble "okay. now the day can start" 136,358,203,31
+18:13:24 +2.4s #bubble "did you see that? somebody lit one back" 114,352,232,50
+18:13:28 +8.8s .v22tag "💬Mocha" 200,671,110,44
+18:13:33 +0.8s #bubble "oh! it's you" 210,394,92,30
+18:13:39 +0.4s #bubble "reed is still on the pier. ›" 17,372,174,30
+18:13:39 +3.2s .v22tag "🤝Take his hand" 183,624,160,45
+18:13:40 +2.0s #bubble "the big one with the button eye was seen. come with me?" 152,349,221,48
+18:13:43 +3.2s #bubble "good. i only know half the way" 139,367,225,32
+18:13:47 +3.2s #bubble "i'm naming your left hand Gerald" 9,326,232,50
+18:13:48 +0.4s #b9ban "Mocha's House 13 Maple Row" 120,7,148,59
+18:13:58 +1.2s #bubble "what if fog is just shy rain" 154,339,184,30
+18:14:06 +2.8s #bubble "see that door? mystery novels: still a beginner" 11,320,227,49
+18:14:07 +1.2s #b9ban "Downtown Main Street and the shops" 108,7,172,59
+18:14:09 +2.4s #bubble "after you. no, with you" 52,344,171,32
+18:14:14 +0.8s #b9ban "Rain City Records open till 8pm" 105,7,178,59
+18:14:15 +1.6s #b9ban "Drizzle & Bean Café open till 7pm" 94,12,200,60
+18:14:17 +0.4s #b9ban "open till 7pm" 149,12,91,33
+18:14:18 +2.4s #bubble "Juniper draws hearts in the foam. she says they're blobs" 152,318,221,48
+18:14:22 +2.0s #b9ban "Waterfront Promenade a quiet spot" 84,8,221,59
+18:14:29 +2.0s #bubble "here it is. thank you for walking me" 61,331,221,48
+18:14:33 +105.4s .v22tag "💬Mocha" 237,705,110,44
+18:14:37 +2.4s #bubble "there he is. he has not moved since it got dark" 124,481,221,48
+18:14:48 +2.0s #bubble3 "sit. or stand. she does not mind either" 14,477,221,48
+18:14:57 +2.8s #bubble "she only comes when nobody says her name. so i won't" 124,492,221,48
+18:15:27 +1.2s #bubble "gus left his rod by the rail, over there. ›" 127,483,217,47
+18:15:28 +2.8s #bubble "we could also catch nothing" 132,509,205,31
+18:15:32 +3.6s #bubble "i was going to say something. it was mostly just hi" 119,490,232,50
+18:16:17 +7.6s #bubble "soup or toast?" 163,497,113,30
+18:16:48 +8.0s .v22tag "💬Mocha" 147,675,110,44
+18:17:12 +7.6s .v22tag "💬Mocha" 255,711,110,44
+18:17:28 +0.0s #bubble "oh, that part" 164,424,99,30
+18:17:37 +8.0s .v22tag "💬Mocha" 69,642,110,44
+18:17:57 +1.6s #bubble3 "oh, hello!" 95,512,84,32
+18:18:10 +0.4s #bubble "…" 165,529,33,30
+18:18:32 +3.6s #bubble "i have been saving my best idea for this snow. come with me?" 132,320,232,68
+18:18:32 +4.0s .v22tag "🤝Take his hand" 192,714,160,45
+18:18:36 +2.8s #bubble "hold on tight. i drift" 183,356,148,32
+18:18:42 +4.4s #bubble "oh! a busker was playing guitar on the waterfront. here!" 93,317,214,46
+18:18:43 +0.8s #b9ban "Waterfront Promenade a quiet spot" 85,6,219,59
+18:18:48 +2.0s #b9ban "open till 7pm" 149,12,91,33
+18:18:52 +2.8s #bubble "oh! a guitar pick at rain city records. in there!" 113,325,225,48
+18:18:52 +1.2s #b9ban "open till 8pm" 146,7,96,33
+18:19:02 +1.6s #bubble "i can see your breath. i can't see mine. rude" 9,321,230,50
+18:19:04 +2.4s #bubble "don't let go at the crossing. that's the rule" 9,318,232,50
+18:19:14 +2.0s #bubble "i counted your fingers. all there" 132,346,219,30
+18:19:21 +0.4s #b9ban "Maple Row home sweet home" 133,6,123,59
+18:19:23 +1.2s #bubble "if this street had a smell, what is it?" 14,336,221,48
+18:19:24 +3.6s #bubble "we're here! that was a good walk" 27,337,229,49
+18:19:30 +0.8s .v22tag "💬Mocha" 66,739,110,44
+18:19:31 +104.2s .v22tag "⛄Roll it" 182,767,102,44
+18:19:33 +4.0s #bubble "you do the big one. i do the head. i am very good at heads" 23,395,232,50
+18:19:33 +91.0s .v22tag "💬" 148,755,37,37
+18:19:45 +1.2s #bubble "just walk. it does the rest" 50,408,176,30
+18:21:07 +8.0s .v22tag "💬" 155,692,38,38
+18:21:29 +3.2s #bubble "a yawn went past. i caught it" 108,421,212,31
+18:21:33 +4.1s .v22tag "❄️Roll a snowball" 211,646,168,45
+18:21:35 +2.1s .v22tag "💬" 102,634,38,38
+    18:12:09 M oh hi! (not shown)
+    18:12:43 M hi hi! there is somebody new on maple row 
+    18:12:43 toast 🎁 Mocha opened his present from Mom & Dad: a red holiday hat with a pom-pom, a snow globe with a tiny lighthouse inside and 25 coins 
+    18:12:44 ~ ooh, Snowglobe 📻 (not shown)
+    18:12:46 ~ boo-doo-doo ♪ (not shown)
+    18:12:47 M someone moved into the log cabin across the street ✨ the windows are all warm (not shown)
+    18:12:50 M (reads the mailbox) Sam… so THAT'S his name! (not shown)
+    18:12:50 M Sam!! 
+    18:12:51 ~ hello, chair. hello, other chair (not shown)
+    18:12:51 M this one is ours. you do it. i'll hold my breath (not shown)
+    18:12:52 M you're so warm. how do you do that 
+    18:12:55 M okay. now the day can start 
+    18:13:01 toast 📰 Jot left the Rain City Gazette in your mailbox · Neighbor Dividend +21 🪙 
+    18:13:01 M i think i have a new hobby: mystery novels. nobody told me to. i just… really like it. ✨ 
+    18:13:08 ~ that chimney is telling a long story 
+    18:13:23 M did you see that? somebody lit one back 
+    18:13:31 M oh! it's you 
+    18:13:37 M getting better at perfecting the nap! (level 2) ✨ …and 4 more things! (not shown)
+    18:13:37 M reed is still on the pier. the big one with the button eye was seen. come with me? 
+    18:13:42 M did you SEE that? yellow! it lives at the end of Maple Row (not shown)
+    18:13:42 M good. i only know half the way 
+    18:13:47 M i'm naming your left hand Gerald 
+    18:13:56 M what if fog is just shy rain 
+    18:14:04 M see that door? mystery novels: still a beginner 
+    18:14:09 M after you. no, with you 
+    18:14:10 basil how do you spell delicious? 
+    18:14:16 M Juniper draws hearts in the foam. she says they're blobs 
+    18:14:23 M oop! (not shown)
+    18:14:27 ~ let's see… (not shown)
+    18:14:27 M here it is. thank you for walking me 
+    18:14:31 M the other day, i checked my mailbox and found a package from Mom and Dad! ✨ (not shown)
+    18:14:35 M there he is. he has not moved since it got dark 
+    18:14:39 ~ today feels like a soup day (not shown)
+    18:14:46 reed sit. or stand. she does not mind either 
+    18:14:54 M oh! hi 👋 (not shown)
+    18:14:55 M she only comes when nobody says her name. so i won't 
+    18:15:13 M the other day, i checked my mailbox and found a package from Mom and Dad! inside: a postcard of the lighthouse at sunset. ✨ (not shown)
+    18:15:25 M gus left his rod by the rail, over there. we could also catch nothing 
+    18:15:31 ~ i was going to say something. it was mostly just hi 
+    18:15:52 ~ mhm (not shown)
+    18:16:01 M the other day, i checked my mailbox: a big box from Mom and Dad that says "DO NOT OPEN UNTIL CHRISTMAS MORNING!" i shook it a tiny bit. ✨ (not shown)
+    18:16:16 M soup or toast? 
+    18:16:16 ~ a boat went by with one light on. good night, boat (not shown)
+    18:16:33 M my dream came true: i read Mabel's whole shelf. i kept a bookmark Mabel pressed a fern into. ✨ (not shown)
+    18:17:01 ~ oh good. you're still here (not shown)
+    18:17:26 ~ oh, that part 
+    18:17:55 reed oh, hello! 
+    18:17:56 ~ 3 days until new year's eve! 🥂 (not shown)
+    18:18:08 ~ … 
+    18:18:31 M i have been saving my best idea for this snow. come with me? 
+    18:18:36 M hold on tight. i drift 
+    18:18:41 M oop! (not shown)
+    18:18:41 M oh! a busker was playing guitar on the waterfront. here! 
+    18:18:50 M oh! a guitar pick at rain city records. in there! 
+    18:18:51 basil heavier than it looks. like me 
+    18:19:00 M i can see your breath. i can't see mine. rude 
+    18:19:04 M don't let go at the crossing. that's the rule 
+    18:19:07 M oop! (not shown)
+    18:19:12 M i counted your fingers. all there 
+    18:19:21 M if this street had a smell, what is it? 
+    18:19:24 ~ fresh air (not shown)
+    18:19:24 M we're here! that was a good walk 
+    18:19:32 M you do the big one. i do the head. i am very good at heads 
+    18:19:37 ~ two of us. that's nearly a crowd (not shown)
+    18:19:43 M just walk. it does the rest 
+    18:19:54 M hi!! 👋 (not shown)
+    18:20:40 ~ somebody left one glove on the fence. it's waving (not shown)
+    18:21:29 ~ a yawn went past. i caught it 
+    18:21:34 ~ hm, no (not shown)
+    18:22:21 ~ maybe… (not shown)
+    18:22:22 ~ i have nowhere to be. i'm very good at it (not shown)
+    18:23:06 ~ i really like cozy things (not shown)
+    18:23:45 ~ a bus shelter is just a very small house (not shown)
+    18:23:47 ~ hello, apples (not shown)
+    18:24:26 ~ my phone is so cute 📱 (not shown)
+    18:25:00 ~ tidy (not shown)
+    18:25:19 ~ i dusted a shelf by floating past it (not shown)
+    18:26:13 ~ reading. i could do it all day (not shown)
+    18:26:40 ~ hm hm hm (not shown)
+    18:27:12 ~ the bells went ding. i went ding back (not shown)
+save s_y28 73840
+errs 0 
+(73.5s)

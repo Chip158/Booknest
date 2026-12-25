@@ -1,0 +1,6 @@
+await boot({hour:20.2,date:'2027-01-09'});await ev('{let i=0;const L=["coho","ling"];fishPick=()=>L[i++%2]};1');
+const btn=async t=>{const b=JSON.parse(await ev(`JSON.stringify((()=>{const b=[...document.querySelectorAll('#fshO button')].find(b=>b.textContent.startsWith('${t}')&&b.getBoundingClientRect().width>0);if(!b)return null;const r=b.getBoundingClientRect();return[r.x+r.width/2,r.y+r.height/2]})())`));if(!b)return log('no button',t);await tap(b[0],b[1]);await wt(250);log('pressed',t,b.map(Math.round))};
+const s=()=>ev('JSON.stringify([FSH.on,FSH.ph,S.you.day.fish,document.querySelector("#fshK")&&document.querySelector("#fshK").classList.contains("on"),document.body.className,FSH.err])');
+await go(-101.6,69,1.57);await sim(1.5);await ev('FSH.start({r:FSH.RODS[10],force:1});1');await sim(2.4);
+for(const t of ['Back he','Keep']){await cast(1);await want(t==='Keep'?'ling':'coho');await sim(.8);await fight(1);await sim(1.9);log(await s());await btn(t);await sim(.2);log(await s());if(t==='Keep'&&(await ev('FSH.ph==="hold"'))==='true')await btn('Back he');await sim(2.4);log(await s())}
+await btn('Pack up');await sim(.8);log(await s());await wt(400);await fgrab();await fend('e9-rod',1);log(await ev('[SNW.err,FSH.err,FL.err,EYE.err,V21.err]'));

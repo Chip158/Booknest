@@ -1,0 +1,237 @@
+open 2027-01-03T18:36:00 12.6s
+open at 20.6
+tap Light 195,661,196,50
+tap Take his hand 127,626,160,45
+108s does: Sing something
+tap Sing something 234,687,174,45
+217s does: Roll a snowball
+tap Roll a snowball 214,681,167,45
+258s does: One more, for on top
+tap One more, for on top 131,697,207,46
+tap Take his hand 133,605,160,45
+tap Take his hand 126,706,160,45
+stuck at -32.5 8.0 to [-30,9]
+stuck at -32.5 8.0 to [-30,6.6]
+stuck at -48.9 6.8 to [-27.7,4.3]
+stuck at -48.9 6.8 to [-24,4]
+{"clk":"18:51:54","you":[60.5,50.9],"yaw":2.24,"mode":"walk","in":0,"kr":null,"mo":["coming over to say hello","travel",43.9,14],"d":40.5,"tk":false,"f6":false,"hh":0,"cam":null,"un":0,"on":0,"arr":2}
+{"w":"","st":"","full":false,"n":4,"q":[],"still":3.9,"since":281,"err":"","wish":["cafe",1,1],"at":"cafe","log":[[1799030240403,"wish openmic"],[1799030266249,"bag 🎤 Open Mic at Rain City Records, until "],[1799030335741,"bag 🎤 6 🪙 in your hood. Nobody saw who"],[1799030515857,"wish snow"],[1799030818565,"wish cafe"],[1799030834329,"bag 🪵 driftwood · Big driftwood logs can ro"]]}
+asks per minute 0:lamp 4+hand 5 | 1: | 2: | 3: | 4: | 5:hand 5+q 10 | 6:q 9 | 7: | 8: | 9: | 10:hand 5 | 11: | 12: | 13: | 14: | 15:
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v23/two/flow/t/p/j03_sheet1.jpg 61
+18:37:00 +1.6s #bubble "*squish* …there" 42,357,131,32
+18:37:04 +2.4s #bubble "right. where was i. oh yes. here. with you" 133,320,224,48
+18:37:22 +2.8s #bubble "same time tomorrow?" 17,369,166,32
+18:37:32 +2.8s #bubble "somebody is singing. it is brave. come with me?" 35,319,232,50
+18:37:32 +3.2s .v22tag "🤝Take his hand" 24,619,160,45
+18:37:36 +3.6s #bubble "last time we walked to Lantern Square. i remember" 14,315,232,50
+18:37:41 +3.6s #bubble "if you swing it a little… yes. like that" 9,320,232,50
+18:37:41 +1.2s #b9ban "Mocha's House 13 Maple Row" 119,10,151,60
+18:37:45 +2.4s #bubble "red looks good on us" 194,324,161,31
+18:37:53 +4.0s #bubble "see that door? gingerbread evening with wendell" 149,292,232,50
+18:38:00 +1.2s #b9ban "Downtown Main Street and the shops" 108,9,173,59
+18:38:02 +0.8s #bubble "stripes! only the white ones. go" 94,327,226,31
+18:38:06 +1.6s #b9ban "Rain City Records open till 9pm" 104,11,180,60
+18:38:07 +2.8s #bubble "oh, already? i'd have gone around the block" 9,308,232,50
+18:38:12 +1.2s #bubble3 "there's always a big half" 196,421,184,32
+18:38:12 +0.4s .v22tag "💬Mocha" 244,685,110,44
+18:38:13 +7.6s .v22tag "🎤Sing something" 106,738,176,46
+18:38:15 +5.2s .v22tag "💬" 170,734,38,38
+18:38:16 +2.8s #bubble "you could sing. i would clap. nobody hears it, but i would" 75,406,227,49
+18:38:21 +19.7s .v22tag "💬Mocha" 147,680,110,44
+18:38:27 +2.0s #bubble "whoever that is, they are brave. or cold. or both" 73,386,231,50
+18:38:41 +0.4s .v22tag "🎤Sing something" 147,664,174,45
+18:38:41 +0.0s .v22tag "💬" 170,729,38,38
+18:39:00 +2.0s #bubble "i hummed along. you may have felt a draft" 9,420,231,50
+18:39:04 +0.4s .v22tag "🎤" 199,780,38,38
+18:39:05 +4.0s .v22tag "🎤Sing something" 131,776,173,45
+18:39:10 +0.8s .v22tag "🎤" 199,780,38,38
+18:39:11 +2.0s .v22tag "🎤Sing something" 131,776,174,45
+18:39:13 +0.8s .v22tag "🎤" 199,780,38,38
+18:39:14 +0.4s .v22tag "🎤Sing something" 131,763,174,45
+18:39:15 +1.2s .v22tag "🎤" 199,780,38,38
+18:39:17 +1.6s .v22tag "🎤Sing something" 131,776,174,45
+18:39:19 +1.2s .v22tag "🎤" 199,780,38,38
+18:39:20 +1.6s .v22tag "🎤Sing something" 131,763,174,45
+18:39:22 +0.8s .v22tag "🎤" 199,780,38,38
+18:39:24 +2.8s .v22tag "🎤Sing something" 131,776,174,45
+18:39:27 +1.2s .v22tag "🎤" 199,780,38,38
+18:39:28 +0.4s .v22tag "🎤Sing something" 131,776,174,45
+18:39:29 +1.2s .v22tag "🎤" 199,780,38,38
+18:39:31 +1.6s .v22tag "🎤Sing something" 131,763,174,45
+18:39:33 +0.8s .v22tag "🎤" 199,780,38,38
+18:39:34 +0.8s .v22tag "🎤Sing something" 131,776,174,45
+18:39:35 +0.8s .v22tag "🎤" 199,780,38,38
+18:39:36 +0.8s .v22tag "🎤Sing something" 131,763,174,45
+18:39:38 +0.8s .v22tag "🎤" 199,780,38,38
+18:39:39 +0.4s .v22tag "🎤Sing something" 131,763,174,45
+18:39:40 +1.2s .v22tag "🎤" 199,780,38,38
+18:39:41 +1.6s .v22tag "🎤Sing something" 131,763,174,45
+18:39:43 +0.8s .v22tag "🎤" 199,780,38,38
+18:39:44 +0.8s .v22tag "🎤Sing something" 131,776,174,45
+18:39:46 +1.6s .v22tag "🎤" 199,780,38,38
+18:39:54 +0.4s #bubble3 "I walked past my own shop. it looks nice from here" 46,340,225,48
+18:39:56 +0.4s .v22tag "💬Mocha" 269,590,111,44
+18:40:00 +1.2s .v22tag "🎤Sing something" 176,658,174,45
+18:40:02 +0.8s .v22tag "💬Willa" 280,594,102,46
+18:40:30 +0.0s .v22tag "❄️Roll a snowball" 130,659,167,45
+18:40:30 +0.0s #uiGo "Go to Mocha out in town" 61,261,126,51
+18:40:49 +9.2s .v22tag "⛄Roll it" 50,582,101,44
+18:41:11 +0.0s .v22tag "❄️One more, for on top" 26,676,207,46
+18:41:26 +0.8s #b9ban "open till 7pm" 146,11,96,34
+18:41:54 +8.4s .v22tag "💬Willa" 22,653,98,44
+18:42:03 +4.0s .v22tag "🤝Take his hand" 147,738,160,45
+18:42:05 +2.0s #bubble "the snow is the good kind tonight. it squeaks. come with me?" 50,307,231,68
+18:42:07 +2.8s #bubble "best way to go anywhere" 42,344,190,32
+18:42:12 +4.4s #bubble "pippin let me choose which loaf goes in the window" 9,307,232,50
+18:42:17 +3.6s #bubble "your red umbrella! i knew it was for this" 9,311,232,50
+18:42:25 +8.8s #bubble "do you ever walk without going anywhere?" 87,303,211,45
+18:42:32 +1.2s #b9ban "Maple Row home sweet home" 131,12,126,60
+18:42:35 +0.4s #bubble "one landed on my face and stayed. i don't melt things" 9,297,232,50
+18:42:36 +3.6s #bubble "here it is. thank you for walking me" 19,310,232,50
+18:42:41 +0.4s .v22tag "💬Mocha" 63,682,110,44
+18:42:41 +0.4s .v22tag "❄️" 187,731,38,38
+18:42:42 +8.8s .v22tag "❄️Roll a snowball" 25,639,176,47
+18:42:42 +9.2s .v22tag "💬" 149,689,37,37
+18:42:45 +2.8s #bubble "you do the big one. i do the head. i am very good at heads" 54,367,227,49
+18:42:51 +85.0s .v22tag "💬Mocha" 144,712,116,46
+18:42:55 +2.0s #bubble "just walk. it does the rest" 82,637,171,29
+18:43:31 +7.2s #bubble "are you a morning person?" 72,636,192,30
+18:44:54 +2.0s #b9ban "Lantern Square the heart of town" 117,7,154,59
+18:44:57 +0.0s #b9ban "Puddle & Crumb Bakery closed · opens at 6am" 74,8,240,59
+18:44:57 +2.4s #b9ban "Beeswax Candles Honey is minding the stall · hand-dipped beeswax candles" 11,62,367,76
+18:45:02 +8.8s .v22tag "🪑Sit" 281,648,81,43
+18:45:23 +2.0s #toast "🔒 Closed, opens at 6am" 97,71,194,33
+18:45:24 +2.4s #b9ban "closed · opens at 8am" 117,7,154,33
+18:45:44 +2.0s #toast "🔒 Closed, opens at 8am" 97,63,194,33
+18:45:44 +2.4s #b9ban "Puddle & Crumb Bakery closed · opens at 6am" 75,8,239,59
+18:45:48 +2.0s #b9ban "Lantern Square" 117,8,155,41
+18:45:50 +1.6s #b9ban "Drizzle Threads open till 7pm" 115,12,158,60
+18:45:52 +2.4s #b9ban "Roasted Chestnuts Dale is minding the stall · warm paper cones of chestnuts" 10,64,370,76
+18:45:56 +2.4s #b9ban "Town Hall" 142,7,104,41
+18:46:22 +0.4s #bubble3 "i have no comment about who swept this" 145,299,221,48
+18:46:23 +0.4s .v22tag "💬Bea" 83,734,88,43
+18:46:24 +0.0s #bubble3 "i have no comment about who swept this" 138,262,230,50
+18:46:24 +0.4s .v22tag "💬Gus" 281,651,93,45
+18:46:25 +0.4s .v22tag "💬Bea" 54,780,90,44
+18:46:25 +1.2s .v22tag "💬Gus" 194,683,94,46
+18:46:27 +1.6s .v22tag "🚋Wait for the tram" 193,677,189,48
+18:46:29 +0.8s .v22tag "💬Bea" 291,568,88,43
+18:46:30 +0.4s #b9ban "Waterfront piers, ferries and gulls" 119,8,150,59
+18:46:31 +2.8s #b9ban "Waterfront Promenade a quiet spot" 82,12,224,60
+18:46:56 +2.0s #toast "🪵 Driftwood · new sticker! 📚 +4" 69,70,250,33
+18:46:59 +6.0s #toast "Big driftwood logs can roll in the waves, so beachcombers stay off logs at the waterline." 15,72,358,51
+18:47:05 +3.6s #toast "🍀 A lucky find (the fountain wish): +3 🪙" 43,71,303,33
+18:47:10 +2.8s #bubble "one warm cup. two if they are small. come with me?" 67,326,231,50
+18:47:10 +3.2s .v22tag "🤝Take his hand" 103,564,160,45
+18:47:13 +2.8s #bubble "oh! your hand is so warm" 37,358,190,32
+18:47:19 +2.8s #bubble "that pigeon owes me an apology" 9,280,232,50
+18:47:19 +0.8s #b9ban "Waterfront Promenade a quiet spot" 84,7,220,59
+18:47:23 +1.6s #b9ban "Drizzle & Bean Café open till 7pm" 95,10,199,60
+18:47:27 +2.0s #bubble "my hand is going back to work now. it had a nice time" 13,307,231,50
+18:47:27 +1.2s #b9ban "Drizzle & Bean Café Juniper & Mocha are in · open till 7pm · ✨ first visit" 30,61,329,59
+18:47:31 +95.4s .v22tag "💬Mocha" 268,596,110,44
+18:47:31 +95.0s .v22tag "🛍" 264,436,38,38
+18:47:35 +2.8s #bubble "you could draw something in the milk. i always get a cloud" 149,358,232,50
+18:47:45 +1.6s #bubble "people go by like a very slow film" 151,356,227,49
+18:47:57 +2.0s #bubble "is the tray okay?" 143,370,130,31
+18:48:00 +2.4s #bubble "you're a very good wall" 160,379,178,32
+18:48:47 +1.6s #bubble3 "sit anywhere~ the window seat just got warm" 111,275,221,48
+18:49:08 +2.0s #b9ban "Drizzle & Bean Café open till 7pm" 95,9,198,59
+18:49:08 +0.0s #bubble3 "keep walking. slower. that is ice" 157,253,214,46
+18:49:10 +6.0s .v22tag "🚪Go in" 11,643,98,44
+18:49:20 +0.4s .v22tag "💬Krampus" 102,739,127,44
+18:49:21 +2.0s #b9ban "Waterfront Promenade a quiet spot" 84,7,220,59
+18:49:42 +0.4s .v22tag "💬Clem" 97,694,98,44
+18:49:53 +6.8s .v22tag "❄️Roll a snowball" 106,651,168,45
+18:50:11 +2.4s #b9ban "Waterfront Promenade a quiet spot" 84,8,221,59
+18:50:11 +0.4s .v22tag "💬Clem" 7,566,98,44
+18:50:14 +1.2s #b9ban "Salmon Street Market closed · opens at 8am" 88,8,212,59
+18:50:15 +2.4s #b9ban "Rain City Records open till 9pm" 104,12,181,60
+18:50:38 +1.2s #b9ban "Rainy Day Books open till 8pm" 111,6,166,59
+18:50:39 +0.8s #b9ban "open till 8pm" 148,12,93,33
+18:51:01 +2.0s #b9ban "Rain City Cinema open till 11pm" 107,9,175,59
+18:51:29 +10.0s .v22tag "❄️Roll a snowball" 46,657,168,45
+18:51:45 +2.4s #b9ban "Maple Row home sweet home" 132,8,124,59
+    18:36:18 M oh hi! (not shown)
+    18:36:52 M there you are! there's a pigeon who rides the ferry 
+    18:36:59 ~ ahh 
+    18:36:59 M you're here! i didn't touch it 
+    18:36:59 M Sam!! 
+    18:37:00 M *squish* …there 
+    18:37:03 M right. where was i. oh yes. here. with you 
+    18:37:10 toast 📰 Jot left the Rain City Gazette in your mailbox · Neighbor Dividend +21 🪙 
+    18:37:13 ~ i really like a good mystery 
+    18:37:21 M same time tomorrow? 
+    18:37:31 M somebody is singing. it is brave. come with me? 
+    18:37:36 M last time we walked to Lantern Square. i remember 
+    18:37:41 M if you swing it a little… yes. like that 
+    18:37:45 M red looks good on us 
+    18:37:46 toast 🎤 Open Mic at Rain City Records, until 8:30pm 
+    18:37:53 M see that door? gingerbread evening with wendell 
+    18:37:56 gus half? 
+    18:37:59 bea half 
+    18:38:00 M stripes! only the white ones. go 
+    18:38:03 gus the big half? 
+    18:38:05 M that star is following us. let it 
+    18:38:06 ~ ooh, what's playing (not shown)
+    18:38:06 M oh, already? i'd have gone around the block 
+    18:38:06 bea there's no big half 
+    18:38:10 gus there's always a big half 
+    18:38:14 M you could sing. i would clap. nobody hears it, but i would 
+    18:38:19 ~ i know this corner. i like this corner (not shown)
+    18:38:25 M whoever that is, they are brave. or cold. or both 
+    18:38:55 toast 🎤 6 🪙 in your hood. Nobody saw who 
+    18:38:56 basil louder than the rain. that is the whole job 
+    18:38:59 M i hummed along. you may have felt a draft 
+    18:39:07 ~ a week ago today: decided my dream: to make my house feel like me (not shown)
+    18:39:50 M oop! 
+    18:39:55 ~ today i'd like to learn more about reading (not shown)
+    18:40:43 ~ cooking. i could do it all day 
+    18:41:45 ~ a bus shelter is just a very small house 
+    18:42:02 M the snow is the good kind tonight. it squeaks. come with me? 
+    18:42:07 M best way to go anywhere 
+    18:42:12 M pippin let me choose which loaf goes in the window 
+    18:42:17 M your red umbrella! i knew it was for this 
+    18:42:25 M do you ever walk without going anywhere? 
+    18:42:35 M one landed on my face and stayed. i don't melt things 
+    18:42:35 ~ la la (not shown)
+    18:42:36 M here it is. thank you for walking me 
+    18:42:43 M you do the big one. i do the head. i am very good at heads 
+    18:42:48 ~ my phone is so cute 📱 (not shown)
+    18:42:54 M just walk. it does the rest 
+    18:43:29 M are you a morning person? 
+    18:43:29 ~ i had a thought. it was round. it rolled off (not shown)
+    18:44:35 ~ there's a whole tree in that window. indoors! i love people 
+    18:45:22 toast 🔒 Closed, opens at 6am 
+    18:45:40 ~ hi dog! hi other dog! 
+    18:45:43 toast 🔒 Closed, opens at 8am 
+    18:45:50 tamarack bells are so people can find me. don't tell them. 
+    18:46:21 krampus i have no comment about who swept this 
+    18:46:38 ~ there's wrapping paper in the wind. it's having the best day 
+    18:46:55 toast 🪵 driftwood · new sticker! 📚 +4 · Big driftwood logs can roll in the waves, so beachcombers stay off logs at the waterline. 
+    18:46:55 toast 🍀 a lucky find (the fountain wish): +3 🪙 
+    18:46:58 ~ here we are 
+    18:46:58 M found you. you are very good at being somewhere 
+    18:47:08 M the driftwood! i love that you notice things too 
+    18:47:09 M one warm cup. two if they are small. come with me? 
+    18:47:13 M oh! your hand is so warm 
+    18:47:14 toast 🪵 driftwood · Big driftwood logs can roll in the waves, so beachcombers stay off logs at the waterline. 
+    18:47:18 M that pigeon owes me an apology 
+    18:47:25 M oop! (not shown)
+    18:47:25 M my hand is going back to work now. it had a nice time 
+    18:47:33 M you could draw something in the milk. i always get a cloud 
+    18:47:38 ~ is it quiet, or are we just good at it? (not shown)
+    18:47:44 M people go by like a very slow film 
+    18:47:55 M AAH! 
+    18:47:57 M is the tray okay? 
+    18:47:59 M you're a very good wall 
+    18:48:39 ~ being small is mostly looking up (not shown)
+    18:49:08 krampus keep walking. slower. that is ice 
+    18:49:25 ~ it's warm enough in here to think slowly 
+    18:50:07 ~ somebody wrote a whole letter at that table. i can feel it 
+    18:50:49 ~ if i were a teapot i'd be a round one 
+    18:51:28 ~ busy today 
+    18:51:47 ~ i like a room with a lamp that's on for no reason 
+save s_j03 89180
+errs 0 
+(268.5s)

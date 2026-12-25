@@ -1,0 +1,1 @@
+await boot({hour:21,date:'2026-12-31',dsf:1.5,wait:2000});for(const y of [1.57,1.2,2.0]){await go(-57.2,20.6,y);await sim(3);await fgrab()}log(await ev("JSON.stringify([FLX.L.filter(p=>p.tree&&p.on).map(p=>[+p.x.toFixed(1),+p.z.toFixed(1),p.k,p.op]),camera.position.toArray().map(v=>+v.toFixed(1)),SNW.err,FL.err||0])"));await fend('v1',3);

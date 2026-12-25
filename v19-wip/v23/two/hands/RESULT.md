@@ -1,0 +1,31 @@
+# Card "hands", second round: snow people and the rod
+
+`edits.py`, `src/1-snow.js`, `src/2-fish.js`. Order as before (after look, rooms, body, air; before lamp). Top level: `SNW`, `FSH`.
+
+## New in the snow
+1. **The furrow is a groove, not a strap.** A picture of the ground round him (40 x 40 units, 320 points) remembers how deep and how high the snow is; it multiplies what is under it, so day, dusk, lamps and shadows go on in it. The deeper one counts where two cross: they melt. It breaks off on bricks. One draw, no new program.
+2. **The picture of the face looks from the free side:** sun on his face, few bushes and trees before the lens, room for all three. What still stands in it (bushes, garden beds) turns to air (`flPeel`, id `lens:snw`). Passers-by between lens and snow person are not drawn for that moment. Lens a little further back: Mocha's whole face is in it.
+3. **Night:** the light of his lantern stands in front of the work while the face is made (`LUM.U.tlM[1]`, borrowed in `b8Frame`, given back softly). Snow, scarf and faces are warm, the town behind stays blue.
+4. **In the hand:** the ball grows in small pats (it gives, a puff, 7 ms of vibration), crunches in the rhythm of steps instead of nine times a second, rolls round bushes instead of through them. At full size he puffs and lets go: that says "now the next one". The second ball is never a pea on a melon (at least .58 of the first, it grows while it hops up).
+5. The paper disc under every snow person is gone, he presses the snow himself. "Fix ... up" waits forty seconds after he is done and hangs at his foot, not over his face.
+6. A tree that turns to air takes its white twigs, the foot of its trunk and the coloured holiday lights wound round it with it (slivers and lights hung in the air, a black ring stood in the snow). In all pictures, not only these.
+7. "Roll a snowball" no longer on terraces that lie on a lawn, nor on the lookout (asks the lawn map of `look` and the height).
+8. While Mocha is on a journey trees and posts before the lens fold away again (one word in the old `flPeels`).
+
+9. The tag "One more, for on top" comes anywhere on the lawn once a big ball lies there (doors and passers-by kept it away), and also near the lamp that waits to be lit (`body.snwwk`, see the note to nye). It stays behind the lamp's own button.
+10. The way of the ball is pressed only where he is near: nothing of it is painted at the start.
+
+## Rod
+- Passers-by keep out of the picture while he fishes: three units round him and before the lens (asked for by flow).
+- He keeps the rod in both hands when the rain puts his hood up in the middle of it (his clothes are made anew, the pose was lost).
+- No bubble of a passer-by over his face while he holds a fish up.
+- **The old ring fishing is out of the page** (nothing could reach it any more): `fishOv`, `fishSafe`, `fishRing`, `fishDown`, `fishFrame`, its CSS, its camera.
+
+## Old lines changed (all in edits.py, each fits once)
+As before, plus: `live=!IN.on&&G.mode!=='trip'` in `flPeels`; the old fishing functions, their CSS, `I5KEEP` to `fishEnd` wrap; two hooks of `__mocha` (`fishBite`, `fishTap`) are gone.
+
+## Tests (last files, joined with the finished first wave of the others)
+By real touch on the stepped clock, whole snow person: yard 14:10 and at dusk Dec 29 16:36, lake park 11:12, lawn behind the Fogwell 15:00 in rain, shorter at 19:10 and 19:50. Rod by touch: ferry dock 15:12 (chinook, perch), end of Otter Row 20:18 (herring, lingcod), market steps in rain (quillback, perch), Otter Row at sunset (perch): seven fish. The bed test: four sides, he slides along, never on it. `dup.js` "done 1", `tdz.js` the same four lines.
+Not proven: a phone, sound and vibration, real time with these files.
+
+**Late fixes (21:00 UTC).** Needles and leaves that are ready only after a tree has already turned to air go with it at once (they hung there without the tree when he started beside one). The holiday lights of a tree are written down once per mesh and from a clean copy (`m.userData.yl0`): an entry that was there twice would have kept them away for good; measured with `two/winter/t/x1.js`: no light missing after folding and unfolding at seven places. A snowball glows a little at night (it was a dark stone beside the lit snow).

@@ -1,0 +1,3 @@
+// node dn.js DIR date hour : draws in five views, with or without the card
+const {run}=require('./rig');const [dir,date,hour]=process.argv.slice(2);
+run({dir,hour:+hour,date,w:390,h:844,dsf:1},async R=>{await R.ev(`WEATHER.kind='snow';WEATHER.t=9999;try{KR.metNow&&KR.metNow()}catch(e){};1`);for(const [x,z,y,n] of [[-14,4.5,1.57,420],[-31,36,2.6,420],[-33,35,3.7,300],[-30,24,3.14,300],[43.6,61.9,0,300]])console.log(x,z,await R.ev(`__mocha.you(${x},${z});YOU.yaw=${y};__mocha.cam({yaw:${y},tx:${x},tz:${z}});CTL.h=${y};CTL.oy=CTL.oyc=0;stp(${n});settle(2)`),await R.ev(`JSON.stringify([GFX.calls,Math.round(GFX.tris/1000),renderer.info.programs.length])`))});

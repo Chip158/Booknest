@@ -1,0 +1,26 @@
+# RESULT, card `rooms`, second round
+Files: `edits.py`, `1-light.js`, `2-rooms.js`, `3-more.js`, new `4-home.js`, `light.glsl`. Pictures `f/`.
+
+## Changed
+1. **Faces after dark** a third brighter, closed shops a little lighter: his face is clear in every shop at 21:00 (`f/faces-21h.jpg`).
+2. **Keepers** look up and nod once, about 1.7 s after he has come in.
+3. **Fogwell: somebody is at home.** A doorway with a curtain in every flat. Who is in and awake moves behind it as a shadow with his own ears or horns (reads, dances, stretches, stirs at supper time, walks past); who sleeps has a small night light; is a whole floor out, a cat waits behind one curtain. One picture for three flats, one draw, no program. Flats with somebody in have more light.
+   The plate of the lift moved to his right thumb: it lay over the best corner.
+4. **Roof:** the water tower steps aside when it stands between lens and him. The little house over the stairs was open towards the lens and looked like a black table: it has a wall and a snow roof.
+5. **Price tags** never lie over him or Mocha: they hang above the head (note from `flow`).
+6. **Town hall:** two rugs and the doormat lay over each other: one runner now.
+7. **Fewer draws:** pieces with the same material become one mesh (`fuse`). B12 without Mocha 73 -> 63 draws, with him 100 to 104 -> 96. **Still over the limit of 80**: Mocha with his winter clothes alone is about 27 pieces, and those are not mine.
+8. The old glass wedges and their dust are taken out (dead since the first wave).
+
+## For the joiner
+`X.look` sets `X.hk` (keeper) and `X.nod`. `__rdh.st(floor,i)` says who is at home. `FLX` entry `lens:tank` is ticked by this card (`lamp:1`).
+
+## Tested
+On the final files (joined with `speed` and `look`, which were READY by then): Dec 28 18:00, Dec 31 23:58, Jan 6 rain, Apr 20 17:30, Jul 20 14:00 new game, Jan 12 19:00 B12: 0 errors, three to five rooms each, programs 78 to 81. Rooms 28 to 77 draws, B12 96. `dup.js` done 1, `tdz.js` four known lines.
+
+## Still wrong, not proven
+- B12 with Mocha is over 80 draws.
+- The upper fifth of the picture on the Fogwell floors is dark ceiling.
+- A dancing, stretching or cooking shadow was not caught in a picture: standing, reading, walking off and the cat were.
+- The tank on the roof steps aside in one third of a second: seen before and after, not filmed.
+- No phone, no Safari.

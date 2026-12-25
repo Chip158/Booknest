@@ -1,0 +1,185 @@
+open 2027-01-17T12:00:00 10.5s
+open at 20.6
+weather ["cloudy","rain","cloudy","drizzle","clear","drizzle","cloudy","rain","cloudy","drizzle","clear","rain","cloudy","cloudy","drizzle","rain","clear","cloudy","cloudy","snow","cloudy","drizzle","cloudy","cloudy","cloudy","cloudy"]
+tap Take his hand 272,655,160,45
+today: taps 🎤Open Mic tonight at 6:30am.
+232s does: Roll a snowball
+tap Roll a snowball 231,712,168,45
+tap Take his hand 125,622,160,45
+stuck at -60.2 -6.0 to [-58,-4.3]
+tap Take his hand 87,635,160,45
+700s does: Fly the seaplane
+tap Fly the seaplane 237,703,178,46
+tap Fly home 195,38,100,48
+flies home
+{"clk":"12:15:46","you":[-102,61.6],"yaw":-0.56,"mode":"walk","in":0,"kr":null,"mo":["looking at the yellow plane","activity",-102.5,59.7],"d":2,"tk":false,"f6":false,"hh":0,"cam":null,"un":0,"on":0,"arr":2}
+{"w":"","st":"","full":false,"n":3,"q":[],"still":12.1,"since":248,"err":"","wish":["plane",1,1],"at":"plane","log":[[1800216009163,"bag 💛 Mocha and Rosalind are now friends"],[1800216050530,"wish wheel"],[1800216111890,"bag 💛 Mocha and Sam are now regulars"],[1800216391930,"wish arcade"],[1800216684888,"wish plane"],[1800216713534,"bag 🔹 green sea glass · new sticker! 📚 +4 "]]}
+asks per minute 0:hand 5 | 1: | 2: | 3:today 8 | 4: | 5:hand 2 | 6:hand 3+q 8 | 7: | 8: | 9: | 10:hand 5 | 11: | 12: | 13: | 14: | 15:
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v23/two/flow/t/p/kn_sheet5.jpg 63
+12:00:52 +7.2s .v22tag "💬Mocha" 214,675,110,44
+12:01:00 +4.4s .v22tag "🤝Take his hand" 182,697,167,47
+12:01:01 +1.6s #bubble "the wheel is turning and nobody is in it. ›" 149,319,232,50
+12:01:03 +0.8s #bubble "that is sad for a wheel. come with me?" 149,324,232,50
+12:01:04 +3.6s #bubble "last time we walked to the café. i remember" 146,330,232,50
+12:01:09 +3.6s #bubble "i usually do this street by myself" 10,303,229,49
+12:01:09 +0.4s #b9ban "Mocha's House 13 Maple Row" 119,11,151,60
+12:01:13 +2.4s #bubble "red looks good on us" 22,319,163,32
+12:01:22 +2.4s #bubble "oh! wendell knitted me a scarf. in there!" 106,312,232,50
+12:01:27 +1.2s #b9ban "Downtown Main Street and the shops" 107,12,175,60
+12:01:29 +1.2s #bubble "nobody's coming. we wait anyway. we're polite" 86,307,232,50
+12:01:34 +0.8s #b9ban "Rain City Records open till 9pm" 104,12,181,60
+12:01:35 +0.8s #bubble "i'm naming your left hand Gerald" 9,298,232,50
+12:01:35 +2.4s #b9ban "Drizzle & Bean Café open till 7pm" 94,12,200,60
+12:01:42 +2.8s #b9ban "Waterfront Promenade a quiet spot" 82,12,224,60
+12:01:46 +1.6s #bubble "the wheel goes nowhere and nobody minds" 13,303,232,50
+12:01:48 +3.2s #bubble "here it is. thank you for walking me" 37,314,232,50
+12:01:58 +3.2s #bubble "at the top it stops for a moment. that is the good part" 9,454,232,50
+12:02:09 +2.4s #bubble "i always wave from up there. somebody always waves back. ›" 9,434,232,68
+12:02:12 +2.4s #bubble "it is me, in the water" 9,474,156,32
+12:02:55 +2.4s #bubble "up is slower than down. i'd like it to stay up" 9,458,232,50
+12:03:37 +2.0s #b9ban "Waterfront Promenade a quiet spot" 82,11,224,60
+12:03:41 +0.8s #b9ban "Drizzle & Bean Café open till 7pm" 94,12,200,60
+12:03:43 +0.8s #bubble3 "i only came out to look at the rain. it looks well" 9,306,230,50
+12:03:43 +2.4s #b9ban "Rain City Records open till 9pm" 104,12,181,60
+12:03:52 +3.6s #uiGo "Go to Mocha out in town" 203,400,126,51
+12:03:56 +6.8s #f6card "Sunday, January 17 ✕ 🎤 Open Mic tonight at 6:30am. 📬 6 letters are waiting in your mailbox. ☕ Wren would like a rose. She would " 21,517,348,250
+12:04:33 +3.3s .v22tag "❄️Roll a snowball" 147,689,168,45
+12:04:56 +18.9s .v22tag "⛄Roll it" 14,530,101,44
+12:06:05 +0.4s #bubble "that's nice" 123,404,89,30
+12:06:15 +2.0s #b9ban "Rain City Records open till 9pm" 105,8,178,59
+12:06:35 +2.0s #bubble "found you. you are very good at being somewhere" 146,383,232,50
+12:06:39 +3.2s .v22tag "💬Mocha" 142,687,110,44
+12:06:42 +4.5s .v22tag "🤝Take his hand" 141,684,160,45
+12:06:44 +2.9s #bubble "the arcade is warm and it goes beep. come with me?" 10,328,231,50
+12:06:47 +2.4s #bubble "okay! this way" 117,346,118,32
+12:06:50 +0.4s #b9ban "Drizzle & Bean Café open till 7pm" 95,10,199,60
+12:06:51 +0.8s #b9ban "open till 7pm" 149,10,91,33
+12:06:53 +2.8s #bubble "i folded napkins into little boats for juniper" 149,291,230,50
+12:06:55 +1.2s #b9ban "Waterfront Promenade a quiet spot" 84,8,221,59
+12:06:56 +4.0s #bubble "you brought it! it's big enough, i measured" 149,308,232,50
+12:07:06 +6.4s #bubble "if this street had a smell, what is it?" 75,317,221,48
+12:07:09 +1.2s #b9ban "open till 11pm" 144,9,100,34
+12:07:11 +0.0s #b9ban "Pixel Pier Arcade Chip & Mocha are in · open till 11pm" 78,12,232,60
+12:07:13 +3.2s #bubble "thank you for bringing me. look around!" 15,327,232,50
+12:07:18 +1.6s .v22tag "🛍Shop" 147,619,94,44
+12:07:22 +3.6s #bubble "the one with the fish. you have to do the one with the fish" 41,309,230,50
+12:07:22 +95.4s .v22tag "💬Mocha" 95,575,110,44
+12:07:33 +2.8s #bubble "my hands go through the buttons. you be my hands" 46,298,221,48
+12:08:58 +0.8s .v22tag "🕹Play Fish Ladder" 141,298,175,45
+12:09:02 +0.0s #b9ban "Pixel Pier Arcade Chip & Mocha are in · open till 11pm" 81,7,227,59
+12:09:13 +2.4s #b9ban "Waterfront Promenade a quiet spot" 85,6,219,59
+12:09:43 +7.2s .v22tag "🚋Wait for the tram" 51,657,181,46
+12:10:01 +2.0s #b9ban "Waterfront Promenade a quiet spot" 84,7,220,59
+12:11:06 +0.0s #b9ban "Drizzle & Bean Café open till 7pm" 95,80,198,59
+12:11:06 +1.6s #b9ban "open till 7pm" 149,82,91,33
+12:11:10 +0.8s #bubble3 "heavier than it looks. like me" 124,446,207,31
+12:11:25 +0.0s #bubble "my bench" 10,439,88,31
+12:11:26 +0.0s #bubble "my bench" 122,459,82,29
+12:11:29 +4.0s .v22tag "💬Mocha" 51,667,110,44
+12:11:33 +4.4s .v22tag "🤝Take his hand" 148,696,159,45
+12:11:35 +2.8s #bubble "the sky is empty and the yellow plane is awake. come with me?" 146,336,232,50
+12:11:38 +2.4s #bubble "best way to go anywhere" 50,345,190,32
+12:11:43 +4.4s #bubble "i helped juniper behind the counter during the rush" 149,287,232,50
+12:11:46 +1.2s #b9ban "Waterfront Promenade a quiet spot" 84,7,220,59
+12:11:48 +3.6s #bubble "your red umbrella! i knew it was for this" 9,583,232,50
+12:11:57 +2.4s #bubble "from the top you can see both of our roofs" 9,592,230,50
+12:12:01 +4.8s #bubble "the green sea glass! i love that you notice things too" 10,294,229,49
+12:12:10 +3.2s #bubble "oh, already? i'd have gone around the block" 145,300,230,50
+12:12:15 +0.8s .v22tag "💬Mocha" 229,683,110,44
+12:12:15 +0.8s .v22tag "✈️" 203,770,38,38
+12:12:16 +8.9s .v22tag "✈️Fly the seaplane" 148,693,178,46
+12:12:16 +8.9s .v22tag "💬" 243,749,39,39
+12:12:18 +2.8s #bubble "it has two seats. i counted twice" 138,360,232,50
+12:12:25 +4.0s #flsay "i sat on the good side" 168,382,166,32
+12:12:36 +1.6s #flsay "wait. YOU are flying this??" 132,400,197,32
+12:12:47 +3.6s #flsay "the rain is coming from the front today" 110,387,232,50
+12:13:16 +3.6s #flsay "hello! hello! hello! ...they are not talkers" 106,412,232,50
+12:13:24 +4.4s #flsay "somebody iced the whole town" 96,433,230,32
+12:13:49 +2.4s #flsay "we could just stay up here. we could get mail up here" 67,428,232,50
+12:13:59 +4.8s #flsay "my house!! it looks like a cupcake. i left the light on" 87,419,232,50
+12:14:16 +2.4s #flsay "the whole lake fits in my eye" 109,432,210,32
+12:14:28 +4.4s #flsay "home? okay. one more cloud. okay" 103,413,232,50
+12:14:51 +2.0s #bubble "i left my stomach over the square. it can stay" 149,364,232,50
+12:14:51 +2.0s #toast "📸 The town from above: in your album" 50,67,288,33
+12:14:51 +8.8s .v22tag "✈️Fly the seaplane" 146,683,178,46
+12:14:51 +8.8s .v22tag "💬" 246,743,37,37
+12:15:12 +8.0s .v22tag "✈️Fly the seaplane" 147,671,178,46
+12:15:13 +6.8s .v22tag "💬" 90,669,37,38
+12:15:37 +7.6s .v22tag "✈️Fly the seaplane" 147,670,178,46
+12:15:37 +7.6s .v22tag "💬" 74,671,38,38
+    12:00:16 M oh hi! (not shown)
+    12:00:43 M oh! you're here! i was away too. i went straight to the museum of glass 
+    12:00:44 ~ ooh, Rainy Lo-fi 📻 (not shown)
+    12:00:46 ~ boo-doo-doo ♪ (not shown)
+    12:00:50 ~ shoes off. well (not shown)
+    12:00:50 M it rains sideways today. hello, sideways (not shown)
+    12:00:52 M i think Saturdays at Drizzle & Bean Café with Juniper is a Thing now. we didn't decide. it just happened. ✨ (not shown)
+    12:00:59 M the wheel is turning and nobody is in it. that is sad for a wheel. come with me? 
+    12:01:04 M last time we walked to the café. i remember 
+    12:01:09 M i usually do this street by myself 
+    12:01:12 M red looks good on us 
+    12:01:20 M oh! wendell knitted me a scarf. in there! 
+    12:01:28 M nobody's coming. we wait anyway. we're polite 
+    12:01:33 basil after you! 
+    12:01:33 M i'm naming your left hand Gerald 
+    12:01:43 M oop! (not shown)
+    12:01:44 M the wheel goes nowhere and nobody minds 
+    12:01:48 M here it is. thank you for walking me 
+    12:01:51 toast 💛 Mocha and Sam are now regulars 
+    12:01:53 ~ round we go 
+    12:01:57 M at the top it stops for a moment. that is the good part 
+    12:02:02 ~ reading. i could do it all day (not shown)
+    12:02:08 M i always wave from up there. somebody always waves back. it is me, in the water 
+    12:02:54 ~ up is slower than down. i'd like it to stay up 
+    12:03:37 ~ thinking about a good mystery again 
+    12:03:41 juniper i only came out to look at the rain. it looks well 
+    12:04:30 ~ one more minute 
+    12:04:42 ~ list: tea, moss, nap 
+    12:05:43 ~ a gull is laughing at something. i hope it's nice 
+    12:05:57 basil there. now you can see the good stuff 
+    12:06:03 ~ that's nice 
+    12:06:15 basil come in, come in! 
+    12:06:33 M found you. you are very good at being somewhere 
+    12:06:34 M the other day, i bought a ticket from Rowan (20 coins) and caught the 8:50am train to Tacoma! window seat. i pressed my face to the window.  (not shown)
+    12:06:42 juniper is it stopping? it is not stopping 
+    12:06:42 M the arcade is warm and it goes beep. come with me? 
+    12:06:47 M okay! this way 
+    12:06:52 M i folded napkins into little boats for juniper 
+    12:06:56 M you brought it! it's big enough, i measured 
+    12:07:04 M if this street had a smell, what is it? 
+    12:07:13 M thank you for bringing me. look around! 
+    12:07:14 chip the tall one in the corner is new. one button! 
+    12:07:21 M the one with the fish. you have to do the one with the fish 
+    12:07:26 ~ shops smell like the person who minds them (not shown)
+    12:07:32 M my hands go through the buttons. you be my hands 
+    12:07:52 M the other day, i got back from Tacoma! i brought home a glass sea-star ornament for my treasure shelf. ✨ (not shown)
+    12:08:04 M the other day, tacoma! went straight to the Museum of Glass. it has a giant tilted silver cone on top, like a party hat for a robot. ✨ (not shown)
+    12:08:19 ~ drops race on the window. i'm for the small one (not shown)
+    12:09:17 ~ this floor creaks in b flat 
+    12:10:19 ~ no new messages… 📱 
+    12:11:08 juniper heavier than it looks. like me 
+    12:11:23 ~ i saw something Sam would like. it was round 
+    12:11:24 ~ my bench 
+    12:11:24 M found you. you are very good at being somewhere (not shown)
+    12:11:33 M the sky is empty and the yellow plane is awake. come with me? 
+    12:11:38 M best way to go anywhere 
+    12:11:43 M i helped juniper behind the counter during the rush 
+    12:11:48 M your red umbrella! i knew it was for this 
+    12:11:53 toast 🔹 green sea glass · new sticker! 📚 +4 · Green sea glass often started life as an old soda, beer or wine bottle. 
+    12:11:56 M from the top you can see both of our roofs 
+    12:12:00 M the green sea glass! i love that you notice things too 
+    12:12:08 M what if fog is just shy rain 
+    12:12:09 ~ here we are (not shown)
+    12:12:10 M oh, already? i'd have gone around the block 
+    12:12:18 M it has two seats. i counted twice 
+    12:12:22 ~ today i'd like to get better at mystery novels (not shown)
+    12:12:25 M orca!! right there!! 🌊 (not shown)
+    12:13:24 ~ wonder what Sam is up to 
+    12:14:03 ~ i should tell Sam about the thing. what was the thing 
+    12:14:17 ~ hm, no 
+    12:14:49 M i left my stomach over the square. it can stay 
+    12:14:49 toast 📸 the town from above: in your album 
+    12:14:56 ~ Pickle and me, ready to roll 🚲 (not shown)
+save s_kn 108344
+errs 0 
+(211.5s)

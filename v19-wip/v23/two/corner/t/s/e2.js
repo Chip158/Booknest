@@ -1,0 +1,2 @@
+const cls=()=>ev("JSON.stringify([document.body.className,CAM.S.map(e=>e.owner),V2D.on&&V2D.id,V2D.t,HH.on,HG.ph,KR.on&&KR.on.k,camS.yaw.toFixed(2),CTL.h.toFixed(2)])");
+for(const [i,c] of [[4,0],[5,0]]){await setEve(i,c,1);log(i,await cls());await corner();log(await cls());await put(51.8,61.6,1.74);await sec(1);log(await cls());await sec(1.5);log(await cls());await shot('g'+i)}sheet('e2',7);await says();

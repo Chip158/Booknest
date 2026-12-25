@@ -1,0 +1,10 @@
+open 2027-01-03T18:36:00 6.7s
+open at 20.6
+tap Light 195,661,196,50
+tap Take his hand 127,679,160,45
+tap Sing something 293,704,180,47
+{"clk":"18:38:55","you":[-18,6.5],"yaw":-2.29,"mode":"walk","in":0,"kr":null,"mo":["at the Open Mic","activity",-18.2,2.2],"d":4.3,"tk":false,"f6":false,"hh":0,"cam":null,"un":0,"on":0,"arr":2}
+{"w":"","st":"place","full":false,"n":3,"q":[],"still":52.5,"since":84,"err":"","wish":["openmic",1,1],"at":"openmic","log":[[1799030236108,"wish openmic"],[1799030261790,"bag 🎤 Open Mic at Rain City Records, until "],[1799030329982,"bag 🎤 6 🪙 in your hood. Nobody saw who"]]}
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v23/two/flow/t/p/sing_sheet2.jpg 8
+errs 0 
+(129.7s)

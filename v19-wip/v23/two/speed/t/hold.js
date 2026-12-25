@@ -1,0 +1,2 @@
+// node hold.js SCRIPT.sh : takes ONE browser place, runs the script's steps one after the other in it, gives it back
+const L=require('./plib');(async()=>{const k=await L.slot();const c=require('child_process').spawn('bash',[process.argv[2]],{stdio:'inherit',env:Object.assign({},process.env,{SLOTHELD:'1'})});c.on('exit',()=>{L.unslot(k);process.exit(0)});process.on('SIGTERM',()=>{c.kill();L.unslot(k);process.exit(1)})})();

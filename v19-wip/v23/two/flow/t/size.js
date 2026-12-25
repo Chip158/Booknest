@@ -1,0 +1,1 @@
+const fs=require('fs'),z=require('zlib');for(const f of process.argv.slice(2)){const d=fs.readdirSync(f).filter(x=>!/three/.test(x)).map(x=>fs.readFileSync(f+'/'+x));const b=Buffer.concat(d);console.log(f,b.length,'gz',z.gzipSync(b,{level:9}).length,'br',z.brotliCompressSync(b,{params:{[z.constants.BROTLI_PARAM_QUALITY]:9,[z.constants.BROTLI_PARAM_SIZE_HINT]:b.length}}).length)}

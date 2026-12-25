@@ -1,0 +1,7 @@
+const L=(K.ids||'pippin luma honey clem').split(' ');for(const id of L){const st=await ev(`TN['${id}']&&!TN['${id}'].hide&&CASTB['${id}'].obj.visible?1:0`);if(!st){log(id,'hidden');continue}
+ log(id,await ev(`(()=>{const o=CASTB['${id}'].obj,v=o.getWorldPosition(new THREE.Vector3()),a=o.rotation.y;for(const d of [0,.5,-.5,1,-1,1.6,-1.6,2.4,-2.4,3.14])for(const r of [2.2,1.7]){const x=v.x+Math.sin(a+d)*r,z=v.z+Math.cos(a+d)*r;if(youFree(x,z)){__mocha.you(x,z);YOU.x=x;YOU.z=z;const y=Math.atan2(-(v.x-x),-(v.z-z));YOU.yaw=y+Math.PI;__mocha.cam({yaw:y,tx:x,tz:z});CTL.h=ctlN(y);camS.yaw=y;FL.snap=1;return [d,r].join()}}return 'no place'})()`));
+ await step(30);const t=await ev(`talkOpen('${id}',{})?1:0`);await step(70);await shot('t-'+id+'-0');log(await ev("JSON.stringify([TK.full,TK.chips.map(c=>c.l)])"));
+ log(await ev(`(()=>{const f=g=>{const b=new THREE.Vector3(g.position.x,g.position.y+1.6*(g.scale.y||1),g.position.z).project(camera);return [+(b.x*.5+.5).toFixed(2),+(.5-b.y*.5).toFixed(2)]};return JSON.stringify({you:f(visitor),he:f(CASTB['${id}'].obj),two:[+BDY.two.x.toFixed(2),+BDY.two.b.toFixed(2),BDY.two.err||0]})})()`));
+ if(K.pickN){const r=await ev(`(()=>{const i=TK.chips.findIndex(c=>c.l.includes(${JSON.stringify(K.pickN)}));if(i<0)return 0;tkPick(i);return 1})()`);if(r){await step(26);await shot('t-'+id+'-1')}}
+ await ev('talkClose()');await step(10)}
+sheet('talk'+(K.tn=(K.tn||0)+1),K.cols||4,390)

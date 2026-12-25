@@ -1,0 +1,9 @@
+// node an.js FILE.cpuprofile INDEX.html [from ms] [to ms] : where the time went. per card (outermost function of the card's block), top functions self and inclusive
+const fs=require('fs');const [f,html,a0=0,b0=1e9]=process.argv.slice(2);const P=JSON.parse(fs.readFileSync(f));const src=fs.readFileSync(html,'utf8').split('\n');
+const M=[];let card='';const mark=[];src.forEach((l,i)=>{const m=l.match(/^\/\/ ==== (V23 CARD \w+|V22 [A-Z0-9 ]+?|KRAMPUS[A-Z ]*)( END)? ====/);if(m){if(m[2])card='';else card=m[1].trim()}M[i]=card});
+const N=new Map(P.nodes.map(n=>[n.id,n]));const par=new Map();for(const n of P.nodes)for(const c of n.children||[])par.set(c,n.id);
+let t=P.startTime;const S=new Map();let tot=0,idle=0;const T0=P.startTime;for(let i=0;i<P.samples.length;i++){const d=P.timeDeltas[i];t+=d;const ms=(t-T0)/1000;if(ms<+a0||ms>+b0)continue;const n=N.get(P.samples[i]);const fn=n.callFrame.functionName;if(fn==='(idle)'){idle+=d;continue}S.set(n.id,(S.get(n.id)||0)+d);tot+=d}
+const name=n=>{const c=n.callFrame;return (c.functionName||'anon')+':'+(c.lineNumber+1)+':'+c.columnNumber+(c.url.includes('three')?' [three]':c.url?'':' [native]')};
+const card_={},self={},inc={};for(const [id,d] of S){let n=N.get(id);const nm=name(n);self[nm]=(self[nm]||0)+d;let c='',seen=new Set();for(let q=id;q!=null;q=par.get(q)){const m=N.get(q),k=name(m);if(!seen.has(k)){seen.add(k);inc[k]=(inc[k]||0)+d}const L=m.callFrame.lineNumber;if(m.callFrame.url&&!m.callFrame.url.includes('three')&&M[L])c=M[L]}card_[c||'old']=(card_[c||'old']||0)+d}
+const top=(o,n)=>Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,n).map(([k,v])=>(v/1000).toFixed(0).padStart(7)+' ms  '+k).join('\n');
+console.log('busy',(tot/1000).toFixed(0),'idle',(idle/1000).toFixed(0));console.log('-- card (outermost)\n'+top(card_,30));console.log('-- self\n'+top(self,+process.env.N||28));console.log('-- inclusive\n'+top(inc,+process.env.I||70));

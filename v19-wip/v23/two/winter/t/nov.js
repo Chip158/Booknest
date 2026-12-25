@@ -1,0 +1,2 @@
+// a walk by thumb, pictures in sequence: date, hour, from, points
+const film_=async(o,A,P,n,every,cols)=>{await boot(Object.assign({dsf:1,wait:2500},o));await go(A[0],A[1],A[2]);await sim(1.5);await fgrab();for(const p of P){await walkTo(p[0],p[1],{near:1,film:every,max:16})}await fgrab();log(n,await ev("JSON.stringify([FL.err||0,LKX.err,LUM.err,SNW.err,renderer.info.programs.length,LKR.k,LKR.sum|0,YOU.x|0,YOU.z|0])"));await fend(n,cols||8)};

@@ -1,0 +1,188 @@
+open 2027-01-14T18:24:00 9.0s
+open at 20.6
+weather ["cloudy","rain","cloudy","drizzle","clear","drizzle","cloudy","rain","cloudy","drizzle","clear","rain","cloudy","cloudy","drizzle","rain","clear","cloudy","cloudy","snow","cloudy","drizzle","cloudy","cloudy","cloudy","cloudy"]
+tap Light 195,661,196,50
+tap Take his hand 127,635,160,45
+237s does: Roll a snowball
+tap Roll a snowball 231,684,168,45
+tap Take his hand 90,664,160,45
+stuck at -27.5 18.5 to [-27,21.4]
+stuck at -26.4 18.5 to [-27,21.4]
+stuck at -24.6 18.5 to [-23.6,22.9]
+stuck at -27.9 15.5 to [-30,10.6]
+stuck at -27.9 15.5 to [-30,9]
+stuck at -27.9 15.5 to [-30,6.6]
+stuck at -27.8 15.5 to [-30,4.3]
+stuck at -24.3 6.6 to [-30,9]
+tap Take his hand 283,643,160,45
+{"clk":"18:39:45","you":[61.7,36.3],"yaw":9.63,"mode":"walk","in":0,"kr":null,"mo":["watching the wheel go round","travel",62.4,35.2],"d":1.3,"tk":false,"f6":false,"hh":1,"cam":"hh","un":0,"on":0,"arr":2}
+{"w":"","st":"way","full":true,"n":3,"q":[],"still":0,"since":8,"err":"","wish":["wheel",1,0],"at":null,"log":[[1799979848019,"bag 📬 A package from Mom & Dad just came fo"],[1799979921963,"wish artwalk"],[1799979947209,"bag 🎨 Art Walk at Lantern Square and the st"],[1799980216103,"wish cafe"],[1799980469265,"wish plane"],[1799980763705,"wish wheel"]]}
+asks per minute 0:lamp 4+hand 5 | 1:q 9 | 2: | 3: | 4: | 5:hand 5 | 6: | 7:q 9 | 8: | 9: | 10: | 11: | 12: | 13: | 14:hand 5 | 15:
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v23/two/flow/t/p/f14_sheet5.jpg 60
+18:24:51 +1.2s #bubble "*squish* …there" 58,343,119,29
+18:24:54 +2.8s #bubble "right. where was i. oh yes. here. with you" 146,306,229,49
+18:25:24 +2.8s #bubble "same time tomorrow?" 30,364,151,29
+18:25:36 +2.4s #bubble "sol has three pictures out there, and he is pretending not to look. come with me?" 52,315,227,67
+18:25:36 +2.8s .v22tag "🤝Take his hand" 141,687,166,47
+18:25:39 +3.6s #bubble "last time we walked to the café. i remember" 12,337,232,50
+18:25:45 +2.4s #bubble "the lamps go on one by one. like yawning" 9,304,232,50
+18:25:45 +0.4s #b9ban "Mocha's House 13 Maple Row" 119,11,151,60
+18:25:49 +2.4s #bubble "red looks good on us" 17,325,161,31
+18:25:56 +0.8s #bubble "nobody's coming. we wait anyway. we're polite" 131,315,231,50
+18:26:01 +7.2s #bubble "are you more of a window or a door?" 28,286,232,50
+18:26:04 +1.2s #b9ban "Lantern Square the heart of town" 116,9,156,59
+18:26:11 +0.8s #b9ban "Puddle & Crumb Bakery closed · opens at 6am" 73,12,243,60
+18:26:12 +2.0s #bubble "here it is. thank you for walking me" 148,325,232,50
+18:26:16 +95.0s .v22tag "💬Mocha" 259,692,110,44
+18:26:20 +1.2s #bubble "that one is a bun. or a king" 142,421,198,32
+18:26:31 +1.6s #bubble3 "i'm not looking. i'm checking the weather" 74,389,231,50
+18:26:40 +1.6s #bubble "sol is watching us look. look harder" 126,395,232,50
+18:27:38 +0.8s #bubble3 "grey is eleven colors. i counted again" 74,389,232,50
+18:28:10 +6.8s #uiGo "Go to Mocha out in town" 203,404,126,51
+18:28:38 +2.0s .v22tag "❄️Roll a snowball" 147,661,168,45
+18:28:59 +9.2s .v22tag "⛄Roll it" 9,465,101,44
+18:29:24 +2.4s #b9ban "Wendell's House 11 Maple Row" 114,6,160,59
+18:29:31 +6.8s .v22tag "❄️Roll a snowball" 104,658,168,45
+18:29:53 +2.0s #b9ban "Downtown Main Street and the shops" 108,7,172,59
+18:29:57 +8.0s .v22tag "💬Willa" 16,653,98,44
+18:30:00 +0.0s #bubble3 "no shop talk today. well. maybe a little" 9,433,232,50
+18:30:14 +0.4s #bubble3 "nice to be outside for a minute" 132,423,224,32
+18:30:17 +0.0s #bubble3 "hello there!" 283,409,90,29
+18:30:17 +2.0s #bubble "there you are. i looked everywhere. in the bin too" 14,418,221,48
+18:30:22 +2.8s .v22tag "💬Willa" 197,642,98,44
+18:30:25 +6.0s .v22tag "🤝Take his hand" 147,674,159,45
+18:30:27 +3.6s #bubble "one warm cup. two if they are small. come with me?" 146,368,229,49
+18:30:31 +2.8s #bubble "okay! this way" 37,363,118,32
+18:30:35 +0.4s #b9ban "Rain City Records open till 8pm" 104,12,181,60
+18:30:36 +0.4s #b9ban "open till 8pm" 148,12,93,33
+18:30:37 +2.0s #bubble "everybody is looking at us. good" 65,319,230,50
+18:30:39 +1.2s #b9ban "Drizzle & Bean Café open till 7pm" 95,8,198,59
+18:30:42 +2.0s #bubble "thank you for bringing me. look around!" 152,339,224,48
+18:30:42 +1.2s #b9ban "Drizzle & Bean Café Juniper & Mocha are in · open till 7pm" 74,7,241,59
+18:30:46 +1.6s .v22tag "🛍Shop" 286,463,94,44
+18:30:48 +100.6s .v22tag "💬Mocha" 223,611,110,44
+18:30:50 +3.2s #bubble "you could draw something in the milk. i always get a cloud" 138,381,232,50
+18:30:50 +98.2s .v22tag "🛍" 175,658,38,38
+18:31:01 +2.4s #bubble "people go by like a very slow film" 140,382,221,48
+18:31:25 +0.0s #bubble "…it was a tray. trays shouldn't do that" 132,385,227,49
+18:31:25 +2.4s #bubble "thank you for being wider than me" 133,388,227,49
+18:32:02 +7.2s #bubble "did you eat something today?" 144,402,214,31
+18:32:30 +0.4s #bubble3 "Duchess is in a mood today. good coffee, loud steam~" 152,272,225,48
+18:32:31 +2.0s #toast "🔒 Closed, opens at 6am" 97,62,194,33
+18:32:31 +1.6s .v22tag "🛍Shop" 285,403,94,44
+18:32:34 +0.0s .v22tag "🛍Shop" 285,445,94,44
+18:32:35 +0.8s .v22tag "🛍Shop" 275,448,95,44
+18:32:38 +4.4s .v22tag "🛍Shop" 279,426,95,44
+18:32:43 +1.6s .v22tag "💬Juniper" 244,456,116,44
+18:32:45 +19.3s .v22tag "🛍Shop" 227,394,98,45
+18:32:52 +1.6s #bubble "you smell like outside" 193,502,158,30
+18:33:06 +0.4s .v22tag "🛍Shop" 287,447,94,44
+18:33:08 +0.0s .v22tag "🛍Shop" 287,458,94,44
+18:33:10 +0.0s .v22tag "🛍Shop" 287,434,94,44
+18:33:20 +18.0s .v22tag "🛍Shop" 147,619,95,44
+18:33:40 +14.0s .v22tag "🛍Shop" 272,417,94,43
+18:33:55 +18.9s .v22tag "🪑Sit" 83,505,84,45
+18:33:56 +18.0s .v22tag "🛍" 322,442,38,38
+18:34:01 +1.2s #bubble3 "hi mocha! oat milk today?" 195,271,179,30
+18:34:14 +0.8s .v22tag "🛍Shop" 287,440,94,43
+18:34:18 +2.4s #b9ban "Drizzle & Bean Café open till 7pm" 96,7,197,59
+18:34:52 +2.4s #b9ban "Waterfront Promenade a quiet spot" 83,9,222,59
+18:36:07 +0.8s #bubble3 "oh, hello!" 92,404,81,31
+18:36:37 +2.4s #b9ban "Waterfront Promenade a quiet spot" 84,7,220,59
+18:36:59 +0.0s #b9ban "Drizzle & Bean Café open till 7pm" 96,8,197,59
+18:37:00 +1.6s #b9ban "open till 7pm" 149,9,90,32
+18:37:20 +0.4s #b9ban "Rain City Records open till 8pm" 105,8,178,59
+18:37:20 +2.4s #bubble3 "don't mind me, I'm only looking at the lamps" 62,316,211,45
+18:37:21 +1.2s #b9ban "open till 8pm" 148,12,93,33
+18:37:42 +1.2s #b9ban "Rainy Day Books open till 8pm" 110,8,168,59
+18:37:43 +1.2s #bubble3 "i only came out to look at the rain. it looks well" 11,244,227,49
+18:37:44 +0.8s #b9ban "open till 8pm" 148,12,93,33
+18:38:05 +2.0s #b9ban "open till 11pm" 147,10,95,32
+18:38:33 +6.8s .v22tag "❄️Roll a snowball" 147,662,168,45
+18:38:49 +0.0s #bubble "i like how this street bends. it's in no hurry" 51,339,227,49
+18:38:49 +2.4s #b9ban "Maple Row home sweet home" 132,8,124,59
+18:39:34 +1.2s #bubble "the wheel is turning and nobody is in it. ›" 149,340,230,50
+18:39:34 +3.3s .v22tag "🤝Take his hand" 221,713,160,45
+18:39:35 +1.2s #bubble "that is sad for a wheel. come with me?" 149,342,232,50
+18:39:37 +3.2s #bubble "good. i only know half the way" 153,356,225,32
+18:39:42 +2.8s... #bubble "shh. the street is asleep" 183,338,179,31
+    18:24:15 M oh hi! (not shown)
+    18:24:42 M look at me, a working ghost. i read the help-wanted signs in lantern square 
+    18:24:42 ~ ooh, Rainy Lo-fi 📻 (not shown)
+    18:24:44 ~ boo-doo-doo ♪ (not shown)
+    18:24:48 M there! there you are! (not shown)
+    18:24:50 M *squish* …there 
+    18:24:54 M right. where was i. oh yes. here. with you 
+    18:24:56 M you're here! i didn't touch it (not shown)
+    18:24:59 toast 📦 a care package from a friend in Kansas City came with the Gazette! barbecue sauce and a fountain postcard 
+    18:25:00 M i think Wednesday tea with Wendell is a Thing now. we didn't decide. it just happened. ✨ 
+    18:25:04 M the other day, did it! i wanted to find a little treasure, and i did. ✨ 
+    18:25:10 ~ today i'd like to get better at perfecting the nap 
+    18:25:23 M same time tomorrow? 
+    18:25:34 M sol has three pictures out there, and he is pretending not to look. come with me? 
+    18:25:38 M last time we walked to the café. i remember 
+    18:25:44 M the lamps go on one by one. like yawning 
+    18:25:47 toast 🎨 Art Walk at Lantern Square and the studios, until 9:30pm 
+    18:25:48 M red looks good on us 
+    18:25:54 M nobody's coming. we wait anyway. we're polite 
+    18:25:59 M are you more of a window or a door? 
+    18:26:10 ~ here we are (not shown)
+    18:26:10 M here it is. thank you for walking me 
+    18:26:18 M that one is a bun. or a king 
+    18:26:22 ~ a bus shelter is just a very small house (not shown)
+    18:26:29 sol i'm not looking. i'm checking the weather 
+    18:26:34 M the other day, getting better at mystery novels! (level 2) ✨ (not shown)
+    18:26:38 M sol is watching us look. look harder 
+    18:27:04 M the other day, wendell and i are friends now. Wendell is gentle and steady. ✨ (not shown)
+    18:27:12 ~ cozy things. i think that's my favorite (not shown)
+    18:27:52 M one more page, then maybe 
+    18:27:57 ~ supper smells coming out of every door 
+    18:29:00 ~ four benches. i like the second 
+    18:30:02 ~ i know this corner. i like this corner 
+    18:30:16 M there you are. i looked everywhere. in the bin too 
+    18:30:17 bea hello there! 
+    18:30:25 M one warm cup. two if they are small. come with me? 
+    18:30:31 M okay! this way 
+    18:30:36 M everybody is looking at us. good 
+    18:30:40 M thank you for bringing me. look around! 
+    18:30:45 ~ okay! 
+    18:30:49 M you could draw something in the milk. i always get a cloud 
+    18:31:00 M people go by like a very slow film 
+    18:31:04 ~ two of us. that's nearly a crowd (not shown)
+    18:31:21 M *eep* 
+    18:31:23 M …it was a tray. trays shouldn't do that 
+    18:31:25 M thank you for being wider than me 
+    18:31:51 ~ ooh, the mailbox flag is up! 📬 (not shown)
+    18:32:00 M did you eat something today? 
+    18:32:30 toast 🔒 Closed, opens at 6am 
+    18:32:34 toast 🔒 Closed, opens at 6am 
+    18:32:37 toast 🔒 Closed, opens at 6am 
+    18:32:40 toast 🔒 Closed, opens at 6am 
+    18:32:49 ~ you smell like outside 
+    18:33:03 toast 🔒 Closed, opens at 6am 
+    18:33:07 toast 🔒 Closed, opens at 6am 
+    18:33:10 toast 🔒 Closed, opens at 6am 
+    18:33:13 toast 🔒 Closed, opens at 6am 
+    18:33:46 ~ i counted to ten. it was all there 
+    18:34:48 ~ left, or right? …left 
+    18:34:54 ~ salty 
+    18:35:33 ~ no new messages… 📱 (not shown)
+    18:36:06 clem oh, hello! 
+    18:36:11 ~ a boat went by with one light on. good night, boat 
+    18:36:27 ~ drip… drip… 
+    18:37:11 ~ i count the poles. there's always one more than i think 
+    18:37:41 mabel i only came out to look at the rain. it looks well 
+    18:37:48 ~ a week ago today: stood in the middle of lantern & wick with every lamp glowing around me 
+    18:38:15 gus did you hear? spoke & sprocket: tune-ups 20% off 
+    18:38:19 bea i'll get two. one for later 
+    18:38:22 gus small town 
+    18:38:46 ~ i like how this street bends. it's in no hurry 
+    18:39:09 ~ busy today 
+    18:39:23 ~ my bench (not shown)
+    18:39:23 M there you are. i looked everywhere. in the bin too (not shown)
+    18:39:32 M the wheel is turning and nobody is in it. that is sad for a wheel. come with me? 
+    18:39:37 M good. i only know half the way 
+    18:39:42 M shh. the street is asleep 
+save s_f14 86861
+errs 0 
+(188.7s)

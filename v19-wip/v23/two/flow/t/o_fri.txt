@@ -1,0 +1,56 @@
+open 2027-01-08T19:36:00 7.2s
+open at 20.6
+tap Light 195,661,196,50
+tap Take his hand 131,626,159,45
+[2.3505587538306827,-1.2560751117098479,1.0985864363116442]
+tap Sit next to him 289,386,163,45
+{"clk":"19:38:21","you":[36.5,17.7],"yaw":3.2,"mode":"walk","in":"cinema","kr":null,"mo":["at Film Night","activity",37.6,17.3],"d":1.3,"tk":false,"f6":false,"hh":0,"cam":"flwfilm","un":0,"on":0,"arr":2}
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v23/two/flow/t/p/fri_sheet1.jpg 3
+19:37:15 +1.2s #bubble "*squish* …one more second" 17,348,212,32
+19:37:18 +2.4s #bubble "right. where was i. oh yes. here. with you" 37,343,232,50
+19:37:20 +0.0s .v22tag "💬Mocha" 50,700,110,44
+19:37:27 +2.8s #bubble "the film is on. we can sneak in. i am very good at that. come with me?" 108,318,231,68
+19:37:27 +3.2s .v22tag "🤝Take his hand" 148,701,159,45
+19:37:30 +4.4s #bubble "i was hoping you'd say that. you didn't say it. still" 20,329,232,50
+19:37:35 +4.0s #bubble "i always thought people do this so nobody blows away" 149,310,232,50
+19:37:47 +2.0s #bubble "one, two, three… whee. you have to say it too" 31,315,232,50
+19:37:53 +0.4s #b9ban "Downtown Main Street and the shops" 107,11,175,60
+19:37:57 +0.0s #b9ban "Rain City Cinema open till 11pm" 106,12,177,60
+19:37:58 +2.8s #b9ban "Rain City Cinema Monty & Mocha are in · open till 11pm · ✨ first visit" 30,64,329,60
+19:37:59 +2.0s #bubble "thank you for bringing me. look around!" 12,329,230,50
+19:38:03 +0.0s .v22tag "🚪Go outside" 225,667,138,45
+19:38:04 +4.4s .v22tag "🎬Sit next to him" 216,643,163,45
+19:38:05 +0.4s .v22tag "🚪" 213,701,38,38
+19:38:08 +3.2s #bubble "this is the good part. it gets dark and nobody is scared" 149,159,232,50
+19:38:09 +0.8s .v22tag "🧍Stand up" 129,595,131,46
+19:38:10 +2.4s .v22tag "🧍" 179,779,38,38
+19:38:21 +0.4s... #bubble "have my popcorn. it falls through me anyway" 9,482,232,50
+    19:36:14 M oh hi! (not shown)
+    19:36:40 M there you are! there is somebody new on maple row 
+    19:36:41 toast 🎬 Film Night at Rain City Cinema, until 10pm 
+    19:36:43 ~ boo-doo-doo ♪ (not shown)
+    19:36:49 ~ Drizzle FM 88.5, my favorite 
+    19:36:49 M someone moved into the log cabin across the street ✨ the windows are all warm (not shown)
+    19:36:51 toast 📰 Jot left the Rain City Gazette in your mailbox · Neighbor Dividend +21 🪙 
+    19:36:53 M this one is ours. you do it. i'll hold my breath 
+    19:36:53 M (reads the mailbox) Sam… so THAT'S his name! 
+    19:36:59 M getting better at perfecting the nap! (level 2) ✨ …and 6 more things! 
+    19:37:03 M the other day, tacoma! went straight to the Museum of Glass. it has a giant tilted silver cone on top, like a party hat for a robot. ✨ 
+    19:37:04 gus you're late 
+    19:37:05 toast 🖍 Mocha drew a doodle of his day 
+    19:37:07 bea the line was long 
+    19:37:11 gus for soup? 
+    19:37:12 ~ thinking about a good mystery again 
+    19:37:13 M Sam!! 
+    19:37:14 bea it's good soup 
+    19:37:14 M *squish* …one more second 
+    19:37:18 M right. where was i. oh yes. here. with you 
+    19:37:26 M the film is on. we can sneak in. i am very good at that. come with me? 
+    19:37:30 M i was hoping you'd say that. you didn't say it. still 
+    19:37:35 M i always thought people do this so nobody blows away 
+    19:37:46 M one, two, three… whee. you have to say it too 
+    19:37:58 M thank you for bringing me. look around! 
+    19:38:07 M this is the good part. it gets dark and nobody is scared 
+    19:38:12 ~ new word: petrichor. it means rain smell! (not shown)
+    19:38:18 M have my popcorn. it falls through me anyway 
+(82.1s)

@@ -1,0 +1,7 @@
+// union of two phones, power cut on the corner, memory lines, plate page
+await load({wx:'snow',SX:{lmp:[12,20270112],hc:{i:8,d:20829,s:1,c:2,a:1}},date:'2027-01-14',dsf:1.5,hour:19.6});await outdoors();
+log(await ev(`(()=>{const D=gnDay(),P=(d,c,l)=>gn36(d-20000,3)+gn36(c,1)+gn36(l,2),base=P(D-5,1,3)+P(D-4,2,4);const a={born:5,hc:{i:4,d:D-2,s:0,c:0,a:0},gn:{n:3,d:D-2,f:base+P(D-2,3,5),q:1,a:0,m:'1000000000'}},b={born:5,hc:{i:4,d:D-2,s:1,c:0,a:2},gn:{n:4,d:D-1,f:base+P(D-3,4,6)+P(D-1,1,7),q:2,a:1,m:'0200000000'}};const r=svUnion(JSON.parse(JSON.stringify(a)),JSON.parse(JSON.stringify(b)));const r2=svUnion(JSON.parse(JSON.stringify(b)),JSON.parse(JSON.stringify(a)));const c={born:5,lmp:[3,1]};const r3=svUnion(JSON.parse(JSON.stringify(c)),JSON.parse(JSON.stringify(b)));const bad=hrFix({hc:'x',gn:{f:12,m:[3],n:-4}});return JSON.stringify([r.hc,r.gn,r2.hc,r2.gn,r3.hc,r3.gn&&r3.gn.n,bad])})()`));
+await corner();await put(46.8,60.2,2.7);await sec(2);await shot('a');
+await ev("WX_FORCED=null;wdOutStart({key:dkey(Date.now()),t0:Date.now(),t1:Date.now()+36e5},1);1");await sec(4);await shot('b');await sec(24);await shot('c');await put(38,57.5,2.0);await sec(1.5);await shot('d');sheet('u1',4);await says();log(await st());
+// what he remembers
+for(let k=0;k<10;k++)log(k,await ev(`(()=>{const g=S.gn;Object.assign(g,{n:24,q:24,a:0,m:'${k%2?'1212121212':'2121212121'}'});let f='';const D=gnDay();for(let i=0;i<24;i++)f+=gn36(D-34+i-20000,3)+'100';g.f=f;GN.md=0;return JSON.stringify([gnAsked(${k}),D,GNR[${k}][0](),GNR[${k}][gnKnows(${k})]])})()`));

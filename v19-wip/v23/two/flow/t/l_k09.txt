@@ -1,0 +1,223 @@
+open 2027-01-09T18:24:00 10.1s
+open at 20.6
+weather ["cloudy","rain","cloudy","drizzle","clear","drizzle","cloudy","rain","cloudy","drizzle","clear","rain","cloudy","cloudy","drizzle","rain","clear","cloudy","cloudy","snow","cloudy","drizzle","cloudy","cloudy","cloudy","cloudy"]
+tap Light 195,661,196,50
+tap Take his hand 264,621,160,45
+126s does: Fly the seaplane
+tap Fly the seaplane 237,705,178,46
+tap Fly home 195,38,100,48
+flies home
+NO BUTTON Take his hand 
+NO BUTTON Take his hand 
+NO BUTTON Take his hand 
+NO BUTTON Take his hand 
+NO BUTTON Take his hand 
+NO BUTTON Take his hand 
+NO BUTTON Take his hand 
+stuck at -101.0 60.9 to [-99.5,63]
+stuck at -101.0 60.9 to [-57,63]
+stuck at -101.0 55.7 to [-57,47]
+stuck at -101.0 55.7 to [-48.5,47]
+stuck at -101.1 60.8 to [-99.5,63]
+stuck at -101.0 60.9 to [-57,63]
+stuck at -101.0 55.5 to [-57,4.3]
+stuck at -101.0 55.5 to [-27.7,4.3]
+stuck at -101.1 60.9 to [-99.5,63]
+stuck at -101.0 60.9 to [-57,63]
+stuck at -101.0 56.2 to [-57,47]
+stuck at -101.0 60.9 to [-99.5,63]
+stuck at -101.0 60.8 to [-57,63]
+stuck at -101.0 56.2 to [-57,47]
+stuck at -101.0 60.9 to [-99.5,63]
+stuck at -101.0 60.9 to [-57,63]
+stuck at -101.1 55.5 to [-57,4.3]
+stuck at -101.1 55.5 to [-40,4.3]
+stuck at -101.0 60.9 to [-99.5,63]
+stuck at -101.0 60.8 to [-57,63]
+stuck at -101.0 55.6 to [-57,4]
+tap Take his hand 262,655,160,45
+{"clk":"18:39:46","you":[29.6,3.9],"yaw":1.69,"mode":"walk","in":0,"kr":null,"mo":["at the café window","activity",-33,13],"d":63.3,"tk":false,"f6":false,"hh":0,"cam":null,"un":0,"on":0,"arr":2}
+{"w":"","st":"","full":false,"n":3,"q":[],"still":11,"since":247,"err":"","wish":["cafe",1,1],"at":"cafe","log":[[1799547850377,"bag 🌟 Mocha's dream came true: make my hous"],[1799547912309,"wish plane"],[1799548219763,"wish snow"],[1799548526295,"wish cafe"],[1799548563841,"bag 🪵 driftwood · Big driftwood logs can ro"]]}
+asks per minute 0:lamp 4+hand 5 | 1:q 9 | 2: | 3: | 4: | 5:hand 11 | 6: | 7: | 8: | 9: | 10:hand 5 | 11: | 12: | 13: | 14: | 15:
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v23/two/flow/t/p/k09_sheet3.jpg 67
+18:24:52 +1.6s #bubble "*squish* …one more second" 130,692,212,32
+18:24:55 +2.8s #bubble "you took a while. it was a nice while" 139,311,224,48
+18:25:13 +3.6s #bubble "i counted. one more than last time" 11,339,227,49
+18:25:36 +3.2s #bubble "it is clear until ten, reed says. the yellow plane is awake. come with me?" 145,300,231,68
+18:25:36 +6.8s .v22tag "🤝Take his hand" 182,685,160,45
+18:25:44 +2.8s #bubble "last time we walked to the café. i remember" 139,293,227,49
+18:25:48 +1.2s #b9ban "Mocha's House 13 Maple Row" 119,11,151,60
+18:25:49 +2.4s #bubble "if you swing it a little… yes. like that" 12,301,225,48
+18:25:58 +0.8s #bubble "don't let go at the crossing. that's the rule" 125,307,230,50
+18:26:03 +7.2s #bubble "left street or right street, if you could pick?" 149,594,230,50
+18:26:05 +0.8s #b9ban "Lantern Square the heart of town" 117,7,154,59
+18:26:11 +3.6s #bubble "it's darker than it was. good thing we're two" 9,267,232,50
+18:26:11 +0.8s #b9ban "Puddle & Crumb Bakery closed · opens at 6am" 73,11,242,60
+18:26:15 +0.8s #b9ban "Town Hall" 141,11,106,42
+18:26:16 +2.4s #b9ban "Drizzle Threads open till 7pm" 115,12,158,60
+18:26:21 +2.4s #bubble "short days. so we walk a bit slower, okay?" 99,295,232,50
+18:26:31 +2.4s #bubble "if anything goes boo, it was me" 8,302,230,32
+18:26:37 +1.6s #bubble "that was the nicest way to get here" 153,303,217,47
+18:26:41 +0.0s .v22tag "💬Mocha" 212,676,110,44
+18:26:41 +0.0s .v22tag "✈️" 150,716,38,38
+18:26:42 +8.5s .v22tag "✈️Fly the seaplane" 137,710,178,45
+18:26:42 +8.5s .v22tag "💬" 243,743,37,37
+18:26:44 +2.4s #bubble "it has two seats. i counted twice" 134,365,229,49
+18:26:51 +5.2s #flsay "wait. are we. is this a PLANE" 109,426,211,32
+18:27:06 +2.4s #flsay "wait. YOU are flying this??" 123,428,197,32
+18:27:37 +4.0s #flsay "all the windows are on. i can see who is still awake" 107,409,232,50
+18:28:20 +4.8s #flsay "we could just stay up here. we could get mail up here" 88,417,232,50
+18:28:53 +6.4s #flsay "back to the water. my favorite floor" 89,417,232,50
+18:29:20 +1.6s #toast "📸 The town from above: in your album" 50,66,288,33
+18:29:34 +14.0s .v22tag "✈️Fly the seaplane" 203,681,178,46
+18:29:40 +7.6s .v22tag "💬" 148,680,38,38
+18:29:58 +0.4s #bubble "hello, you 👋" 144,474,102,30
+18:30:05 +8.8s .v22tag "✈️Fly the seaplane" 147,684,178,46
+18:30:05 +8.8s .v22tag "💬" 47,692,38,38
+18:30:20 +2.0s #bubble "saving up for a cruiser with a basket… 65/130 🪙" 89,456,211,45
+18:30:27 +4.5s #bubble "the snow is the good kind tonight. it squeaks. come with me?" 135,310,231,68
+18:30:43 +8.8s .v22tag "✈️Fly the seaplane" 120,749,178,46
+18:30:48 +1.6s #uiGo "Go to Mocha on his way to Cedar Lake" 142,414,187,51
+18:30:58 +17.6s .v22tag "🎣Buy Gus's rod · 8" 197,654,182,46
+18:31:11 +0.4s #bubble "fresh air" 251,557,77,31
+18:32:52 +7.6s .v22tag "✈️Fly the seaplane" 152,667,178,45
+18:33:26 +8.4s .v22tag "✈️Fly the seaplane" 157,670,178,46
+18:33:35 +16.4s .v22tag "🎣Buy Gus's rod · 8" 140,664,186,47
+18:34:02 +8.8s .v22tag "✈️Fly the seaplane" 203,657,178,45
+18:34:08 +0.4s #bubble "hm, no" 114,488,66,30
+18:34:11 +16.0s .v22tag "🎣Buy Gus's rod · 8" 140,651,180,45
+18:34:37 +6.4s .v22tag "✈️Fly the seaplane" 191,682,178,46
+18:34:44 +7.6s .v22tag "🎣Buy Gus's rod · 8" 156,657,182,46
+18:35:12 +7.6s .v22tag "✈️Fly the seaplane" 203,666,178,46
+18:35:20 +3.6s .v22tag "🎣Buy Gus's rod · 8" 155,658,162,41
+18:35:26 +3.6s #bubble "found you. you are very good at being somewhere" 16,493,217,47
+18:35:27 +6.8s .v22tag "💬Mocha" 163,780,110,44
+18:35:36 +2.8s #bubble "one warm cup. two if they are small. come with me?" 110,311,232,50
+18:35:36 +3.3s .v22tag "🤝Take his hand" 162,721,160,45
+18:35:39 +3.2s #bubble "good. i only know half the way" 144,328,225,32
+18:35:44 +2.4s #bubble "hold on. up we go!" 11,338,141,31
+18:35:47 +4.0s #bubble "are you scared? me neither. squeeze if you are" 9,284,232,50
+18:36:01 +2.4s #bubble "i like this part of the sidewalk. it's flat" 9,279,231,50
+18:36:07 +1.2s #b9ban "Waterfront Promenade a quiet spot" 82,11,224,60
+18:36:09 +2.4s #bubble "the wheel goes nowhere and nobody minds" 19,292,211,45
+18:36:13 +1.2s #b9ban "open till 7pm" 147,9,95,34
+18:36:16 +2.0s #bubble "my hand is going back to work now. it had a nice time" 149,297,231,50
+18:36:16 +1.2s #b9ban "Drizzle & Bean Café Juniper & Mocha are in · open till 7pm" 72,10,244,59
+18:36:20 +1.2s .v22tag "🛍Shop" 286,462,94,44
+18:36:21 +98.2s .v22tag "💬Mocha" 250,640,112,45
+18:36:23 +45.3s .v22tag "🛍" 107,407,37,38
+18:36:24 +3.2s #bubble "you could draw something in the milk. i always get a cloud" 149,365,232,50
+18:36:30 +1.6s #bubble3 "fresh pot just brewed" 99,291,159,31
+18:36:35 +1.6s #bubble "people go by like a very slow film" 148,378,229,49
+18:37:08 +2.8s .v22tag "🪑" 219,709,38,38
+18:37:09 +0.8s #bubble "is the tray okay?" 67,410,128,31
+18:37:10 +49.3s .v22tag "🛍" 221,418,38,38
+18:37:10 +2.4s #bubble "you're a very good wall" 163,394,178,32
+18:37:54 +0.4s #bubble "soft" 159,406,48,31
+18:37:55 +0.0s #bubble3 "Duchess is in a mood today. good coffee, loud steam~" 63,272,232,50
+18:38:01 +2.0s #b9ban "Drizzle & Bean Café open till 7pm" 94,11,200,60
+18:38:03 +2.4s #b9ban "Waterfront Promenade a quiet spot" 82,12,224,60
+18:38:09 +4.0s .v22tag "👻Go see Mocha" 147,694,162,45
+18:38:30 +8.8s .v22tag "💬Clem" 62,680,98,44
+18:38:47 +0.4s .v22tag "💬Clem" 140,707,100,44
+18:38:49 +0.4s #bubble3 "my feet found the way here on their own" 146,378,211,45
+18:38:49 +0.4s .v22tag "💬Gus" 284,619,90,44
+18:38:50 +0.0s #b9ban "Drizzle & Bean Café open till 7pm" 95,8,198,59
+18:38:50 +2.0s #b9ban "open till 7pm" 149,10,91,33
+18:39:11 +2.4s #b9ban "Rain City Records open till 8pm" 105,8,178,59
+18:39:34 +0.8s #b9ban "Rainy Day Books open till 8pm" 111,7,167,59
+18:39:35 +0.8s #b9ban "open till 8pm" 148,12,93,33
+    18:24:10 toast 🌟 Mocha's dream came true: make my house feel like me 
+    18:24:16 M oh hi! (not shown)
+    18:24:44 M news from out of town! i made it to paradise on mount rainier! 
+    18:24:44 ~ ooh, City Pop Drizzle 📻 (not shown)
+    18:24:46 ~ ooh, Chiptune Arcade 📻 (not shown)
+    18:24:46 ~ boo-doo-doo ♪ (not shown)
+    18:24:50 ~ all still here 
+    18:24:50 M you're here! i didn't touch it 
+    18:24:50 M oh!! it's you! 
+    18:24:52 M *squish* …one more second 
+    18:24:55 M you took a while. it was a nice while 
+    18:25:02 toast 📰 Jot left the Rain City Gazette in your mailbox · Neighbor Dividend +20 🪙 
+    18:25:04 M i think Tuesdays at Rainy Day Books with Mabel is a Thing now. we didn't decide. it just happened. ✨ 
+    18:25:12 ~ if we stand still long enough somebody will ask us for directions 
+    18:25:13 M i counted. one more than last time 
+    18:25:33 M it is clear until ten, reed says. the yellow plane is awake. come with me? 
+    18:25:40 M i think i have a new hobby: neighborhood mysteries. nobody told me to. i just… really like it. ✨ …and 6 more things! (not shown)
+    18:25:43 M last time we walked to the café. i remember 
+    18:25:48 M if you swing it a little… yes. like that 
+    18:25:56 M don't let go at the crossing. that's the rule 
+    18:26:01 M left street or right street, if you could pick? 
+    18:26:11 M it's darker than it was. good thing we're two 
+    18:26:15 wren is it stopping? it is not stopping 
+    18:26:20 M short days. so we walk a bit slower, okay? 
+    18:26:30 M if anything goes boo, it was me 
+    18:26:35 ~ salty (not shown)
+    18:26:35 M that was the nicest way to get here 
+    18:26:43 M it has two seats. i counted twice 
+    18:26:47 ~ two of us. that's nearly a crowd (not shown)
+    18:26:53 M ooh, a spout! whales! 🐋 (not shown)
+    18:27:33 ~ a boat went by with one light on. good night, boat 
+    18:28:04 ~ not today 
+    18:28:14 ~ a week ago today: wendell gave me a spare key to his cottage, on a red tag that says w 
+    18:29:00 ~ oh, you're nice 
+    18:29:05 ~ so many stars. somebody should count them. not me, i'd stay 
+    18:29:18 M again. later. now i need to feel the floor for a bit 
+    18:29:18 toast 📸 the town from above: in your album 
+    18:29:24 M i think Friday reading hour with Wendell is a Thing now. we didn't decide. it just happened. ✨ …and 5 more things! (not shown)
+    18:29:34 M i think i have a new hobby: baking bread. nobody told me to. i just… really like it. ✨ (not shown)
+    18:29:42 ~ i know this corner. i like this corner (not shown)
+    18:29:56 M hello, you 👋 
+    18:30:12 M the other day, i got back from Mount Rainier! i brought home a Mount Rainier enamel pin for my treasure shelf. travelling is wonderful. ✨ (not shown)
+    18:30:18 ~ saving up for a cruiser with a basket… 65/130 🪙 
+    18:30:25 M the snow is the good kind tonight. it squeaks. come with me? 
+    18:30:42 M ooh, a spout! whales! 🐋 (not shown)
+    18:30:42 M i'll tell you all about it 
+    18:31:09 ~ fresh air 
+    18:31:20 ~ i saw something Sam would like. it was round (not shown)
+    18:31:52 ~ this one? 
+    18:32:18 ~ thinking about cooking again 
+    18:32:48 ~ maybe… 
+    18:33:09 ~ my phone is so cute 📱 
+    18:33:57 ~ somebody left one glove on the fence. it's waving 
+    18:34:06 ~ hm, no 
+    18:34:43 ~ oh, look at this 
+    18:35:03 ~ today feels like a soup day 
+    18:35:26 ~ my bench (not shown)
+    18:35:26 M found you. you are very good at being somewhere 
+    18:35:32 M the other day, i made it to Paradise on Mount Rainier! (the meadows. not the ghost kind of paradise.) ✨ (not shown)
+    18:35:34 M i think Wednesday tea with Wendell is a Thing now. we didn't decide. it just happened. ✨ (not shown)
+    18:35:34 M one warm cup. two if they are small. come with me? 
+    18:35:36 M is that… an orca? hi orca!! 👋🐋 (not shown)
+    18:35:39 M good. i only know half the way 
+    18:35:44 M hold on. up we go! 
+    18:35:47 M are you scared? me neither. squeeze if you are 
+    18:35:54 M oop! (not shown)
+    18:35:58 gus half? 
+    18:35:59 M i like this part of the sidewalk. it's flat 
+    18:36:02 bea half 
+    18:36:03 toast 🪵 driftwood · Big driftwood logs can roll in the waves, so beachcombers stay off logs at the waterline. 
+    18:36:05 gus the big half? 
+    18:36:07 M the wheel goes nowhere and nobody minds 
+    18:36:09 bea there's no big half 
+    18:36:12 gus there's always a big half 
+    18:36:14 M my hand is going back to work now. it had a nice time 
+    18:36:18 ~ at the café window… 
+    18:36:22 M you could draw something in the milk. i always get a cloud 
+    18:36:27 ~ cooking. i could do it all day (not shown)
+    18:36:28 M the other day, i bought a ticket from Rowan (30 coins) and caught the 9:05am train to Mount Rainier! window seat. i pressed my face to the w (not shown)
+    18:36:33 M people go by like a very slow film 
+    18:37:06 M EEP 
+    18:37:08 M is the tray okay? 
+    18:37:10 M you're a very good wall 
+    18:37:13 ~ somebody wrote a whole letter at that table. i can feel it (not shown)
+    18:37:52 ~ soft 
+    18:38:00 M a shooting star! i made a wish 
+    18:38:05 ~ the spoon goes round and nothing gets lost 
+    18:38:48 ~ the dark comes early. the lamps don't mind 
+    18:38:54 ~ that's nice 
+    18:39:10 basil heavier than it looks. like me 
+    18:39:33 ~ i wonder what wednesdays taste like 
+save s_k09 97837
+errs 0 
+(164.5s)

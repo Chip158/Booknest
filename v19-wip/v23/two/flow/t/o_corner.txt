@@ -1,0 +1,40 @@
+open 2027-01-06T18:18:00 8.6s
+open at 20.6
+--- evening 2 set {"i":2,"d":0,"s":0,"c":0,"a":0}
+start {"wait":true,"sat":0,"act":"corner","mode":"travel","timer":0,"d":14.1,"inv":false,"full":true}
+20 s {"wait":true,"sat":16.199999999999996,"act":"corner","mode":"activity","timer":206.9,"d":1,"inv":false,"full":false}
+40 s {"wait":true,"sat":34.80000000000004,"act":"corner","mode":"activity","timer":186.9,"d":1,"inv":false,"full":false}
+60 s {"wait":true,"sat":52.80000000000008,"act":"corner","mode":"activity","timer":166.9,"d":1,"inv":false,"full":false}
+80 s {"wait":true,"sat":71.40000000000003,"act":"corner","mode":"activity","timer":146.9,"d":1,"inv":false,"full":false}
+100 s {"wait":true,"sat":89.99999999999986,"act":"corner","mode":"activity","timer":126.9,"d":1,"inv":false,"full":false}
+120 s {"wait":true,"sat":108.59999999999968,"act":"corner","mode":"activity","timer":106.9,"d":1,"inv":false,"full":false}
+140 s {"wait":true,"sat":126.59999999999951,"act":"corner","mode":"activity","timer":86.9,"d":1,"inv":false,"full":false}
+160 s {"wait":true,"sat":145.19999999999933,"act":"corner","mode":"activity","timer":66.9,"d":1,"inv":false,"full":false}
+180 s {"wait":false,"sat":163.79999999999916,"act":"corner","mode":"activity","timer":46.9,"d":1,"inv":false,"full":false}
+200 s {"wait":false,"sat":182.39999999999898,"act":"corner","mode":"activity","timer":26.9,"d":1,"inv":false,"full":false}
+220 s {"wait":false,"sat":200.3999999999988,"act":"corner","mode":"activity","timer":6.9,"d":1,"inv":false,"full":false}
+240 s {"wait":false,"sat":206.99999999999875,"act":"hang","mode":"activity","timer":999999998.7,"d":39.3,"inv":false,"full":false}
+260 s {"wait":false,"sat":206.99999999999875,"act":"hang","mode":"activity","timer":999999982.6,"d":43.8,"inv":false,"full":false}
+280 s {"wait":false,"sat":206.99999999999875,"act":"hang","mode":"activity","timer":999999962.6,"d":43.8,"inv":false,"full":false}
+errs 0 
+open 2027-01-06T18:18:00 7.4s
+open at 20.6
+--- evening 7 set {"i":7,"d":0,"s":0,"c":0,"a":0}
+start {"wait":true,"sat":0,"act":"away","mode":"trip","timer":999999994.4,"d":121.2,"inv":false,"full":true}
+20 s {"wait":true,"sat":0,"act":"away","mode":"trip","timer":999999974.4,"d":121.2,"inv":false,"full":false}
+40 s {"wait":true,"sat":0,"act":"away","mode":"trip","timer":999999954.4,"d":121.2,"inv":false,"full":false}
+60 s {"wait":true,"sat":0,"act":"away","mode":"trip","timer":999999934.4,"d":121.2,"inv":false,"full":false}
+80 s {"wait":true,"sat":0,"act":"away","mode":"trip","timer":999999914.4,"d":121.2,"inv":false,"full":false}
+100 s {"wait":true,"sat":0,"act":"away","mode":"trip","timer":999999894.4,"d":121.2,"inv":false,"full":false}
+120 s {"wait":true,"sat":0,"act":"away","mode":"trip","timer":999999874.4,"d":121.2,"inv":false,"full":false}
+140 s {"wait":true,"sat":0,"act":"away","mode":"trip","timer":999999854.4,"d":121.2,"inv":false,"full":false}
+160 s {"wait":true,"sat":0,"act":"away","mode":"trip","timer":999999834.4,"d":121.2,"inv":false,"full":false}
+180 s {"wait":true,"sat":0,"act":"away","mode":"trip","timer":999999814.4,"d":121.2,"inv":false,"full":false}
+200 s {"wait":true,"sat":0,"act":"away","mode":"trip","timer":999999794.4,"d":121.2,"inv":false,"full":false}
+220 s {"wait":true,"sat":0,"act":"away","mode":"trip","timer":999999774.4,"d":121.2,"inv":false,"full":false}
+240 s {"wait":true,"sat":0,"act":"away","mode":"trip","timer":999999754.4,"d":121.2,"inv":false,"full":false}
+260 s {"wait":true,"sat":0,"act":"away","mode":"trip","timer":999999734.4,"d":121.2,"inv":false,"full":false}
+280 s {"wait":true,"sat":0,"act":"away","mode":"trip","timer":999999714.4,"d":121.2,"inv":false,"full":false}
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v23/two/flow/t/p/corner_sheet3.jpg 2
+errs 0 
+(104.4s)

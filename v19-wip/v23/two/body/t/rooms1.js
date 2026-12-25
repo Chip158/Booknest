@@ -1,0 +1,1 @@
+const R=(K.rm||'bookstore thrift cafe records library studio townhall grocery').split(' ');for(const id of R){const r=await room(id,75);await shot('r-'+id);log(id,r,await stat())}sheet('rooms'+(K.rn=(K.rn||0)+1),4,390)

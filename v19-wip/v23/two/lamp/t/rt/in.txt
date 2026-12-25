@@ -1,0 +1,17 @@
+open nye/cur/test 2026-12-31T22:00:00 9.1s
+[0,"idle",null,0,0,0,2,0,46.8,60.4,[],null]
+[0,"idle",null,0,0,0,2,0,46.8,60.4,[],null]
+true
+[1,"in","cabin",1,0,1,2,0,40,67.4,[[7.71,"cabin","you","in"]],null]
+[1,"in","cabin",0.08571428571428552,0,1,2,0,40,67.4,[[7.71,"cabin","you","in"]],null]
+[0,"in",null,1,0,1,2,0,40,67.4,[[7.71,"cabin","you","in"],[8.43,null,"you","out"]],null]
+[0,"in",null,0.3142857142857141,0,1,2,0,40,67.4,[[7.71,"cabin","you","in"],[8.43,null,"you","out"]],null]
+[0,"idle",null,0,0,1,2,0,40,67.4,[[7.71,"cabin","you","in"],[8.43,null,"you","out"]],null]
+[0,"idle",null,0,0,0,2,0,40,67.4,[[7.71,"cabin","you","in"],[8.43,null,"you","out"]],null]
+ui: 🖍 Mocha drew a doodle of his day [66,72,256,33] | 🚶 [60,740,44,44] | 2 [360,774,22,22] | 🚪 [168,707,20,20] | your cabin [194,703,77,26]
+NO BUTTON Go in 
+false
+[0,"idle",null,0,0,0,2,0,40,66.6,[[7.71,"cabin","you","in"],[8.43,null,"you","out"]],null]
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v23/two/lamp/t/rt/p/in_sheet1.jpg 2
+errs 0 
+(102.2s)

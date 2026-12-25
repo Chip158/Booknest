@@ -1,0 +1,2 @@
+const q=()=>ev('JSON.stringify([+YOU.x.toFixed(1),+YOU.z.toFixed(1),+camS.yaw.toFixed(2),+(CTL.h||0).toFixed(2),CTL.room,CTL.bas,CTL.ba,IN.ph,IN.on?IN.pid:0])');
+for(const [id,x,z,y] of K.din){await put(x,z,y,40);log(id,await q());for(let k=0;k<14;k++){await stick(0,1,8);if(await ev('IN.on&&IN.ph==="idle"?1:0')===1)break}log(await q());await stick(0,1,6);await up();await step(40);log('in',await q());for(let k=0;k<5;k++){await stick(0,-1,8);log(await q())}await up();await step(20)}

@@ -1,0 +1,20 @@
+open 2026-12-28T18:12:00 5.5s
+open at 20.6
+tap Light 195,661,196,50
+tap Take his hand 131,663,160,45
+before {"why":"|flcalm.walk.v22c.v22g","full":false,"busy":false,"who":"","yo":[31.2,63],"seat":false,"ask":null,"joy":"block,visible,0.389051","d":7.3,"wish":["pier",1,0],"inv":false}
+card folded after 87 {"why":"ask|flcalm.walk.v22c.v22g","full":true,"busy":true,"who":"","yo":[31.2,63],"seat":false,"ask":"p21ask on sm","joy":"block,visible,0.983472","d":106,"wish":null,"inv":false}
+walked west {"why":"ask|flcalm.walk.v22c.v22g.fiWalk","full":true,"busy":true,"who":"","yo":[22.6,63],"seat":false,"ask":"p21ask on sm","joy":"block,visible,1","d":98.3,"wish":null,"inv":false}
+walked north {"why":"ask|flcalm.walk.v22c.v22g.fiWalk","full":true,"busy":true,"who":"","yo":[22,54.6],"seat":false,"ask":"p21ask on sm","joy":"block,visible,1","d":94.1,"wish":null,"inv":false}
+15 {"why":"ask|flcalm.walk.v22c.v22g.v22rest","full":true,"busy":true,"who":"","yo":[22.1,54.7],"seat":false,"ask":"p21ask on sm","joy":"block,visible,0.685727","d":94.2,"wish":null,"inv":false}
+30 {"why":"ask|flcalm.walk.v22c.v22g.v22rest","full":true,"busy":true,"who":"","yo":[22.1,54.7],"seat":false,"ask":"p21ask on sm","joy":"block,visible,0","d":94.2,"wish":null,"inv":false}
+45 {"why":"ask|flcalm.walk.v22c.v22g.v22rest","full":true,"busy":true,"who":"","yo":[22.1,54.7],"seat":false,"ask":"p21ask on sm","joy":"block,visible,0","d":94.2,"wish":null,"inv":false}
+60 {"why":"ask|flcalm.walk.v22c.v22g.v22rest","full":true,"busy":true,"who":"","yo":[22.1,54.7],"seat":false,"ask":"p21ask on sm","joy":"block,visible,0","d":94.2,"wish":null,"inv":false}
+75 {"why":"ask|flcalm.walk.v22c.v22g.v22rest","full":true,"busy":true,"who":"","yo":[22.1,54.7],"seat":false,"ask":"p21ask on sm","joy":"block,visible,0","d":94.2,"wish":null,"inv":false}
+90 {"why":"ask|flcalm.walk.v22c.v22g.v22rest","full":true,"busy":true,"who":"","yo":[22.1,54.7],"seat":false,"ask":"p21ask on sm","joy":"block,visible,0","d":94.2,"wish":null,"inv":false}
+105 {"why":"ask|flcalm.walk.v22c.v22g.v22rest","full":true,"busy":true,"who":"","yo":[22.1,54.7],"seat":false,"ask":"p21ask on sm","joy":"block,visible,0","d":94.2,"wish":null,"inv":false}
+120 {"why":"ask|flcalm.walk.v22c.v22g.v22rest","full":true,"busy":true,"who":"","yo":[22.1,54.7],"seat":false,"ask":"p21ask on sm","joy":"block,visible,0","d":94.2,"wish":null,"inv":false}
+135 {"why":"ask|flcalm.walk.v22c.v22g.v22rest","full":true,"busy":true,"who":"","yo":[22.1,54.7],"seat":false,"ask":"p21ask on sm","joy":"block,visible,0","d":94.2,"wish":null,"inv":false}
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v23/two/flow/t/p/fold_sheet2.jpg 10
+errs 0 
+(44.2s)

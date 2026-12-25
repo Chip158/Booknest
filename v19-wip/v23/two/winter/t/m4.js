@@ -1,0 +1,4 @@
+const V=[['cafe',-30,3.6,3.14],['west',10,3.5,1.57],['cafe',-30,3.6,3.14],['west',10,3.5,1.57],['cafe',-30,3.6,3.14],['west',10,3.5,1.57]];
+const M=async(o,code)=>{await boot(Object.assign({dsf:1,wait:2500},o));if(code)await ev(code);const R=[];for(const [n,x,z,y] of V){await go(x,z,y);await sim(1.6);await h_fr();await sim(.8);await h_fr();const L=[];for(let i=0;i<2;i++){L.push(JSON.parse(await ev("(()=>{window.__dr=1;const r=polMeasure();window.__dr=0;return JSON.stringify([r.draws,Math.round(r.tris/1000)])})()")));await sim(.1)}L.sort((a,b)=>b[1]-a[1]);R.push(n+' '+L[0].join('/'))}log(o.date+' '+o.hour,R.join('  '),await ev("JSON.stringify([renderer.info.programs.length,renderer.info.memory,LKR.sum|0,LKR.br])"))};
+const h_fr=()=>P().evaluate(()=>window.fr());
+await M({date:'2026-12-22',hour:13});await fgrab();await go(-30,3.6,3.14);await sim(2.5);await fgrab();log(await ev('camS.yaw'));await fend('m4',2);
