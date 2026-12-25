@@ -1,0 +1,553 @@
+[
+ {
+  "key": "look2",
+  "summary": "What the owner will notice.\n\n**Christmas morning:** The fire in his cabin is now a real fire. By day it was one thin yellow cone, because the real flames only burned from 17 to 23 h. A striped rug lies under the presents, and real boots stand by the door.\n\n**Snow days:** Snow now lies on almost everything that stuck out bare: crossings, planks, slabs, bronze steps, piers, the stone lip at the water. The rainbow crossing still peeps out. The lake shore and its island are white.\n\n**October:** The lawns are grass with tufts, some green and fallen leaves, no longer yellow sand. Spring and summer lawns got the same care.\n\n**Paths:** The walk to the glasshouse ends in a round stone landing. The cemetery path is flagstones.\n\n**Rooms:**\n- Wendell's curtains hang in folds.\n- The town hall lamp throws no hard disc.\n- White mouldings have no dashed line.\n- In Mocha's bedroom and bath the picture is no longer blocked by a sheet or an outside wall.\n- He can no longer walk halfway into the side walls of Mocha's house.\n\nI looked at well over 40 places in all seasons, by day, evening and night, in rain, snow and dry winter. No new shader programs. In October the draws stayed about the same. The build with everybody's edits starts with 0 errors.",
+  "edits": "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/look2/edits.py",
+  "fixed": [
+   "October lawns read as yellow desert sand. New painter: olive-straw ground, green patches, tufts, leaves lying in drifts. Seen before and after at the Needle, Fog Street, Lookout, lake and glasshouse, also on a rainy October evening.",
+   "Spring and summer lawns were one flat green with tick marks. They now have tufts, clover and small flowers in the same green. Seen in spring after, in summer only before.",
+   "Snow days: crossing bars lay as clean orange or brown stripes on the snow. They are covered now; about half of the rainbow at Needle Way still shows. Seen on Dec 24 evening, Dec 25 morning and noon.",
+   "Snow days: dark slabs at the market corner, bronze dance steps and purple glass blocks were bare. They are covered now. At night the glass glows violet through thin snow.",
+   "Snow days: the arcade, wheel and ferry decks were bare brown wood. Snow lies on the boards now, with dark joints.",
+   "The stone lip at the piers was one flat grey block. It has slabs like the promenade now and takes snow. Seen in snow and in dry January.",
+   "Old Pioneer Cemetery: yellow planks and stone cubes are now flagstones with low round stones beside them. Seen in snow, rain, dry winter, October and summer.",
+   "Conservatory path: the brick walk crossed crooked plates. It ends in a round landing with a brick edge now, and he stands on it at the right height.",
+   "The lake from high above: the flat grey rings and the purple island are snow now. I saw no stripes at the edge in three pictures from 60 to 85 units up.",
+   "Wet forecourt of the station at night: the puddle patches had cut-out edges and are soft now. Same camera before and after.",
+   "Boots by the cabin door were two brown bricks on a plate. They are two real boots on a tray with a rim now, and the flat pink rug has stripes.",
+   "Christmas morning says 'the fire is going', but by day the lit fire was one yellow cone. The real flames burn now whenever the fire is lit. Seen in the test build and in real time in the shipped form.",
+   "The 'see-through umbrella' over the fox in the cafe was a hanging lamp faded to a quarter. It disappears completely now. 'lens' has the same repair; my edit skips itself if theirs is there.",
+   "January 6 photo: the camera aims at Krampus and is closer, so he fills the middle. Before, it showed mostly a dark roof.",
+   "Wendell's fence lights floated above the posts without a wire. They hang from the rail now.",
+   "The needle over the record shop burnt to white at night. It is pink neon now.",
+   "Town hall: a hard-edged light disc on the wall is gone. Wall lamps in the other shops got the same change.",
+   "Station, phones, pet shop, grocery and studio: the dashed dark line in the white moulding came from one shared ledge. That ledge is repaired; I looked at the result in the phone shop.",
+   "Mocha's bedroom: the hanging sheet stood like a beige board over a third of the picture. Mocha's bath: the outer wall of the house was in the picture. The view comes from the other side now.",
+   "Mocha's house: red dots and lines flickered in the wallpaper under the ceiling at both side walls. Gone.",
+   "Mocha's house: he could walk into the side walls up to half his body. Found by playing with real touches. The distance is 50 cm now instead of 15; other rooms have 55.",
+   "Wendell's bed curtains were two flat red boards. They hang in folds now.",
+   "The boardwalk to the wheel had a bright blue gap running under his feet. A dark board lies below it now.",
+   "The chimney of his cabin was a bare box from the street. It has river stones now, and snow on the cap in winter."
+  ],
+  "still_wrong": [
+   "The drain channel at the west end of Bubblegum Alley stays dark and bare in the snow, about (-49, -24.5). It belongs to the wall material, which takes no ground snow.",
+   "Mocha's hanging sheet still fills the left edge of the picture when he stands right beside it, for example at (5, 1) or (6, 2.6) in the house. It looks like cloth there, not like a board.",
+   "Mocha's house, back wall: he can still stand 35 cm from the shell, other rooms keep 55. In my pictures he stays fully visible.",
+   "Near the lens, grass tufts and leaves on the lawn are soft, because the picture has about 64 points per unit.",
+   "Tram rails and kerbs stay dark in the snow. I left that on purpose.",
+   "After switching graphics through High, Ultra, Saver and back, one session holds 106 programs. Round 1 saw the same number."
+  ],
+  "not_proven": [
+   "No real phone: colours, brightness and speed there are unknown.",
+   "Wendell's name plate at night is dimmed by code. I saw it burnt before, but I have no picture of it after.",
+   "January 6: I placed Krampus and took the photo by script. I did not play the whole train scene.",
+   "The lake stripes from high above did not appear in my own 'before' pictures, only in the picture from round 1. My 'after' pictures show none, but that is not a true before and after.",
+   "Draws and triangles were measured at 09:12 UTC, before the last edits (fire, curtains, moulding, room view, walls). October was equal to c1. On Dec 25 many views were turned by a running scene, so only alley, Needle and Lookout compare: slightly fewer than c1.",
+   "Painting the October lawn took 118 to 245 ms on the overloaded test machine (load about 16 on 4 processors). I estimate 35 to 60 ms alone, not measured. In winter nothing extra is painted.",
+   "The approved autumn day was compared by eye, not pixel by pixel. Besides the lawns, the cemetery path, glasshouse landing, pier slabs and chimney also changed.",
+   "The wall-lamp change was seen in the town hall and in passing elsewhere, not checked shop by shop.",
+   "Watching Mocha asleep in his bed with the new side of view was not looked at.",
+   "A save that ended inside the side wall of Mocha's house is moved one step into the room. I did not test loading such a save.",
+   "The old save B12 ran without errors in my picture tool on Dec 24 evening. My own start test could not read that file, so there is no plain start with it.",
+   "Landscape, 1280 wide, power cut and lost graphics were not looked at."
+  ],
+  "for_others": [
+   "lead: edits.py reads early.js, build-late.js and block.js from the same folder. Copy all four together.",
+   "lead: my edits fit alone on town2.html and in the fixed order perf, lens, look2, morn2, first, words, break (state 10:03 UTC). Everything was checked with that order only.",
+   "lens: my edit 15 changes one line in inSideOf (Mocha's house, right half). It fits together with your file of 09:34. If you touch inSideOf again, please keep it.",
+   "first / break: youFree has one extra condition for Mocha's side walls now, and the line before V21R.moved=v21Unstick() moves a save from the wall into the room.",
+   "first: in the cabin's front right corner the room ends against the dark floor and a chair of the porch shows below. Seen in real time after walking there, picture 2 in christmas-morning-real-time.jpg.",
+   "crowd / words: on Dec 25 at noon and 15:42 the card says 'bringing you a present' in several of my starts with save14."
+  ],
+  "lines_touched": [
+   "const AUT={grass:... and function autGrass (whole function), const grassTex=canvasTex(512,512,... , grassTex.repeat.set(25,29); , const LAWN (autumn colour only)",
+   "PATCH 'g': the word lokP=0. in lokSnowF, the line gm=(1.-step(.3,vGw.z))..., the line lokP=(1.-gm)*gv..., the line gsC=max(gsC,lokP*...)",
+   "PATCH 'sk.': one condition in front of sh.uniforms.selfK (snow seasons only)",
+   "PATCH 'v': pd=smoothstep(th,th+.03,q)",
+   "LM.later('eyepath': the two row(...) calls became lokPaths(row,J); five helper functions stand before it (lokQuay, lokBoots, lokRug, lokPaths, lokDrape)",
+   "MKA.water: the box named mkquay; V21.build.park: polygon offset of the lake; deck() of the boardwalks: one board more",
+   "cabin: boots and tray, rug, chimney outside",
+   "frontString of Wendell: the two fence runs; sign('Wendell' is kept in V21.wsign; the needle in V21.front.records",
+   "youPhotoQ; the lamp line q.tg=... (only if still unchanged)",
+   "rmFireTick (lit) and the hearth cones in fxFrame (show)",
+   "rsCrown (second box); curtains of Wendell's bed",
+   "inSideOf (one condition for Mocha's house); two BX lines in the block V22 FIX LOOKS (plank depth in the home)",
+   "function youFree; one statement before V21R.moved=v21Unstick();",
+   "One own block V22 FIX2 LOOK2 directly before BOOT.done(): one V21.tick entry and one pass over LSP. Nothing writes G.act, G.target, G.mode or G.timer. No save field."
+  ],
+  "tests": [
+   "Final build with all seven edits.py (10:03 UTC): Dec 25 8:00, Dec 25 9:00 new game, Dec 24 21:00, Oct 20 11:00: 0 errors, 77 to 78 programs",
+   "Same join at 09:51 UTC: Jan 15 13:00, Apr 20 17:30, Jul 20 14:00 new game, Jan 6 18:36: 0 errors, 74 to 80 programs",
+   "Diary test dl2 with save14 on the 09:51 joined build: GONE 0, no errors",
+   "Real time with real touches on the shipped form of the joined build: Dec 25 8:24 with save14 (108 s) and Dec 25 9:00 new game (103 s): 0 errors. The new game walk found the fault with the side walls",
+   "Pictures at scale 2 outside and inside: Dec 24 evening, Dec 25 morning, noon and 15:42, Dec 22, Jan 6, Jan 12 rainy evening, Jan 15 dry, Apr 20, Jul 20, Oct 20 noon and rainy evening, plus save B12 indoors: 0 errors in every run",
+   "Graphics High, Ultra, Saver and back in snow, and High, Ultra, Saver in October: pictures right, 0 errors",
+   "October draws / thousand triangles, mine against c1: west 130/175 (143/159), corner 105/158 (107/158), square 140/218 (132/217), gate 154/177 (156/177), Lookout 192/167 (191/171); 77 programs both",
+   "Free distance to the wall in 23 rooms: Mocha's side walls 15 cm before, 50 cm after, all other rooms 55 cm unchanged; he walks to the wall, into the corner and away again",
+   "edits.py on town2.html: every text fits exactly once, syntax 0"
+  ],
+  "pictures": [
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/look2/pic/keep/before-after.jpg",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/look2/pic/keep/christmas-morning-real-time.jpg",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/look2/pic/keep/christmas-afternoon.jpg",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/look2/pic/keep/christmas-eve.jpg",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/look2/pic/keep/rainbow-crossing-snow.jpg",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/look2/pic/keep/october.jpg",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/look2/pic/keep/spring-lawns.jpg",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/look2/pic/keep/dry-january.jpg",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/look2/pic/keep/wet-paving-before-after.jpg",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/look2/pic/keep/jan6-photo.jpg",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/look2/pic/keep/mocha-bedroom-bath-after.jpg",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/look2/pic/keep/mocha-house-wall-before.jpg",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/look2/pic/keep/mocha-house-wall-after.jpg",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/look2/pic/keep/graphics-levels-snow.jpg",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/look2/pic/keep/four-starts.jpg"
+  ]
+ },
+ {
+  "key": "lens",
+  "summary": "People no longer smear. Whoever stands right before the lens, or between it and him, fades as one figure with eyes, clothes, bag, umbrella, \"!\" and words. It takes about a fifth of a second and he comes back the same way. What stands behind stays sharp, so his hair never blurs.\n\nA neighbour he could talk to stays visible. While he stands still, the lens moves aside until both are in the picture.\n\nThings leave whole too: market stalls, posts, hydrants, bins, the lake lanterns, Wendell's fence with its bulbs, the WATERFRONT sign, the arch before the wheel, and a room lamp hanging before a face.\n\n- **Promenade:** it now shows planks, water and mountains, with much less sky and no cut sign.\n- **Gum wall corner:** he is no longer hidden behind the wall when he stands there.\n- **Start on Christmas Eve:** a rope of fir with a red bow could hang in the air where he first stands outside. It is gone.\n\nI walked all 12 routes, evening and day, on a joined version shortly before my last small repairs. Of 269 pictures my rule calls 21 poor and 2 hidden. By eye most of the poor ones are fine.\n\nHand in hand is only a little better: people fade cleanly there, but Mocha can still cover him on a turn.",
+  "edits": "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/lens/edits.py",
+  "fixed": [
+   "Smeared people: every figure fades as a whole by one number carried in his joints (crowd and neighbours; bags, umbrella, shovel, dog, emote and speech bubble included; no shadow while he is gone). Seen before in c1-eve and c1-fall and in my own test pictures, gone after. Proof: pic/2. The player on his walk, Mocha, the talk partner and Krampus in his scene do not fade.",
+   "Blurred background while something melts: the last picture step now separates the marked points from the others, so both layers stay sharp. Proof: pic/3.",
+   "Neighbours who stand with him: the lens finds an angle with both in the picture (tested with Bea and Willa). Proof: pic/7.",
+   "Foggy holes in things: stalls, posts, hydrant, bins, square pillars, lake lanterns and Wendell's fence leave the picture as whole things. The window in what is left is tighter, with a clear edge. The stall that stood at the right of (-36,40) is gone there. Proof: pic/1.",
+   "Much of the town is drawn from joined copies, so pieces folded away before stayed visible (lake lantern, square pillar). While something is folded away its group is drawn from the single pieces. A copy that was joined while a piece was away is joined again; I forced that case and the lantern came back.",
+   "Promenade at (-57,-2) and further along: the lens stands higher when he looks out to sea, and the WATERFRONT sign goes as a whole when it hangs between the lens and him. The arch before the wheel got the same rule.",
+   "Rain City Records at (-15.7,18.3): the hanging lamp before his head is gone for that moment, both pieces of it. Before and after in pic/1, last pair.",
+   "Gum wall corner at (-46.2,-23): he was hidden behind the wall even while standing (same in c1). The lens now goes round to the alley. Before and after in pic/1, sixth pair.",
+   "First place outside the cabin (40,61.5), Dec 24 evening: rope of fir, bow and small lights of a tucked-away street lamp hung in the air. Seen before, gone after (pic/6). The posts of the light strings take their rope and lights with them too.",
+   "Bulbs on Wendell's fence at (14,54): fence and bulbs before him are gone in the bench picture. In my before/after pair one bulb was still left at the edge; I widened the rule after that and did not take that exact picture again."
+  ],
+  "still_wrong": [
+   "Hand in hand: Mocha can still cover him on a turn (1 of 16 pictures in one test). I tried stronger weights for the lens, the numbers did not get better, so I left them out.",
+   "Ultra graphics: a fading person still shows a fine dot pattern for that moment. Phone and High look smooth.",
+   "Big things that cannot vanish still get a window: the fountain rim, market pillars, benches before the lens (benches stay on purpose, because of 'Sit').",
+   "A street name board can be half faded for a moment while he runs under it.",
+   "A street lamp with its garland can stand large at the edge of the picture on Maple Row (15.7,63.2). It does not hide him, so I left it.",
+   "The tram: if it stands between the lens and him it still gets a window. I saw that only in a placed test.",
+   "The talk tag of a neighbour can remain for a moment when that neighbour is faded because he stands directly before him (Otis at the chowder counter)."
+  ],
+  "not_proven": [
+   "No real phone. Real time was only software graphics at 3 to 6 pictures a second (three runs of 60 to 80 seconds on the packed page, 0 errors).",
+   "The walks are steered by a script through touch events with a stopped clock, not by a person.",
+   "The 12 routes ran on a joined version before my last small edits. After most of those I walked 7 routes in the evening and 6 in the morning again. After the very last ones (rope of the lamps and light-string posts) I only made placed pictures and four starts.",
+   "The lens turning away at (100,34.5) and (13,3.6): I did not see it as a fault. In one test the living postcard was running at (13,3.6) and the view drifted; I believe that was the report, but I am not sure.",
+   "The white beam at the wheel: at three places where 'Ride the wheel' shows, the leg stands beside him, solid and clean. I did not find the exact old picture again.",
+   "Lamp posts before Mocha's fence: the gate route sheets look clean, I did not search for one exact spot.",
+   "Watching Mocha from above: I ran it only while he was indoors or on the porch, so people fading in that view were not seen.",
+   "Landscape was not looked at. The cost of my part per picture was too small to measure cleanly on this machine (hundredths of a millisecond).",
+   "Start pictures of the final joined version: Dec 25 8:00, Dec 25 9:00 new game, Dec 24 21:00, Oct 20 11:00. No walks in October, April or July."
+  ],
+  "for_others": [
+   "lead: edits.py reads block.js from the same folder, keep both together.",
+   "lead: my edit of the last picture step replaces 'if(mm<.985)c=ms;}'. No other round 2 file touched that place when I checked.",
+   "lead: after switching through all graphics levels in one session I counted 85 programs, one over the limit. The four starts had 76 to 81.",
+   "crowd: passers-by still stop close beside the shop doors. They now vanish when nearer than about 6 units to the lens; beyond that they stay and can look big."
+  ],
+  "lines_touched": [
+   "Light block, last picture step: 'if(mm<.985)c=ms;}'",
+   "V20 CAM block, entry 'W': the rule per point of the picture is replaced by one number per figure (fragment and vertex part)",
+   "V20 CAM block entry 'Q' and PATCH 'p': smoothstep(.46,1.) is now smoothstep(.44,.78)",
+   "V22 CROWD: one=i=>..., the loop over joints in sk.update, function index() (list of people, list of things, shadow lists, signature), and the crowd line in blobTick",
+   "Old blobTick line for neighbours: '||r.fk<.5' added",
+   "V22 EYE, flPick: 'S=w<3.6||window.__camfix.wide?A2:A}'",
+   "INSIDE B, inPend: '.25' is now '0' for a lamp before a face",
+   "One own block before BOOT.done(): V22 FIX2 LENS. It wraps CHARLOD.shadow, emoTick, popBub, flCost, eyLift, flPeelFind, flPeel, flPend, ylHalos, pfSame, pfBakeG and flPeels"
+  ],
+  "tests": [
+   "Final joined version (all seven round 2 edits as of 10:08 UTC): four starts, 0 errors, 76 to 81 programs",
+   "12 routes on the joined version of 09:38 UTC: evening 134 pictures, 11 poor, 1 hidden; day 135 pictures, 10 poor, 1 hidden; 0 errors",
+   "Joined version of 09:58 UTC: evening 69 pictures, 9 poor, 1 hidden; morning 67 pictures, 8 poor, 0 hidden; 0 errors. The poor ones are mostly the end places at the market pillar, the gum wall and Mocha's porch",
+   "Packed page in real time: Dec 25 8:12, Dec 24 19:36 and Dec 25 10:18, 60 to 80 seconds each with a thumb on the glass, 0 errors",
+   "Slowed fade pictures: passer-by with a present, Bea with '!', Bea with umbrella in the rain; paint, layers and umbrella are back to normal afterwards",
+   "Krampus's first meeting on Dec 24: he and the player stay whole, run twice, the second time on the final version",
+   "Talk with Bea while a passer-by is placed between: he is gone within half a second, both faces stay",
+   "Bench, postcard camera, five talks and hand in hand: 0 errors. Two of the talks (Odalie, Marigold) were looked at through a wall because my script put him outside their building"
+  ],
+  "pictures": [
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/lens/pic/1-before-top-after-below.jpg",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/lens/pic/2-people-before-two-left-after-four-right.jpg",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/lens/pic/3-face-behind-somebody-who-fades-stays-sharp.jpg",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/lens/pic/4-walks-evening-joined.jpg",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/lens/pic/5-walks-morning-joined.jpg",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/lens/pic/6-first-view-evening-after.jpg",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/lens/pic/7-neighbours-with-him-the-lens-moves.jpg"
+  ]
+ },
+ {
+  "key": "perf",
+  "summary": "The owner sees the same town, and his phone has less work.\n\n- **Fewer pieces per picture:** the houses now hide what stands behind them together. Before, only one house at a time was asked. In walking views in portrait, no view I measured is over 200 draws or 300k triangles any more. The dearest square view fell from 269 to 192 draws, and Mocha's gate from 183/225k to 79/84k.\n- **Same picture:** compared at the same stopped moment with the hiding off and on, at most 7 points of a picture differ in the final version.\n- **Walking:** c1 and the new version side by side, Dec 24 evening. Work per picture went from 10.1 to 8.3 ms. Pictures over 25 ms halved.\n- **First minute:** shop fronts and landmarks are now built nearest first, starting from the door of the room he is in. Opening at Mocha's, his neighbours' houses stood 4 to 8 s after the first picture, before 10 to 12 s. The start is not slower.\n- **Pets:** a hedgehog was sent in 49 pieces and is now 8. A cat went from 20 to 10. They look the same.\n- **Still shadows:** 52 cameras on Dec 24, Dec 25 and Oct 20, no picture different.\n\nAll seven edit scripts of 10:10 fit together. That build started four times as shipped, in real time, without a fault. Keep block.js beside edits.py.",
+  "edits": "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/perf/edits.py",
+  "fixed": [
+   "Hiding behind houses. In the dearest square view, 221 of 286 draws had no visible point (asked of the graphics chip). Now all solid houses near him write into one ring of 1024 directions round the lens, and whatever is behind that ring is not sent. The real roof heights were measured in the game; some were counted 3 units too low. Mocha's house, the old theatre, both bungalows, the lake cottage and the core of the town tree now hide things too, and so does the ground horizon.",
+   "Long pieces (baked places, rails, garlands, roads, chimneys) are asked in parts of 5 units. Small sets of equal things (doors, things to find, fence posts, snowmen) are sent only when one of them can be seen. The bedroom string lights (22 draws) and the small door inside Mocha's house are no longer sent when seen from the street.",
+   "Lantern Square, 36 random walking views, Dec 25 11:00: worst 269 to 192 draws, triangles 340k to 257k. Dec 25 8:30: looking the other way 286/296k to 144/232k, (-41, 22.6) 255/279k to 182/194k. Dec 24 19:30: 199/221k to 124/170k and 262/292k to 185/206k.",
+   "Whole town, 40 random views, Dec 24 19:30: mean 144 to 86 draws, worst 383 to 187, triangles 446k to 257k.",
+   "Gate route along Maple Row with cam's own walking tool: evening 252 (cam's report; 257 in his log) to 167. By day 348 to 224, and by day that number includes the shadow drawing. Cause: everything behind Mocha's house was sent, because his house did not count as something that hides.",
+   "First minute: FRO.next and LM.next always take the house or landmark nearest to him, or nearest to the door of his room. The side he looks at comes first. Slices adapt to the phone: 6 ms in a room and 3 to 5 ms on the street on a quick one.",
+   "Stops of the first seconds: the snow height map ran in pieces of 60,000 triangles and now in pieces of 1,800. The painted gum wall had two stops of 24 and 51 ms and is now split. Its finished picture is the same, checked by checksum against c1.",
+   "Dearest new check in the frame loops: goTick (FIX UI) asked the browser for all styles in every picture, 0.257 ms. Now 0.037 ms. The post check for walkers (COL.hit) made nine text keys per step and now uses numbers.",
+   "Pets: pieces on the same joint in the same colour are one piece now. Hedgehog 49 to 8, cat 20 to 10, poodle 20 to 15, crow 10 to 6, bat 11 to 5. At most 3 points of the picture differ, and no new shader program.",
+   "The older cutting of rooms into parts could use an incomplete list when some things were away at that moment. It now always counts all of them. Found by reading the code, not seen as a fault on screen."
+  ],
+  "still_wrong": [
+   "Most of the long stops in the first seconds come from knitting the bodies of people (wkDraw, one person in one piece). Measured 45 to 75 ms of processor time on this very busy machine. Not changed: cutting it up is too big for tonight.",
+   "Oct 20 in landscape (844 x 390): 6 of 30 random views are still over 200 draws, worst 265/320k. Without hiding it was 617/629k.",
+   "With a free, high camera over the square, 3 of 30 views were over 200 draws, worst 267/297k. At the moment of the test 37 long pieces were not yet cut.",
+   "A full shadow round on the square still adds about 105 to 120 draws and 165k triangles when the sun's picture is drawn anew. I left it alone, so nothing visible changes.",
+   "Total building time after the first picture is not clearly shorter on a slowed machine (fronts 15.8 s in my run, 12.5 s for c1, under different load). The order is what is better. In one unslowed pair it was shorter: fronts 10.9 to 7.2 s, landmarks 15.0 to 10.4 s.",
+   "Garbage per picture is large, about 850 KB by sampling and mostly old code. Cleaning it up costs only 1 to 2 ms per second, so I did not go further."
+  ],
+  "not_proven": [
+   "No real phone and no Safari. Times are from a machine with a load of 11 to 15, single runs. Trust the comparisons, not single seconds.",
+   "The picture proof covers random places with the walking camera and, on Dec 24 21:00 and Dec 25 11:00, a free high camera. Not looked at: rides (tram, wheel, ferry), High and Ultra pictures, selfies.",
+   "The still-shadow test ran on an earlier build of my edits, before the pet pieces, the numbers in the post check and the completed room list. One of the 52 hidden shadow maps differed in 3 points, without any change in the picture.",
+   "I did not walk straight out of a room and watch the street in pictures. The new order is read from the build log.",
+   "The long drive was 4,060 pictures on Dec 25 with 0 errors and 81 programs, not an hour.",
+   "The chip's own 'was it seen' answer turned out unreliable in some views: it said yes although no point of the picture changed. I rely on the point-by-point comparison instead."
+  ],
+  "for_others": [
+   "lens: in my profile of the joined build your flPeels, flPeelFind and pfSame cost about 0.75 ms per picture. flPeels was 0.29 ms in c1, though the machine was also about 1.4 times slower in the later run. Please check that flPeelFind does not keep searching.",
+   "Lead: block.js must stay beside edits.py. Order perf first, as planned. All seven edits.py of 10:10 UTC fit together.",
+   "Whoever changes the height of a house or adds a floor: the heights that hide things are in the table at the top of my block (R={cafe:[9.2],...}). A lower roof needs a lower number there.",
+   "Tests: __pf2.on=0 together with SEE.rg=null switches the new hiding off. Tools with usage lines are in fix2/perf/w: dl.js lists every draw of a view, hztest2.js compares pictures with and without hiding, late.js shows the build order."
+  ],
+  "lines_touched": [
+   "Line numbers are those of J/town2.html",
+   "6714 and 6725: pauses in the painting of the gum wall",
+   "7491 to 7493: fronts, call of FRO.next, size and pause of the slices",
+   "8757 to 8759: landmarks, call of LM.next, size and pause of the slices",
+   "10138: makePet returns petPack(...), new function petPack right after it",
+   "28553: snow height map, 60000 becomes 1800",
+   "29241, 29247, 29254, 29258, 29283: SEE (N=10 becomes 32, hook for the ring, question to the ring first, complete list for baked places, R.prep)",
+   "31122: COL.hit, numbers instead of text keys",
+   "35085: goTick, style asked four times a second",
+   "Before 35322 (BOOT.done): own block V22 FIX2 PERF. At run time it wraps THREE.Frustum intersectsObject and intersectsSprite and scene.onBeforeRender, raises the heights in SEE.H and adds houses to it, and sets frustumCulled on small sets and the rails"
+  ],
+  "tests": [
+   "hztest2.js, same moment with and without hiding, point by point. Final version of the hiding, 178 views: Dec 24 21:00 free camera 34, Jul 20 34, Apr 20 square 24, Dec 25 8:30 Maple Row 30, Dec 25 11:00 square free camera 30, Dec 25 9:00 whole town 26. 175 views fully equal, 3 with at most 7 points (small things more than 50 units away).",
+   "The same test on earlier versions: Dec 24 19:30 (Maple Row and whole town), Dec 25 11:00 square, Oct 20 portrait and landscape. At most 19 points differ, except two early Dec 24 views where my test caught a place half way through being baked. After the test was corrected both were equal.",
+   "same2.js: Dec 24 13:00, Dec 25 11:00, Oct 20 11:00 with 14 cameras each, plus 10 with doors moved at random. 0 of 52 pictures different.",
+   "pair.js, c1 and the joined build side by side, Dec 24 19:00, 40 s of walking: median 10.1 to 8.3 ms, 95 percent 19.3 to 16.6 ms, over 25 ms 16 to 8 pictures, 0 faults.",
+   "Same walk with the hiding switched in turns: mean 11.45 to 10.1 ms.",
+   "First comparison b0 against c1, Dec 24 13:00: 13.5 and 12.8 ms. The round 1 repairs did not make pictures slower.",
+   "boot.js, two rounds each, own work of the page until the town is shown: c1 2.62 and 2.44 s, new 2.64 and 2.24 s.",
+   "late.js, c1 and new at half speed, opening at Mocha's house: order and times of all 41 fronts and 30 landmarks.",
+   "walk.js (cam's tool) on gate, square and back: 0 errors, 81 programs.",
+   "start.js, all seven edits joined, shipped split page in real time with a thumb on the glass: Dec 25 8:00, new game Dec 25 9:00, Dec 24 21:00, Oct 20 11:00, 0 faults each."
+  ],
+  "pictures": [
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/perf/pic/square-gate-morning.png",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/perf/pic/square-gate-evening.png"
+  ]
+ },
+ {
+  "key": "words",
+  "summary": "Mocha finishes his sentences now. A long story comes in several bubbles that break at the end of a sentence or phrase, and no word is cut in half. He says far less twice: over the Christmas week about 4 in 100 lines repeat within a day, where it was 40 in 100. His new thoughts fit the place, hour, season and weather, the shopkeepers and Wendell have fresh lines, and he tells each story only once. He spreads his days over more places, such as the thrift shop, pet store and conservatory, and still decides everything himself.\n\nThe tram no longer stands lit and full at five in the morning. After half past ten it drives away, and it comes back from round the corner at half past six. No children are out late at night. On Friday film night people sit in the cinema seats, and you can sit among them.\n\nIf you type to Mocha, Krampus or a neighbour without the AI, you get a real answer. Before, neighbours sent you to Rosalind for almost every second question.\n\nNearly all of this was heard with the clock pushed forward, not over real days or on a real phone. April and July got four days each. October got under two days with the new lines.",
+  "edits": "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/words/edits.py",
+  "fixed": [
+   "Bubbles and stories: before, he said 'Window s' and stopped, or ended a bubble at 'I \u203a' (bub-old.png). Now they split only at the end of a sentence or phrase (bub-new.png). 738 logged lines went through the new splitter: no page over 84 letters, no text lost.",
+   "Repeats within one day: Dec 25-30 before 500 of 1,235 lines (40 %), after (Dec 25-31, an earlier version of my block) 28 of 769 (3.6 %). The nearly final version, Dec 25-28: 18 of 455. 'wonder what Sam is up to' was heard 32 times in the first log.",
+   "New lines: about 150 thoughts for Mocha with conditions (place, hour, weather, season), 95 shopkeeper lines (19 keepers x 5), more for Wendell, hugs, passers-by, off-duty neighbours and visits.",
+   "Wrong season, hour or place: 'I remember a winter like this' no longer comes in July (asked in the page in July and January). The frost on the bridge rail in the July diary is now kept to November to February. 'Quiet Monday' said Pearl and Chip were off while Chip was heard at work on Mondays; the text now names the studio, which really is shut.",
+   "Mocha's own will: only weights, plus a daily limit on the same small act (at most 2 a day, reading and cooking 4). Same week of choosing in December: thrift shop 3 to 8, pet store 2 to 6, needle 3 to 6, wheel 1 to 2.",
+   "Tram: at 5:02, 22:36 and 2:30 it is gone, with nobody aboard. After 22:30 it drives off. I saw it stop visibly at the last stop, repaired that and saw it gone. It stayed missing at 6:30 if you looked at the empty stop; now it comes from round the corner at 6:30.",
+   "No children on the street from 21:30 to 6:30: counted 1 of 122 passers-by at 20:00 and 0 of 75 at 22:00.",
+   "Friday film night: six people sit in the seats between 19:45 and 21:36, not on Dec 25. A hat blocked the view when you sat down, so the seats were moved. Sitting by touch worked in two places with a clear view (film4.png).",
+   "Talk without the AI: before, neighbours answered 17 of 40 sentences with 'that sounds like a question for Rosalind'. After: 52 sentences to 8 partners, none empty or rude, none heard three times. Serious messages still get a caring answer first."
+  ],
+  "still_wrong": [
+   "In the last talk run, texts gave two answers twice and Krampus gave one answer twice in 52 sentences.",
+   "'What is the meaning of life?' still sent one neighbour's answer to Rosalind in that run. I corrected the check afterwards but did not run the talk test again.",
+   "Asked 'is it going to rain tomorrow?', one partner only answers 'that's a big question for a small ghost'.",
+   "The film projector hangs in front of the cinema screen (film3.png, film4.png). Not touched.",
+   "One try to sit down in the cinema, from near the front at the right, did not work: the sign was tapped but he stayed standing (film4.png, middle). I did not look for the cause.",
+   "Some short everyday questions of Mocha ('soup or toast?', 'quick question!') still come twice on some days.",
+   "In the April and July logs Mocha still told the Leavenworth December trip as news, and holiday parcels arrived. That is because the test save is from December and was jumped forward; I did not change it.",
+   "Shops still close for keepers' lunch breaks. The answers now say when they are back."
+  ],
+  "not_proven": [
+   "Not a full seven days in every season: December 7 days, April 4, July 4. October was 4 days before my changes but only about 1.7 days after, on an early version; I stopped the later October run to save time. About 31 minutes were heard per day, with the clock pushed forward by hand.",
+   "Not tested: a real phone, sounds, and the talk path with the AI.",
+   "The shipped (packed) version ran only about 90 to 100 seconds in real time, three times. Few long bubbles came up there, so the bubble paging was mainly seen in the hand-driven test.",
+   "Mocha's choices were not measured again after a last improvement to how acts at home are counted, nor after the small late change to which acts count as cooking.",
+   "The frost line was checked through the game's own month rule, not by watching a July bike ride again.",
+   "The repeat share after my changes comes from slightly different days and fewer minutes than before, so read it as a large drop, not an exact figure.",
+   "The early-morning pictures (5:02) were taken before the last tram change; the tram was measured again only at 22:28-22:35 and 6:29-6:33.",
+   "Benches were not looked at."
+  ],
+  "for_others": [
+   "Order of joining: perf, lens, look2, morn2, first, words, break. All seven fitted at 10:15 UTC. The words edits must be applied with block.js beside them.",
+   "New small memory in the browser: 'mocha-said2' (at most 240 entries) so he does not repeat himself. It is outside the save, and nothing in the save changes shape.",
+   "On screen: 'this is my spot now. I've decided. (the window nook)' appeared as a bubble with the bracket in it. It is not from my area and I did not touch it.",
+   "On Dec 26 the game still says 'christmas morning!' and 'Christmas can wait' when the presents are unopened (real2.txt). It looks intended, but whoever owns Christmas morning may want to read it.",
+   "Cinema: the projector should move out of the picture.",
+   "The painting title 'Wendell by the Fire' came up a second time after three days."
+  ],
+  "lines_touched": [
+   "Line numbers are approximate and refer to /tmp/claude-0/s/506499491324/scratchpad/v22/join/town2.html",
+   "17197-17206 bubble splitting and reading time",
+   "1642, 1723, 2275, 2285 story threads, story cutting, off-duty lines",
+   "10244, 10675, 10707-10718, 10747 goals, holiday greetings, hobbies, quotes",
+   "11549, 11613, 11814 arrival line, pause between thoughts, asked answers",
+   "15498, 16114, 16135, 16172ff calendar text, 'that evening', story timing and wording",
+   "17095, 17111, 17112, 17518 talk text, 'did you hear?', lamp wave",
+   "21942, 22264, 25642, 25688 market diary, renovation order, frost line, small beats",
+   "27938, 29874, 30330, 30406ff, 30550-30558 story text, weather word, children at night, passers-by, tram",
+   "One own block directly before BOOT.done();"
+  ],
+  "tests": [
+   "Joined build of all seven edits at 10:15 UTC: every script fitted, syntax 0. Starts Dec 25 8:00, Dec 25 9:00 new game, Dec 24 21:00, Oct 20 11:00: 0 page errors, FL.err 0, 77 to 80 shader programs.",
+   "Joined build of 10:05 UTC: the same four starts plus Apr 20 10:00 (large save) and Jul 20 15:00 (new game): 0 errors.",
+   "Diary test: save14 GONE 0 (09:41 build), large save B12 GONE 0 (10:05 build).",
+   "Fast-forward listening: Dec 25-31, Dec 25-28 on the nearly final build, Apr 12-15, Jul 12-15: 0 errors. Repeats after: April 16 of 445, July 17 of 433, December 18 of 455.",
+   "Tram at 22:28-22:35 and 6:29-6:33, cinema seats by touch, children at 20:00 and 22:00: 0 errors.",
+   "Talk: 52 sentences to Mocha, Mocha by text, Krampus, Juniper, Wendell, Gus, Pearl and Otis: 0 errors.",
+   "Packed version in real time on Dec 25 and Dec 26: 0 errors.",
+   "No em dash in my block or edits. Own old builds deleted, folder about 31 MB, no own browser left running. Nothing pushed or published."
+  ],
+  "pictures": [
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/words/pic/bub-old.png",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/words/pic/bub-new.png",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/words/pic/earlys.png",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/words/pic/tram-c.png",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/words/pic/film0s.png",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/words/pic/film1s.png",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/words/pic/film3.png",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/words/pic/film4.png",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/words/pic/card.png",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/words/pic/real2-5.png"
+  ]
+ },
+ {
+  "key": "first",
+  "summary": "I played the first hour in real time: a new game on Oct 20, a new game on Dec 25, and save14 on a January day. I repaired what got in the way.\n\nWhat he will notice:\n- When he visits Mocha, Mocha's whole face is in the picture beside him. Before, the edge of the screen cut him in half.\n- While he walks, the small ghost button is gone. It returns when he stands still.\n- Tags no longer lie in the thumb ring and no longer flash up for a moment.\n- \"Decorate\" no longer presses \"Put it all back\" with the same tap.\n- \"Watch him\" at the gum wall shows Mocha, not a bare wall.\n- The letter over Mocha's mailbox is no longer a burnt white square, and it is gone while Krampus plays his scene.\n- Music notes stay small at shop doors. Hearts and stars stand beside a bubble, not under it.\n- His thumb also walks when it lands on the paper bag from a shop.\n- Long notices come in two whole parts. Notices he could already read do not come back.\n\nThe build with everybody's edits started on five dates with 0 errors and 77 to 81 programs. The diary test gave GONE 0 for both saves. The test computer drew only 3 to 7 pictures a second, so the town's own clock ran slower than real time.",
+  "edits": "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/first/edits.py",
+  "fixed": [
+   "Mocha beside the door of a room was cut in half by the edge of the screen (his house on Dec 25, the bookstore in January). The entry view now turns to him from 1.1 steps to the side instead of 3. Seen in real time on Dec 25: both stand whole in the picture.",
+   "The ghost button at the edge was in every picture and lay on street boards. It now fades after about .9 s of walking and returns about 1 s after he stops. By script it also moves off shop signs and street boards; I did not see that part in a picture. Shown for 699 s of the 23 minutes in October (old), 264 s of the 21 minutes on Dec 25 (new, different routes).",
+   "Tags in the ring of the left thumb ('Read the note', 'Wait for the tram') now step to the right of it or above it and keep their words.",
+   "Tags that flash up while walking past: on the same scripted walk 6 of 14 (Dec 28) and 3 of 7 (Oct 20) lasted under .5 s before; now 0 of 13 and 0 of 7.",
+   "One tap counted twice: 'Decorate' opened the tray and the same tap armed 'Put it all back' ('Tap again: undo all?'). Seen in real play, repeated on the old build, gone on the new one.",
+   "'Watch him' at the gum wall: a whale far out took the camera and Mocha was out of the picture for at least 15 s. The whale view now only comes where nothing stands behind him or between him and the water (promenade, pier and ferry dock still work).",
+   "The letter over Mocha's mailbox was a burnt white square before Krampus on Christmas morning. It is now a readable letter by day, fades close to the lens, and is hidden in Krampus's scenes and in talks.",
+   "Emotes hidden under speech bubbles now stand beside the face.",
+   "Music notes as big as a house after leaving the arcade now fade near the lens and stay small.",
+   "A thumb that landed on the shop's paper bag did not walk (0 m on the old build, 19 m on the new). The same now works on price tags and question cards, and the bag closes when he walks off.",
+   "Long notices were cut with '...'; they now come in two whole parts. A notice he had time to read no longer comes back after a card.",
+   "The second identical 'A package from Mom & Dad just came' now has its own line.",
+   "The 'Lantern Square, the heart of town' card came up on Main Street; it now waits until he is near the square.",
+   "'Go to Mocha' and 'Go see Mocha' no longer hang side by side at his gate.",
+   "While Mocha waits for an answer on the talk card, no second thought floats over his head.",
+   "Mocha no longer asks 'how did you sleep?' after noon."
+  ],
+  "still_wrong": [
+   "In the October corn maze, corn leaves lie across Mocha's face in the first talk and look like yellow stains. The corn is merged into one batch, so I did not touch it.",
+   "On a 360 x 640 phone the names on the map still stand very close, and Mocha's pin can cover 'Mocha's'. At 390 and 430 wide it is fine.",
+   "In the narrow gum alley the player's head covers one of Mocha's eyes during a talk (seen Dec 25).",
+   "'Go to Mocha' can still lie over a shop front for a few seconds on his first three walks; it shows itself once there.",
+   "The tag 'Gus's rod \u00b7 8 coins' does not tell a new player that it means renting a fishing rod.",
+   "'My cabin' on the map brings him to the garden gate with the tag 'Your mailbox', not to the door.",
+   "In October and in the first January session the caf\u00e9, and in October also the arcade, were closed for a short break exactly when I came. It is said clearly, but it is a cold first visit.",
+   "The kept photo cut off in landscape: I could not reproduce it (it fits whole at 844 x 390 on the old build too), so I changed nothing."
+  ],
+  "not_proven": [
+   "No real phone. The test computer drew 3 to 7 pictures a second and the game limits each step, so 20 real minutes were only about 5 to 7 minutes of town time. How the fading ghost and the tags feel at 60 pictures a second is unknown.",
+   "The real-time sessions lasted about 23 minutes (October), 21 (Dec 25) and in January about 5 plus 8 plus 2. I used the packed file made from the test build (it has the test door), not the shipped file itself.",
+   "Not played at all: riding the tram, hand in hand (Mocha never offered his hand while I waited), Your Look and dressing, fishing, the arcade machine, placing furniture (the new game had none, save14 was not tried), sitting on a bench. Settings were opened but not changed.",
+   "Landscape, 360, 430 and 1280 wide were each run once from start through walk, bag and map. The phone sizes also showed the book pages and settings; at 1280 the clicks for Town and Settings missed. Photo and talk were not reached in any of the four, because Krampus's first meeting came first.",
+   "The new texts and rules for the second package, 'Lantern Square' and the double 'closed' notice: I saw the package line on screen; the other two I know only from the code and from one scripted walk where the square's card did not come.",
+   "'Go outside' blinking in the station: neither old nor new blinked in my scripted station test, so I cannot say my change cured it.",
+   "Told only by colour or sound: checked by reading the code for knocks and fishing (both also have words). I did not test it systematically.",
+   "After my last starts and the diary test, morn2 changed its edits (10:12). I built the join once more and played save14 in January for about a minute without errors, but did not repeat the five starts."
+  ],
+  "for_others": [
+   "lens: passers-by who stop right at the lens are covered by your repair, so I added nothing. I did not check that case in the joined build one by one.",
+   "lens: over-the-shoulder talk in the gum alley at (-41, -24.5): his head covers Mocha's eye. The pictures are in /tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/first/pic/xmas (073-q4.jpg, 075-r1.jpg).",
+   "lens or look2: the first picture of 'Watch him' in the gum alley shows Mocha from behind as a huge, burnt-out white shape: /tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/first/pic/xmas/062-n3.jpg",
+   "look2: a hard-edged white patch lies on the wet ground beside Mocha in the gum alley in the rain (Dec 28, 14:00): /tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/first/pic/rig/new_gumB.png",
+   "look2: the right wall of the cabin near the door has a dark angular patch with something white that looks like a broken hole when seen at an angle: /tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/first/pic/xmas/066-p0.jpg",
+   "lead: block.js lies beside edits.py and is read by it, so copy both. My wraps expect the ui and evemorn repairs of round 1 (they are inside town2.html).",
+   "lead: I once stopped my own test bench with a name pattern instead of its number. Only one such program was running and it was mine; nobody else's was hit."
+  ],
+  "lines_touched": [
+   "npInit: vertex shader of the music notes (size limit and fade near the lens)",
+   "popScan: distance for the 'Lantern Square' name card",
+   "EVEMORN 4 block: the list of papers on which a pushing thumb walks (adds #ptag, #p21bag, .p21ask)",
+   "flPeekTo: four small replacements (from where Mocha counts as standing at the side, how far the picture turns and slides)",
+   "one own block directly before BOOT.done(); it wraps tagList, tagAt, tagPut, emoTick, ntcPush, ntcShow, ntcHide, ncShow, holFrame, seaWater, seaWatch, say, hqAsk, popTick and the click of #edge, and adds one capture listener for click and one for pointerdown"
+  ],
+  "tests": [
+   "Real time, 390 x 844, touch: Oct 20 14:00 new game on the old build, about 23 minutes, including the phone left alone for over a minute",
+   "Real time: Dec 25 9:00 new game with my first repairs, about 21 minutes, including two minutes lying still",
+   "Real time: Jan 13 with save14 at 14:00 (about 5 minutes) and 15:30 (about 8 minutes): Krampus's first meeting, texts, map, caf\u00e9, latte game, bookstore, talk",
+   "Real time with everybody's edits: Dec 25 9:00 new game (visit to Mocha, mailbox, Krampus's BOO), Dec 25 8:00 save14 (Mocha's knock and the umbrella present), Jan 13 15:30 save14 (record shop and walk west)",
+   "Scripted clock, old build against new: whale at the gum wall, entering Mocha's house, long notice (new only), thumb on the paper bag, the Decorate tap, tag durations on a fixed walk at two dates",
+   "Starts with all seven edits (state 10:10 UTC): Dec 25 8:00 save14, Dec 25 9:00 new game, Dec 24 21:00, Oct 20 11:00, Jan 13 14:00: 0 errors, 77 to 81 programs",
+   "Diary test on the same build: save14 GONE 0, B12 GONE 0",
+   "One run each at 844 x 390, 360 x 640, 430 x 932 and 1280 x 800"
+  ],
+  "pictures": [
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/first/pic/proof.jpg",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/first/pic/cmpA.jpg",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/first/pic/oct-open.jpg",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/first/pic/oct-o1.jpg",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/first/pic/z844.jpg",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/first/pic/z360.jpg",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/first/pic/z430.jpg",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/first/pic/z1280.jpg"
+  ]
+ },
+ {
+  "key": "morn2",
+  "summary": "I played Christmas morning in real time with saves made in test link 15, at the end twice as shipped (7:15 from his old save, 8:30 from a game begun on Dec 24). No errors.\n\nWhat he will notice:\n- He wakes by the fire and looks at the tree. A few seconds later Mocha knocks with the long present. Before, Mocha opened his own box first; one slow test run had Mocha knock, think nobody was home and leave a note.\n- If he runs outside at once, Mocha meets him in the yard, says \"come in, come in\" and waits at the tree. The Today card no longer covers this.\n- The long present is never seen twice. Mocha stays until his own cup is unpacked; before, he was gone.\n- The morning also comes when he first opens the game at 14:00, 19:00 or on Dec 26.\n- In a furnished cabin with the tree in another corner, he now wakes beside it. Before, the first picture showed an empty corner.\n- Closing the game while Mocha is in the cabin and opening it again showed only a snowy roof. That is gone.\n- Today says when presents still wait under his tree, and stops announcing Krampus once they have met at the mailbox.\n\nI did not play Dec 24 in one piece to midnight.",
+  "edits": "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/morn2/edits.py",
+  "fixed": [
+   "Mocha came too late. At 8:00 with a link-15 save he opened his own box first and knocked more than 3 minutes of slow test time after the start. Now the long present comes first when the player is at home or just waking. At 6:30, 8:00, 9:00, 11:00 and 14:00 he knocked roughly 30 to 65 seconds after the page opened on the slow machine; on the shipped page 'Open the long one' was there after 52 and 30 seconds.",
+   "At 7:30 Mocha knocked, the door opened and nobody came in. Nobody had touched the screen for three minutes, so he thought the player was out, sat in the rocker and left a note. Now standing in your own room (or yard) counts as being home for this visit. By code; I did not repeat the three-minute wait.",
+   "The long present was seen in his arms and under the tree at the same time. Now it stays in his arms until the picture of the two stands, then he puts it down. Seen in five later runs.",
+   "Pushing forward at the door walked the player past Mocha. Now he takes small steps inside the picture, the doorway is closed for the few seconds Mocha needs, and Mocha says 'wait. wait. i have a thing. it's long'. Tested with 9 and 22 seconds of pushing.",
+   "Player already outside when Mocha comes: the Today card lay over it and Mocha went in and sat alone. Now Mocha greets him in the yard, goes in and waits at the tree (up to 70 seconds of play). Whoever follows him in gets the picture of the two with 'Open the long one'. If the player goes far away, he does not sit there for minutes (this last part only by code).",
+   "Mocha had already left when his own cup came out of its box. He now stays while a present is open and a few seconds longer. Seen before and after.",
+   "First start of the day at 14:00 showed Mocha in his own house and nothing about presents. Now the waking scene comes until 21:30 and on Dec 26 to 30, as long as nothing was opened, with fitting words and a fire. Seen at 14:00, 19:00 and Dec 26 10:00.",
+   "Furnished cabin at level 3 with the tree in the front right corner: the first look showed an empty corner, Mocha waited at a tree nobody saw, and no present could be opened. Now the first look, the waking place, the picture of the two and the opening place fit that corner.",
+   "Whenever one watched Mocha inside the player's cabin, one saw only its snowy roof, for example after closing and reopening the game. Cause: a name clash in cabFrame that stopped the function at its first line every time. Fixed with one word; the room is shown now.",
+   "After 'Walk around' he faced his own wall when the save remembered him inside the cabin. Now he looks up the street, unless Mocha is in the cabin. Seen before and after.",
+   "Today card: 'Two very long horns are sticking out' was still announced right after meeting Krampus there. By code it stops then; I did not see the card again after the change.",
+   "'Bringing you a present' stayed on the card and the name tag after opening. Now 'waiting by your tree', then 'sitting by your tree'. Seen.",
+   "The ghost at the edge no longer says 'at his house' while Mocha is on his way with the present; it says 'on his way to you'. Seen.",
+   "New line on the Today card: 'Three presents are waiting under your tree.' Seen at 14:00.",
+   "New Year: in the last minute Mocha had five everyday thoughts in the old build, none in the new one, then HAPPY NEW YEAR.",
+   "Krampus no longer calls 'beware. ...hello' across the street before he is found behind the mailbox. By code only.",
+   "The notice 'Something was leaning on your door' came up again after all presents were open. It is taken out of the waiting line now. By code only."
+  ],
+  "still_wrong": [
+   "When Mocha floats past the lens to the tree, his face fills the whole picture for a moment, and that large face melts into the next picture. I find it sweet, but it is big.",
+   "If the page is reloaded between waking and Mocha's knock after 13:00, the long present simply lies under the tree and he opens it alone. Mocha may come later to look.",
+   "A brand new game begun on Dec 25 gets its presents on Dec 26 (old rule: the second morning). On the 25th it has the tree and Mocha opening his own box.",
+   "If the player pushes the stick during the first BOO, a fence post and Mocha's mailbox can stand in front of Krampus (seen on Dec 24, 18:02).",
+   "'Look at the coal' and then 'Later' closes the talk with Krampus instead of returning to his card."
+  ],
+  "not_proven": [
+   "Dec 24 from 18:00 to midnight in one piece was not played. I played 18:00 to 18:10 on the game clock: hug, BOO, answer, and the whole last round to the coal with the bow, plus starts at 21:00. Carols, lantern walk, late evening and falling asleep were not looked at this time.",
+   "Christmas dinner and carols on Dec 25 were not looked at. 18:00 and 22:30 were only short visits (street, hug at 18:00, night sky at 22:30), and 22:30 only without my last changes.",
+   "No real phone, no Safari, no sound heard. The test machine runs game time about two to three times slower than real time, so on his phone everything comes sooner than my seconds.",
+   "The 9:00 run with a save that never met Krampus: he stood at the gate and did not start while the player stood still. The BOO on Christmas morning was seen once, in the shipped run of the game begun on Dec 24.",
+   "The fir at its second and third place was not seen, only the first and the fourth. Cabin level 2 was not seen.",
+   "The 'napping' porch sign on Christmas morning was not tried.",
+   "Closing the page in the middle was tried while opening the long present and while Mocha stood at the tree, not in the middle of a Krampus scene.",
+   "The furnished cabin was put together by script in the test page, not placed by hand. Most runs used the build with the test door; two mornings and one reopening ran on the page as shipped."
+  ],
+  "for_others": [
+   "Lead: all seven round 2 edits.py (perf, lens, look2, morn2, first, words, break, as they were at 10:25 UTC) fit together with mine and start clean. If town2.html changes, note that three of my replacements sit inside older repair code: xcTick, xcTwo and xcCut in V22 FIX EVEMORN, and the ghost label in V22 FIX UI.",
+   "lens: at the first BOO on Dec 24 a black fence post and the mailbox stand before Krampus when the player walks during his words (last pictures of the 18:02 scene).",
+   "lens: after walking out of his cabin and stopping in the yard, the view sinks behind the green hedge and a third of the picture is hedge and snow (/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/morn2/pic/4-after-met-in-the-yard.jpg).",
+   "first: right after 'Walk around' the garland on the lamp post stands half melted in front of the player at the start place."
+  ],
+  "lines_touched": [
+   "V22 YULE: ylBrings (from when to when he brings it), ylWakeOk (window), the waking notice, ylCands (nothing while the hours are slept away; 'doing' text), ylShot (aim), ylWake (place), ylStage (third branch), ylCarry (when he puts it down)",
+   "V22 FIX EVEMORN: xcTick (new first line, start condition, end condition), 'XC.ph=door' start line, xcCut call in xcTwo (aim and distance), side of the lens in xcTwo, first line of xcTwo",
+   "V22 FIX UI: text of the ghost at the edge (one more case before 'at his house')",
+   "cabFrame: sj=IN.who==='mocha'?G:YOU now takes mocha.position",
+   "KRAMPUS LIFE krlToday: one more condition for the 'morn' line",
+   "One own block before BOOT.done(), marked V22 FIX2 MORN2. It wraps localChoose, f6Cands, vyYouHome, ylOpen, inStart, updateYou, vyEnd, f6Busy, __xgm.wait, say, setCamMode and npcSay, wraps 'near' of the V21 act 'ylgift' and adds two V21.tick entries. No new shader, no new save field. The two of Mocha's moves it influences go through his own choice list (localChoose returns his own candidate) and through the visit's own timers (VY.t, VY.fast); nothing writes G.act, G.target, G.mode or G.timer"
+  ],
+  "tests": [
+   "Saves made by touch in test link 15 on Dec 24: met Krampus with coal (20:30), new game (19:30). In the new version on Dec 24: last round done with the coal with the bow",
+   "Real time, same address and same browser profile as a phone would have: old version c1/pack at 7:30, c1/test at 8:00; my build at 6:30, 7:24, 8:00, 9:00, 9:12, 11:00, 14:00 on Dec 25 and 10:00 on Dec 26",
+   "Walking out at once after waking, pushing at the door for 9 and 22 seconds, following Mocha in from the yard, 'Later' after the first present, reload in the middle of a present and while Mocha waits",
+   "Everything from waking to Krampus, coal, bell and Merry Christmas by touch with the link-15 save",
+   "Joined with all six other edits.py, starts: Dec 25 8:00, 9:00 new game, 14:00, 19:00 (this one before my last small change), Dec 24 21:00, Oct 20 11:00: 0 errors, all error counters 0, 77 to 80 programs",
+   "As shipped (pack of the joined build): 7:15 with his link-15 profile, waking to the last present; closed and opened again 7:30, Today card, first line tapped, walk to Krampus, talk card; 8:30 with the game begun on Dec 24. 0 errors",
+   "Diary test dl2 with save14 on the joined build: GONE 0",
+   "Dec 31 23:58 to 0:00 in the old and the new build"
+  ],
+  "pictures": [
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/morn2/pic/1-before-knock-thinks-nobody-home.jpg",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/morn2/pic/2-after-wake-knock-present.jpg",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/morn2/pic/3-before-present-behind-today-card.jpg",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/morn2/pic/4-after-met-in-the-yard.jpg",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/morn2/pic/5-before-mocha-gone-at-his-cup.jpg",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/morn2/pic/6-after-as-shipped-0715.jpg",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/morn2/pic/7-before-roof-when-reopened.jpg",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/morn2/pic/8-after-roof-when-reopened.jpg",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/morn2/pic/9-before-14-18-22h.jpg",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/morn2/pic/10-after-14h.jpg",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/morn2/pic/11-before-furnished-cabin.jpg",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/morn2/pic/12-after-furnished-cabin.jpg",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/morn2/pic/13-mailbox-coal-today.jpg",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/morn2/pic/14-as-shipped-reopened-krampus.jpg",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/morn2/pic/15-after-walk-around-and-today-line.jpg",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/morn2/pic/16-dec24-last-round-a.jpg",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/morn2/pic/17-dec24-last-round-b.jpg",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/morn2/pic/18-dec26.jpg",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/morn2/pic/19-as-shipped-new-game-of-dec24.jpg"
+  ]
+ },
+ {
+  "key": "break",
+  "summary": "I attacked the town with about 9,900 random touches on eight dates, about 420 buttons tapped one by one, and 195 chains of scenes started on top of each other. I also broke the files, storage, clock and graphics on purpose. The town holds up well, but two faults would have spoiled the morning, and both are repaired.\n\nWhat he will notice:\n- \"Your look\" opens again. In the version he was about to get, that button froze the game until a reload.\n- \"Watch Mocha\", while Mocha is in the cabin and he is outside, shows the room. Before, it showed only the snowy roof.\n- A shop's sheet closes when he leaves the shop. It used to follow him down the street.\n- A thumb that starts on a paper tag keeps steering when the second thumb lands. Before, he ran on in the old direction.\n- If the phone takes the graphics away twice, he sees \"the town dozed off. tap to wake it\" instead of an empty blue page.\n- Passers-by's dogs have a leash, thin and hard to see, and kites a string.\n\nAll seven round 2 edits join without collision. Four starts gave no page errors, 77 to 80 programs, and the diary check says GONE 0 for both saves. No real phone and no Safari were used.",
+  "edits": "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/break/edits.py",
+  "fixed": [
+   "SERIOUS: 'Your look' froze the game. Two functions were both named ylBuild (the wardrobe and the Christmas tree); the later one won, so the wardrobe page was never built and he stood locked in front of nothing. By touch in c1: page error, walked 0.00 m afterwards. After: the wardrobe opens and Done brings him back to his book. The older versions (m24, v22/base.html) do not have this fault.",
+   "Two functions named 'line' in the crowd: leashes and kite strings had 0 triangles. After: 168 each and 288. Leash length measured 7,507 times, longest 1.21, never stretched. In the picture only a small brown strap at the hand can be seen.",
+   "A thumb steering from a paper tag lost the stick when a second finger touched the glass. The thumb went down, but the stick still said up (-0.97). After: +0.92.",
+   "Graphics lost a second time during the repair: the cover went away over a dead canvas for 40 s, with no message. After: the cover stays, the message comes, and the town returns when the graphics do. This message is now seen on screen for the first time (speed had it as not seen).",
+   "Clock set back after a sad message: the quiet mode would have lasted for hours. Set back two hours: before still on, after off.",
+   "The shop sheet stayed open on the street, upright and on its side, with the Buy button still there. After: it closes at the door. A card opened from the catalog on the street stays open.",
+   "Watching Mocha in a room: the cabin's frame function crashed on its first line in every picture (2,130 and 3,146 hidden errors in two runs). In the cabin the lens showed only the roof. After: the room is seen and there are 0 such errors. morn2 repaired the same word; my edit steps aside if it is already done."
+  ],
+  "still_wrong": [
+   "Phone on its side with a shop sheet open: the satchel is visible but does not react until the sheet is closed. Seen once, not repaired.",
+   "Pictures of the things in his pockets are never loaded ahead: thPrefetch expects a list but the save holds a packed text, and the error is swallowed once per start. They load when he opens the page. Old fault, left alone because a repair adds work at the start.",
+   "One unexplained moment: at 360 x 640 in July, while watching Mocha, the test tapped the cross of the book three times and the book stayed open. I could not make it happen again in a second run of the same touches or in two rebuilt tests. I think the test tapped while the paper was still sliding, but that is not proven."
+  ],
+  "not_proven": [
+   "No real phone and no Safari.",
+   "About 9,900 touches, not all 10,000 or more on one version: 1,459 ran on c1, the rest on joined versions as the others' edits grew. Mostly on a clock driven by the test, with real browser touches. The real-time run lasted 7 minutes without an alarm, but my own time limit cut it off before it counted its touches.",
+   "The touch test does not measure a lens inside a wall. It only finds plain, empty or frozen pictures, and found none.",
+   "The chains of scenes ran on versions with only my edits. Some scenes hardly ever started in them: the smoky night never, waiting for the tram never, the last round 2 times. Tamarack, the boat, fishing and the visit to Leavenworth were not started on purpose.",
+   "Real going to sleep and a real overnight pause were not played; midnight and longer absences were only simulated inside the chains.",
+   "three.min.js missing: after 14 s the opening picture still stood there, because the second address is not reachable from this machine. The code has a message for this case; I did not see it.",
+   "Storage full, storage forbidden, two tabs, offline, clock jumps and slow, broken or old files were tested on the c1 pack or on a pack with only my edits, not on the last joined one.",
+   "The kite string was only counted in triangles, not seen.",
+   "Memory was read during runs of up to 27 town minutes: 750 to 1,040 shapes and up to 160 pictures on the chip at the end, still rising slowly as new places are visited. No long soak by me."
+  ],
+  "for_others": [
+   "lead: take repair 1 (three words in the 'ylBuild' lines) even if nothing else of mine goes in. Without it one tap on 'Your look' locks the game.",
+   "lead: after every join run node /tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/break/w/dup.js PAGE and tdz.js PAGE (PAGE = the test index.html). They take seconds and find two functions with one name, and names read before their own line. The last join has no double names, and tdz.js lists only four harmless lines that belong there.",
+   "lead: the order perf, lens, look2, morn2, first, words, break fits with the files as of 10:21:32 UTC. That build is in /tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/break/fin2 (test, site, pack).",
+   "ui or first: the satchel does not react while a shop sheet is open and the phone lies on its side.",
+   "speed or save: thPrefetch reads S.you.pk and S.you.store as lists; both are packed text and need stk().",
+   "Review of the V22 FIX blocks and the round 2 blocks, partly by eye and partly by script: no writes to G.act, G.target, G.mode or G.timer in them. The small door card (DOOR 3) does stretch G.timer while Mocha waits for a pencil, at most 60 s. Of 1,224 wrappers I found none that loses a value somebody needs. No listener is left behind twice, and nothing needs window.__ev."
+  ],
+  "lines_touched": [
+   "function ylBuild(){// late, once, in four steps (YULE) and its two calls: while((YLX.bn|0)<4)ylBuild(); and if(ylOn(t)&&(YLX.bn|0)<4&&T>1.5)ylBuild(); now ylTreeUp",
+   "crowd: function line(o,c,j0,j1,sag,w,n=7) and its two calls for leash and kite string, now lineG",
+   "EVEMORN 4: the start of the pointerdown listener for paper tags (first edits a later piece of the same line; both fit)",
+   "FIX SPEED, graphics lost and restored: const ask=..., RS.on=1;RS.n++, const w=..., const run=...",
+   "FIX SAVE: const on=()=>... and const low=()=>...",
+   "shopScan: if(inP!==SHOP.in){...}walDraw();",
+   "cabFrame: sj=IN.who==='mocha'?G:YOU (skipped if morn2 has done it)",
+   "No own block, no save field added"
+  ],
+  "tests": [
+   "Random touches with stuck finder: 11 finished runs, about 9,900 touches (Dec 24, 25, 26, Apr 20, Jul 20, Oct 20; 390x844, 844x390, 360x640; three saves). Page errors 0. Two STUCK alarms: one from the test itself (it kept reopening the book), one unexplained (see still_wrong). The other 7 alarms: one led to the shop sheet repair, one is the satchel on its side, the rest were satchel animations and the basket ride.",
+   "The save was compared before and after opening again in every run that finished: same coins and diary count.",
+   "Every button once: about 420 taps through the book pages, settings, satchel, messages, map, wardrobe, 17 shops and talks with the neighbours: 0 stuck, 0 page errors.",
+   "Scenes on top of scenes: 195 chains on Dec 24, 25, 26, a new game and a trial run on c1. The only real dead end was 'Your look'.",
+   "Shipped page: town file missing at first, cut in half, slow, of another version, old index with new file, no WebGL, storage forbidden, storage full, two tabs, offline, clock +3 h, -6 h, +40 days, -1 year: opens and he walks, or a clear message.",
+   "Five damaged saves (about 14 fields of the wrong kind each): all open, he walks, diary 160 of 160.",
+   "Last joined build: Dec 25 8:00, Dec 25 9:00 new game, Dec 24 21:00, Oct 20 11:00: 0 errors, 77 to 80 programs. In the new game the walk check gave 0 m; in the same start one build earlier the picture showed the thumb landing on the open 'This is Mocha.' card.",
+   "dl2 on the last joined build: save14 GONE 0, B12 GONE 0."
+  ],
+  "pictures": [
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/break/pic/your-look-before-after.jpg",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/break/pic/watch-in-cabin-and-shop-sheet-before-after.jpg",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/break/pic/graphics-lost-twice-before-after.jpg",
+   "/tmp/claude-0/s/506499491324/scratchpad/v22/join/fix2/break/pic/dog-leash-after.jpg"
+  ]
+ }
+]
