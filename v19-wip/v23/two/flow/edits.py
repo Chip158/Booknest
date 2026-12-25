@@ -62,8 +62,36 @@ for n in 'lzMusX lzThought neighborHouse rmCrate rsCased lzNew f13Lc h1Tuft b36C
 for n in 'tToss tTossFrame thoughtEntry tkHit p21Print lzMuse mdTap b41MoonPath fmMdReaim fwSpawn fwBurst fwLaunch fwFrame shcCut'.split():dead(n)
 # a sentence of his diary was cut after an initial ("i asked wendell about e. true story"): such a stump he keeps to himself
 one("|new goal|hobby| again$|\u2026$|\\($|[:;,]$/.test(l))","|new goal|hobby| again$|\u2026$|\\($|[:;,]$| .\\.?$/.test(l))")
+# the first touch on the wandering picture only wakes the screen. But when it lies on a button one can see, it means the button (he read "Light the first lamp", pressed it, and nothing happened)
+one("if(E.rest.on&&!E.rest.seat){try{eySnap()}catch(x){}eyRestOff();E.woke=performance.now();P.eat={id:e.pointerId,x:e.clientX,y:e.clientY,t:E.woke};eyKeep()}","if(E.rest.on&&!E.rest.seat){const b=e.target&&e.target.closest&&e.target.closest('button,a,[role=button]');if(!b)try{eySnap()}catch(x){}eyRestOff();E.woke=performance.now();if(!b){P.eat={id:e.pointerId,x:e.clientX,y:e.clientY,t:E.woke};eyKeep()}}")
+# a tag that had shrunk to its small picture grows again as soon as there is room beside his body, not only when the whole street is free
+one("if(t.sq&&tagPut(TGO,t.fw,40,own,0)){","if(t.sq&&(tagPut(TGO,t.fw,40,own,0)||(TAG.thin=1,ok=tagPut(TGO,t.fw,40,own,0),TAG.thin=0,ok))){")
+# a tag that finds no room at all lies beside the ring of the thumb, not on it
+one("if(!ok){TAGR[0]=innerWidth/2;TAGR[1]=TAG.fy||innerHeight*.76;TAGR[2]=''}","if(!ok){TAGR[0]=Math.max(innerWidth/2,Math.min(innerWidth-t.w/2-9,154+t.w/2));TAGR[1]=TAG.fy||innerHeight*.76;TAGR[2]=''}")
+# one place for the choice of a sentence: flow (more.js) puts a memory in front of it
+one("const pick=a=>a[Math.floor(Math.random()*a.length)];","let pickM=null;const pick=a=>pickM&&pickM(a)||a[Math.floor(Math.random()*a.length)];")
+# while he walks with you, or to the place he has just named, a secret place he passes does not turn him round ("whoa... what is this place?!" sixty metres away, and he was gone)
+one("for(const p of PLACES)if(p.secret&&!known(p)&&Math.hypot(G.x-p.x","for(const p of PLACES)if(p.secret&&!known(p)&&!(window.__FLW&&(HH.on||G.act&&G.act.flw))&&Math.hypot(G.x-p.x")
+one("const FMOUT=/^(park|","const FMOUT=/^(plane|park|")
+# in a shop the price tag over a chair was "in the way" of his speech bubble, so Mocha was never heard there. Now the tag makes room (more.js), not the words
+one("for(const e of [SHOP.tagEl,$('#toast')])if(e&&","for(const e of [$('#toast')])if(e&&")
+# he holds out his hand in a narrow place (the small dock between the houses of Otter Row): the lens comes nearer instead of standing in the wall
+one("k=hhSee(I.y);e.dist+=(Math.max(5,D*k)-e.dist)","k=hhSee(I.y);e.dist+=((D*k>3.3?Math.max(5.2,D*k):3.4)-e.dist)")
+# the whole page "The Drizzle Dispatch" came by itself a minute after the start whenever he had tapped anything in that second: mostly it was "Light the first lamp", and the page lay over the whole evening. Only his own diary opens it now; else its first line goes into the bag
+one("  el.classList.remove('hidden');el.querySelector('.b29x').onclick=()=>el.classList.add('hidden');$('#b29go').onclick","  if(document.body.classList.contains('panelOpen'))el.classList.remove('hidden');else try{__FLW.bag('\U0001F4F0 '+f6One(hl.text))}catch(e){}el.querySelector('.b29x').onclick=()=>el.classList.add('hidden');$('#b29go').onclick")
+# one time in five he drifts a few steps before he chooses something new. Not while he has a wish he has not told you yet: he looked at you, turned round and was gone
+one("if(Math.random()<.2&&!isNight())goPoint(","if(Math.random()<.2&&!isNight()&&!(window.__FLW&&__FLW.wish&&!__FLW.wish.done))goPoint(")
+# he asks "come with me?" and one sees the back of a white sheet: when his way leads straight away from you the shortest turn to you flips between left and right, and the mean of both is: he looks away. Now he keeps to the side he has begun with, and turns a little more to the lens
+one("HH.inv&&d<5?hhToCam(G.x,G.z,y0,.3,.4):0)-G.yaw;let a=Math.atan2(Math.sin(y),Math.cos(y));a=clamp(a,-want,want);","HH.inv&&d<5?hhToCam(G.x,G.z,y0,.5,.8):0)-G.yaw;let a=Math.atan2(Math.sin(y),Math.cos(y));if(want>2.3){if(Math.abs(a)>1.9&&a*(HH.lk||0)<0)a+=a<0?6.28319:-6.28319;want=4}a=clamp(a,-want,want);")
+# and both of them whole in the picture of a narrow phone (Mocha is the wider one: his side was cut off)
+one("const e=CAM.cur,D=clamp(4.6+d*.6,5.6,8.5)","const e=CAM.cur,D=clamp(5.1+d*.6,6.1,8.8)")
+one("I.t<.25)return;\n  HH.cv=HH.cv||new THREE.Vector3();HH.cv.set((YOU.x+G.x)/2,navFloor(YOU.x,YOU.z)+1.12,(YOU.z+G.z)/2);","I.t<.25)return;\n  HH.cv=HH.cv||new THREE.Vector3();HH.cv.set(YOU.x*.4+G.x*.6,navFloor(YOU.x,YOU.z)+1.12,YOU.z*.4+G.z*.6);")
+# the picture that wanders while nobody touches the screen took places where Mocha, who is wide, stood right before him (seen for minutes in the last hour before midnight)
+one("||t>0&&t<l-.4&&Math.abs(a*uz-b*ux)<(t>l-2.4?.8:1.4)/* who stands beside him may stay */)return true}","||t>0&&(L[i+2]>1?Math.hypot(L[i]-YOU.x,L[i+1]-YOU.z)<4.5&&Math.abs(a*uz-b*ux)>2/* and not outside of a narrow picture */||t<l+4&&Math.abs(a*uz-b*ux)<Math.hypot(L[i]-YOU.x,L[i+1]-YOU.z)*(t>l-.4?.66:.93)&&Math.abs(a*uz-b*ux)<(t>l-.4?.9:1.3):t<l-.4&&Math.abs(a*uz-b*ux)<(t>l-2.4?.8:1.4))/* who stands beside him may stay; Mocha neither before nor behind him */)return true}")
+# and Mocha was never in that list at all (the list of figures does not hold him), so the rule for him had no effect
+one("L.push(e[12],e[14],r.id==='mocha'?2:1)}\n","L.push(e[12],e[14],r.id==='mocha'?2:1)}if(mocha.visible&&!IN.on&&Math.abs(G.x-YOU.x)<40&&Math.abs(G.z-YOU.z)<40)L.push(G.x,G.z,2);\n")
 # an old fault of the hug: he sees you within 13 units, something stands between you, no hug begins, and yet the rest of the hug ran on with no start time (HG.T0 undefined): he was put back to his place every frame until you moved
 one("  HG.t+=dt;if(T-HG.T0>9||","  if(!HG.ph)return;HG.t+=dt;if(T-HG.T0>9||")
 END="BOOT.done();// V20 speed: all is built, the clock may run"
-one(END,"\n".join(rd(f) for f in ['flow.js','evening.js'] if os.path.exists(os.path.join(H,f)))+"\n"+END)
+one(END,"\n".join(rd(f) for f in ['flow.js','evening.js','more.js'] if os.path.exists(os.path.join(H,f)))+"\n"+END)
 open(sys.argv[2],'w',encoding='utf8').write(s);print('v23 flow ok')

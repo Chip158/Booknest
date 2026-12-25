@@ -3,7 +3,7 @@
  // three ways down. lamp dark: beside the lamp. By day or when it burns: at his own gate. Back within ten minutes: only a breath from above
  const TOP=[88.5,31.6,81.5,-22,-.4,22,50],TOP2=[86,30,79.5,-21.5,.2,23,50];
  const WAY=M.WAY={
-  lamp:{you:[51.8,61.6],face:[LP[0],LP[1]-.6],yaw:1.74,K:[[0,...TOP],[2.0,...TOP2],[4.6,70,13.5,69,14,4,46,48],[6.6,58.1,3.1,60.6,48,2.2,62.4,46]]},
+  lamp:{you:[50.3,61.5],face:[LP[0],LP[1]-.6],yaw:1.62,K:[[0,...TOP],[2.0,...TOP2],[4.6,70,13.5,69,14,4,46,48],[6.6,56.6,3.0,61.2,46.6,2.15,61.75,46]]},
   gate:{you:[46.8,60.4],face:[40,53.5],yaw:.95,K:[[0,...TOP],[2.0,...TOP2],[4.6,67,13.5,71,16,4,45,48],[6.6,52.4,3.2,64.4,41.6,2.3,56.7,46]]},
   soon:{K:null}};
  const isSoon=()=>{const a=typeof awayMs==='number'?awayMs:0;return!isNew&&a>0&&a<6e5};
@@ -32,7 +32,7 @@
    go(isSoon()?'soon':M.un?'lamp':'gate');return}
   if(IN.on)try{inStart(null,'you',null,'out',{fade:false,keep:1})}catch(e){}
   if(!BOOT.shown){M.ot=0;M.look(M.OK[0].slice(1),'lmparr');return}
-  if(!M.s0){M.s0=performance.now();try{M.glass()}catch(e){}if(M.kind!=='soon'){const d=new Date(),h=hourAt(Date.now());M.words(['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d.getDay()]+' '+(h<5?'night':h<11.5?'morning':h<17?'afternoon':h<22?'evening':'night'),'RAIN CITY');try{const n=S.lmp?S.lmp[0]:0;if((!S.lmpf||Math.random()<.34)&&OTR.F.pass()){S.lmpf=1}}catch(e){}}}
+  if(!M.s0){M.s0=performance.now();try{M.glass()}catch(e){}if(M.kind!=='soon'){const d=new Date(),h=hourAt(Date.now());const md=(d.getMonth()+1)*100+d.getDate();M.words(md===1231?'New Year\'s Eve':md===1224?'Christmas Eve':md===101&&h>=5?'New Year\'s Day':['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d.getDay()]+' '+(h<5?'night':h<11.5?'morning':h<17?'afternoon':h<22?'evening':'night'),'RAIN CITY');try{const n=S.lmp?S.lmp[0]:0;if((!S.lmpf||Math.random()<.34)&&OTR.F.pass()){S.lmpf=1}}catch(e){}}}
   M.ot+=dt;const t=M.ot,K=M.OK,E=K[K.length-1][0];if(t>3.4&&!M.w0){M.w0=1;M.words('')}EYE.rest.idle=0;try{__FAR.k=.95-.17*ss(2.8,4.6,t)}catch(e){}/* the lens comes nearer: the same things stay in the picture, no new ones join */if(camS.mode!=='walk'){done(1);return}
   if(t>=E+.05){done(0);return}M.look(M.along(K,t),'lmparr')};
  // ---- a new game by day: he comes out of his door and over to you, says who he is, and holds out a hand. No card

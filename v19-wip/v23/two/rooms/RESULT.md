@@ -24,3 +24,10 @@ On the final files (joined with `speed` and `look`, which were READY by then): D
 - A dancing, stretching or cooking shadow was not caught in a picture: standing, reading, walking off and the cat were.
 - The tank on the roof steps aside in one third of a second: seen before and after, not filmed.
 - No phone, no Safari.
+
+---
+# Third round (repairs only)
+File changed: `3-more.js`.
+1. **Lamps before letters:** a table `LH` moves twelve hanging lamps of eight rooms aside, up or down, once, when the room is entered (with their halo). Bakery, nursery, station, town hall, tailor, phones, Evergreen, arcade. Pictures `V/two/body/f/r3-before-after.jpg` (6, 7).
+2. **Price tags** go after seven seconds of standing; a step or a finger brings them back.
+Not looked at again: the other rooms' lamps from every corner (only the first picture after coming in, by day in all nine, at 20:00 in three).

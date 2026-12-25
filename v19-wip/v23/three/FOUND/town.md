@@ -1,0 +1,4 @@
+(town is a repairer: all talk places and all signs were looked at by day and in the evening with the cured files, build of 22:15 UTC. What is mine I cured at once, see town-answered.md. Here only what belongs to others.)
+- [3] [winter] winter market, talk with Pippin at the gingerbread hut (he at (-40.1, 27.1), Pippin at (-42, 26)), Dec 28 and 29 evening: the bare tree beside the hut hangs its big white twigs over the sign "Gingerbread Hearts" and down to his hat; from every place of the lens a branch is in the picture · V/two/body/f/r3-talk-pippin.jpg
+- [3] [nye] Main Street, before Rain City Records in the evening (-14, 4): the coloured notes of the music rise right before the letters of RECORDS, one reads "REC RDS" for some seconds, again and again · V/two/body/f/r3-signs-evening.jpg (2)
+DONE

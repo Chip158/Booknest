@@ -1,0 +1,1 @@
+module.exports=async(k,{log,pic})=>{const st=()=>k.ev("[T.toFixed(1),IN.on,wdL.on,wdL.arm,CAM.S.map(e=>e.owner+':'+e.prio).join(),typeof SAFE!=='undefined'?SAFE.scene():__SAFE.scene(),YOU.x.toFixed(1),YOU.z.toFixed(1),JSON.stringify(S.xm),S.lapse||S.wd&&S.wd.l||0]");for(let i=0;i<10;i++){log(await st());await pic('t'+i);await k.sim(1.2+(i>5?2:0))}};

@@ -29,3 +29,15 @@ By real touch on the stepped clock, whole snow person: yard 14:10 and at dusk De
 Not proven: a phone, sound and vibration, real time with these files.
 
 **Late fixes (21:00 UTC).** Needles and leaves that are ready only after a tree has already turned to air go with it at once (they hung there without the tree when he started beside one). The holiday lights of a tree are written down once per mesh and from a clean copy (`m.userData.yl0`): an entry that was there twice would have kept them away for good; measured with `two/winter/t/x1.js`: no light missing after folding and unfolding at seven places. A snowball glows a little at night (it was a dark stone beside the lit snow).
+
+# Third round (Dec 25, 23:00 UTC)
+1. **Mocha stays** beside the snow person until "He's done" and until the picture is taken; whoever comes near while the face is made joins (`look_`). Only after four minutes without a touch he may go.
+2. **Snow by lantern light is warm white with blue shade** (it was clay). Also while the ball is rolled.
+3. **He stands a step back**, his whole face is in the picture; on the other side than Mocha. The lens does not look through Mocha.
+4. **"Roll it"**: he goes straight to the ball and has it in his hands, "Now walk, the ball goes with you". Never round the fence and out of the yard.
+5. When the ball is as big as it gets it says so, and what comes next; the second one says when it is big enough.
+6. "Roll a snowball" never under a roof.
+7. The trees before the lens: the nearest first (the eight of the list left the fir right before the lens standing). When the lens jumps they are asked at once.
+8. **Rod:** the umbrella is shut while he holds a rod or a ball, his hood goes up. **A new rod right beside Reed** on the wheel pier (-63.8, 18.15).
+9. The dabs of grass on a ball are a hint, no bruises.
+10. Out: `lkOwn`, `lkOf`, `foot`, `twigs`, `lkAdd` (now `tree.js` in card look).

@@ -1,0 +1,4 @@
+await wx('clear');await step(80);const L=JSON.parse(await ev(`JSON.stringify(DOORS.filter(d=>d.kind!=='gate').map(d=>[d.pid,d.wx,d.wz,d.nx,d.nz]))`));const S0=new Set();K.files=[];
+for(const [id,x,z,nx,nz] of L){if(S0.has(id)||/home|neighbor|fogwell2/.test(id))continue;S0.add(id);const y=Math.atan2(nx,nz);let px=0,pz=0;for(const r of [7,6,5,4]){for(const s of [1.6,-1.6,0]){px=x+nx*r+nz*s;pz=z+nz*r-nx*s;if(await ev(`youFree(${px},${pz})?1:0`))break;px=0}if(px)break}if(!px){log(id,'no');continue}
+await ev(`YOU.seat&&youStand();__mocha.you(${px},${pz});YOU.x=${px};YOU.z=${pz};YOU.yaw=${y}+Math.PI;CTL.h=camS.yaw=${y};EYE.rest.idle=0;FL.snap=1;1`);for(let i=0;i<8;i++){await step(6);await ev(`CTL.h=${y};camS.yaw=${y};1`)}await shot('s-'+id,0);log(id,await ev('[camS.yaw.toFixed(2),YOU.x.toFixed(1),YOU.z.toFixed(1)].join()'))}
+sheet(K.nm,8,240)

@@ -38,3 +38,11 @@ Files as before: `edits.py`, `0-sea.js`, `1-fire.js`, `2-midnight.js`, `3-boats.
 - An overnight trip on Dec 31: the rule is written and starts without errors, the train home was not watched.
 - No phone, no ear. The song and the voices are not on my meters.
 - One console error "Computed radius is NaN" once, in a long run with five midnights in one page after skating; never again in six later runs with a detector on.
+
+---
+# Card year, THIRD round (Dec 25): repairs only
+1. **The minute is free of furniture.** Rail, benches and paper tables before the two of them are folded away as whole things from -11.3 s to +6.7 s, while the lens looks elsewhere (`NY.PL`, own peels; benches and rail of card body are asked to fold too). The soft see-through hole of the walking lens is off in the scene.
+2. **The bare back of the market sign is gone** from the picture (folded away for these seconds, and the lens stands a little south of the street).
+3. The two stand side by side with free faces, Mocha looks into the lens on the last numbers (drawing only). Everybody is brought to the free middle (-57.2, 1.5) at -18 s.
+4. Whoever stands at the Needle is called to the water too. When he is at home Mocha waits by the water and not at the Needle: from his street one sees a small white ghost at the end of Main Street, and his words come from there.
+5. The WATERFRONT sign is looked up as a whole when the town stands and takes back what another lens had claimed (the beam and the scraps in the sky over the bay). I could not make the fault appear myself.

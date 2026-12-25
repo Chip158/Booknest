@@ -1,0 +1,3 @@
+// the dates of READY, one after the other: errors, programs, a picture of each
+for(const [d,h,sv,wx] of [['2026-12-28',18,'s14'],['2026-12-31',23.967,'s14'],['2027-01-06',12,'s14','rain'],['2027-04-20',17.5,'s14'],['2027-07-20',14,'new'],['2027-03-01',12,'s14'],['2027-01-12',19,'b12']]){try{await load({hour:h,date:d,save:sv,raw:1,dsf:1,wait:1200});if(wx)await ev("setInterval(()=>{WEATHER.kind='"+wx+"'},300);1");await sim(24);await fgrab();log(d,h,sv,wx||'',await ev("JSON.stringify({b:LM.built,fl:FL.err||0,lk:LKX.err,lum:LUM.err,sn:SNW.err,fs:FSH.err,v:V21R.err||0,ey:EYE.err,p:renderer.info.programs.length,arr:__LMP.arr,ok:LKX.ok|0,in:IN.on})"),'errs',P().constructor.name&&0)}catch(e){log(d,'FAIL',e.message.slice(0,200))}}
+await fend('dates',7);await shut_();

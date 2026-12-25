@@ -116,7 +116,7 @@ function look(u,al,t,dt){al.gn-=dt;const q=u.wk,L=BDY.L,st=u.st;
   if(go){if(rn()<.5){set('',null,rr(1,3));return}const a=al.wa+rr(-.75,.75);set('w',[al.wx+Math.sin(a)*9,headY(al)+rr(-.6,1),al.wz+Math.cos(a)*9],rr(.7,1.6));return}
   if(rn()<.3){set('',null,rr(1.2,3.4));return}const a=al.wa+(rn()<.5?-1:1)*rr(.35,1.05);set('w',[al.wx+Math.sin(a)*8,headY(al)+rr(-1.4,1.8),al.wz+Math.cos(a)*8],rr(1.1,3));al.gnew=1}
 const hand=q=>free(q,1)?1:free(q,0)?0:2;
-function start(u,al,k){const h=HB[k],q=u.wk;if(!h)return 0;const a=free(q,0),b=free(q,1);let l=h.a===1?(a&&b?(rn()<.5?1:0):b?1:a?0:-1):h.a===2?(a&&b?2:-1):k==='laugh'?hand(q):rn()<.5?1:0;if(k==='rock'&&!(a&&b)||q.mode==='seat'&&/^(rock|stomp|kick|pant|stretch)$/.test(k))return 0;if(l<0)return 0;al.hb=k;al.ht=0;al.hd=h.d;al.hl_=l;BDY.hab[k]=(BDY.hab[k]||0)+1;return 1}
+function start(u,al,k){const h=HB[k],q=u.wk;if(!h)return 0;const a=free(q,0),b=free(q,1);let l=h.a===1?(a&&b?(rn()<.5?1:0):b?1:a?0:-1):h.a===2?(a&&b?2:-1):k==='laugh'?hand(q):rn()<.5?1:0;if(k==='rock'&&(u.you||!(a&&b))||q.mode==='seat'&&/^(rock|stomp|kick|pant|stretch)$/.test(k))return 0;if(l<0)return 0;al.hb=k;al.ht=0;al.hd=h.d;al.hl_=l;BDY.hab[k]=(BDY.hab[k]||0)+1;return 1}
 // everybody within r who can see it looks at (x,y,z) for a while; late ones follow the first
 BDY.hey=(x,y,z,sec,r)=>{const t=BDY.T?BDY.T():0;W.hey=[x,y,z,t+(sec||2.5),r||16];for(const b of BDY.L)if(b.gk!=='p')b.gn=Math.min(b.gn,rr(.05,.55))};
 // somebody brushes past him: he sways away from it, catches himself and looks up

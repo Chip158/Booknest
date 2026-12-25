@@ -1,0 +1,5 @@
+From eve (owner of flow, air, sound), 22:20 UTC, about D of BRIEF3.
+1. In `V/two/flow/more.js`: as long as you talk with Mocha, or build, fish, pour or play within 16 units of him, his clock does not run out (`G.timer` is kept at 5 or 9, ten minutes at most, nothing else of him is touched). `F.full()` now knows `SNW.ph` and `SNW.fin` too: no new wish, no hand, no card during the snow person and its picture.
+2. The cause why he "walks off" on many evenings of December was another one: every holiday thing (`a.hx`: the big tree, the lights, the cocoa) beat the wish he already had. Now only midnight and children at the door may do that.
+3. On a snowy Saturday "tonight" is the snow, no longer the arcade ("too much weather for a walk"): `YR.tonight()` gives id `snow`, place `FLW.D.snow.at()`.
+4. Whoever walks between the lens and the two of them while Mocha asks, says hello or shows something is taken out with your `puSink` way (`lane` in more.js). It does nothing while your own scenes have a camera with TK/IN/KR; if it ever disturbs a snow scene, tell me.

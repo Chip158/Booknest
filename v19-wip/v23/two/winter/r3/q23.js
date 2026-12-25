@@ -1,0 +1,8 @@
+// by day, the last files: the hop of the second ball picture by picture, after the print, a high look, a talk under a tree
+await boot({hour:13.4,date:'2027-01-03',dsf:1,wait:1500});await go(53.5,63.6,3.4);await sim(1.5);
+log('1',await roll([[55.1,67.4],[56,71],[58,75],[60,77.2],[57,79],[55,76],[57,72]],{}));await sim(.8);await walkTo(56.4,69.4,{near:.7,max:4});await sim(2);const t=await tag('One more|snowball',6);await sim(.3);
+log('2',await roll([[54.5,71],[56,75],[59,74]],{keep:1}));for(let k=0;k<3;k++){const b1=JSON.parse(await ev('JSON.stringify(SNW.L.filter(b=>b.r>.4&&b!==SNW.cur&&Math.hypot(b.x-YOU.x,b.z-YOU.z)<24).map(b=>[b.x,b.z])[0]||0)'));if(!b1)break;for(let i=0;i<60;i++){const q=JSON.parse(await ev(`(()=>{const o=SNW.cur||YOU,y=camS.yaw,dx=${b1[0]}-o.x,dz=${b1[1]}-o.z,d=Math.hypot(dx,dz)||1,c=Math.cos(y),s=Math.sin(y);return JSON.stringify([(c*dx-s*dz)/d,(s*dx+c*dz)/d,SNW.sc||SNW.hop?1:0])})()`));if(q[2])break;await thumb.to(q[0]*46,q[1]*46);await sim(.15)}if((await ev('SNW.sc||SNW.hop?1:0'))==='1')break}await fgrab();await thumb.up();
+for(let i=0;i<14;i++){await sim(.2);await fgrab()}for(let i=0;i<20;i++){await sim(.6);if((await ev('!!SNW.ed'))==='true')break}await sim(3);await fgrab();await face(0);await sim(.3);await wt(400);await tap(330,38);await wt(300);await sim(1.6);await fgrab();await sim(3.2);await fgrab();for(let i=0;i<4;i++){await sim(.5);await fgrab()}
+await shut_();
+await boot({hour:17.3,date:'2026-12-28',dsf:1,wait:1500});await go(-40.1,27.1,2.0);await sim(2.5);await fgrab();const p=await tag('Hollis|Pippin',5);await sim(3.5);await fgrab();log(await ev('JSON.stringify([TK.open,TK.id,FLX.tw.map(t=>[+t.x.toFixed(0),+t.z.toFixed(0)]),SNW.err,LKX.err,FL.err])'));
+await fend('q23',7);await shut_();

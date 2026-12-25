@@ -1,0 +1,1 @@
+module.exports=async(k,{log})=>{await k.sim(3);log(await k.ev("[...new Set([].concat(typeof eyThin!=='undefined'?eyThin:[],FLX.L||[],V21.peel||[]))].filter(p=>p&&Math.hypot(p.x+68.2,p.z-48.9)<14).map(p=>[p.id,p.x,p.z,p.hw,p.hd,p.y0,p.y1,p.st,p.on,p.r,String(p.want||'').slice(0,60)])"))};

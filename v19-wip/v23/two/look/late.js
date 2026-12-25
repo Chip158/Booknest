@@ -14,11 +14,12 @@ STYLE.skyHooks.push(()=>{try{const p=sun.position,o=WEATHER.over,ro=IN.on||RSV.o
  // the green half of the year: the sun stands lower at noon than it did, so every tree, post and roof lays a shape on the ground all day; more sun, bluer shade
  if(day){const k=d*(1-lo);p.y=lerp(p.y,Math.min(p.y,62),k);sun.intensity*=1+.34*k;sun.color.lerp(warm,.5*k);hemi.intensity*=1-.16*k;hemi.color.lerp(sh,.34*k)}
  const y=Math.max(8,p.y);U.lkS.value.set((p.x-sun.target.position.x)/y,(p.z-sun.target.position.z)/y,.50*d*(1-.35*lo),LK.map?d*.96:0);U.lkT.value.set(-T*.0042,-T*.0016,Math.sin(T*.55)*.012+Math.sin(T*.23)*.014,T)}catch(e){LK.err=LK.err||'sun:'+e.message}});
+//@TREE@
 //@WINTER@
 //@GRASS@
 //@SHORE@
-// the leaning trees at the lookout stand in no list of trees: when the lens comes into a crown, or a crown comes between it and him, the crown turns to air like the others
-LK.q.push(function*(){for(const [x,y,z,s] of LM.mad||[]){flPeel({id:'lens:mad',x,z,hw:2.9*s,hd:2.9*s,y0:y-1.1*s,y1:y+2.6*s,op:.1,want:(X,Y,Z)=>{const c=camera.position;if(Math.abs(c.y-y)>5*s)return false;const dx=X-c.x,dz=Z-c.z,k=clamp(((x-c.x)*dx+(z-c.z)*dz)/(dx*dx+dz*dz||1),0,1);return Math.hypot(x-c.x-dx*k,z-c.z-dz*k)<2.4*s}});yield}});
+// the leaning trees at the lookout stand in no list of trees: when the lens comes into a crown, or a crown comes between it and him, the whole tree turns to air like the others: crown, trunk and the steps on it (a bare trunk with stumps stood there)
+LK.q.push(function*(){for(const [x,y,z,s,bx,by,bz] of LM.mad||[]){const want=(X,Y,Z)=>{const c=camera.position;if(Math.abs(c.y-y)>5*s)return false;const dx=X-c.x,dz=Z-c.z,k=clamp(((x-c.x)*dx+(z-c.z)*dz)/(dx*dx+dz*dz||1),0,1);const l=Math.hypot(x-c.x-dx*k,z-c.z-dz*k);/* close to the lens it is a black lump in the corner of the picture, also beside him */return l<2.4*s||l<4*s&&k>.05&&k<.9&&Math.hypot(x-c.x,z-c.z)<10};flPeel({id:'lens:mad',x,z,hw:2.9*s,hd:2.9*s,y0:y-1.1*s,y1:y+2.6*s,op:.1,want});flPeel({id:'lens:mad',x:(x+bx)/2,z:(z+bz)/2,hw:Math.abs(x-bx)/2+1.5*s,hd:Math.abs(z-bz)/2+1.5*s,red:by+.1,y0:by-1.5,y1:y-1.1*s,op:.1,want});yield}});
 //@FINE@
 //@DOWN@
 }

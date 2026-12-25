@@ -23,3 +23,8 @@ What was built in the first wave stands in `V/build/sound/RESULT.md`. New since 
 - Nothing else added. No layer runs all the time (measured in the first wave: longest stretch 34 s).
 
 **Not proven:** nobody has heard any of it. The sounds of the second-round cards were measured from the first-wave files (their READY was not there yet).
+
+# Third round (key eve)
+- Every evening of the week has two or three invitations, another one each week (`wk`).
+- A Saturday with snow: tonight is `snow` ("The new snow", place `FLW.D.snow.at()`), no longer the arcade.
+- No sound changed.

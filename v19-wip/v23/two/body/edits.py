@@ -28,6 +28,37 @@ one("[-31,22,2,.9,1],[-36,20.8,0,.75,0]","[-31,22,2,.9,1],[-38.1,20.9,0,.75,0]")
 # (old town) a talk that puts him beside somebody looks for a free place all round first: in the kitchen of number eleven he stood in the counter
 one("for(const da of [0,.6,-.6,1.2,-1.2,Math.PI]){const x=TKW.x+Math.sin(ry+off+da)*1.8,z=TKW.z+Math.cos(ry+off+da)*1.8;if(da===Math.PI||youFree(x,z)){YOU.x=x;YOU.z=z;break}}","for(let i=0;i<31;i++){const da=i<30?[0,.6,-.6,1.2,-1.2,1.9,-1.9,2.5,-2.5,Math.PI][i%10]:Math.PI,r=[1.8,1.45,2.3,1.8][i/10|0],x=TKW.x+Math.sin(ry+off+da)*r,z=TKW.z+Math.cos(ry+off+da)*r;if(i===30||youFree(x,z)){YOU.x=x;YOU.z=z;break}}")
 # a post of a stall stood before a face: when every place of the lens sees something in the way, eighteen between them are tried
-one("  TK.mb=best.mb;TK.shot=best;return best}","  if(best.hit)for(const [b,e] of [[a,-1],[a+Math.PI,1]])for(const o of [.15,.3,.53,.7,.9,1.05,-.12,-.28,-.6])tryC(b+e*o,p?.4:.25,dist,.4+Math.abs(o-.6)*.6);\n  TK.mb=best.mb;TK.shot=best;return best}")
+one("  TK.mb=best.mb;TK.shot=best;return best}","  const NX=[.15,.3,.53,.7,.9,1.05,-.12,-.28,-.6],nx=(D,q)=>{for(const [b,e] of [[a,-1],[a+Math.PI,1]])for(const o of NX)tryC(b+e*o,p?.4:.25,D,q+Math.abs(o-.6)*.6)};if(best.hit)nx(dist,.4);if(best.hit>1.2)nx(Math.max(3.9,dist*.76),1.2);if(p&&best.fc>1.6){TK.yl=1.5;nx(dist,.2);nx(Math.max(3.9,dist*.8),.8);TK.yl=0}\n  TK.mb=best.mb;TK.shot=best;return best}")
+# somebody else stood right before the two of them: a person in the way counts like a post. And in a room the lens may go farther round when one would see only a back
+one("const s=hit*10+bad*30+off*8+pen+fc+flTalk()+Math.abs(","const ft=flTalk(),s=hit*10+bad*30+off*8+pen+fc+ft*2+Math.abs(")
+one("hit:hit+bad+off,off,mb:k}","hit:hit+bad+off+(ft>.9?1:0),off,mb:k,fc,ft}")
+one("yw=p.ry+clamp(d,-1.1,1.1)}k=k||.5;","yw=p.ry+clamp(d,-(TK.yl||1.1),TK.yl||1.1)}k=k||.5;")
+# (old town) the picture of a talk is moved up so that the card has room below: the near plane did not know it and cut the ground away, a dark bar lay along the lower edge. Also where the ground rises before the lens
+one("const h=Y-navFloor(X,Z),hf=camera.fov*Math.PI/360,dn=Math.asin(-fy)+hf;","const lq=Math.hypot(fx,fz)||1,h=Y-Math.max(navFloor(X,Z),navFloor(X+fx/lq*2.2,Z+fz/lq*2.2)),hf=Math.atan(Math.tan(camera.fov*Math.PI/360)*(1+2*Math.max(0,VO.y)/innerHeight)),dn=Math.asin(-fy)+hf;")
+# (old town) a green lamp of the alley hung before the letters THE GHOSTLIGHT: it hangs on the other side of the lane now
+one("lamp(-43.2,4.4,-25.5,2.3,.80)","lamp(-43.2,4.4,-23.3,2.3,.80)")
+# (old town) the garlands over the streets were a flat green zigzag when one stood under them: a thin core with fir needles all round
+one("if(X)rope(c,at,L,o.r||.09,.25);else","if(X)fir(c,at,L);else")
+one("const bow=(c,x,y,z,s,ry)=>{const C=Math.cos(ry)","const fir=(c,at,L)=>{rope(c,at,L,.062,.55,4);const m=Math.round(L*50),P=at(0),Q=at(1),l=Math.hypot(Q[0]-P[0],Q[2]-P[2])||1,ax=(Q[0]-P[0])/l,az=(Q[2]-P[2])/l;for(let j=4;j<m-4;j++){const p=at(j/m),h=Math.sin(j*12.99)*43758.5,k=h-Math.floor(h),a=j*2.39996+k,C=Math.cos(a),S=Math.sin(a),e=.12+.08*k,g=GR[j%3],b=c.P.length/3,X=-az*C,Z=ax*C,tx=az*S,tz=-ax*S,w=.045,d=j%4?1:-.8;for(const [f,s,t,q] of [[.02,w,0,.6],[.02,-w,0,.6],[.02,0,-.05*d,.7],[e,0,(.07+.06*k)*d,1.15+.4*(k>.7)]]){c.P.push(p[0]+X*f+tx*s*d+ax*t,p[1]+S*f+C*s*d,p[2]+Z*f+tz*s*d+az*t);c.N.push(X,S*.7,Z);c.C.push(g[0]*q,g[1]*q,g[2]*q);c.U.push(0,0)}c.I.push(b,b+1,b+3,b+1,b+2,b+3,b+2,b,b+3)}};\nconst bow=(c,x,y,z,s,ry)=>{const C=Math.cos(ry)")
+# (old town) the drops from the edge of the long roof fell in snow too, and before the lens each was a pale stick
+one("g.visible=WEATHER.wet>.25;if(g.visible)g.position.y=5.15","g.visible=WEATHER.wet>.25&&WEATHER.kind!=='snow'&&Math.min(Math.abs(c.x+35.22),Math.abs(c.x+44.76))>3.6;if(g.visible)g.position.y=5.15")
+# (old town) the light of a hand lantern was a ball of haze as wide as its bearer: his coat and legs went half transparent. It stays round the lantern
+one("t.gl=glowPt(0,-60,0,'#FFB866',2.5,0,0,'px')","t.gl=glowPt(0,-60,0,'#FFB866',1.15,0,0,'px')")
+# (old town) of a folded bicycle rack thorns stayed in the pavement: its legs begin at the pavement now
+one("[[s,.0,-.34],[s,.56,-.34],[s,.74,-.22],[s,.80,0],[s,.74,.22],[s,.56,.34],[s,.0,.34]]","[[s,.0,-.34],[s,.18,-.34],[s,.56,-.34],[s,.74,-.22],[s,.80,0],[s,.74,.22],[s,.56,.34],[s,.18,.34],[s,.0,.34]]")
+# (old town) cups on a counter before somebody's chin: a whole corner of the counter was taken out of the picture with them. Now only what stands on it
+one("y0:Math.max(.12,p.y-1.1),y1:p.y+1.5,op:0,root,lamp:1}","y0:Math.max(.12,p.y-1.1,IN.on&&TK.c&&TK.c.k&&typeof ksTop==='function'&&Math.hypot(p.x-TKH[1].x,p.z-TKH[1].z)<1.9?floorAt(TKH[1].x,TKH[1].z)+ksTop(TK.c.k)+.04:0),y1:p.y+1.5,op:0,root,lamp:1}")
+# (old town) from under the roof of the market one saw a flat brown slab and the blank backs of the signs: boards in a warmer light, and the names stand on both sides
+one("K.lit(ARC,(a+b)/2,3.0,-8.2,2.6,.40*lampk,()=>K.face('vc',K.jit(j%2?'#D9CBAA':'#D2C29E',.03),[[a,ySof(u),u],[b,ySof(u),u],[b,ySof(v),v],[a,ySof(v),v]]))}","for(let q=0;q<4;q++){const s=u+(v-u)*q/4,t=u+(v-u)*(q+1)/4;K.glow(PN,.30,()=>K.face('vc',K.jit(q%2?'#DCCEAE':'#C9B78F',.05),[[a,ySof(s),s],[b,ySof(s),s],[b,ySof(t),t],[a,ySof(t),t]]))}}")
+one("K.box(K.dim(bg,.8),cx,y+.01,z-.03,w-.04,.59,.05,{e:.01});","K.box(K.dim(bg,.8),cx,y+.01,z-.03,w-.04,.59,.05,{e:.01});K.sub(cx,0,z-.058,Math.PI,0,0,()=>K.sign('gold',t,0,y,.004,.262,{pw:w,ph:.63,w:w-.28,sub,bg,slot,px:44}));")
+# (old town) a street lamp two steps before him stood right in the middle of him: only those less than a step away stay
+one("if(t<.02||t>(own==='walk'||own==='follow'?.8:1.02))return;","if(t<.02||t>(own==='walk'||own==='follow'?Math.max(.8,1-.9/Math.sqrt(L2)):1.02))return;")
+# (old town) the bend of the ground lifted the cobbles through the paint of a crossing: a black speckled patch on the stripes at Maple Row
+one("const L0=3.2,L1=5.3,y=.104,P=(t,u)","const L0=3.2,L1=5.3,y=.115,P=(t,u)")
+# (old town and card look) a street tree grew through the table of the trivia night, its white twigs lay over the clock of PUBLIC MARKET; and the back of the question board stood as a dark green slab before the lens at the best corner of the town (Tuesday evenings)
+one("V21.treeNo.push([132.5,25.3,1.5]);","V21.treeNo.push([132.5,25.3,1.5],[-38.8,7.8,.8]);")
+one("box(.9,1.1,.06,'#2F3F3A',-41.6,1.1,8.2,g,false);box(.06,1.3,.4,'#6E412E',-41.6,.65,8.4,g,false)","box(.9,1.1,.06,'#2F3F3A',-36.7,1.1,8.1,g,false);box(.06,1.3,.4,'#6E412E',-36.7,.65,8.3,g,false)")
+# (old town) the new street trees carry a mark `st` of their own: the preparing of folds took them for finished folds, threw an error in every picture and never came to the next tree
+one("if(eyPr.st===undefined)eyPr=eyTree1(eyPr)}","if(!eyPr.parts)eyPr=eyTree1(eyPr)}")
 one(END,"// ==== V23 CARD BODY ====\n"+"\n".join(rd(*f.split('/')) for f in ['src/body.js', 'src/game.js', 'src/hands.js', 'src/say.js', 'src/seen.js', 'src/town.js'])+"\n// ==== V23 CARD BODY END ====\n"+END)
 open(sys.argv[2],'w',encoding='utf8').write(s);print('v23 body ok')

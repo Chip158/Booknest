@@ -21,9 +21,21 @@ if 'A' in PARTS:
     one("const G=pxBushG(),q=x*7.3+z*3.1,","LKV.B.push({v:2,x,y,z,sx,sy,sz});const G=pxBushG(),q=x*7.3+z*3.1,")
     # the lens stood just above the point of a small fir: big grey blades right before it. It turns to air there as well
     one("a>-1&&a*a+l*l<(R+on)*(R+on)&&L.y<8*s)","a>-1&&a*a+l*l<(R+on)*(R+on)&&L.y<8*s+2.6)")
-    one("R=(t.maple?2.5:2.9)*s,on=","R=(t.maple?2.5:3.35)*s,on=")
+    one("R=(t.maple?2.5:2.9)*s,on=","R=(t.maple?SEASON.bare?2.5:3.3:3.35)*s,on=")
+    # a tree goes into air for nothing now (its own list, no search): two more of them at once
+    one("for(let i=0;i<FLN.tn&&W.length<4;i++){const t=trees[FLN.t[i]];if(t.off||W.indexOf(t)>=0)continue;const s=t.s||1,","for(let i=0;i<FLN.tn&&W.length<6;i++){const t=trees[FLN.t[i]];if(t.off||W.indexOf(t)>=0)continue;const s=t.s||1,")
+    one("for(let i=0;i<FLN.tn&&W.length<4;i++){const t=trees[FLN.t[i]];if(!t.maple||t.off","for(let i=0;i<FLN.tn&&W.length<6;i++){const t=trees[FLN.t[i]];if(!t.maple||t.off")
+    # the thin poles of the garlands: their upper third was white (the points up there were told to look at the sky, and snow lies on what looks at the sky)
+    one("F.push([i,n+i,j],[j,n+i,n+j])}put(c,V,F,q,lit)};","F.push([i,n+i,j],[j,n+i,n+j])}const b0=c.N.length;put(c,V,F,q,lit);if(Math.abs(V3.y)>.9)for(let i=0;i<n*2;i++){const t=i/n*TAU,k=Math.cos(t),s=Math.sin(t),o=b0+i*3;c.N[o]=U3.x*k+W3_.x*s;c.N[o+1]=0;c.N[o+2]=U3.z*k+W3_.z*s}};")
+    # the terrace of the café lies exactly at the height from which on snow stays: half of its points said yes, half no, and it was a red and white weave on every snow day
+    one("lokQ=lk*lq*step(.05,vGw.z)","lokQ=lk*lq*step(.0485,vGw.z)")
+    # snow on trees, bushes and drifts: the ground has its own glow at night and its own cure against yellow lamps, the snow that lies on things had neither, and a drift in the yard was a flat grey stone, under a lamp a mustard one
+    one("{id:'s',test:m=>!!m.userData.sway&&bendOK(m),apply(sh){","{id:'s',test:m=>!!m.userData.sway&&bendOK(m),apply(sh){if(SEASON.snowy){sh.uniforms.sqE=SNOWGE;sh.fragmentShader='uniform vec3 sqE;\\n'+sh.fragmentShader.replace('gl_FragColor = vec4( outgoingLight, diffuseColor.a );','\\n#ifdef USE_COLOR\\n{float sq=smoothstep(1.,1.05,vColor.b/max(vColor.r,.01))*smoothstep(.3,.5,vColor.b);outgoingLight+=max(0.,outgoingLight.r-outgoingLight.b)*sq*vec3(.02,.20,.60)+sqE*sq;}\\n#endif\\ngl_FragColor = vec4( outgoingLight, diffuseColor.a );')}")
+    # the round stones before his porch lay bare and yellow on the snow
+    one("function kRosette(x,z,s=1){const R=DR;","function kRosette(x,z,s=1){const R=DR,st=SEASON.snowy?'#DCE3F0':AUTB.stone;")
+    s=s.replace("dP(dCyl(8),dJit(AUTB.stone,R,.08),0,.035,0,.26*s","dP(dCyl(8),dJit(st,R,SEASON.snowy?.02:.08),0,.035,0,.26*s").replace("dP(dCyl(8),dJit(AUTB.stone,R,.08),Math.cos(a)*.48*s","dP(dCyl(8),dJit(st,R,SEASON.snowy?.02:.08),Math.cos(a)*.48*s")
     # the three leaning trees at the lookout: their crowns were lumps of seven flat sides, bare green in the snow. Rounder now, with snow on top; they turn to air when the lens stands in them (late.js)
-    one("LM.madrona=(x,z,y,s,lean)=>{const R=K.rr,","LM.mad=[];LM.madrona=(x,z,y,s,lean)=>{const cr=(c,X,Y,Z,r)=>{K.sph(c,X,Y,Z,r,{sy:.62,n:11,m:6});if(SEASON.snowy)K.sph('#EAF0FB',X,Y+.23*r,Z,r*.94,{sy:.45,n:11,m:4})};LM.mad.push([x+(lean?lean[0]:.5)*2.2*s,y+4.3*s,z+(lean?lean[1]:0)*2.2*s,s]);const R=K.rr,")
+    one("LM.madrona=(x,z,y,s,lean)=>{const R=K.rr,","LM.mad=[];LM.madrona=(x,z,y,s,lean)=>{const cr=(c,X,Y,Z,r)=>{K.sph(c,X,Y,Z,r,{sy:.62,n:11,m:6});if(SEASON.snowy)K.sph('#EAF0FB',X,Y+.23*r,Z,r*.94,{sy:.45,n:11,m:4})};LM.mad.push([x+(lean?lean[0]:.5)*2.2*s,y+4.3*s,z+(lean?lean[1]:0)*2.2*s,s,x,y,z]);const R=K.rr,")
     one("for(let i=0;i<3;i++)K.sph(K.jit(K.pk(l),.05),q[0]+R(-.6,.6)*s,q[1]+R(.1,.7)*s,q[2]+R(-.6,.6)*s,R(.8,1.15)*s,{sy:.62,n:7,m:4})}","for(let i=0;i<3;i++)cr(K.jit(K.pk(l),.05),q[0]+R(-.6,.6)*s,q[1]+R(.1,.7)*s,q[2]+R(-.6,.6)*s,R(.8,1.15)*s)}")
     one("K.sph(K.jit(l[0],.05),tip[0],tip[1]+.8*s,tip[2],1.2*s,{sy:.6,n:9,m:5});for(let i=0;i<5;i++)K.box('#E0B48A'","cr(K.jit(l[0],.05),tip[0],tip[1]+.8*s,tip[2],1.2*s);for(let i=0;i<5;i++)K.box('#E0B48A'")
     # tufts at fences and porches in winter: dark green by day, black blades after dark. Frosted now
@@ -41,7 +53,13 @@ if 'A' in PARTS:
     one("TB.add('bush',leafTierG(7,3),col,x,-.04,z,sx,sy*1.25,sz,cx,cz,x*7.3+z*3.1)","TB.add('bush',leafTierG(7,3),col,x,-.04,z,sx,sy*1.25,sz,cx,cz,x*7.3+z*3.1);LKV.B.push({v:0,x,y:-.04,z,sx,sy:sy*1.25,sz,a:x*7.3+z*3.1,c:new THREE.Color(col)})")
     one("TB.add('bush',leafTierG(9,4),jit(AUT.shrub,.05),x,-.05,z,r,r*.85,r,x,z,(x+z)%3)","{const c=jit(AUT.shrub,.05);TB.add('bush',leafTierG(9,4),c,x,-.05,z,r,r*.85,r,x,z,(x+z)%3);LKV.B.push({v:1,x,y:-.05,z,sx:r,sy:r*.85,sz:r,a:(x+z)%3,c})}")
     one("TB.add('bush',leafTierG(9,4),jit(AUT.shrub,.05),x,-.05,z,r,r*.85,r,x,z,RT()*3)","const c=jit(AUT.shrub,.05),a=RT()*3;TB.add('bush',leafTierG(9,4),c,x,-.05,z,r,r*.85,r,x,z,a);LKV.B.push({v:1,x,y:-.05,z,sx:r,sy:r*.85,sz:r,a,c})")
-    one("styleShrubs(TB,jit);TB.build(VEG);","styleShrubs(TB,jit);lkStreet(TB);TB.build(VEG);")
+    one("styleShrubs(TB,jit);TB.build(VEG);","styleShrubs(TB,jit);lkStreet(TB);lkCells(TB);")
+    # the cells of the trees are one shape already: no second, baked copy of them (in the green half of the year it was drawn in their place, with the tree in it that had just turned to air)
+    one("if(o.isMesh&&o.material===vegM&&o.userData.cell){","if(o.isMesh&&o.material===vegM&&o.userData.cell&&o.userData.batch!=='tree'){")
+    # every tree writes down which triangles are its own
+    one("Ua=geo.attributes.uv,I=geo.index,o=b.p.length/3;nm.getNormalMatrix(mt);","Ua=geo.attributes.uv,I=geo.index,o=b.p.length/3;if(Batcher.t)Batcher.t.push([b,b.i.length,I?I.count:Pa.count]);nm.getNormalMatrix(mt);")
+    one("trees.forEach(t=>{const fir=t.hand?t.kind!==2:RT()<.55,","trees.forEach(t=>{Batcher.t=t.tri=[];const fir=t.hand?t.kind!==2:RT()<.55,")
+    one("{const maples=trees.filter(t=>t.maple);const n=SEASON.litter;","Batcher.t=null;{const maples=trees.filter(t=>t.maple);const n=SEASON.litter;")
     # white twigs on every bare tree, in the snow batch that is there anyway
     one("add('snow',G[1],'#E6EDFA',0,0,0,k,y,k,a)}","add('snow',G[1],'#E6EDFA',0,0,0,k,y,k,a);add('snow',lkFar(v),'#E6EDFA',0,0,0,k,y,k,a)}")
     one("G=pxMapleG(Math.floor(r()*5)),a=r()*6.2832","v=Math.floor(r()*5),G=pxMapleG(v),a=r()*6.2832")
@@ -57,7 +75,7 @@ if 'A' in PARTS:
     one("LM.later('eyepath',function*(){","LM.later('leaves',LKV.build);\nLM.later('eyepath',function*(){")
 if 'B' in PARTS or 'C' in PARTS:
     L=rd('late.js')
-    for k,f in (('WINTER','winter.js'),('GRASS','grass.js'),('SHORE','shore.js'),('FINE','fine.js'),('DOWN','down.js')):
+    for k,f in (('TREE','tree.js'),('WINTER','winter.js'),('GRASS','grass.js'),('SHORE','shore.js'),('FINE','fine.js'),('DOWN','down.js')):
         assert L.count('//@%s@'%k)==1;L=L.replace('//@%s@'%k,rd(f))
     import base64;assert L.count('//@LAWN@')==1;L=L.replace('//@LAWN@',base64.b64encode(open(os.path.join(H,'lawn.png'),'rb').read()).decode())
     one("BOOT.done();// V20 speed: all is built, the clock may run",L+"\nBOOT.done();// V20 speed: all is built, the clock may run")

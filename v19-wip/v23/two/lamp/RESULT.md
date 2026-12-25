@@ -29,3 +29,17 @@ Files as before (`edits.py`, `fog.js/html`, `field.js`, `lamp.js`, `open.js`, `r
 - `rest.js` still has its waiting room for cards. Card `flow` does that now; it can go when flow is READY (900 letters).
 - The name offered on the mailbox card is a real first name from the old file, not from my card; the lead knows about it.
 - No phone, no Safari, no ear.
+
+---
+# Card lamp, THIRD round (Dec 25, 21:20 to 23:40 UTC): repairs only
+1. **Mocha is white at night, everywhere, from one place** (`white.js`, new; the shade of his sheet in `edits.py`). After dark the colour of the light round him turns into brightness; the last colour step of the picture (`post.gkG`: Main Street and the water yellow, his own street blue) is reckoned out, so he is the same ghost at every place. By day nothing changes. In rooms only the colour, hardly any lift. The old extra light at the lamp (`sheet()`) is gone. In fog one no longer sees the fence through him (.16 -> .04).
+2. **The match has a new picture:** the post stands between the two and covers nobody, both faces free (`A`, lens 7.5 instead of 5.9 away). From evening eight on he no longer stands inside the mailbox, and the lens goes straight up instead of along the wall of the cabin.
+3. **The first picture after the opening:** lamp left, he in the middle, Mocha right (`WAY.lamp`, his place at the lamp).
+4. **`turn_`**: while the lamp waits (and on the seven evenings) the lens goes slowly round him until lamp and Mocha's face are both free, when no thumb is on the glass. The button stands only when the lamp is in the picture, or after three still seconds right beside it.
+5. **Nobody walks through the ritual any more:** passers-by are one drawing, `visible=false` did nothing. They are taken out with `puSink` in `b41Frame` (with their dogs), during it and for 25 s after it.
+6. **The first three evenings he comes and gets him** (`fetch_`, acts `lmpf`, `lmpw`): lamp dark, he is somewhere else, 22 s later Mocha wants to come to him, says "found you", holds out his hand: "there is a lamp in front of your cabin. it is ours. i can't reach it. come with me?". And the Today paper has it as first line.
+7. **The fogged window:** his wipes are a mask of their own. The fog that creeps back no longer lies on itself (after ten seconds the very first picture was full of violet and turquoise stripes).
+8. **The thumb's corner stays free:** no tag, no letter, no "Keep this picture" on the ring (`tagFree`), and no tag on one of the big buttons.
+9. The paper of the hours he missed never opens into a scene (it did: his finger had just touched the lamp, so a whole page lay over the match). Small notices wait until 21 s after the ritual. Nobody chats into it.
+10. Small: "New Year's Eve" over the town on Dec 31; `M.skip` reset; "they're up late" only after 20:36; "looking at the lamp you lit" after it burns; the folded card with the bell is hidden while a talk or a card is open; the button lies low on a phone on its side; the wedges of the fir rope at (49.2, 64.3); black flaps while he holds out his hand (what is nearer than two steps is not drawn); paper bags come when it is dark enough and none stands before a door.
+**Old lines changed (edits.py):** two in the sheet's shade, `ghostMat.opacity` in fog, `pst` (foot of a folded post), two for the paper bags.

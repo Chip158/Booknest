@@ -1,0 +1,47 @@
+# eve: a stranger's evenings on V/j3, stepped clock, real touches, webdriver false, save14. Pictures: /tmp/claude-0/s/506499491324/scratchpad/v23/three/eve/t/p/ (number = small red number in the sheet)
+- [1] [eve] Dec 26 17:31, own street, right after the lamp: I tap Mocha, ask "What are you up to?", he answers half a line, the card shuts and he is already "on his way to Salmon Street Market"; twenty seconds later he is 106 units away. He leaves in the middle of a talk, the evening starts alone · a26_sheet5.jpg 0 to 10
+- [2] [eve] Dec 26 17:38, bag or map open: the card "Somebody with horns is standing outside your cabin" lies on the open bag (covers Photo and Sound) and on half of the open map · a26_sheet31.jpg 1, 2, 3
+- [2] [eve] flight in rain: he sits in the open plane with an open umbrella that pokes through the upper wing, the whole flight long · a26_sheet15.jpg 1 to 19, a26_sheet17.jpg
+- [2] [eve] any place: a tag of the world or "Keep this picture" lies on the ring of the thumb stick ("1 new", letter, "Fly the seaplane", the picture button) · a26_sheet5.jpg 0, a26_sheet3.jpg 17, a26_sheet6.jpg 0, a26_sheet18.jpg 0
+- [2] [eve] Dec 26 17:34 before the cinema: Mocha says three sentences in one second ("come with me?", "wait, are you coming?", "oh! your hand is so warm"), one sees only the last; I never said yes and never learn where we go · a26_sheet19.jpg 4, 5
+- [2] [eve] bag, last lines: "Lately · The Gazette came, with 21 coins inside" and directly below it the same line once more · a26_sheet7.jpg 1
+- [2] [eve] letter of Dec 26: "a yellow plane has tied itself to the end of Maple Row", but the map shows a dock without any plane or name there · a26_sheet9.jpg
+- [2] [nye] Dec 26, rain, first picture after the opening: "Light the first lamp", and the lamp stands exactly behind his umbrella and his head; one asks "which lamp?" · a26_sheet2.jpg 3 to 7, 11 to 13
+- [2] [nye] same evening, the lighting itself: the garland of the post lies over Mocha's eye, a passer-by's dog head and then an umbrella lie over his own face at the second the lamp goes on · a26_sheet3.jpg 1 to 3
+- [2] [nye] after the lamp is lit Mocha still says "i'm waiting by the first lamp" and the chip above says the same · a26_sheet4.jpg
+- [2] [nye] last picture of the ritual: a neighbour with an umbrella walks between the lens and Mocha and stands before his body · a26_sheet3.jpg 16, 17
+- [2] [town] arcade: the lamp shade hangs before Mocha's face, the tag "Toy train set · 60" over the sign FISH LADDER for as long as one stands there, "Squishy beanbag · 45" over both heads · a26_sheet25.jpg, a26_sheet21.jpg 4 to 13
+- [3] [eve] flight, east of the rails: two orange glows lie on the empty snow without a lamp · a26_sheet16.jpg 7, 8
+- [3] [eve] hand in hand in rain: the white ball of Mocha's hat stands on top of the red umbrella · a26_sheet20.jpg 0, 3, 6, 12
+- [2] [eve] Dec 28 19:03, own street in rain: after the ritual Mocha invites ("come with me?") and in 16 seconds three neighbours walk between the lens and him: a green umbrella over his face, then a cap and a purple umbrella over his body · b28_sheet3.jpg 2, 3, 9
+- [2] [eve] Dec 28 19:02, at the evening hug Mocha says "okay. now the day can start" at seven in the evening · b28_sheet2.jpg 4 to 7
+- [2] [winter] Dec 28 19:04, ferry pier: Mocha leads me to Reed ("the big one with the button eye was seen"), and standing beside Reed and along his rail there is nothing to do: no tag for a rod, only "Mocha" and "Reed" · b28_sheet6.jpg, b28_sheet8.jpg
+- [3] [eve] hand in hand: Mocha asks "left street or right street?" and two seconds later we have arrived, "oh, already?" lies over his own question · b28_sheet4.jpg 13, 14
+- [3] [eve] "your red umbrella! i knew it was for this" on both evenings, Dec 26 and Dec 28 · a26_sheet20.jpg 4, b28_sheet4.jpg 9, 10
+- [2] [eve] Dec 31 23:52, hand in hand past his house: the message "Locked... Mocha is out" comes up while he holds my hand · c31_sheet3.jpg 1
+- [2] [eve] same second: the lens of the walk stands behind his fence, Mocha as big as the screen behind black bars · c31_sheet3.jpg 0
+- [2] [eve] foot of the Needle: a round button with the tower lies in the middle of the thumb ring · c31_sheet3.jpg 15, 16
+- [2] [nye] Dec 31 23:50, the opening writes "Thursday night" over the town, on the one night it should say New Year's Eve · c31_sheet1.jpg 12
+- [3] [eve] Mocha: "the other day, wendell and i are friends now." The "the other day" does not fit the sentence behind it · log Dec 31 23:52:59
+- [2] [eve] Dec 31 23:51: Mocha invites, leads me to the foot of the Needle, goes up alone ("wave at me from down here!"), and from 23:53 until the last ten seconds nobody says a word about where the show is; I stand alone in the snow · c31_sheet3.jpg 14 to 19, c31_sheet6.jpg
+- [2] [nye] midnight seen from the Needle (the place Mocha himself led me to): two minutes of the best fireworks and neither he, nor Mocha, nor one neighbour in the picture; Mocha's words ("a HEART. for everybody or for us?", "is that ME") are said but no bubble is ever seen · c31_sheet7.jpg 23 to 31, c31_sheet8.jpg 0 to 24
+- [3] [eve] 25 seconds before midnight the small poem at the bottom says "A little snow slides off a branch, soft as a sigh." between "One minute to midnight" and the countdown · c31_sheet7.jpg 13 to 15
+- [2] [nye] Jan 2 18:01, last picture of the ritual at six in the evening: Mocha says "they're up late over there too" · j02_sheet2.jpg 2, 3
+- [2] [nye] the first picture after the opening, every evening: after the hug Mocha stands right behind his head, his face is hidden the whole time the button waits · b28_sheet2.jpg 4 to 7, c31_sheet2.jpg 1, 2, j02_sheet1.jpg 6 to 10
+- [2] [eve] four evenings, and many lines of Mocha come twice or three times word for word: "you're here! i didn't touch it" (28, 31, 2), "hi. hi. that was two" (31, 2), "you're so warm" (26, 2), "too much weather for a walk by the water. the arcade is warm and it goes beep" (26, 2), "basil hummed a song all afternoon" (28, 2), "look left, look right, look at me" (31, 2) · logs of the four plays
+- [2] [eve] Jan 2 18:01: it snows softly, the first snow evening of the year, and Mocha says "too much weather for a walk" and wants to the arcade; nobody mentions the snow person one can build · j02_sheet2.jpg 7 to 9
+- [2] [winter] Jan 2 18:03 and 18:04, promenade lawn: I roll the snowball for about twelve seconds in an arc, then he runs on without it. Nothing says that it is big enough or that I lost it; the same with the second ball "for on top" · j02_sheet3.jpg 8, 9, j02_sheet5.jpg 6, 7
+- [2] [safe] Jan 2 18:04, market corner at the gum wall (-47.5, -10.8), standing still for 26 seconds: a dark green pillar fills the middle of the picture, he is seen through a round hole in it, the lens does not step aside · j02_sheet5.jpg 10 to 22
+- [2] [winter] own front yard in snow: the stepping stones lie bare on the white, flat and mustard yellow, like patches of sand · V/three/eve/best/stones.jpg, j02_sheet6.jpg 15, 16
+- [2] [safe] map, "My cabin": I land outside my own fence, right before the red door; pushing up does nothing, the gate is somewhere to the side and nobody shows it · j02_sheet6.jpg 2 to 8
+- [3] [eve] own fence: with every small step the big tag changes between "1 new" and "Read the note", the other one shrinks to a dot, back and forth · j02_sheet6.jpg 3 to 8
+- [3] [eve] the note on the door, read and closed one minute ago, comes once more as a message when I go in · j02_sheet7.jpg 6, 7
+- [2] [eve] small phone 360 x 740: the open bag is higher than the screen, the first row (Watch him, Text him, Map) is cut off at the top edge · s360_sheet2.jpg 13
+- [2] [eve] same evening: again two neighbours stand before Mocha while he holds out his hand · s360_sheet2.jpg 7, 12
+- [2] [eve] Open Mic, Dec 27 19:33: Mocha says "you could sing. i would clap", the tag "Sing something" is there for four seconds, then "Mocha" takes its place and stays, the song is gone for as long as I stand there · s360_sheet3.jpg 15 to 23
+- [1] [eve] any evening, first minute: I look at the picture for about twenty seconds (the lens begins to wander), then press "Light the first lamp": nothing happens, the first touch only wakes the screen; I have to press a second time. Checked twice (Dec 29 upright and on the side) · idl_sheet1.jpg, land_sheet2.jpg
+- [2] [nye] same press: the button "Keep this picture" stays over Mocha and over his face in the first picture of the ritual · land_sheet3.jpg 1
+- [2] [nye] phone on the side (844 x 390): "Light the first lamp" lies right over his head and Mocha's face for as long as it waits · land_sheet1.jpg 8 to 20
+- [2] [eve] phone on the side: a big bear with an umbrella stands exactly before Mocha while he waits for my hand · land_sheet3.jpg 5
+- [2] [nye] the very first picture, every start, real time (Dec 28 18:00): after the first wipe the fog gets violet and turquoise stripes across the whole screen, stronger every second from about second 6 until the town opens (the fog that creeps back is painted over itself again and again in very thin layers, the rounding of the colours adds up; one layer with a slowly rising opacity, or painting back only every half second with a stronger layer, has no stripes). From the outside: V/two/lamp/fog.js · three/eve/t/p/rto_sheet1.jpg 8 to 17
+DONE

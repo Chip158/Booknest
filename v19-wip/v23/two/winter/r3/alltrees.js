@@ -1,0 +1,14 @@
+// every tree of the town: put away one by one and all together, by the game's own flPeelTick. What is left in the air is counted from the points themselves, not from what the trees say they own
+const ALL=`(()=>{const M=()=>{const L=[];scene.traverse(o=>{if(o.isMesh&&!o.isInstancedMesh&&o.geometry&&o.geometry.index&&(o.material===vegM||Array.isArray(o.material)&&o.material.includes(vegM)||/^lk(leaf|dn)/.test(o.name)))L.push(o)});return L},full=o=>LKX.full?LKX.full(o):o.geometry;
+ for(const t of trees)if(t.flPl&&t.flPl.on){t.flPl.op=0;flPeelTick(t.flPl,false,.05)}const L=M(),P0=L.map(o=>full(o).index.array.slice());
+ // triangles of the green and the snow that hang higher than 1.7 above the ground of a flat place, by cell of trees
+ const high=()=>{let n=0,ex=[];for(const o of L){const g=full(o),I=g.index.array,v=g.attributes.position.array;for(let i=0;i<I.length;i+=3){const a=I[i],b=I[i+1],c=I[i+2];if(a===b||b===c||a===c)continue;const y=(v[a*3+1]+v[b*3+1]+v[c*3+1])/3;if(y<1.7)continue;n++;if(ex.length<6)ex.push([v[a*3].toFixed(1),y.toFixed(1),v[a*3+2].toFixed(1),o.name||o.userData.batch].join(' '))}}return[n,ex]};
+ const before=high()[0];const flat=()=>{let n=0;for(const o of L){const I=full(o).index.array;for(let i=0;i<I.length;i+=3)if(I[i]===I[i+1]&&I[i+1]===I[i+2])n++}return n};const air0=trees.filter(t=>t.flPl&&t.flPl.on).length,flat0=flat();
+ let bad=[],n=0,sum=0;const on=(t,w)=>{const P=eyTree1(t);P.op=0;for(let i=0;i<60;i++){flPeelTick(P,w,.05);if(!!P.on===!!w)break}return P};
+ // one by one
+ for(const t of trees){if(t.off)continue;n++;const P=on(t,true);if(!P.on){bad.push('not on '+t.x+','+t.z);continue}let gone=0,mine=0,oth=0;L.forEach((o,k)=>{const I=full(o).index.array,A=P0[k],v=full(o).attributes.position.array;for(let i=0;i<I.length;i+=3){const a=A[i]*3,ch=I[i+1]!==A[i+1]||I[i+2]!==A[i+2],x=(v[a]+v[A[i+1]*3]+v[A[i+2]*3])/3,y=(v[a+1]+v[A[i+1]*3+1]+v[A[i+2]*3+1])/3,z=(v[a+2]+v[A[i+1]*3+2]+v[A[i+2]*3+2])/3,d=Math.hypot(x-t.x,z-t.z);if(ch){gone++;if(d>6.2*t.s)oth++}else if(y>1.0&&d<.35*t.s&&y<3)mine++}});sum+=gone;if(oth||mine||gone<300)bad.push([t.x.toFixed(1),t.z.toFixed(1),t.maple?'maple':'fir','gone',gone,'far away gone',oth,'trunk left',mine].join(' '));on(t,false)}
+ let same=1;L.forEach((o,k)=>{const I=full(o).index.array;for(let i=0;i<I.length;i++)if(I[i]!==P0[k][i]){same=0;break}});
+ // all together
+ for(const t of trees)if(!t.off)on(t,true);const left=high();for(const t of trees)if(!t.off)on(t,false);let same2=1;L.forEach((o,k)=>{const I=full(o).index.array;for(let i=0;i<I.length;i++)if(I[i]!==P0[k][i]){same2=0;break}});
+ // the far list: from every distance a tree shows wood when it shows twigs
+ return JSON.stringify({meshes:L.length,trees:n,triangles:sum,high_before:before,high_left_when_all_are_air:left,whole_again:[same,same2],air_at_the_start:[air0,flat0],flat_at_the_end:flat(),bad:bad.slice(0,12),nbad:bad.length})})()`;

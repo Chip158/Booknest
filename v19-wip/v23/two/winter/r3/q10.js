@@ -1,0 +1,5 @@
+await boot({hour:17.3,date:'2027-01-02',dsf:1,wait:1500});await sim(3);
+const RC_=`(L=>{const R=new THREE.Raycaster();R.camera=camera;return L.map(([x,z])=>{R.set(new THREE.Vector3(x,1.4,z),new THREE.Vector3(0,-1,0));let h=[];scene.traverse(m=>{if(m.isMesh&&!m.isInstancedMesh&&!m.isSkinnedMesh&&m.geometry&&m.visible)try{h.push(...R.intersectObject(m,false))}catch(e){}});h.sort((a,b)=>a.distance-b.distance);return x+','+z+' '+h.slice(0,7).map(h=>{const c=h.object.geometry.attributes.color,i=h.face.a,M=Array.isArray(h.object.material)?h.object.material[0]:h.object.material;return [h.object.name,h.object.userData.batch,c?[c.getX(i).toFixed(2),c.getY(i).toFixed(2),c.getZ(i).toFixed(2)].join(' '):M.color&&M.color.getHexString(),'y'+h.point.y.toFixed(4),M.name,'gs'+M.userData.gsnow,'par:'+(h.object.parent&&h.object.parent.name)].join('/')}).join(' | ')}).join('\\n')})`;
+await go(-33,23.4,-2.18);await sim(1);log(await ev(RC_+'([[-33.6,23.8],[-33,22.6],[-34.5,23.4]])'));await go(40,66.6,1.57);await sim(1);log(await ev(RC_+'([[40,65.7],[40.4,65.7],[40,67.4]])'));
+log(await ev('JSON.stringify([XG.deep,SNOWG])'));
+await fend('q10',4);

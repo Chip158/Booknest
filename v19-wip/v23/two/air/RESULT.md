@@ -60,3 +60,10 @@ As in the first wave, and one more: in the wall list of the walker `for(const [a
 - The gardens of the airmail (first wave) were not run again.
 - Not joined yet with the second round of look, hands, sound, winter and flow (not READY at 20:59).
 - `lm-otter` in cells: not done, not needed (it is not drawn beyond 62 units).
+
+# Third round (key eve)
+- No umbrella in the open plane: he pulls up his hood (`youUmb` answers nothing while he flies).
+- Mocha leaves 13 s between two sentences in the first 28 s in the air (was 8), later 9.
+- Start picture: the lens stands .06 further round, no strut across his face.
+- Main Street from the bay: whoever comes down beside the street (up to 16 to the side) is taken into it, past the wheel. `V/three/eve/airt/sim.js`: from z 6 lowest 9.0 (was 13.4), 2.6 off the middle (was 24); 600 ways home and 60 minutes wild as before.
+- Open: two orange pools of light on the snow by the station platform show without their lamps from high up (133, 4 and 133, -4).

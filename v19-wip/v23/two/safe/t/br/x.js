@@ -1,0 +1,5 @@
+// node x.js LABEL DATE HOUR SAVE SCRIPT [DIR] : opens, then runs SCRIPT (module.exports=async(k,{log,pic,SC,near})=>{})
+const R=require('./rig'),{SC,near}=require('./scenes');const [lab,date,hour,sv,scr,dir]=process.argv.slice(2);const P='/dev/shm/safe/pic/'+lab,log=(...x)=>console.log(x.map(y=>typeof y==='string'?y:JSON.stringify(y)).join(' '));
+let save=R.SAVES[sv]?R.SAVES[sv]():R.rd(sv);if(save){if(!process.env.NOXM)save.xm={y:2026,o:65535,u:1};if(process.env.SET)eval('(s=>{'+process.env.SET+'})')(save)}
+(async()=>{const k=await R.open({dir:dir||process.env.DIR||'/dev/shm/safe/inst',date,hour:+hour,save,seed:+process.env.SEED||7,w:+process.env.W||390,h:+process.env.H||844,dsf:+process.env.DSF||1});log('boot',k.boot);let n=0;const pic=async t=>k.draw(P+'-'+String(n++).padStart(2,'0')+(t?'_'+t:'')+'.jpg');
+try{await require(require('path').resolve(scr))(k,{log,pic,SC,near,P})}catch(e){log('SCRIPT',e.stack.slice(0,500))}log('errs',k.errs.slice(0,6),await k.ev('__errs()'));await k.close();process.exit(0)})().catch(e=>{log('FAIL',e.stack);process.exit(1)});

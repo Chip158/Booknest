@@ -41,3 +41,10 @@ Save: `S.gn.m` (10 letters) is new. Nothing else.
 - At a second visit after 20:30 he is sometimes already at Hank's or asleep. Chair and lanterns are there in any case.
 - The "weeks later" lines: table and dates checked, one said when I forced the dice; none met in free play.
 - Landscape: only evening 7 looked at (`pics/10`, good). Battery saver not looked at.
+
+---
+# Card corner, THIRD round (Dec 25): repairs only
+1. Evening one: the same new picture as the lamp (post between the two, faces free); while the light runs down the street he stands beside Mocha, no longer behind the hat.
+2. Evening seven: Wendell looks at the plate and Mocha's face is free beside him; Mocha sits on his chair instead of standing in it; in the look at the lamp his face is no longer cut at the lower edge; in the last picture nobody's head is before a face.
+3. From evening eight on he lights his lantern a step before the mailbox.
+4. In every scene of the chapter his drawing stands exactly on its mark: what he did just before (stepping aside, leaning) stayed on him as up to half a step, and in one of three evenings the post went through his face (`d-break.js`, right before the picture).

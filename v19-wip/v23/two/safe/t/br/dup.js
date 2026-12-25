@@ -1,0 +1,16 @@
+// names declared twice in one scope (the last wins, silently), and functions in blocks that leak over an outer one
+const fs=require('fs'),acorn=require('/tmp/claude-0/s/506499491324/scratchpad/v22/audit/speed/tools/node_modules/acorn');const h=fs.readFileSync(process.argv[2],'utf8');const a=h.lastIndexOf('<script>\n'),b=h.indexOf('</script>',a),src=h.slice(a+8,b),n0=h.slice(0,a+8).split('\n').length-1;const pos=[];for(let i=0;i<src.length;i++)if(src[i]==='\n')pos.push(i);const line=p=>{let l=0,r=pos.length;while(l<r){const m=(l+r)>>1;if(pos[m]<p)l=m+1;else r=m}return l+1+n0};
+const T=acorn.parse(src,{ecmaVersion:'latest',sourceType:'script'});let strict=0;
+const vars=(p,o)=>{if(!p)return;if(p.type==='Identifier')o.push(p.name);else if(p.type==='ObjectPattern')p.properties.forEach(q=>vars(q.value||q.argument,o));else if(p.type==='ArrayPattern')p.elements.forEach(q=>vars(q,o));else if(p.type==='AssignmentPattern')vars(p.left,o);else if(p.type==='RestElement')vars(p.argument,o)};
+// function scope: {fn:Map name->[lines], v:Map, lex:Map}
+const walk=(node,fs_,blk)=>{if(!node||typeof node!=='object')return;if(Array.isArray(node)){node.forEach(n=>walk(n,fs_,blk));return}if(!node.type)return;const isF=/Function/.test(node.type);
+ if(node.type==='FunctionDeclaration'&&node.id){const top=blk===fs_.top;const M=top?fs_.fn:blk.fn;(M.get(node.id.name)||M.set(node.id.name,[]).get(node.id.name)).push(line(node.start));if(!top)fs_.inner.push([node.id.name,line(node.start),blk])}
+ if(isF){const S={fn:new Map(),v:new Map(),lex:new Map(),inner:[],par:fs_,at:line(node.start),pn:[]};node.params.forEach(p=>vars(p,S.pn));if(node.body.type==='BlockStatement'){const B={fn:S.fn,lex:S.lex,par:null};S.top=B;node.body.body.forEach(n=>walk(n,S,B));done(S)}else walk(node.body,S,S.top={fn:S.fn,lex:S.lex});node.params.forEach(p=>walk(p,fs_,blk));return}
+ if(node.type==='VariableDeclaration'){for(const d of node.declarations){const o=[];vars(d.id,o);for(const n of o){const M=node.kind==='var'?fs_.v:blk.lex;(M.get(n)||M.set(n,[]).get(n)).push(line(d.start))}}}
+ if(node.type==='BlockStatement'||node.type==='ForStatement'||node.type==='ForOfStatement'||node.type==='ForInStatement'||node.type==='CatchClause'||node.type==='SwitchStatement'){const B={fn:new Map(),lex:new Map(),par:blk};for(const k in node)if(k!=='type')walk(node[k],fs_,B);for(const [n,L] of B.fn)if(L.length>1)console.log('TWICE in a block',n,L);return}
+ for(const k in node)if(k!=='type'&&k!=='start'&&k!=='end')walk(node[k],fs_,blk)};
+let rep=0;const done=S=>{for(const [n,L] of S.fn){if(L.length>1)console.log('TWICE',n,'lines',L,'scope at',S.at);if(S.v.has(n))console.log('FUNCTION AND VAR',n,L,S.v.get(n))}
+ for(const [n,l,b] of S.inner){let q=b.par,shadow=0;/* a let/const of the same name in a block around it, or a parameter: no leak */for(;q;q=q.par)if(q.lex.has(n))shadow=1;if(shadow||S.lex.has(n)||S.pn.includes(n))continue;if(S.fn.has(n)||S.v.has(n))console.log('LEAK: block function',n,'line',l,'writes over the outer one',S.fn.get(n)||S.v.get(n),'scope at',S.at)
+  /* two blocks */}
+ const C=new Map();for(const [n,l] of S.inner)(C.get(n)||C.set(n,[]).get(n)).push(l);};
+const S0={fn:new Map(),v:new Map(),lex:new Map(),inner:[],par:null,at:1,pn:[]};S0.top={fn:S0.fn,lex:S0.lex};walk(T.body,S0,S0.top);done(S0);console.log('done',T.body.length)

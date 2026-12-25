@@ -52,3 +52,21 @@ Everything that asks goes through three questions: are his hands full (`FLW.full
 - Passers-by sometimes stand before Mocha in the picture of the invitation.
 - The evenings were played on builds b4 to b29, see the table in `DIARY.txt`; the changes after a run were tested with short scripts, not each with a whole evening. Nobody has heard or held it on a real phone. The feelings are the builder's.
 - The missed hours and the card about the mailbox hide from robots (`navigator.webdriver`). Tests must set it to false, or they see another game than he does.
+
+# Third round (Dec 25, 21:20 to 23:40 UTC, key eve)
+New file `more.js` (block FLOW 3, joined after evening.js). Everything found by a stranger's four evenings on j3 (`V/three/FOUND/eve.md`), answers in `V/three/FOUND/eve-answered.md`.
+- **He stays.** Holiday things (`a.hx`) no longer beat his wish (only `nye`, `nyp`, children at the door; on Dec 31 not even `nye` once his wish is midnight). While you talk with him, build, fish, pour or play within 16 units `G.timer` is kept at 5 or 9 (ten minutes at most). Law 1: only the timer, no act, target or mode.
+- **New wishes:** `midnight` (Dec 31 from 22:24, to (-57, -2)), `fish` (Gus's rod by the wheel). In a new game by day he has a real wish with a hand and a button.
+- **Buttons:** a touch on a button always means the button, also when the picture wanders; while somebody asks it does not wander. No tag, no "Keep this picture" on the ring of the thumb. What one can do stands before "Mocha". A tag may lie on the hem of his sheet, not on his face.
+- **Gate:** open bag, map, sheets and the picture of the snow person count as full hands; question cards hide behind them. 22 s after the ritual no notice on the screen. The page "The Drizzle Dispatch" opens only from his diary (it lay over the first lamp on two of eight evenings).
+- **The picture:** nobody who walks through stands before his face or yours (`lane`); the lens goes round when he comes up to you, and when one stands before the other.
+- **Words:** `pickM` in front of the game's `pick`: what was said in the last nine days is not picked again (320 entries, `localStorage 'mocha-said'`); longer lists; hours for some sentences; an invitation stays four seconds.
+- **Dec 30 and 31:** first line of the paper, the paper comes by itself, Mocha says it twice.
+- **Map:** round sign "Plane".
+Old lines changed (all in edits.py with the reason): `pick`, the first touch, the forced place of a tag, the growing again of a tag, the price tag in `popBub`, `dispatch`, the secret places on the way, `FMOUT`, the distance in `hhLook`.
+Size: flow, air and sound together +5.0 KB (gzip) against j3.
+Not good enough: evenings when Mocha is away still have only the lamp, the paper and a letter. A big tree can pass before the two for a moment on the walk (café corner).
+
+Last hour (key eve, all in edits.py and more.js): no drift of one in five while he has a wish he has not told; he keeps the side he turned to while he holds out his hand (one saw his back); the lens of the invitation stands further back and a little to him; hides passers-by with an umbrella in a wider lane; Mocha is now in the list of figures that can cover him in the wandering picture (he never was), with limits that shrink when he stands close.
+New Year's Eve (evening.js): OPEN() = Dec 31, 20:54 to 23:58:30, he has not asked yet and you are not at the rail: then the acts nyp and nye wait for his hello and his wish. When the two of you stand at the water the act nye becomes nyp (he does not leave for the Needle seconds before midnight). The wandering picture keeps Mocha beside him and inside the frame (edits.py, eyLane, eyWho).
+Checked with build l23 (everybody's files of 23:50): dup "done 1", tdz the same four, five starts 0 errors.
