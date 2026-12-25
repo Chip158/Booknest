@@ -10,3 +10,5 @@ LIFE.every(()=>{if(KR.gv&&(Date.now()>KR.gv||!KR.on&&!krSeen())){KR.gv=0;const B
 LIFE.every(()=>{try{const p=KR.pos();if(!p||p.hide||p.walk||p.in||p.verb!=='krlurk'||KR.ps||KR.held()||KR.busy()||kBub&&kBub.t>0)return;const d=KR.dist();if(d>4.5&&d<18&&krSeen()&&Math.random()<.4)KR.pose('peek',5.5,{side:Math.random()<.5?1:-1})}catch(e){krE(e,'lurk')}},11000);
 // "look at that chimney": he points at it
 KR.pointAt=(x,z,s)=>{const p=KR.pos();if(!p||KR.on||TK.open)return;const a=ctlN(Math.atan2(x-p.x,z-p.z)-p.ry);KR.pose('point',s||3,{side:a>0?1:-1,up:.6})};
+// a menu that opens during a ride lies over his bubble, not under it
+{const st=document.createElement('style');st.textContent='body.panelOpen #krsub,body.msgOpen #krsub{visibility:hidden}';document.head.appendChild(st)}

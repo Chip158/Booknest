@@ -1,0 +1,118 @@
+--- join/town.html
++++ final/town.html
+@@ -30231 +30231 @@
+-  "that is my word. ...you may borrow it","he floats. no footprints. the perfect criminal. his only crime is one biscuit","it is windy. hold on to a horn. this is not affection. it is safety"]};
++  "that is my word. ...you may borrow it","he floats. no footprints. the perfect criminal. his only crime is one biscuit","if it gets windy, hold on to a horn. this is not affection. it is safety"]};
+@@ -30590 +30590 @@
+- for(const [k,t] of KR.H)if(t<now)KR.free(k);if(n&&!KR.H.size&&n.pin>now+1e8){n.pin=0;n.key=null}
++ for(const [k,t] of KR.H)if(t<now){if(KR.on&&k!=='go')KR.H.set(k,now+6e4);else KR.free(k)}if(n&&!KR.H.size&&n.pin>now+1e8){n.pin=0;n.key=null}
+@@ -30595 +30595,2 @@
+- if(w&&n&&!busy&&!document.hidden&&krAt('krmeet')){KR.q=bubbleT>0||F6.pend?Math.min(KR.q,3):KR.q+1;if(d<7&&d>1&&!YOU.seat)KR.meetScene(1);else if(KR.q>=9&&K.nt!==dkey(now)&&S.r16!==0&&!(camS.mode==='walk'&&YOU.moving))krOffer()}else KR.q=0;
++ const room=IN.on&&IN.ph==='idle'&&!KR.on&&!TK.open&&!V21P.arv&&!popBusy()&&!p21Busy();
++ if(w&&n&&(!busy||room)&&!document.hidden&&krAt('krmeet')){KR.q=bubbleT>0||F6.pend?Math.min(KR.q,3):KR.q+1;if(!busy&&d<7&&d>1&&!YOU.seat)KR.meetScene(1);else if(KR.q>=9&&K.nt!==dkey(now)&&S.r16!==0&&!(camS.mode==='walk'&&YOU.moving))krOffer()}else KR.q=0;
+@@ -30597 +30598 @@
+- if(!w&&!busy&&n&&d<6&&d>1.2&&now>KR.pass&&!(kBub&&kBub.t>0)&&!TOWN.chat){KR.pass=now+75e3;KR.say(lzBag('kr',KRX.pass),3)}}
++ if(!w&&!busy&&n&&d<6&&d>1.2&&now>KR.pass&&!(kBub&&kBub.t>0)&&!TOWN.chat){KR.pass=now+75e3;KR.say(lzBag('kr',KRX.pass).replace('that is ice',krSeason(now)==='winter'?'that is ice':'that is a duck'),3)}}
+@@ -30601 +30602 @@
+-const KRARR={krsq:{you:[-34.4,31.8],cam:[-28.6,2.8,27.6],look:[-37.6,1.6,30.4]},krmeet:{you:[40.7,60.2],cam:[39.2,2.9,65],look:[42.9,1.6,55.9]},krpeek:{you:[40.7,60.2],cam:[39.2,2.9,65],look:[45.9,1.5,55.6]},krice:{you:[-58,13],cam:[-60.4,2.6,16.6],look:[-53.4,1.6,12.2]}};
++const KRARR={krsq:{you:[-34.4,31.8],cam:[-28.6,2.8,27.6],look:[-37.6,1.6,30.4]},krmeet:{you:[40.7,60.2],cam:[39.2,2.9,65],look:[42.9,1.6,55.9]},krpeek:{you:[40.7,60.2],cam:[39.2,2.9,65],look:[45.9,1.5,55.6]},krice:{you:[-57.3,15.4],cam:[-60.9,2.7,18.6],look:[-53.6,1.6,12.3]}};
+@@ -30614 +30615 @@
+-function krOffer(){KR.q=0;p21AskCard('Somebody with horns is standing outside your cabin. He has a very big book.','Go and look','Later',v=>{KR.mark('nt',dkey(Date.now()));if(v)KR.goMeet()})}
++function krOffer(){KR.q=0;p21AskCard('Somebody with horns is standing outside your cabin. He has a very big book.','Go and look','Later',v=>{if(!v||!KR.goMeet())KR.mark('nt',dkey(Date.now()))})}
+@@ -30648 +30649,2 @@
+-{const v0=tkVoice;tkVoice=function(id,s,k){const r=v0.apply(this,arguments);return id==='krampus'?krPlain(r):r}}
++{const v0=tkVoice;tkVoice=function(id,s,k){if(id==='krampus'){const q=String(s);// two sentences of the card that everybody says
++  if(q.startsWith('oh, you already gave me something today'))s=KRX.gift.today[0];else if(q==='no rush! another time.')s='later. i will leave the line empty. it is a good empty line'}const r=v0.call(this,id,s,k);return id==='krampus'?krPlain(r):r}}
+@@ -30657 +30659 @@
+-{const c0=npcChips;npcChips=function(id){if(id!=='krampus'||TK.gv===id||krS().fl&2)return c0.apply(this,arguments);return KRX.meetQ.map(q=>({l:q[0],f:()=>{const md=new Date(),eve=md.getMonth()===11&&md.getDate()===24?md.getHours()<21?KRMORE.eveWhere:'i have three cold steps left tonight. you may come along':'',room=canPut(YOUX.krc);KR.mark('fl',room?2:6);KR.pose('give',3);if(KR.gave)KR.gave(3);if(room){putItem('krc',0);try{sfx('tok',{g:.6,k:.8})}catch(e){}toast('🪨 a lump of good coal is in your pocket')}
++{const c0=npcChips;npcChips=function(id){if(id!=='krampus'||TK.gv===id||krS().fl&2)return c0.apply(this,arguments);return KRX.meetQ.map(q=>({l:q[0],f:()=>{const md=new Date(),eve=md.getMonth()===11&&md.getDate()===24?md.getHours()<21?KRMORE.eveWhere:'i have three cold steps left tonight. you may come along':'',room=canPut(YOUX.krc);KR.mark('fl',room?2:6);KR.pose('give',3);if(KR.gave)KR.gave(3);if(room){const w=putItem('krc',0);try{sfx('tok',{g:.6,k:.8})}catch(e){}toast('🪨 a lump of good coal is in your '+(w==='storage'?'storage box':'pocket'))}
+@@ -30679,0 +30682 @@
++@media (orientation:landscape) and (max-height:520px){body.krtalk #talkCard{left:max(8px,env(safe-area-inset-left));right:auto;width:min(55vw,460px);max-height:76vh!important}}
+@@ -30734 +30737 @@
+-function krlFrame(dt){if(!KR.on&&KL.qs)krlHand();if(KL.qt>0&&(KL.qt-=dt)<=0)krlNext();const c=!!(KR.on&&KR.on.cine);if(c!==KL.cine){KL.cine=c;krlCine(c)}}
++function krlFrame(dt){if(!KR.on&&KL.qs)krlHand();if(KL.qt>0&&(KL.qt-=dt)<=0)krlNext();{const q=TK.open&&TK.id==='krampus';if(q!==KL.cd){KL.cd=q;document.body.classList.toggle('krtalk',!!q)}}const c=!!(KR.on&&KR.on.cine);if(c!==KL.cine){KL.cine=c;krlCine(c)}}
+@@ -30749 +30752 @@
+-   else if(k==='talk'){krlSub(null);KR.stop('talk');talkOpen('krampus');return}
++   else if(k==='talk'){krlSub(null);KL.mt=1;KR.stop('talk');talkOpen('krampus');return}
+@@ -30759,2 +30762,2 @@
+-  frame(dt,R){R.bt+=dt;if(R.t>1.4)KR.face(YOU.x,YOU.z,dt*5);if(camS.mode!=='walk'||IN.on||Math.hypot(YOU.x-krT().x,YOU.z-krT().z)>14&&R.t>3){KR.stop('left');return}go(R)},
+-  end:w=>{krlHush();krlVig(0);if(w==='error'||w==='time')KR.metNow()}})};
++  frame(dt,R){R.bt+=dt;if(R.t>1.4)KR.face(YOU.x,YOU.z,dt*5);if((R.fr=(R.fr||0)+1)>8&&(camS.mode!=='walk'||IN.on||Math.hypot(YOU.x-krT().x,YOU.z-krT().z)>14&&R.t>3)){KR.stop('left');return}go(R)},
++  end:w=>{krlHush();krlVig(0);if(w==='error'||w==='time')KR.metNow();else if(w==='left'||w==='cancel')KR.mark('nt',KL.today())}})};
+@@ -30763 +30766 @@
+- const eve=KL.md()===1224,L=eve?['you may scream tomorrow as well. i am flexible.','...merry christmas.']:['you may scream tomorrow as well.','i am flexible.'];let sd=1;try{sd=krlAim(8,1).l>0?1:-1}catch(e){}
++ const eve=KL.md()===1224||KL.md()===1225,L=eve?['you may scream tomorrow as well. i am flexible.','...merry christmas.']:['you may scream tomorrow as well.','i am flexible.'];let sd=1;try{sd=krlAim(8,1).l>0?1:-1}catch(e){}
+@@ -30860 +30863 @@
+-{const q0=tkQDue;tkQDue=function(id){if(id==='krampus'){const K=KR.S();if(!(K.pgn|0)&&dkey(K.met||Date.now())===KL.today()||KL.hi)return null}return q0.apply(this,arguments)}}
++{const q0=tkQDue;tkQDue=function(id){if(id==='krampus'){const K=KR.S();if(!(K.pgn|0)&&dkey(K.met||Date.now())===KL.today()||KL.hi||KR.eve&&KR.eve()||KL.md()===1225)return null}return q0.apply(this,arguments)}}
+@@ -30877,0 +30881,4 @@
++// always true, one after the other, day by day
++const KRLAL=[[()=>Date.now()-S.kr.met<5*864e5,0],[()=>1,1],[()=>1,'has two feet. they match. walks around like that in front of everybody'],[()=>1,2],[()=>1,'has no horns at all. goes through every door as if that were nothing'],[()=>1,'is holding his breath. you may breathe. it is only a book'],
++ [()=>!S.kr.bl,'wears no bells. people do not hear him coming. who is the frightening one now'],[()=>S.kr.bl,'has a small bell in his pocket. i hear him coming now. i put the kettle on'],[()=>S.kr.pgn>1,'came back to hear his page again. vanity, or courage. i am still deciding'],
++ [()=>1,'says hello to horns as if it were an ordinary tuesday'],[()=>1,'is standing close enough to read over my arm. is pretending that he is not']];
+@@ -30881 +30888 @@
+- const out=mix(O).slice(0,2);for(const s of mix(W)){if(out.length>=2)break;out.push(s)}const now=KRLNOW.filter(q=>krlInt(q[0]));const sp=now.filter(q=>q[1]!==0&&q[1]!==1&&q[1]!==2),nx=sp.length&&R()<.5?sp[0]:now[now.length-3+Math.floor(R()*3)];out.push(typeof nx[1]==='string'?nx[1]:KRNOW[nx[1]]);
++ const out=mix(O).slice(0,2);for(const s of mix(W)){if(out.length>=2)break;out.push(s)}const now=KRLNOW.filter(q=>krlInt(q[0]));const sp=now.filter(q=>q[1]!==0&&q[1]!==1&&q[1]!==2),al=KRLAL.filter(q=>krlInt(q[0])),nx=sp.length&&R()<.4?sp[0]:al[Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5)%al.length];out.push(typeof nx[1]==='string'?nx[1]:KRNOW[nx[1]]);
+@@ -30915 +30922 @@
+-@media (orientation:landscape) and (max-height:520px){#krpage{left:auto;right:8px;width:min(54vw,460px);height:92vh;transform:translate(0,108%)}#krpage.on{transform:none}#krpage.shut{transform:translate(0,112%)}#krpage .bt{flex-wrap:nowrap;gap:6px;padding-bottom:10px}#krpage.up .bt{padding-right:8px}#krpage .bt button{padding:0 11px;font-size:13.5px;min-height:44px}#krpage .st{bottom:62px}#krpage.up .st{bottom:62px}}
++@media (orientation:landscape) and (max-height:520px){#krpage{left:auto;right:8px;width:min(54vw,460px);height:92vh;transform:translate(0,108%)}#krpage.on{transform:none}#krpage.shut{transform:translate(0,112%)}#krpage .bt{flex-wrap:nowrap;gap:6px;padding-bottom:10px}#krpage.up .bt{padding-right:8px}#krpage .bt button{padding:0 11px;font-size:13.5px;min-height:44px}#krpage .st{bottom:58px;font-size:14.5px;padding:5px 10px 4px}#krpage.up .st{bottom:58px}#krpage ol{top:88px}#krpage li{font-size:14px;line-height:19px;margin:0 0 5px}}
+@@ -30921 +30928 @@
+-const krlLicorice=()=>{if(!canPut(YOUX.krl))return false;putItem('krl',0);toast('🍬 licorice, the bad coal, is in your pocket');return true};
++const krlLicorice=()=>{if(!canPut(YOUX.krl))return false;const w=putItem('krl',0);toast('🍬 licorice, the bad coal, is in your '+(w==='storage'?'storage box':'pocket'));return true};
+@@ -30971 +30978 @@
+- {id:'krlump',get in(){return IN.on?IN.pid:undefined},near:()=>krlCoal()==='krx'&&!KR.busy()&&camS.mode==='walk'?9:0,label:'🪨 Look at the coal',run:()=>krlOpen()});
++ {id:'krlump',get in(){return IN.on?IN.pid:undefined},near:()=>krlCoal()==='krx'&&!KR.busy()&&camS.mode==='walk'&&(KL.md()===1225||IN.on&&IN.pid==='cabin'||KR.dist()<14||(KR.S().od|0)===KL.today())?9:0,label:'🪨 Look at the coal',run:()=>krlOpen()});
+@@ -31021,0 +31029,2 @@
++// his own question on the glass goes away when you two meet
++function krlUnask(){const A=V21P.ask;if(A&&A===KL.ask){V21P.ask=null;KL.ask=null;A.el.classList.remove('on');setTimeout(()=>A.el.remove(),260)}}
+@@ -31025 +31034 @@
+- const w=krlCoal();if(w&&!KR.busy()&&!F6.pend&&!document.hidden&&!(camS.mode==='walk'&&YOU.moving)&&S.r16!==0){KL.cw=(KL.cw|0)+1;const first=md===1225&&h<12&&(K.ev.morn|0)!==Y;if(KL.cw>=(first?75:22)&&(K.od|0)!==KL.today()){KR.mark('od',KL.today());KL.cw=0;try{sfx('krbell',{g:.3,k:1.7})}catch(e){}p21AskCard(w==='ash'?'Something is ringing in the ashes of your fire.':'The lump of coal in your pocket has gone warm. Something in it is ringing.','Look at it','Later',v=>{if(v)krlOpen()})}}else if(!w||KR.busy())KL.cw=0;
++ const w=krlCoal();if(w&&!KR.busy()&&!F6.pend&&!document.hidden&&!(md===106&&h>=17.4&&h<18.7)&&!(camS.mode==='walk'&&YOU.moving)&&S.r16!==0){KL.cw=(KL.cw|0)+1;const first=md===1225&&h<12&&(K.ev.morn|0)!==Y;if(KL.cw>=(first?75:22)&&(K.od|0)!==KL.today()&&((K.oy|0)!==Y||(K.oc|0)<3)){KR.mark('od',KL.today());KR.mark('oc',(K.oy|0)===Y?(K.oc|0)+1:1);KR.mark('oy',Y);KL.cw=0;try{sfx('krbell',{g:.3,k:1.7})}catch(e){}KL.ask=p21AskCard(w==='ash'?'Something is ringing in the ashes of your fire.':'The lump of coal in your pocket has gone warm. Something in it is ringing.','Look at it','Later',v=>{if(v)krlOpen()})}}else if(!w||KR.busy())KL.cw=0;
+@@ -31028 +31037 @@
+- if(md===1225&&h>=5.9&&h<12&&(K.ev.morn|0)!==Y&&d<6.4&&!KR.busy()&&krAt('krpeek')&&!YOU.seat)krlMorn()}
++ if(md===1225&&d<6.4)krlUnask();if(md===1225&&h>=5.9&&h<12&&(K.ev.morn|0)!==Y&&d<6.4&&!KR.busy()&&krAt('krpeek')&&!YOU.seat)krlMorn()}
+@@ -31137 +31146,3 @@
+- KR.start('train',{sec:75,cine:1,s:0,shot:(dt,R)=>{const c=!R.cc;R.cc=1;const p=KR.pos();return{pos,at:p.x>146.6?null:{x:148.4,y:f,z:13.5},rt:.24,s:4,cut:c}},you:()=>{YOU.moving=0;return false},
++ KR.start('train',{sec:75,cine:1,s:0,shot:(dt,R)=>{const p=KR.pos();if(!R.near&&(Math.hypot(p.x-KRLTP[0],p.z-KRLTP[1])<15&&p.x>136||at()>37))R.near=1;
++   if(!R.near){const n=performance.now(),c=!R.trt;let k=false;if(c||n>R.trt){R.trt=n+1100;const ok=a=>{const x=p.x+Math.sin(p.ry+a)*7.8,z=p.z+Math.cos(p.ry+a)*7.8;return!(Math.abs(x-KPC.x)<3.4&&Math.abs(z-KPC.z)<6)&&krlFree(p.ry+a,7.4,0)};if(R.tra==null||!ok(R.tra)){let b=null;for(const a of [.4,-.4,.85,-.85,1.35,-1.35,2.7,-2.7])if(ok(a)){b=a;break}if(b!=null){R.tra=b;k=true}else if(R.tra==null)R.near=1}}if(!R.near)camS.tx=p.x,camS.tz=p.z;if(!R.near)return{ang:p.ry+R.tra,D:7.8,h:1.5,rt:.27,s:10,solo:1,cut:c||k}}
++   const c=!R.cc;R.cc=1;return{pos,at:p.x>146.6?null:{x:148.4,y:f,z:13.5},rt:.24,s:4,cut:c}},you:()=>{YOU.moving=0;return false},
+@@ -31208 +31219,4 @@
+- const yaw=o.yaw+C.lk,up=C.y+o.up;let pit=kpC(o.pit+C.lp,.06,1.15);flNear(C.x,C.z,up);let w=o.dist,px=0,bc=-9;
++ const y0=o.yaw+C.lk,up=C.y+o.up;let pit=kpC(o.pit+C.lp,.06,1.15);flNear(C.x,C.z,up);let w=o.dist,px=0,bc=-9;
++ // only a narrow gap behind him: the lens goes round to the side where there is room, and comes back when there is room again
++ if((C.yt=(C.yt||0)-dt)<=0){C.yt=.3;const f=a=>{let q=0;for(const p of [Math.max(.22,pit),Math.max(.07,pit-.25)])try{q=Math.max(q,flReach(C.x,up+.4,C.z,C.x,up,C.z,y0+a,p,o.dist))}catch(e){q=o.dist}return Math.min(o.dist,q)};if(f(0)>Math.min(5.4,o.dist*.8))C.yb=0;else{let b=0,bs=-9;for(const a of [0,.5,-.5,.95,-.95,1.4,-1.4]){const c=Math.min(6.4,f(a))-Math.abs(a)*.9+(a===(C.yb||0)?.8:0);if(c>bs){bs=c;b=a}}C.yb=b}}
++ C.ya=(C.ya||0)+((C.yb||0)-(C.ya||0))*Math.min(1,dt*2.4);const yaw=y0+C.ya;
+@@ -31210 +31224,2 @@
+- for(let i=0;i<5;i++){let q=o.dist;try{q=flReach(C.x,up+.4,C.z,C.x,up,C.z,yaw,Math.min(1.2,pit+i*.17),o.dist)}catch(e){}const c=q-i*1.15;if(!i||c>bc){bc=c;w=q;px=i*.17}if(q>o.dist*.78)break}C.px=(C.px||0)+(px-(C.px||0))*Math.min(1,dt*(px>(C.px||0)?7:1.5));pit=Math.min(1.2,pit+C.px);w=Math.max(3.4,w);C.d+=(w-C.d)*Math.min(1,dt*(w<C.d?11:1.6));
++ // (under the arch of the square: from lower down)
++ for(const i of [0,-1,1,2,3,4]){const a=i<0?Math.max(.07,pit-.25)-pit:i*.17;let q=o.dist;try{q=flReach(C.x,up+.4,C.z,C.x,up,C.z,yaw,Math.min(1.2,pit+a),o.dist)}catch(e){}const c=q-(i<0?.9:i*1.15);if(!i||c>bc){bc=c;w=q;px=a}if(q>o.dist*.78)break}C.px=(C.px||0)+(px-(C.px||0))*Math.min(1,dt*(Math.abs(px)>Math.abs(C.px||0)?6:1.5));pit=kpC(pit+C.px,.06,1.2);w=Math.max(3.4,w);C.d+=(w-C.d)*Math.min(1,dt*(w<C.d?11:1.6));
+@@ -31346 +31361 @@
+-{const k0=kSay;kSay=function(k){if(KR.on&&k&&k.obj&&k.id!=='krampus'&&k.id!=='npc')try{const v=k.obj.getWorldPosition(KP.V[7]);if(Math.hypot(v.x-YOU.x,v.z-YOU.z)>15)return}catch(e){}return k0.apply(this,arguments)}}
++{const k0=kSay;kSay=function(k){if(KR.on&&k&&k.obj&&k.id!=='krampus'&&k.id!=='npc')try{if(KR.on.hush&&performance.now()-(KR.on.shT||-1e9)>3500)return;const v=k.obj.getWorldPosition(KP.V[7]);if(Math.hypot(v.x-YOU.x,v.z-YOU.z)>15)return}catch(e){}return k0.apply(this,arguments)}}
+@@ -31389 +31404 @@
+-   if(R.in&&!R.off&&R.ph==='run'&&(m!=='go'||left<5.5)){if(s.vy==null)s.vy=kpBest({x:s.x,y:KR.o.position.y,z:s.z},Math.atan2(n.nx,n.nz),[.45,-.45,.8,-.8,.15,1.15,-1.15],camS.yaw,7.8,.3);return Object.assign(v,{ty:s.vy,pit:.3,dist:7.8,up:1.7,lift:.3,ahead:0,rate:2.2})}return null},
++   if(R.in&&!R.off&&R.ph==='run'&&(m!=='go'||left<(i===1&&!voice?10.5:5.5))){if(s.vy==null)s.vy=kpBest({x:s.x,y:KR.o.position.y,z:s.z},Math.atan2(n.nx,n.nz),[.45,-.45,.8,-.8,.15,1.15,-1.15],camS.yaw,7.8,.3);return Object.assign(v,{ty:s.vy,pit:.3,dist:7.8,up:1.7,lift:.3,ahead:0,rate:2.2})}return null},
+@@ -31393 +31408 @@
+-  bye(R){KR.pose('give');KR.gave(12);kpLump(2).visible=false;kpSay(R,E.gift,10.8);if(canPut(YOUX.krx)){putItem('krx',0);toast('🪨 a lump of coal with a red bow is in your pocket')}else setTimeout(()=>{if(!KR.on)KR.say(KRMORE.full,4)},9e3);KP.post={t:0,s:0}},byeS:2.6,
++  bye(R){KR.pose('give');KR.gave(12);kpLump(2).visible=false;kpSay(R,E.gift,10.8);if(canPut(YOUX.krx)){const w=putItem('krx',0);toast('🪨 a lump of coal with a red bow is in your '+(w==='storage'?'storage box':'pocket'))}else setTimeout(()=>{if(!KR.on)KR.say(KRMORE.full,4)},9e3);KP.post={t:0,s:0}},byeS:2.6,
+@@ -31450,0 +31466 @@
++KRARR.lake={you:[81.3,27],cam:[77.8,2.7,32],look:[84.6,1.2,25]};
+@@ -31468,0 +31485,8 @@
++// June to August: his ice cart on the promenade. Red, yellow, coal
++{const mo=new Date().getMonth();if(mo>=5&&mo<=7)try{const P=[],R='#C2453A',C='#FBF0DA',K='#34323C',G='#D9A441',O='#8A5F3C',H=Math.PI/2,bv=(c,x,y,z,w,h,d,e)=>P.push({g:kpBev(w,h,d,e||.03),c,p:[x,y,z]}),cy=(c,x,y,z,r,h,n,q)=>P.push({g:`cy:${r},${r},${h},${n||10}`,c,p:[x,y,z],r:q});
++ bv(C,0,.74,0,.74,.64,1.44,.05);for(let i=0;i<4;i++)bv(R,-.372,.72,-.54+i*.36,.02,.5,.17,.008);bv(R,0,1.05,0,.8,.12,1.5,.03);bv(O,0,1.13,0,.86,.06,1.58,.025);
++ [['#E0463C',-.46],['#F6CB45',0],['#2E2A36',.46]].forEach(([c,z])=>{cy('#FFF9EC',0,1.22,z,.19,.14,14);for(const [dx,dz,q] of [[-.05,-.05,.115],[.06,.03,.11],[-.02,.07,.1],[.02,-.01,.12]])P.push({g:'s8',c,p:[dx,1.3+(q>.115?.07:0),z+dz],s:q})});
++ for(const x of [-.43,.43]){cy(K,x,.3,-.42,.3,.07,14,[0,0,H]);cy(R,x*1.06,.3,-.42,.2,.05,12,[0,0,H]);cy(G,x*1.1,.3,-.42,.07,.06,8,[0,0,H])}for(const x of [-.26,.26])cy(O,x,.24,.52,.035,.46,6);
++ for(const x of [-.3,.3])P.push({g:'b',c:O,p:[x,.98,-.98],s:[.05,.05,.56]});cy(O,0,.98,-1.24,.03,.72,6,[0,0,H]);
++ cy(O,.18,1.95,.66,.028,1.75,6);P.push({g:'k',c:R,p:[.18,2.92,.66],s:[.86,.34,.86]},{g:'k',c:C,p:[.18,2.99,.66],s:[.44,.24,.44]},{g:'t:.84,.045,5,20',c:C,p:[.18,2.76,.66],r:[H,0,0]});P.push({g:'s8',c:G,p:[.18,3.13,.66],s:.055});
++ const m=new THREE.Mesh(mergeParts(P,null),PBM.vc);m.name='kricecart';m.position.set(-54.62,navFloor(-54.62,12.2),12.2);m.castShadow=true;m.receiveShadow=true;worldAdd(m);COLX.push([-54.62,12.2,.42,.8])}catch(e){krE(e,'ice cart')}}
+@@ -31564 +31588 @@
+-  end(why,R){removeEventListener('pointerdown',down,true);removeEventListener('pointerup',up,true);removeEventListener('pointercancel',up,true);document.body.classList.remove('kptoss');kpPill(null);const vv=visitor;vv.rotation.set(0,YOU.yaw,0);YOU.moving=0;if(cur)scene.remove(cur);if(fly&&!fly.h)scene.remove(fly.m);if(!KP.tele&&camS.mode==='walk'&&!IN.on){CTL.p=.42;KP.gl={t:0,d:.8,p:camera.position.clone(),q:camera.quaternion.clone(),f:0};if(why!=='talk')KR.hold('kpbye',5)}KP.hoopT=KP.hoops.length?Date.now()+6e5:0;setTimeout(()=>{for(const m of drop)if(m.parent)m.parent.remove(m)},2e4);KR.pass=Math.max(KR.pass,Date.now()+3e4)}});
++  end(why,R){removeEventListener('pointerdown',down,true);if(ph!=='end'&&hits)try{KR.mark('rh',(krS().rh|0)+hits)}catch(e){}removeEventListener('pointerup',up,true);removeEventListener('pointercancel',up,true);document.body.classList.remove('kptoss');kpPill(null);const vv=visitor;vv.rotation.set(0,YOU.yaw,0);YOU.moving=0;if(cur)scene.remove(cur);if(fly&&!fly.h)scene.remove(fly.m);if(!KP.tele&&camS.mode==='walk'&&!IN.on){CTL.p=.42;KP.gl={t:0,d:.8,p:camera.position.clone(),q:camera.quaternion.clone(),f:0};if(why!=='talk')KR.hold('kpbye',5)}KP.hoopT=KP.hoops.length?Date.now()+6e5:0;setTimeout(()=>{for(const m of drop)if(m.parent)m.parent.remove(m)},2e4);KR.pass=Math.max(KR.pass,Date.now()+3e4)}});
+@@ -31589,0 +31614,6 @@
++// a double tap on his card: the second tap would hit the new button that has just appeared in the same place (and start a ride)
++{const c0=npcChips;npcChips=function(id){const L=c0.apply(this,arguments);if(id!=='krampus'||!Array.isArray(L))return L;return L.map(c=>{const f=c.f;return typeof f==='function'?Object.assign({},c,{f(){const e=window.event,n=e&&e.timeStamp>0?e.timeStamp:performance.now();if(Math.abs(n-(KL.ct||-1e9))<500)return;KL.ct=n;return f.apply(this,arguments)}}):c})}}
++// you tap on him from ten metres away before you have met: the scene first, then the card
++{const t0=talkOpen;talkOpen=function(id){if(id==='krampus'&&!KL.mt&&!TK.open&&!KR.on&&!IN.on&&camS.mode==='walk'&&!KR.met()&&krWaits(Date.now())&&krAt('krmeet')&&KR.dist()<14&&KR.meetScene(1))return true;return t0.apply(this,arguments)}}
++{const t0=talkOpen;talkOpen=function(id){if(id==='krampus')try{krlUnask()}catch(e){}return t0.apply(this,arguments)}}
++{const st=document.createElement('style');st.textContent='body.kron .p21ask{display:none}';document.head.appendChild(st)}

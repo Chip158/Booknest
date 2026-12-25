@@ -17,7 +17,7 @@ KR.meetScene=from=>{if(KR.on||KR.met())return null;if(!from)KR.bell(.5);KR.pose(
    if(R.b==='boo')return{D:clamp(Math.hypot(YOU.x-KR.pos().x,YOU.z-KR.pos().z)-.3,3.3,4.7),h:.9,rt:.19,top:3.75,s:.5,cut:c,shake:R.sh};
    if(R.n<=6&&(R.b==='shy'||R.b==='say'))return{back:4.3-Math.min(1.1,R.bt*.12),a:m.a*.6,sd,h:3,rt:.3,s:1.5,cut:c&&R.b==='shy',off:.35};
    return{back:2.8,a:m.a,sd,h:2.05,rt:.2,s:1.6}},
-  you:()=>{YOU.moving=0;return false},
+  you:(dt,R)=>{YOU.moving=0;if(R.t<6.5){JOY.x=JOY.y=0;for(const k in KEYS_DOWN)KEYS_DOWN[k]=false;try{F2W.vx=F2W.vz=0;if(!R.ts){R.ts=1;tapStop()}}catch(e){}YOU.yaw+=ctlN(Math.atan2(KR.pos().x-YOU.x,KR.pos().z-YOU.z)-YOU.yaw)*Math.min(1,dt*5)}return false},
   frame(dt,R){R.bt+=dt;if(R.t>1.4)KR.face(YOU.x,YOU.z,dt*5);if(camS.mode!=='walk'||IN.on||Math.hypot(YOU.x-krT().x,YOU.z-krT().z)>14&&R.t>3){KR.stop('left');return}go(R)},
   end:w=>{krlHush();krlVig(0);if(w==='error'||w==='time')KR.metNow()}})};
 // after the very first talk: he takes his basket and goes. Eight steps on he looks back, and when he thinks you do not see it, there is a heart
@@ -25,6 +25,6 @@ function krlLeave(){if(KR.on||performance.now()-(KL.hook||-1e9)<5000||KL.bit(64)
  const eve=KL.md()===1224,L=eve?['you may scream tomorrow as well. i am flexible.','...merry christmas.']:['you may scream tomorrow as well.','i am flexible.'];let sd=1;try{sd=krlAim(8,1).l>0?1:-1}catch(e){}
  return KR.start('leave',{sec:20,cine:1,s:0,shot:(dt,R)=>{const c=!R.p;if(c){const o={back:3,sd,h:2.2,rt:.24,cut:1};krlShot(0,o);R.p=KL.v.clone()}return{pos:R.p,rt:.24,s:2.6,cut:c}},next:R=>{if(R.s>3)KR.stop('done')},frame(dt,R){if(!R.s&&R.t>.8){R.s=1;KR.go(q[0],q[1],null,()=>{R.s=2;R.t0=R.t},1.9)}
    else if(R.s===2&&R.t>R.t0+.2){R.s=3;try{emote(KR.o,'heart',1.7)}catch(e){}}
-   else if(R.s>=3){const t=R.t-R.t0;if(t>1.6)KR.face(YOU.x,YOU.z,dt*4);if(R.s===3&&t>2.3){R.s=4;KR.pose('shy');KR.bell(.4);krlSub(L[0])}else if(R.s===4&&t>4.9){R.s=5;KR.pose('wave');krlSub(L[1])}else if(R.s===5&&t>7)KR.stop('done')}},end(){krlHush()}})}
+   else if(R.s>=3){const t=R.t-R.t0;if(t>1.1)KR.face(YOU.x,YOU.z,dt*6);if(R.s===3&&t>2.3){R.s=4;KR.pose('shy');KR.bell(.4);krlSub(L[0])}else if(R.s===4&&t>4.9){R.s=5;KR.pose('wave');krlSub(L[1])}else if(R.s===5&&t>7)KR.stop('done')}},end(){krlHush()}})}
 {const c0=talkClose;talkClose=function(){const me=TK.open&&TK.id==='krampus',r=c0.apply(this,arguments);if(me&&!KR.on){krlHush();KR.pose(null);if(!KL.bit(64))setTimeout(()=>{try{if(!TK.open&&!KR.on&&!IN.on)krlLeave()}catch(e){krE(e,'leave')}},500)}return r}}
 await BOOT.r();

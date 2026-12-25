@@ -1,0 +1,120 @@
+// ---- YULE 3: Christmas Eve on Main Street. Five neighbours sing under the tall tree, people stop and listen, every half hour a lantern walk comes up the road, three children throw snowballs. Nobody is needed for it: it happens
+// Everybody but the singers comes from the crowd (PX.want, PX.role); when only a few are free the children stay at home first, then half the walk, then the listeners
+const YLE={on:0,L:[],W:[],K:[],ny:[],song:null,last:-1e9,st:new Set(),keep:0,walk:null,lamp:null,err:0,off:0,now:null};
+const ylNow=()=>YLE.now!=null?YLE.now():Date.now();// (a test may set another clock)
+const ylHour=t=>{const d=new Date(t);return d.getHours()+d.getMinutes()/60+d.getSeconds()/3600};
+const YLT0=[2.7,9.6];// the tall tree
+// ---------- the five by their own plan of the day: from five to half past nine ----------
+const YLSG={clem:[1.15,5.55,.32],sol:[2.15,5.85,.10],honey:[3.25,5.85,-.10],monty:[4.3,5.55,-.32],basil:[2.72,4.35,Math.PI]};
+{let i=0;for(const id in YLSG){const q=YLSG[id];TSP['yls_'+id]=[q[0],q[1],0,'the tall tree on Main Street']}
+ THV.ylsing='ylsing';THV.ylcond='ylcond';VPOSE.ylsing='read';VDESC.ylsing='singing under the tall tree';VDESC.ylcond='conducting the carol singers. mostly with one paw';
+ VERBS.ylsing=(u,t)=>{};VERBS.ylcond=(u,t)=>{const s=YLE.song;if(!s||!s.on)return;const b=s.beat*Math.PI*2/ (s.S.m||3),k=s.beat;u.arms[1].rotation.x=-1.75+Math.sin(b)*.42;u.arms[1].rotation.z=.12+Math.cos(b)*.42;u.arms[0].rotation.x=-1.15+Math.sin(k*Math.PI)*.12;u.arms[0].rotation.z=-.22};
+ // (put on last of all, two seconds into the game: on this one evening the singing comes before skating and painting)
+ const plan=()=>{const p0=tPlan;tPlan=function(id,date=Date.now()){const v=p0.apply(this,arguments);if(!YLSG[id]||!Array.isArray(v)||v.yl)return v;v.yl=1;try{const d=dFromKey(dkey(+date||Date.now()));if(d.getMonth()===11&&d.getDate()===24){const w=[17,21.5,'out','yls_'+id,null,id==='basil'?'ylcond':'ylsing'];w.v22=1;w.ry=Math.PI+(YLSG[id][2]||0);if(id==='basil')w.ry=0;v.push(w)}}catch(e){}return v};TPC.clear()};let pl=0;V21.tick.push(()=>{if(!pl&&T>2){pl=1;plan()}});
+ const w0=tWhere;tWhere=function(T,b){const o=w0.apply(this,arguments);if(b&&b.v22&&b.ry!=null)o.ry=b.ry;return o};TPC.clear();
+ // their mouths belong to the song while it lasts
+ const c0=castTalk;castTalk=function(st,on,t){if(YLE.song&&YLE.song.on&&YLE.st.has(st)){st.mouth=YLE.song.rest?'smile':Math.floor(YLE.song.beat*2+(st.ylp||(st.ylp=Math.random())))%2?'o':'laugh';st.look=Math.sin(YLE.song.beat*1.05+st.ylp)*.2;return}return c0.apply(this,arguments)}}
+// ---------- three very old tunes, hummed, with a small music box on top. [midi note, beats]; the second list is the low voice ----------
+const YLM={
+ silent:{n:'Silent Night',m:3,bpm:88,A:'67 1.5 69 .5 67 1 64 3 67 1.5 69 .5 67 1 64 3 74 2 74 1 71 3 72 2 72 1 67 3 69 2 69 1 72 1.5 71 .5 69 1 67 1.5 69 .5 67 1 64 3 69 2 69 1 72 1.5 71 .5 69 1 67 1.5 69 .5 67 1 64 3 74 2 74 1 77 1.5 74 .5 71 1 72 3 76 3 72 1 67 1 64 1 67 1.5 65 .5 62 1 60 3',
+  B:'48 6 48 6 43 6 48 6 53 6 48 6 53 6 48 6 43 6 48 6 48 3 43 3 48 3'},
+ deck:{n:'Deck the Halls',m:4,bpm:138,A:'67 1.5 65 .5 64 1 62 1 60 1 62 1 64 1 60 1 62 .5 64 .5 65 .5 62 .5 64 1.5 62 .5 60 1 59 1 60 2 67 1.5 65 .5 64 1 62 1 60 1 62 1 64 1 60 1 62 .5 64 .5 65 .5 62 .5 64 1.5 62 .5 60 1 59 1 60 2 62 1.5 64 .5 65 1 62 1 64 1.5 65 .5 67 1 62 1 64 .5 66 .5 67 1 69 .5 71 .5 72 1 71 1 69 1 67 2 67 1.5 65 .5 64 1 62 1 60 1 62 1 64 1 60 1 69 .5 69 .5 69 .5 69 .5 67 1.5 65 .5 64 1 62 1 60 2',
+  B:'48 4 48 4 43 2 48 2 43 2 48 2 48 4 48 4 43 2 48 2 43 2 48 2 43 4 48 4 48 2 43 2 50 2 43 2 48 4 48 4 53 2 48 2 43 2 48 2'},
+ tann:{n:'O Tannenbaum',m:3,bpm:104,A:'60 .5 65 .75 65 .25 65 1 67 1 69 .75 69 .25 69 1.5 69 .5 67 .5 69 .5 70 1 64 1 67 1 65 1 0 .5 72 .5 72 .5 69 .5 74 1.5 72 .5 72 .75 70 .25 70 1.5 70 .5 70 .5 67 .5 72 1.5 70 .5 70 .75 69 .25 69 1 0 .5 60 .5 65 .75 65 .25 65 1 67 1 69 .75 69 .25 69 1.5 69 .5 67 .5 69 .5 70 1 64 1 67 1 65 2',
+  B:'0 .5 53 3 53 3 48 3 53 3 58 3 58 3 48 3 53 3 53 3 53 3 48 3 53 3'}};
+for(const k in YLM)for(const v of ['A','B']){const a=YLM[k][v].split(' ').map(Number),L=[];let t=0;for(let i=0;i<a.length;i+=2){if(a[i])L.push([t,a[i],a[i+1]]);t+=a[i+1]}YLM[k][v]=L;YLM[k].len=Math.max(YLM[k].len||0,t)}
+// the second voice sings the nearest note of the chord below the tune (the low voice says which chord)
+for(const k in YLM){const S=YLM[k];for(const q of S.A){let c=null;for(const b of S.B)if(b[0]<=q[0]+.01&&q[0]<b[0]+b[2]-.01)c=b;const R=c?c[1]:48;let n=q[1]-3;while(n>40&&![0,4,7].includes(((n-R)%12+12)%12))n--;q[3]=n}}
+const ylF=m=>440*Math.pow(2,(m-69)/12);
+// everything goes through one small tap that opens when you come near and closes when you go: never louder than .22, nothing beyond fourteen steps
+function ylVol(){if(IN.on)return 0;const x=camS.mode==='walk'?YOU.x:camS.tx,z=camS.mode==='walk'?YOU.z:camS.tz,d=Math.hypot(x-2.7,z-5.4);const k=clamp((14-d)/10,0,1);return k*k*(3-2*k)*.22}
+function ylSing(k,force){if(YLE.song||!audOn()&&!force)return false;const S=YLM[k],A=AUD,s=YLE.song={k,S,on:1,t0:performance.now(),beat:0,i:0,j:0,rest:0,c:null};try{if(audOn()){const c=A.c;s.c=c;s.out=c.createGain();s.out.gain.value=0;s.lp=c.createBiquadFilter();s.lp.type='lowpass';s.lp.frequency.value=2400;s.out.connect(s.lp);s.lp.connect(A.bus.sfx);s.ct=c.currentTime+.25}}catch(e){s.c=null}s.t0+=250;return true}
+function ylTone(s,t,f,d,kind){const c=s.c,g=c.createGain(),o=c.createOscillator();if(kind==='box'){o.type='sine';o.frequency.value=f*2;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+.95);d=1}
+ else{// a hum: a soft triangle that swells, with a little shake in it
+  o.type='triangle';o.frequency.value=f;const v=c.createOscillator(),w=c.createGain();v.frequency.value=4.6+Math.random()*.8;w.gain.setValueAtTime(0,t);w.gain.linearRampToValueAtTime(f*.006,t+Math.min(.5,d*.6));v.connect(w);w.connect(o.frequency);v.start(t);v.stop(t+d+.3);const k=kind==='low'?.30:kind==='two'?.15:.34;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(k,t+Math.min(.11,d*.4));g.gain.setValueAtTime(k*.86,t+Math.max(.12,d-.1));g.gain.linearRampToValueAtTime(0,t+d+.12)}
+ o.connect(g);g.connect(s.out);o.start(t);o.stop(t+d+.3);o.onended=()=>{try{o.disconnect();g.disconnect()}catch(e){}}}
+function ylSongTick(){const s=YLE.song;if(!s)return;const S=s.S,q=60/S.bpm,e=(performance.now()-s.t0)/1e3;s.beat=e/q;if(s.c){const c=s.c,now=c.currentTime;s.out.gain.setTargetAtTime(document.hidden?0:s.vol?s.vol():ylVol(),now,.25);const h=now+.6;while(s.i<S.A.length&&s.ct+S.A[s.i][0]*q<h){const [b,m,d,m2]=S.A[s.i++],t=Math.max(now+.01,s.ct+b*q);if(!s.box){ylTone(s,t,ylF(m),d*q,'hum');ylTone(s,t,ylF(m2),d*q,'two')}if(d>=.5)ylTone(s,t,ylF(m),d*q,'box')}while(s.j<S.B.length&&s.ct+S.B[s.j][0]*q<h){const [b,m,d]=S.B[s.j++];if(!s.box)ylTone(s,Math.max(now+.01,s.ct+b*q),ylF(m),d*q,'low')}}
+ if(s.beat>S.len+1){YLE.song=null;if(!s.box){YLE.last=performance.now();YLE.clap=T+3.2}if(s.out)setTimeout(()=>{try{s.out.disconnect();s.lp.disconnect()}catch(e){}},1500)}}
+// ---------- people from the crowd ----------
+// the crowd owns these; an older crowd that does not have one of them yet gets a plain stand-in, so the evening never silently stays empty
+function ylKit(PX){if(YLE.kit===PX)return;YLE.kit=PX;const cl=(a,b,x)=>Math.max(a,Math.min(b,x));
+ if(!PX.role)PX.role=(r,x,z,ry,k)=>{const ok=p=>!r.sp||r.sp.includes(p.i%6);let F=PX.P.filter(p=>!p.on&&ok(p));if(!F.length){const O=PX.P.filter(p=>p.on&&!p.role&&!p.vis&&ok(p)).sort((a,b)=>b.d-a.d)[0]||PX.P.filter(p=>p.on&&!p.role&&ok(p)).sort((a,b)=>b.d-a.d)[0];if(!O)return null;PX.off_(O);F=[O]}const p=PX.pk(F);PX.kid(p,k);PX.put(p,x,z,ry);p.role=r;p.ry1=ry;return p};
+ if(!PX.ARMS)PX.ARMS={clap(p,a,t){const s=Math.sin(t*8.5+p.ph);a[0].rotation.x=a[1].rotation.x=-1.3;a[0].rotation.z=.05+.16*s;a[1].rotation.z=-.05-.16*s},raise(p,a,t){a[1].rotation.x=-2.75+Math.sin(t*3+p.ph)*.06;a[1].rotation.z=.12}};
+ if(!PX.hid)PX.hid=(x,z)=>IN.on||Math.hypot(x-camera.position.x,z-camera.position.z)>50||!(PX.seen&&PX.seen(x,z,1.7));
+ if(!PX.holdBook)PX.holdBook=(p,b)=>{const y=p.q.c.y(1.72),R3=p.q.c.S.at(y);b.o.position.set(0,y-p.q.B.waist+.03,R3[3]+R3[1]+.2);b.o.rotation.x=.75};
+ if(!PX.tell)PX.tell=(p,t,d)=>{try{kSay({obj:p.g,name:'',id:'px'},t,cl(1,6,d||3))}catch(e){}}}
+const ylPX=()=>{const PX=window.__PX;if(!PX||PX.on===0||!PX.ready||!PX.P||!PX.put)return null;ylKit(PX);return PX};
+const ylFree=p=>{if(!p||!p.on)return;p.role=null;p.ps=null;p.sing=0;p.lk=null;p.laugh=0;p.st='idle';p.t=.5+Math.random()*5;p.life=0;p.poi=null};
+const ylHid=(x,z)=>{const c=camera.position,d=Math.hypot(x-c.x,z-c.z);if(d>58)return true;try{return window.__PX.hid(x,z)}catch(e){return d>50}};
+function ylNav(p,dt,v){const s=navStep(p.a,p.x,p.z,dt);if(!s||s.done)return true;if(s.hold)return false;const dx=s.x-p.x,dz=s.z-p.z,d=Math.hypot(dx,dz);if(d<.02)return false;const k=Math.min(d,v*dt);p.x+=dx/d*k;p.z+=dz/d*k;window.__PX.turn(p,Math.atan2(dx,dz),dt);return false}
+// somebody for a place: there at once when nobody is looking, else on foot from round the corner. act(p,dt) = what he does once he is there
+function ylCome(act,x,z,ry,kid,arm){const PX=window.__PX;let sx=x,sz=z,h=ylHid(x,z);if(!h&&PX.NQ){let b=null,bs=1e9;for(let i=0;i<60;i++){const n=PX.pk(PX.NQ),d=Math.hypot(n.x-x,n.z-z);if(d<5||d>42||!ylHid(n.x,n.z))continue;const s=d+Math.random()*9;if(s<bs){bs=s;b=n}}if(!b)return null;sx=b.x;sz=b.z}
+ const r={step(p,dt){if(p.yh)act(p,dt);else{p.yt=(p.yt||0)+dt;const d=Math.hypot(x-p.x,z-p.z);if(d<.14||p.yt>70){p.yh=1;return}if(p.yn&&d>1.3){if(ylNav(p,dt,1.9))p.yn=0;return}const k=Math.min(d,1.7*dt);p.x+=(x-p.x)/d*k;p.z+=(z-p.z)/d*k;PX.turn(p,Math.atan2(x-p.x,z-p.z),dt)}},arm(p,a,t){if(arm&&p.yh)arm(p,a,t)}};
+ const p=PX.role(r,sx,sz,ry,kid);if(!p)return null;p.yh=h?1:0;p.yt=0;p.yn=0;p.eA=null;p.yr=ry;if(!h){const v=navTo(p.a,p.x,p.z,x,z,{grass:true});p.yn=v&&v.n?1:0}return p}
+const ylLampOf=p=>{const t=window.__PX.take(p,'lamp',p.q.R.grip[0]);if(t)p.lamp=t};
+function ylListeners(){const PX=window.__PX,Q=[[-1.0,4.35,.5,0,1],[-1.75,5.35,.75,0,0],[6.0,4.3,-.55,0,0],[6.75,5.2,-.8,0,1],[5.5,3.55,-.35,1,0],[-.35,3.55,.4,1,0],[1.3,-3.75,.12,0,1],[3.6,-3.95,-.05,0,0]];
+ const act=(p,dt)=>{const s=YLE.song;PX.turn(p,p.yr,dt,4);p.lk=[2.7,5.4];p.eA=null;if(YLE.clap>T){p.eA='clap';p.laugh=T+.3}else if(s&&s.on){p.ry=p.yr+Math.sin(s.beat*1.05+p.ph)*.09;if(p.kid&&Math.floor(s.beat/8+p.ph)%3===0)p.ps='hop';else p.ps=null;return}p.ps=null},arm=(p,a,t)=>{if(p.eA)PX.ARMS[p.eA](p,a,t);else if(p.lamp&&p.lamp.by===p){a[0].rotation.x=-.95+Math.sin(t*1.2+p.ph)*.03;a[0].rotation.z=-.18}};
+ Q.slice(0,YLE.few?4:8).forEach(([x,z,ry,k,l],i)=>{const p=ylCome(act,x,z,ry,k,arm);if(!p)return;YLE.L.push(p);if(l)ylLampOf(p);if(i===2&&PX.TH.some(t=>t.kind==='dog'&&!t.by)&&!k){const D=PX.take(p,'dog');if(D){PX.root.add(D.o);D.x=p.x+.7;D.z=p.z+.2;D.ry=p.ry;p.dog=D;D.leash.by=p;p.th.push(D.leash);p.q.R.grip[1].add(D.leash.o);D.leash.o.position.set(0,0,0)}}})}
+// three children beside the snowman, narrow and deep, so that a phone sees all of it
+function ylKids(){const PX=window.__PX,Q=[[24.5,4.6],[26.5,5.9],[24.9,7.3]],G={t:1.5,i:0};const act=(p,dt)=>{const n=p.kn,b=Q[n],s=Math.sin(T*.9+n*2.1)*.9,x=b[0]+s*.45,z=b[1]+Math.cos(T*.7+n)*.45,dx=x-p.x,dz=z-p.z,d=Math.hypot(dx,dz),v=Math.min(2.6,d*4);if(d>.02){p.x+=dx/d*Math.min(d,v*dt);p.z+=dz/d*Math.min(d,v*dt)}const o=p.aim||p;if(o!==p)PX.turn(p,Math.atan2(o.x-p.x,o.z-p.z),dt,7);p.ps=p.hop>0?'hop':null;p.laugh=T+.4;if(p.hop>0)p.hop-=dt;if(p.th0>0)p.th0-=dt},arm=(p,a)=>{if(p.th0>0){const k=p.th0/.5;a[1].rotation.x=k>.4?-2.7:-1.1;a[1].rotation.z=.1}};
+ Q.forEach((q,n)=>{const p=ylCome(act,q[0],q[1],0,1,arm);if(p){p.kn=n;YLE.K.push(p)}});YLE.kt=dt=>{const K=YLE.K.filter(p=>p.on&&p.yh);if(K.length<2)return;if((G.t-=dt)<=0){G.t=1+Math.random()*1.2;const p=K[G.i=(G.i+1+(Math.random()<.4?1:0))%K.length],o=PX.pk(K.filter(q=>q!==p));p.aim=o;p.th0=.5;const b=PX.TH.find(t=>t.kind==='ball'&&!t.fly);if(b){b.fly={t:-.28,d:.75,a:p,b:o};b.vis=0}}
+  for(const b of PX.TH)if(b.kind==='ball'&&b.fly){const f=b.fly;f.t+=dt;const k=f.t/f.d;if(k<0)continue;if(!f.p){f.p=[f.a.x+Math.sin(f.a.ry)*.3,f.a.g.position.y+1.15,f.a.z+Math.cos(f.a.ry)*.3];f.q=[f.b.x,f.b.g.position.y+.75,f.b.z];b.vis=1;PX.W=1}if(k>=1){b.vis=0;PX.W=1;f.b.hop=.55;b.fly=null;if(Math.hypot(f.b.x-YOU.x,f.b.z-YOU.z)<12&&!IN.on)try{sfx('plip',{x:f.b.x,z:f.b.z,g:.4})}catch(e){}continue}b.o.position.set(f.p[0]+(f.q[0]-f.p[0])*k,f.p[1]+(f.q[1]-f.p[1])*k+3.6*k*(1-k),f.p[2]+(f.q[2]-f.p[2])*k)}}}
+// the lantern walk: two by two up the middle of the road from the market to the tree, then a half circle; the tram waits for it, and it waits for Krampus
+function ylWalk(x0=-40){const PX=window.__PX,W=YLE.W;if(W.length)return 0;const n0=YLE.few?4:8;let n=0;for(let r=0;r<n0/2;r++)for(const s of [-1,1]){const k=r===1&&s>0||r===3&&s<0;const q={n:r,s,x:2.7+(n-(n0-1)/2)*1.12,z:s>0?-3.35:-4.35,d:0};
+  const R={busy:0,step(p,dt){const g=YLE.walk;if(g&&g.hold){PX.turn(p,Math.PI/2,dt,3);return}let tx,tz;if(!p.wa){tx=p.x+4;tz=q.s*.75;if(p.x>-3.2-q.n*.4)p.wa=1}else{tx=q.x;tz=q.z}const dx=tx-p.x,dz=tz-p.z,d=Math.hypot(dx,dz);if(p.wa&&d<.12){PX.turn(p,Math.atan2(2.7-p.x,5.4-p.z),dt,4);p.lk=[2.7,5.4];p.wd=1}else{const v=Math.min(d,1.35*dt);p.x+=dx/d*v;p.z+=dz/d*v;PX.turn(p,Math.atan2(dx,dz),dt,5)}},arm(p,a,t){a[0].rotation.x=-1.12+Math.sin(t*1.6+p.ph)*.05;a[0].rotation.z=-.16}};
+  const x=x0-r*1.9,z=s*.75;if(!ylHid(x,z)&&W.length===0){for(const X of [-46,-50,-38]){if(ylHid(X,z)){x0=X;break}}}const p=PX.role(R,x0-r*1.9,z,Math.PI/2,k);if(!p)break;p.wa=0;p.wd=0;p.yh=1;ylLampOf(p);W.push(p);n++}
+ if(!W.length)return 0;YLE.walk={t:0,near:0,given:0,end:0,hold:0};return n}
+function ylWalkTick(dt){const g=YLE.walk,W=YLE.W,PX=window.__PX;if(!g)return;g.t+=dt;let kr=0;try{kr=KR.on&&Math.abs(YOU.z)<8}catch(e){}g.hold=kr;const L=W.filter(p=>p.on);if(!L.length){ylWalkEnd();return}
+ if(PX.TR&&L.some(p=>!p.wd))PX.TR.hold=T+2;
+ // walk with them for a while and somebody hands you a lantern
+ if(camS.mode==='walk'&&!IN.on){let b=null,bd=9;for(const p of L){const d=Math.hypot(p.x-YOU.x,p.z-YOU.z);if(d<bd){bd=d;b=p}}if(bd<3&&L.some(p=>!p.wd)){g.near+=dt;if(g.near>3.2&&!g.given){g.given=1;try{b.wv=1.4;if(PX.tell)PX.tell(b,PX.pk(['here. this one is yours for tonight','take a light. there is always one too many','walk with us! hold this']),3.6)}catch(e){}ylLampOn()}}else if(bd>9)g.near=0}
+ if(!g.end&&L.every(p=>p.wd)){g.end=T+95;if(performance.now()-YLE.last>6e4&&!YLE.song)YLE.last=-1e9}if(g.end&&T>g.end||g.t>420)ylWalkEnd()}
+function ylWalkEnd(){for(const p of YLE.W)ylFree(p);YLE.W.length=0;YLE.walk=null}
+// the lantern in his own hand
+function ylLampOn(){let m=YLE.lamp;if(!m){K.job='homes';m=YLE.lamp=K.part(()=>{K.cyl('#4A3A2E',0,-.05,0,.007,.12,{n:4});K.cyl('#8A6236',0,-.13,0,.03,.04,{n:8,r2:.012});K.glow('night',1.25,()=>K.cyl('#FFD08A',0,-.25,0,.068,.2,{n:8,r2:.08}));K.cyl('#8A6236',0,-.365,0,.085,.03,{n:8})},false);m.name='yllamp';m.userData.gl=glowPt(0,-60,0,'#FFB866',2.6,0,0,'yule')}const R=visitor.userData.wk&&visitor.userData.wk.R;if(!R)return;R.grip[0].add(m);m.visible=true;YLE.lt=T;try{sfx('tink',{you:1});emote(visitor,'heart',1.8)}catch(e){}}
+function ylLampOff(){const m=YLE.lamp;if(!m)return;if(m.parent)m.parent.remove(m);m.visible=false;glowSet(m.userData.gl,0);YLE.lt=null}
+{const f=b18Frame;b18Frame=function(dt,t){const r=f.apply(this,arguments);if(YLE.lt!=null){const m=YLE.lamp,u=visitor.userData;if(IN.on||camS.mode!=='walk'||YOU.seat||ylHour(ylNow())>22.8&&ylHour(ylNow())<23.2||Math.hypot(YOU.x-2.7,YOU.z)>70)ylLampOff();else if(u.arms&&!Y18.g){u.arms[0].rotation.x=-1.02+Math.sin(t*1.4)*.03;u.arms[0].rotation.z=-.15;if(u.wk&&WKIT.wkPost)try{WKIT.wkPost(u,dt,t)}catch(e){}m.getWorldPosition(YLV);const G=GLOWPTS,i=m.userData.gl;if(i>=0){G.P[i*3]=YLV.x;G.P[i*3+1]=YLV.y-.25;G.P[i*3+2]=YLV.z;G.at.p.needsUpdate=true;glowSet(i,Math.round(nightAmt*50)/100)}}}return r}}
+// ---------- the evening itself ----------
+const ylEve=t=>{const d=new Date(t),h=ylHour(t);return d.getMonth()===11&&d.getDate()===24&&h>=16&&h<22.75};
+function ylSecond3(){const PX=ylPX(),t=ylNow(),h=ylHour(t),ev=ylEve(t);if(!PX)return;const f=camS.mode==='walk'?[YOU.x,YOU.z]:[camS.tx,camS.tz],d=Math.hypot(f[0]-2.7,f[1]-5),near=!IN.on&&d<62;
+ const gone=L=>{for(let i=L.length-1;i>=0;i--)if(!L[i].on||!L[i].role)L.splice(i,1)};gone(YLE.L);gone(YLE.K);gone(YLE.W);gone(YLE.ny);
+ if(ev&&near&&(Math.abs(f[1])<30)){if(!YLE.keep){YLE.keep=1;YLE.kt0=T;if(PX.want)PX.want(18)}const fr=PX.P.filter(p=>!p.on).length;YLE.few=PX.P.length<30?1:0;
+   if(h>=17&&h<21.5&&d<46){if(!YLE.L.length&&(fr>=6||T-YLE.kt0>8)&&T>(YLE.lt0||0)){YLE.lt0=T+30;ylListeners()}if(!YLE.K.length&&!YLE.few&&fr>=5&&T>(YLE.kt1||0)){YLE.kt1=T+40;ylKids()}}
+   const m=new Date(t).getMinutes(),k=Math.floor(h*2);if(h>=17&&h<21.6&&m%30<3&&YLE.wk!==k&&!YLE.W.length&&fr>=4){let kr=0;try{kr=KR.on}catch(e){}if(!kr){YLE.wk=k;ylWalk(-40)}}}
+ else if(YLE.keep&&(!ev||!near)){YLE.keep=0;if(PX.want)PX.want(0)}
+ if((!ev||!near&&!YLE.W.some(p=>p.vis))&&YLE.W.length)ylWalkEnd();
+ if((h>=21.55||!ev||!near)&&YLE.L.length){for(const p of YLE.L)ylFree(p);YLE.L.length=0}if((h>=21||!ev||!near)&&YLE.K.length){for(const p of YLE.K)ylFree(p);YLE.K.length=0;for(const b of PX.TH)if(b.kind==='ball'){b.fly=null;b.vis=0}}
+ // who stands there and sings
+ if(ev&&near){let n=0;YLE.st.clear();YLE.who=[];for(const id in YLSG){const N=TN[id],q=YLSG[id];if(!N||N.hide||N.inP||N.walk||Math.hypot(N.x-q[0],N.z-q[1])>1.2)continue;const o=(CAST.find(c=>c.id===id)||KEEPERS.find(k=>k.id===id)||{}).obj;if(o&&o.userData&&o.userData.st){if(id!=='basil')YLE.st.add(o.userData.st);YLE.who.push([id,o]);n++}}
+  ylBooks();const D=d<13&&n>=3&&!TK.open&&!YLE.song&&performance.now()-YLE.last>24e4;let kr=0;try{kr=KR.busy()}catch(e){}if(D&&!kr&&h<21.45){const K1=['silent','deck','tann'];YLE.si=((YLE.si==null?-1:YLE.si)+1)%3;if(ylSing(K1[YLE.si]))try{emote(YLE.who[1][1],'note',2.4);emote(YLE.who[2][1],'note',2.4)}catch(e){}}}
+ else YLE.st.clear()}
+// their song books (from the crowd's shelf; without the crowd they know it by heart)
+function ylBooks(){const PX=window.__PX;if(!PX.take||!PX.holdBook)return;for(const [id,o] of YLE.who||[]){if(id==='basil')continue;const u=o.userData;if(!u.wk)continue;let q=(YLE.bk||(YLE.bk={}))[id];if(q&&q.t&&q.t.by===q)continue;q=YLE.bk[id]={th:[],vis:1,on:1,q:u.wk,d:9};const t=PX.take(q,'book',u.wk.R.ch);if(t){q.t=t;PX.holdBook(q,t)}}}
+// ---------- Mocha: one more thing he may like. His choice ----------
+BIKE_LOOPS.yllant=[[-30,2.9],[-24,1.2],[-16,.9],[-8,.9],[-1.5,1.2],[1.2,3.6],[4.2,3.6],[1.8,2.6],[-8,1.6],[-20,1.6]];
+{const f=holCands;holCands=function(at=Date.now()){const L=f.apply(this,arguments);try{const d=new Date(at),h=ylHour(at);if(d.getMonth()===11&&d.getDate()===24&&h>=17&&h<21.5&&!S.trip){const k='xmaseve-'+d.getFullYear();if(!holDone(k+':lant'))L.push({p:'bookstore',s:null,at:[-30,2.9],walk:1,loop:'yllant',doing:'walking with the lanterns',tags:['people','cozy'],need:{social:30,fun:20},hw:2.2,xl:1,lines:['Walked up Main Street with the lanterns. Everybody was holding a little light, so I held my light too. (I am the light.)','Joined the lantern walk to the tall tree. Somebody small held my mitten the whole way and never looked up.']});
+  else if(!holDone(k+':sing'))L.push({p:'bookstore',s:null,at:[.2,3.9],face:{x:2.7,z:5.6},doing:'listening to the carol singers',tags:['music','people','cozy'],need:{social:25,fun:25},hw:2.2,xl:2,lines:['Listened to the carol singers under the tall tree. Basil conducts with one paw and his whole face. Honey sings the low part. I hummed. Nobody minded.']})}}catch(e){}return L}}
+{const f=finishAct;finishAct=function(){const a=G.act;try{if(a&&a.xl){const k='xmaseve-'+new Date().getFullYear()+(a.xl===1?':lant':':sing');holMark(k)}}catch(e){}return f.apply(this,arguments)}}
+// ---- YULE 5: the last hour of the year. People gather at the foot of the Needle and on the promenade, look up, count down from ten and wave ----
+const YLNY=[[3.4,-58.6],[4.8,-59.6],[6.4,-59.9],[8.0,-59.5],[9.3,-58.5],[5.6,-58.1,1],[7.3,-58.2],[2.2,-57.4,1],[-57.8,-9],[-57.7,-7.6],[-57.8,3.4],[-57.6,5.0],[-57.7,-12.2,1],[-57.8,14.2]];
+function ylNYE(){const PX=ylPX(),t=ylNow(),d=new Date(t),h=ylHour(t),on=d.getMonth()===11&&d.getDate()===31&&h>=23.33||d.getMonth()===0&&d.getDate()===1&&h<.34;if(!PX)return;const L=YLE.ny;
+ if(!on){if(YLE.nyk){YLE.nyk=0;for(const p of L)ylFree(p);L.length=0;if(PX.want)PX.want(0)}return}
+ const x=camS.mode==='walk'?YOU.x:camS.tx,z=camS.mode==='walk'?YOU.z:camS.tz,A=Math.hypot(x-6,z+60)<55?0:Math.hypot(x+57,z)<48?1:-1;if(IN.on||A<0){return}if(!YLE.nyk){YLE.nyk=1;YLE.nt=T;if(PX.want)PX.want(14)}
+ if(L.length&&YLE.nya!==A){for(const p of L)ylFree(p);L.length=0}YLE.nya=A;if(!L.length&&T-YLE.nt>2&&T>(YLE.nr||0)){YLE.nr=T+20;const Q=(A?YLNY.slice(8):YLNY.slice(0,8)),act=(p,dt)=>{const e=ylHour(ylNow()),mid=e<.34;PX.turn(p,p.yr,dt,4);p.lk=A?[-120,p.z]:[6,-72];p.eA=mid&&e<.03?'raise':null;if(mid&&e<.06){p.laugh=T+.4;if(e<.03&&Math.sin(T*3+p.ph)>.6)p.ps='hop';else p.ps=null}else p.ps=null;p.tilt=1},arm=(p,a,t)=>{if(p.eA){PX.ARMS.raise(p,a,t);a[0].rotation.x=-2.6+Math.sin(t*4+p.ph)*.1;a[0].rotation.z=-.2}};
+   for(const [X,Z,k] of Q){const p=ylCome(act,X,Z,A?-Math.PI/2:Math.atan2(6-X,-72-Z),k,arm);if(p){L.push(p);if(!k&&Math.random()<.4)ylLampOf(p)}}}
+ // ten, nine, eight: every number from somebody else
+ if(d.getMonth()===11&&d.getHours()===23&&d.getMinutes()===59&&d.getSeconds()>=50){const n=60-d.getSeconds();if(YLE.cd!==n&&L.length){YLE.cd=n;const V=L.filter(p=>p.on&&p.yh);if(V.length)try{PX.tell(V[n%V.length],n===1?'one!':['','one','two','three','four','five','six','seven','eight','nine','ten'][n]+(n<4?'!':'...'),.95)}catch(e){}}}
+ else if(d.getMonth()===0&&d.getMinutes()===0&&d.getSeconds()<20&&YLE.cd!==0&&L.length){YLE.cd=0;const V=L.filter(p=>p.on&&p.yh);if(V.length)try{PX.tell(PX.pk(V),'happy new year!!',4)}catch(e){}}}
+{let t=0,s=0;V21.tick.push(dt=>{if(YLE.off)return;try{if(YLE.song)ylSongTick();
+ // on Christmas morning a music box somewhere in the room plays one verse, very softly, once
+ else if(YLX.woke!=null&&!YLX.mus&&T-YLX.woke<120&&ylHome()&&audOn()){YLX.mus=1;if(ylSing('silent')){YLE.song.box=1;YLE.song.vol=()=>ylHome()?.13:0}}
+ if(YLE.kt&&YLE.K.length)YLE.kt(dt);if(YLE.walk)ylWalkTick(dt);if((s-=dt)<=0){s=1;const m=new Date(ylNow()).getMonth();if(m===11||m===0||YLE.keep||YLE.nyk){ylSecond3();ylNYE()}}}catch(e){if(YLE.err++<4)console.error('YULE eve',e)}})}
+// ---- YULE 4: the morning it is taken down, and the lines on the Today card (they go through the table of card `play` when it is there) ----
+{const f=ylSecond;ylSecond=function(){f();const t=Date.now(),x=XM(),md=ylMD(t);if(md===107&&ylHour(t)>=5&&!(x.o&YLB.down)){x.o|=YLB.down;save();if(!isNew&&T>12)toast('🎄 They took the lights and the tall tree down this morning. Main Street looks like it lost its hat')}}}
+{const go=(x,z)=>()=>f6Walk(x,z),L=[
+ {k:'yl:hang',when:t=>{const m=ylMD(t);return m>=1201&&m<=1204},e:'🎄',x:'Somebody hung lights over all of Main Street last night. It took one ladder and eleven opinions.',b:'go and look up',go:go(4,3.9)},
+ {k:'yl:sing',when:t=>ylMD(t)===1224&&ylHour(t)>=15&&ylHour(t)<21.2,e:'🎶',x:'They sing under the tall tree tonight, from five to half past nine. Every half hour the lanterns come up the road.',b:'walk to the tree',go:go(-.6,3.9)},
+ {k:'yl:down',when:t=>ylMD(t)===107,e:'🎄',x:'They took the lights on Main Street down this morning. Mocha said goodbye to every single bulb.',b:'go and look',go:go(4,3.9)}];let done=0;
+ V21.tick.push(()=>{if(done||T<1)return;done=1;try{V22DAY.push(...L)}catch(e){const f=f6Cands;f6Cands=function(now){const C=f.apply(this,arguments);try{for(const q of L)if(q.when(now)){C.push({k:q.k,sp:1,so:.9,e:q.e,x:q.x,b:q.b,go:q.go});break}}catch(x){}return C}}})}
+try{window.__yle=YLE;YLE.f={ylSing,ylWalk,ylListeners,ylKids,ylSecond3,ylNYE}}catch(e){}
+YLX.boot=+(performance.now()-YL_T0).toFixed(1);
