@@ -1,0 +1,2 @@
+[('''  <div class="set"><div>Camera follows behind you<small>Off: the view only turns when you turn it. On: while you walk straight ahead it slowly swings in behind him.</small></div><input type="checkbox" class="tog" data-t="camFollow" ${SET.camFollow?'checked':''}></div>''',
+'''  <div class="set"><div>The view follows me<small>While you walk, the picture turns the way you go. Off: it only turns when you turn it.</small></div><input type="checkbox" class="tog" data-t="eye" ${SET.eye!==false?'checked':''}></div>''')]

@@ -43,7 +43,8 @@ function ylKit(PX){if(YLE.kit===PX)return;YLE.kit=PX;const cl=(a,b,x)=>Math.max(
  if(!PX.hid)PX.hid=(x,z)=>IN.on||Math.hypot(x-camera.position.x,z-camera.position.z)>50||!(PX.seen&&PX.seen(x,z,1.7));
  if(!PX.holdBook)PX.holdBook=(p,b)=>{const y=p.q.c.y(1.72),R3=p.q.c.S.at(y);b.o.position.set(0,y-p.q.B.waist+.03,R3[3]+R3[1]+.2);b.o.rotation.x=.75};
  if(!PX.tell)PX.tell=(p,t,d)=>{try{kSay({obj:p.g,name:'',id:'px'},t,cl(1,6,d||3))}catch(e){}}}
-const ylPX=()=>{const PX=window.__PX;if(!PX||PX.on===0||!PX.ready||!PX.P||!PX.put)return null;ylKit(PX);return PX};
+// first the crowd finishes its own things (the tram needs its passengers), then we ask for people; 25 seconds at most
+const ylPX=()=>{const PX=window.__PX;if(!PX||PX.on===0||!PX.ready||!PX.P||!PX.put)return null;if(!PX.done){YLE.rd=YLE.rd||T;if(T-YLE.rd<25)return null}ylKit(PX);return PX};
 const ylFree=p=>{if(!p||!p.on)return;p.role=null;p.ps=null;p.sing=0;p.lk=null;p.laugh=0;p.st='idle';p.t=.5+Math.random()*5;p.life=0;p.poi=null};
 const ylHid=(x,z)=>{const c=camera.position,d=Math.hypot(x-c.x,z-c.z);if(d>58)return true;try{return window.__PX.hid(x,z)}catch(e){return d>50}};
 function ylNav(p,dt,v){const s=navStep(p.a,p.x,p.z,dt);if(!s||s.done)return true;if(s.hold)return false;const dx=s.x-p.x,dz=s.z-p.z,d=Math.hypot(dx,dz);if(d<.02)return false;const k=Math.min(d,v*dt);p.x+=dx/d*k;p.z+=dz/d*k;window.__PX.turn(p,Math.atan2(dx,dz),dt);return false}
