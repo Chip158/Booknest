@@ -1,0 +1,23 @@
+// ==== V22 MOCHA D ==== HE SEES YOU. You come round the corner after a while: he stops, one hop, and he rushes over and squishes into you. Then he goes on with what he was doing. A reflex, not a plan:
+// only where he floats for six seconds (G.x, G.z), never G.act, G.target or G.mode.
+const HG={ph:'',t:0,last:-1e9,w:0,bx:0,bz:0,md:'',n:0,err:'',cam:0};
+const HGL={see:['oh!! it\'s you!','{me}!!','you\'re here! you\'re here!'],hug:['*squish*','mmf. hello','you\'re so warm. how do you do that'],after:['okay. i\'m okay. hi','i saved you a spot. it was the whole street','i was just thinking about you. well. about soup. then you']};
+function hgCan(){return hhCan()&&!HH.on&&!HH.inv&&!G.biking&&!PU.on&&!V2D.on&&!IN.lock&&(G.mode==='travel'||G.mode==='idle'||G.mode==='activity'&&G.act&&!moS.on&&!G.act.walk)}
+function hgTick(dt,x0,z0){const d=hhD();if(!HG.ph){if(d<13&&d>2.6&&T-HG.last>(HG.gap||900)&&T>6&&hgCan()&&placeOf(YOU.x,YOU.z)===placeOf(G.x,G.z)){HG.last=T;HG.ph='see';HG.t=0;HG.bx=G.x;HG.bz=G.z;HG.md=G.mode;HG.n++;HG.sp=0;moV.sv+=2;say(pick(HGL.see).replace('{me}',hhName()),2);emote(mocha,'!',1.2);try{sfx('boo',{x:G.x,z:G.z,g:.35,k:1.3})}catch(e){}}else{if(d<10&&HG.n)HG.last=T;return}}
+  HG.t+=dt;const mvx=G.x-x0,mvz=G.z-z0;let nx=x0,nz=z0;const ux=(YOU.x-x0)/(d||1),uz=(YOU.z-z0)/(d||1);
+  if(HG.ph==='see'){if(HG.t>.75){HG.ph='run';HG.t=0}}
+  else if(HG.ph==='run'){HG.sp=Math.min(10,HG.sp+dt*26);const st=Math.min(HG.sp*dt,Math.max(0,d-.86));nx=x0+ux*st;nz=z0+uz*st;if(d<.92||HG.t>3||d>16){if(d<1.3){HG.ph='hug';HG.t=0;moV.sv-=3.2;emote(mocha,'heart',2.2);youExpr('happy',4);say(pick(HGL.hug),2.2);bondAdd('you',2,'hug');spark('youBack',.6);hgCam(1)}else{HG.ph='back';HG.t=0}}}
+  else if(HG.ph==='hug'){if(HG.t>3.2||YOU.moving>.1&&HG.t>.8){HG.ph='back';HG.t=0;hgCam(0);say(pick(HGL.after),3)}}
+  else if(HG.ph==='back'){if(HG.md==='activity'){const bx=HG.bx-x0,bz=HG.bz-z0,l=Math.hypot(bx,bz);const st=Math.min(l,5*dt*Math.min(1,Math.max(0,HG.t-1)*2));if(l>.05){nx=x0+bx/l*st;nz=z0+bz/l*st}else HG.ph=''}else if(HG.t>1.4){HG.ph='';G.navFor=null;HH.ask=-99;HH.act=null}if(HG.t>6)HG.ph=''}
+  const ax=nx-G.x,az=nz-G.z;G.x=nx;G.z=nz;G.vx=G.vz=0;TWD.t=0;if(HG.ph==='run'){G.vx=ux*HG.sp*.5;G.vz=uz*HG.sp*.5}mocha.position.x+=ax;mocha.position.z+=az;shadowBlob.position.x=G.x;shadowBlob.position.z=G.z;
+  const y=Math.atan2(YOU.x-G.x,YOU.z-G.z);if(HG.ph&&HG.ph!=='back'){HG.lk=(HG.lk==null?0:HG.lk)+(Math.atan2(Math.sin(y-G.yaw),Math.cos(y-G.yaw))-(HG.lk||0))*Math.min(1,dt*9);mocha.rotation.y+=HG.lk}else{HG.lk=(HG.lk||0)*Math.max(0,1-dt*4);mocha.rotation.y+=HG.lk}
+  if(HG.ph==='see'){const u=HG.t/.6;if(u<1)mocha.position.y+=4*.34*u*(1-u)}if(HG.ph==='run')body.rotation.x+=.16;if(HG.ph==='hug')body.rotation.x+=.13*Math.min(1,HG.t*4)}
+{const f=updateMocha;updateMocha=function(dt,t){const x=G.x,z=G.z,r=f.apply(this,arguments);try{hgTick(dt,x,z)}catch(e){if(!HG.err){HG.err=e.message;console.warn('V22 hug',e)}HG.ph=''}return r}}
+function hgCam(on){document.body.classList.toggle('hhon',!!on);if(!on){CAM.pop('hg');return}if(IN.on)return;const y=Math.atan2(YOU.x-G.x,YOU.z-G.z),a=y+Math.PI/2,b=y-Math.PI/2,df=q=>Math.abs(Math.atan2(Math.sin(q-camS.yaw),Math.cos(q-camS.yaw)));CAM.push('hg',{prio:2,target:null,tx:(YOU.x+G.x)/2,ty:navFloor(YOU.x,YOU.z)+1.05,tz:(YOU.z+G.z)/2,dist:innerHeight>innerWidth?4.4:4,pitch:.1,yaw:df(a)<df(b)?a:b,ease:3.4,range:[2.5,9],lock:true})}
+// he hugs back: both arms round the ghost
+{const f=hhVb;hhVb=function(q,i,x,z){if(HG.w>.02){const s=i?1:-1;return{T:[s*.36,1.0+.1*i,.62],p:[s*.9,-.35,-.1],f:[-s*.86,.05,.5],n:[-s*.35,.1,-.93]}}return f(q,i,x,z)}}
+{const f=hhMeet;hhMeet=function(dt){const r=f.apply(this,arguments);HG.w=clamp(HG.w+(HG.ph==='hug'?dt*5:-dt*4),0,1);if(HG.w>0){const q=hhHook();if(q&&!q.L.hg){q.L.hg=1;const a=q.L.after;q.L.after=function(u,d2,t){if(a)a(u,d2,t);if(HG.w>.02&&u===visitor.userData)for(const i of [0,1])u.arms[i].rotation.x+=.03*(i===HH.arm&&HH.w>.02?0:1)}}
+   if(HG.ph==='hug'){const y=Math.atan2(G.x-YOU.x,G.z-YOU.z);YOU.yaw+=Math.atan2(Math.sin(y-YOU.yaw),Math.cos(y-YOU.yaw))*Math.min(1,dt*10)}}return r}}
+{const f=hhLate;hhLate=function(dt){const r=f.apply(this,arguments);if(HG.w>0){mocha.updateMatrixWorld(true);const e=HG.w,fx=Math.sin(YOU.yaw),fz=Math.cos(YOU.yaw);for(let i=0;i<2;i++){const s=i?1:-1;/* his arm on that side goes round the friend's back */const yw=mocha.rotation.y;HH.V.set(G.x+Math.sin(yw)*.5+Math.cos(yw)*s*.42,mocha.position.y+.16,G.z+Math.cos(yw)*.5-Math.sin(yw)*s*.42);body.worldToLocal(HH.V);arms[i].position.lerp(HH.V,e)}}return r}}
+Object.assign(window.__mocha,{hg:()=>({ph:HG.ph,t:+HG.t.toFixed(1),w:+HG.w.toFixed(2),n:HG.n,err:HG.err}),hgGap:x=>HG.gap=x});
+// ==== V22 MOCHA D END ====

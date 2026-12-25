@@ -1,0 +1,59 @@
+// ==== V22 MOCHA B ==== THE SMALL DOOR AT NUMBER 13. In his living room there is a door exactly as tall as he is, with no handle, and next to it a board with pencil marks. You measure him; the dust falls off
+// and there are older marks under it, in four other hands: his own name. 1926, 1951, 1976, 2001. He only just moved in. The scene is one of HIS acts (fx 'measure', a weighted offer of localChoose); nothing here writes G.act, G.target or G.mode.
+const V2D={g:null,on:0,t:-1,i:0,k:[0,0,0,0,0],lit:0,tall:0,ox:0,wx:0,turn:0,w:0,pw:0,H:new THREE.Vector3(),q:null,dirty:1,at:[-2.6,-6.6],bx:-1.03,err:'',kn:0};
+const V2DM=[['Mocha','1926','"Segoe Script","Snell Roundhand","Brush Script MT",cursive',-.17,'#4a4440'],['MOCHA','1951','"Chalkboard SE","Comic Sans MS",cursive',.16,'#5a5048'],['on tiptoe!','1976','"Bradley Hand","Segoe Print",cursive',.32,'#3f4a44'],['mocha, again','2001','"Noteworthy","Comic Sans MS",cursive',-.33,'#584a3e'],['Mocha','2026','"Marker Felt","Comic Sans MS",cursive',0,'#26222e']];
+function drS(){let d=S.dr;if(!d||typeof d!=='object'||Array.isArray(d))d=S.dr={};d.y=Math.max(0,d.y|0);d.by=typeof d.by==='string'?d.by.slice(0,20):'';return d}
+function drDraw(){const c=V2D.cv,g=c.getContext('2d'),W=c.width,H=c.height;g.fillStyle='#eadfc6';g.fillRect(0,0,W,H);
+  let r=7;const R=()=>(r=(r*16807)%2147483647)/2147483647;for(let i=0;i<240;i++){g.fillStyle=`rgba(${R()<.5?'150,120,80':'255,250,235'},${.05+R()*.1})`;g.fillRect(R()*W,R()*H,2+R()*3,20+R()*160)}
+  g.fillStyle='rgba(122,88,54,.35)';for(let i=0;i<9;i++){g.beginPath();g.ellipse(R()<.5?R()*22:W-R()*22,R()*H,6+R()*12,8+R()*30,0,0,7);g.fill()}
+  // dust over the old marks, wiped away as they appear
+  const Y=y=>H-(y/V2D.bh)*H,base=V2D.top;for(let i=0;i<5;i++){const [n,y,f,o,col]=V2DM[i],a=V2D.k[i];if(a<=0)continue;const yy=Y(base+o),nm=i===4?n:n,yr=i===4?String(new Date().getFullYear()):y,by=i===4&&drS().by?'  '+drS().by:'';
+    g.save();g.globalAlpha=Math.min(1,a)*(i===4?1:.86);g.strokeStyle=col;g.fillStyle=col;g.lineWidth=5;g.lineCap='round';g.beginPath();g.moveTo(14,yy+R()*3);g.quadraticCurveTo(W*.4,yy-3,14+(W-30)*Math.min(1,a*1.2),yy+2);g.stroke();
+    g.font=`700 ${nm.length>9?33:46}px ${f}`;g.textBaseline='bottom';g.fillText(nm,14,yy-4);g.font=`700 ${nm.length>9?25:32}px ${f}`;g.textAlign='right';g.fillText(yr,W-10,yy-5);if(by){g.font=`600 24px ${f}`;g.fillText(by.trim(),W-12,yy+27)}g.restore()}
+  V2D.tx.needsUpdate=true}
+function drBuild(){const p=byId.home,fy=.65,G0=new THREE.Group();G0.name='drdoor';G0.position.set(V2D.at[0],fy,V2D.at[1]);V2D.q=new THREE.Vector3(p.x+V2D.at[0],fy,p.z+V2D.at[1]);const P=[],B=(c,x,y,z,sx,sy,sz,r)=>P.push({g:'b',c,p:[x,y,z],s:[sx,sy,sz],r:r||[0,0,0]});
+  const w=.56,h0=1.12;// the door: five old planks under a round top, two straps, a brass plate with a keyhole. No handle
+  for(let i=0;i<5;i++){const x=-w+w*.2+i*w*.4,top=h0+Math.sqrt(Math.max(.01,w*w-Math.pow(Math.abs(x)+.07,2)))*.98;B(i%2?'#3f6c63':'#457469',x,top/2+.03,.02,w*.4-.012,top,.07)}
+  for(const y of [.42,1.12]){B('#2c2a33',-.08,y,.065,.84,.07,.02);P.push({g:'s8',c:'#2c2a33',p:[.36,y,.07],s:[.05,.05,.02]})}
+  P.push({g:'cy:.075,.075,.03,16',c:'#d9ab4e',p:[.38,.78,.07],r:[1.57,0,0],s:[1,1,1.35]});P.push({g:'cy:.026,.026,.034,10',c:'#1c1720',p:[.38,.8,.072],r:[1.57,0,0]});B('#1c1720',.38,.755,.088,.018,.06,.004);
+  // the frame: two posts and nine wedges, honey wood, worn at the height of small hands
+  for(const s of [-1,1])B('#9a6a3f',s*(w+.07),h0/2,.03,.13,h0,.14);for(let i=0;i<9;i++){const a=(i+.5)/9*Math.PI;B(i%2?'#9a6a3f':'#a57447',Math.cos(a)*(w+.07),h0+Math.sin(a)*(w+.07),.03,.135,.235,.14,[0,0,a])}
+  B('#b98a58',0,.02,.1,1.34,.05,.34);P.push({g:'s8',c:'#8a5a34',p:[0,.048,.14],s:[.34,.006,.1]});
+  // the board with the marks, a nail and a pencil on a string
+  V2D.bh=2.34;B('#cdbb98',V2D.bx,V2D.bh/2,.0,.56,V2D.bh,.05);B('#8a6a48',V2D.bx,V2D.bh+.03,.02,.66,.07,.1);P.push({g:'c',c:'#5a4636',p:[V2D.bx-.33,1.62,.05],s:[.012,.09,.012],r:[1.57,0,0]});B('#efe6d2',V2D.bx-.33,1.36,.07,.008,.5,.008);P.push({g:'cy:.018,.018,.24,6',c:'#e0a03c',p:[V2D.bx-.33,1.0,.075]});P.push({g:'k',c:'#f0dcb8',p:[V2D.bx-.33,.86,.075],s:[.018,.05,.018],r:[3.14,0,0]});
+  const m=new THREE.Mesh(mergeParts(P,null),CHIBI_MAT);m.receiveShadow=true;m.castShadow=false;G0.add(m);
+  V2D.cv=document.createElement('canvas');V2D.cv.width=288;V2D.cv.height=1090;V2D.tx=new THREE.CanvasTexture(V2D.cv);V2D.tx.anisotropy=4;const bd=new THREE.Mesh(new THREE.PlaneGeometry(.54,V2D.bh-.02),new ToonM({map:V2D.tx}));bd.position.set(V2D.bx,V2D.bh/2,.028);G0.add(bd);
+  // the light: under the door and in the keyhole
+  const lm=new THREE.MeshBasicMaterial({color:'#ffd27e',transparent:true,opacity:0}),a=new THREE.Mesh(new THREE.PlaneGeometry(1.06,.055),lm);a.position.set(0,.075,.058);G0.add(a);const b=new THREE.Mesh(new THREE.CircleGeometry(.03,10),lm);b.position.set(.38,.8,.095);G0.add(b);
+  V2D.gl=glow('#ffc070',2.4,0,false);V2D.gl.position.set(0,.12,.35);G0.add(V2D.gl);V2D.g2=glow('#ffe0a0',.5,0,false);V2D.g2.position.set(.38,.8,.16);G0.add(V2D.g2);V2D.lm=lm;
+  V2D.g=G0;p.obj.add(G0);V2D.top=(.24+.5*growScale())+(V2D.th||.93)*growScale();V2D.k=[0,1,2,3].map(i=>drS().y>i+1?1:0).concat(drS().y>0?1:0);drDraw()}
+// his own idea, now and then, when you are in his house (a weight, never an order)
+function drCand(at){if(!mochaHome()||Math.abs(at-Date.now())>6e4||drS().y>0||V2D.on)return null;const p=byId.home,here=camS.mode==='walk'&&inHome(YOU.x,YOU.z);return{p:'home',at:[p.x+V2D.at[0]+V2D.bx,p.z+V2D.at[1]+.72],doing:'measuring himself against the wall',tags:['cozy','people'],need:{fun:20,curious:20},fx:'measure',hw:here?5:0,face:{x:p.x+V2D.at[0]+V2D.bx,z:p.z+V2D.at[1]+8}}}
+{const f=musCands;musCands=function(at){const r=f.apply(this,arguments);let c=null;try{c=drCand(at)}catch(e){}return c?(r||[]).concat([c]):r}}
+const drYou=()=>camS.mode==='walk'&&inHome(YOU.x,YOU.z)&&hhD()<7;
+const V2DQ=[[.3,()=>{say('will you measure me? everybody should be measured once a year',4.2);drCam(1)}],[3.6,()=>{V2D.tw=1;say('this is just how tall i am. i\'m not floating',3.2)}],[6.6,()=>{V2D.tw=0;say('…a bit',1.8)}],[8.2,()=>{V2D.pw=1}],[9.0,()=>{drS().by=drYou()?String((S.you&&S.you.name)||'').slice(0,12):'';V2D.gk=[4,1.1];say('that tickles',1.8);try{sfx('scratch',{g:.4})}catch(e){}}],[10.8,()=>{V2D.pw=0;V2D.wx=-1.25;V2D.wt=1;say('it\'s official! i am one mocha tall',3)}],
+ [13.4,()=>{drCam(2);V2D.wx=-.98}],[14.2,()=>{V2D.gk=[3,1.6];drPuff();say('oh. there\'s something under the dust',3)}],[16.4,()=>{V2D.gk=[2,1.6];drPuff()}],[18.2,()=>{V2D.gk=[1,1.6];drPuff()}],[20,()=>{V2D.gk=[0,1.8];drPuff()}],[21.2,()=>say('2001. 1976. 1951. 1926…',3.2)],[24.8,()=>{moV.sv-=1.4;say('that\'s my name',3)}],[28.2,()=>say('but i only just moved in',3.4)],
+ [31.2,()=>{drCam(3);V2D.wx=-.55}],[32.4,()=>{V2D.lg=1;V2D.wt=.2;drKnock();emote(mocha,'!',1.4)}],[33.8,()=>{drKnock()}],[34.6,()=>{say('…did you hear that?',3.4);V2D.wt=.25;youExpr('star',3)}],[39.5,()=>{drS().y=5;V2D.wx=0;addEntry('Mystery',`There is a small door in my living room, exactly my size, with no handle. Next to it ${hhName()} measured me for the first time. Under the dust were four older marks. All of them say Mocha. I have only just moved in.`,"Mocha's House",Date.now(),true);drCam(0)}],[41,()=>{V2D.t=-1;V2D.on=0;V2D.wt=0;try{save()}catch(e){}}]];
+function drKnock(){V2D.kn=.5;try{sfx('knock',{x:V2D.q.x,z:V2D.q.z,g:.5});DOOREV.emit('knock',{pid:'home',x:V2D.q.x,z:V2D.q.z,style:'wood'})}catch(e){}}
+function drPuff(){const q=V2D.q;for(let i=0;i<7;i++)setTimeout(()=>{try{moWisp(q.x+V2D.bx+rand(-.25,.25),q.y+V2D.top+rand(-.2,.2),q.z+.15,.8)}catch(e){}},i*50)}
+function drCam(n){document.body.classList.toggle('hhon',!!n);if(!n){CAM.pop('dr');return}const q=V2D.q,por=innerHeight>innerWidth,S=[[q.x-.42,1.12,5.3,.07,.04],[q.x+V2D.bx-.02,1.62,2.75,.02,.16],[q.x-.05,1.0,4.7,.08,-.1]][n-1];CAM.push('dr',{prio:4,target:null,tx:S[0],ty:q.y+S[1],tz:q.z+.1,dist:S[2]*(por?1:.85),pitch:S[3],yaw:S[4],ease:1.9,range:[1.6,8],lock:true})}
+function drTick(dt){if(!V2D.g){if(T<2)return;drBuild()}const home=IN.on?IN.pid==='home':inHome(camera.position.x,camera.position.z);const near=Math.hypot(camera.position.x-V2D.q.x,camera.position.z-V2D.q.z)<26&&(home||inHome(YOU.x,YOU.z)||!!(G.act&&G.act.fx==='measure'));V2D.g.visible=near;
+  const a=G.act,act=!!(a&&a.fx==='measure'&&G.mode==='activity');if(act&&!V2D.on&&drS().y===0){V2D.on=1;V2D.t=0;V2D.i=0;V2D.wx=0;V2D.ox=0}
+  if(V2D.on){if(!act&&V2D.t<39){V2D.on=0;V2D.t=-1;V2D.wx=0;V2D.wt=0;V2D.pw=0;V2D.tw=0;drCam(0)}else{V2D.t+=dt;G.timer=Math.max(G.timer,2);while(V2D.i<V2DQ.length&&V2D.t>=V2DQ[V2D.i][0]){try{V2DQ[V2D.i][1]()}catch(e){V2D.err=e.message}V2D.i++}}}
+  if(V2D.gk){const [i,d]=V2D.gk;V2D.k[i]=Math.min(1,V2D.k[i]+dt/d);drDraw();if(V2D.k[i]>=1)V2D.gk=null}
+  const want=V2D.lg||drS().y>0&&nightAmt>.4?1:0;V2D.lit+=(want-V2D.lit)*Math.min(1,dt*1.6);V2D.kn=Math.max(0,V2D.kn-dt);const br=V2D.lit*(.86+.1*Math.sin(T*1.7)+.05*Math.sin(T*4.3));V2D.lm.opacity=br;V2D.gl.material.opacity=br*.5;V2D.g2.material.opacity=br*.8;V2D.g.children[0].position.z=V2D.kn>0?Math.sin(V2D.kn*60)*.006:0;
+  // his body: tall while you look, honest a moment later; then he floats aside and turns to the board
+  V2D.tall+=((V2D.tw?1:0)-V2D.tall)*Math.min(1,dt*5);V2D.ox+=(V2D.wx-V2D.ox)*Math.min(1,dt*2.6);if(V2D.on||Math.abs(V2D.ox)>.01||V2D.tall>.01){mocha.position.y+=.26*V2D.tall;mocha.position.x+=V2D.ox;body.scale.y*=1+.07*V2D.tall;body.scale.x*=1-.03*V2D.tall;
+    V2D.trn=(V2D.trn||0)+((V2D.wt?V2D.wt===1?1.9:V2D.wt*8:0)-(V2D.trn||0))*Math.min(1,dt*3);mocha.rotation.y+=V2D.trn}
+  V2D.w=clamp(V2D.w+(V2D.pw&&drYou()?dt*3:-dt*3),0,1)}
+{const f=updateMocha;updateMocha=function(dt,t){const r=f.apply(this,arguments);try{drTick(dt)}catch(e){if(!V2D.err){V2D.err=e.message;console.warn('V22 door',e)}}return r}}
+// the guy: stands on the other side of the board while it lasts (he walks there by himself if you do nothing)
+{const f=flEase;flEase=function(sat,dt){if(V2D.on&&!HH.on&&!sat&&dt>0&&drYou()&&V2D.t<39){const q=V2D.q,tx=q.x+(V2D.t>30?1.22:V2D.bx+1.12),tz=q.z+(V2D.t>30?1.1:.9),dx=tx-YOU.x,dz=tz-YOU.z,d=Math.hypot(dx,dz);if(d>.12)flGo(dx/d,dz/d,Math.min(4,d*3),dt,1);else{YOU.moving=0;F2W.vx=F2W.vz=0;const a=Math.atan2(q.x+(V2D.t>31?0:V2D.bx)-YOU.x,q.z+.1-YOU.z);YOU.yaw+=Math.atan2(Math.sin(a-YOU.yaw),Math.cos(a-YOU.yaw))*Math.min(1,dt*4)}return}return f.apply(this,arguments)}}
+{const f=hhMeet;hhMeet=function(dt){const r=f.apply(this,arguments);HH.pen=0;if(V2D.w>0&&!HH.on){HH.pen=1;HH.w=V2D.w;const q=V2D.q,X=q.x+V2D.bx+.3-YOU.x,Y=q.y+V2D.top+.02-visitor.position.y,Z=q.z+.22-YOU.z,c=Math.cos(YOU.yaw),s=Math.sin(YOU.yaw);HH.arm=(X*c-Z*s)>=0?1:0;HH.T.set(X*c-Z*s,Y,X*s+Z*c);hhHook()}return r}}
+{const f=hhLate;hhLate=function(dt){if(HH.pen){const w=HH.w;HH.w=0;try{return f.apply(this,arguments)}finally{HH.w=w}}return f.apply(this,arguments)}}
+{const f=v2Threads;v2Threads=function(){return V2D.on?[]:f.apply(this,arguments)}}
+{const f=f1Tell;f1Tell=function(){return V2D.on?'':f.apply(this,arguments)}}
+{const f=say;say=function(t,d,k){if(V2D.on&&(k||t==='oop!'))return;return f.apply(this,arguments)}}
+V21.act.push({id:'drmark',in:'home',near:(x,z)=>{if(V2D.on||!V2D.g||HH.on)return 0;const d=Math.hypot(x-V2D.q.x+.4,z-V2D.q.z);return d<2.1?d+.05:0},label:()=>drS().y?'Knock on the small door':'Look at the small door',run:()=>{if(!drS().y){say(hhD()<7&&!G.sleep?'that? it came with the house. it doesn\'t open':'…',3);p21Card('A small door','No handle. No key. About as tall as Mocha.');return}drKnock();setTimeout(()=>{drKnock();p21Card('Tok. Tok.','Somebody knocked back, very politely.')},1500)}});
+Object.assign(window.__mocha,{dr:()=>({on:V2D.on,t:+V2D.t.toFixed(1),y:drS().y,k:V2D.k.map(x=>+x.toFixed(2)),lit:+V2D.lit.toFixed(2),err:V2D.err,vis:!!(V2D.g&&V2D.g.visible)})});
+// ==== V22 MOCHA B END ====

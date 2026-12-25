@@ -1,0 +1,1 @@
+try{void HH}catch(e){window.HH={stub:1,on:0,w:0,uw:0,talk:9,T:new THREE.Vector3(),H:new THREE.Vector3(),V:new THREE.Vector3()};window.hhMeet=window.hhLate=function(){};window.hhHook=()=>null;window.hhD=()=>Math.hypot(YOU.x-G.x,YOU.z-G.z);window.hhName=()=>(S.you&&S.you.name)||'my friend';window.hhPl=id=>(byId[id]&&byId[id].name)||'over there'}
