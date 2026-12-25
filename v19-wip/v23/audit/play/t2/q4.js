@@ -1,0 +1,1 @@
+log(await ev(`[IN.on,SNW.nb(),SNW.men.length,SNW.err,[[-52,9],[-43,8.4],[-15,24.5],[138,29.5],[30.5,8.6],[13,49.6],[3,-61]].map(([x,z])=>[youFree(x,z),COL.hit(x,z,.3),nearRoad(x,z,5.8),walkable(x,z)])]`));

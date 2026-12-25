@@ -1,0 +1,4 @@
+fog [{"n":31,"t0":9345,"t1":9347,"ac":"running"},832]
+town {"gone":33397,"longest":1522,"over200":40}
+{"ac":"running","on":true,"n":{"bab:silent":1,"tinkEv":24,"tink":24,"far":4,"played":4,"p:tink":2,"door:close":2,"close":2,"limited":6,"mhum":1,"p:mhum":1,"boo":1,"p:boo":1,"babOk":2},"err":0,"s2":null,"b":21728,"s":25565}
+errs 0 

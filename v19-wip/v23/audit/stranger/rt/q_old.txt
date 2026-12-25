@@ -1,0 +1,33 @@
+errs 0 
+open nger/s2/test 2027-01-10T18:30:00 7.7s
+cost postcard 188/198 prog 81
+["",1,2,"lmpw",42.1,62.1]
+ui: 🚶 [60,740,44,44] | you're here! i didn't touch it [175,282,205,32] | 2 [360,774,22,22] | Light the first lamp [96,656,196,50]
+tap Light the first lamp 195,681,196,50
+tap true
+cost t0.1 82/108 prog 81
+cost t2.5 99/110 prog 81
+cost t4.9 248/245 prog 81
+cost t7.3 284/278 prog 81
+cost t9.7 217/197 prog 81
+cost t12.1 144/146 prog 81
+cost t14.5 121/143 prog 81
+cost t17.0 115/147 prog 81
+cost t19.5 109/131 prog 81
+cost t22.0 140/164 prog 81
+[0,22.433299999999864,"",469,22]
+ui: 🚶 [60,740,44,44] | same time tomorrow? [141,374,166,32] | 2 [360,774,22,22] | 📬 [168,707,20,20] | Your mailbox [194,702,93,26]
+    35.0 | ~thought | boo-doo-doo ♪
+    35.6 | MOCHA | someone moved into the log cabin across the street ✨ the windows are all warm
+    43.3 | MOCHA | (reads the mailbox) Sam… so THAT'S his name!
+    44.3 | MOCHA | you're here! you're here!
+    48.6 | MOCHA | *squish* …one more second
+    56.1 | MOCHA | right. where was i. oh yes. here. with you
+    63.9 | MOCHA | the other day, i checked my mailbox and found a package from Mom and Dad! ✨
+    64.1 | MOCHA | you're here! i didn't touch it
+    83.3 | ~thought | a bus shelter is just a very small house
+    104.4 | MOCHA | i got back from Tacoma! i brought home a tiny blown-glass marble for my treasure shelf. ✨ …and 6 more things!
+    134.5 | MOCHA | same time tomorrow?
+[[22,20270110],"We lit the first lamp. The whole town answered. There are 22 lights across the water now. I said goodnight to each of them.","",null,null]
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v23/audit/stranger/rt/p/f2_sheet4.jpg 16
+(141.7s)

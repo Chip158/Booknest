@@ -1,0 +1,2 @@
+const q=()=>ev(`[SNW.cur&&[SNW.cur.id,SNW.cur.nw,SNW.cur.r],STICK.id,YOU.moving,SNW.sc_,YOU.x,YOU.z,SNW.L.map(b=>[+b.x.toFixed(1),+b.z.toFixed(1),+b.r.toFixed(2)]),V21.act.find(a=>a.id==='snwscoop').near(YOU.x,YOU.z)]`);log(await q());await sim(1);log(await q());
+await walkTo(108,44,{max:5});log(await q());await sim(.6);log(await q());await walkTo(104,41,{max:5});log(await q());await sim(2);log(await q());

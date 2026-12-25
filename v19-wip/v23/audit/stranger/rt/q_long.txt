@@ -1,0 +1,7 @@
+errs 0 
+open nger/s2/test 2027-01-12T19:30:00 3.4s
+before {"a":158.29,"n":405,"l":27,"po":1,"mv":0,"on":0,"em":false,"op":0.67,"nd":[2,1],"err":"","cam":[],"cls":"flcalm v22c v22g walk"}
+after {"a":54.22,"n":417,"l":28,"po":1,"mv":0,"on":0,"em":false,"op":0.67,"nd":[3,20270112],"err":"","cam":[],"cls":"flcalm v22c v22g walk"}
+again {"a":158.93,"n":405,"l":28,"po":1,"mv":0,"on":0,"em":false,"op":0.67,"nd":[3,20270112],"err":"","cam":["lmparr"],"cls":"flcalm v22c v22g walk krcine"} [0,1,[3,20270112]]
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v23/audit/stranger/rt/p/bk_sheet2.jpg 2
+(105.2s)

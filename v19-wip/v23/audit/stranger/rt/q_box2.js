@@ -1,0 +1,3 @@
+K.tag='by';K.keep=1;await K.open({dir:'s2',prof:'by',fresh:1,date:'2026-12-28',hour:10.5});await K.until(`BOOT.shown?1:0`,40);await ev(`KR.busy=()=>true;1`);await K.until(`__LMP.arr>1?1:0`,40);
+await ev(`YOU.x=40;YOU.z=67;camS.yaw=CTL.h=0;1`);await K.W(1500);let ok=false;for(let i=0;i<8&&!ok;i++){ok=Array.isArray(await K.find('Go in'));if(ok)await K.tap('Go in',1);else{await K.drag(300,450,190,450,300);await K.W(500)}}
+await K.until(`IN.on?1:0`,12);await K.W(6500);await K.shot();log(await ev(`JSON.stringify([IN.on,IN.pid,IN.ph,S.you.store,S.you.bx1,(S.you.store||'').split(';').map(c=>CAT.by[c.split('.')[0]]&&CAT.by[c.split('.')[0]].name)])`));await K.tap('Decorate',5);await K.W(4500);await K.shot();await K.ui();await K.said();K.sheet(3);

@@ -1,0 +1,36 @@
+150|fog.txt|PIC=last.jpg node startfog.js /tmp/claude-0/s/506499491324/scratchpad/v23/audit/engine/b5/test /tmp/claude-0/s/506499491324/scratchpad/v23/audit/engine/pic/fog 4
+160|boot.txt|H=17.5 D=2026-12-24 node one.js boot.js /tmp/claude-0/s/506499491324/scratchpad/v23/test old 4 2 1 1 1
+160|boot.txt|H=17.5 D=2026-12-24 node one.js boot.js /tmp/claude-0/s/506499491324/scratchpad/v23/audit/engine/b5/test new 4 2 1 1 1
+200|boot.txt|H=17.5 D=2026-12-24 node one.js boot.js /tmp/claude-0/s/506499491324/scratchpad/v23/test old 6 2 1 1 1
+120|stops-old.txt|node one.js stops.js /tmp/claude-0/s/506499491324/scratchpad/v23/test 17.5 2026-12-24 22
+120|stops-new.txt|node one.js stops.js /tmp/claude-0/s/506499491324/scratchpad/v23/audit/engine/b6/test 17.5 2026-12-24 22
+280|bpair.txt|node bpair.js /tmp/claude-0/s/506499491324/scratchpad/v23/test /tmp/claude-0/s/506499491324/scratchpad/v23/audit/engine/b6/test 4 3
+280|bpair.txt|node bpair.js /tmp/claude-0/s/506499491324/scratchpad/v23/test /tmp/claude-0/s/506499491324/scratchpad/v23/audit/engine/b6/test 1 4
+150|grid.txt|node grid.js /tmp/claude-0/s/506499491324/scratchpad/v23/test /tmp/claude-0/s/506499491324/scratchpad/v23/audit/engine/b7/test
+120|snd-a3.log|node snd.js /tmp/claude-0/s/506499491324/scratchpad/v23/test /tmp/claude-0/s/506499491324/scratchpad/v23/audit/engine/snd/a 26 carol
+300|snd-c3.log|node snd.js /tmp/claude-0/s/506499491324/scratchpad/v23/audit/engine/b7/test /tmp/claude-0/s/506499491324/scratchpad/v23/audit/engine/snd/c 26 carol,water,night_july,home
+100|pop.txt|node pop.js /tmp/claude-0/s/506499491324/scratchpad/v23/test
+100|pop.txt|node pop.js /tmp/claude-0/s/506499491324/scratchpad/v23/audit/engine/b7/test
+260|start.txt|node start.js /tmp/claude-0/s/506499491324/scratchpad/v23/audit/engine/b7/pack "2026-12-24 19 1 eve;2027-01-12 16.2 1 rain;2026-10-20 11 0 new"
+400|snd-c4.log|node snd.js /tmp/claude-0/s/506499491324/scratchpad/v23/audit/engine/b7/test /tmp/claude-0/s/506499491324/scratchpad/v23/audit/engine/snd/d 26 main_day,main_eve,rain,cafe,square,hum,away
+560|snd-d.log|node snd.js /tmp/claude-0/s/506499491324/scratchpad/v23/audit/engine/b8/test /tmp/claude-0/s/506499491324/scratchpad/v23/audit/engine/snd/d 26 main_day,main_eve,rain,cafe,square,water,home,night_july,hum,carol
+150|live.txt|node live.js /tmp/claude-0/s/506499491324/scratchpad/v23/audit/engine/b9/test
+100|snd-e.log|node snd.js /tmp/claude-0/s/506499491324/scratchpad/v23/test /tmp/claude-0/s/506499491324/scratchpad/v23/audit/engine/snd/tmp 26 rain
+100|snd-e.log|node snd.js /tmp/claude-0/s/506499491324/scratchpad/v23/audit/engine/b9/test /tmp/claude-0/s/506499491324/scratchpad/v23/audit/engine/snd/tmp 26 rain
+150|fog2.txt|PIC=last.jpg node startfog.js /tmp/claude-0/s/506499491324/scratchpad/v23/audit/engine/b10/test /tmp/claude-0/s/506499491324/scratchpad/v23/audit/engine/pic/fogR 1 real
+150|fog2.txt|NEW=1 node startfog.js /tmp/claude-0/s/506499491324/scratchpad/v23/audit/engine/b10/test /tmp/claude-0/s/506499491324/scratchpad/v23/audit/engine/pic/fogN 1 real
+150|live2.txt|node live.js /tmp/claude-0/s/506499491324/scratchpad/v23/audit/engine/b10/test
+100|stops-snd.txt|node one.js stops.js /tmp/claude-0/s/506499491324/scratchpad/v23/audit/engine/b10/test 16.2 2027-01-12 14 'audGesture();1'
+420|mem.txt|node mem.js /tmp/claude-0/s/506499491324/scratchpad/v23/audit/engine/b10/test 25
+80|tex.txt|node tex.js /tmp/claude-0/s/506499491324/scratchpad/v23/test 16
+80|tex.txt|node tex.js /tmp/claude-0/s/506499491324/scratchpad/v23/audit/engine/b11/test 16
+80|tex.txt|node tex.js /tmp/claude-0/s/506499491324/scratchpad/v23/test 16
+80|tex.txt|node tex.js /tmp/claude-0/s/506499491324/scratchpad/v23/audit/engine/b11/test 16
+120|snd-h.log|node snd.js /tmp/claude-0/s/506499491324/scratchpad/v23/audit/engine/b11/test /tmp/claude-0/s/506499491324/scratchpad/v23/audit/engine/snd/d 24 hum
+60|bodies3.txt|node bodies.js /tmp/claude-0/s/506499491324/scratchpad/v23/audit/engine/b11/test
+120|live3.txt|node live.js /tmp/claude-0/s/506499491324/scratchpad/v23/audit/engine/b11/test
+200|start3.txt|node start.js /tmp/claude-0/s/506499491324/scratchpad/v23/audit/engine/b11/pack '2026-12-24 19 1 eve;2026-10-20 11 0 new'
+80|tex.txt|node tex.js /tmp/claude-0/s/506499491324/scratchpad/v23/test 5
+80|tex.txt|node tex.js /tmp/claude-0/s/506499491324/scratchpad/v23/audit/engine/b11/test 5
+80|tex.txt|node tex.js /tmp/claude-0/s/506499491324/scratchpad/v23/test 5
+80|tex.txt|node tex.js /tmp/claude-0/s/506499491324/scratchpad/v23/audit/engine/b11/test 5

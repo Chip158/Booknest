@@ -1,0 +1,1 @@
+try{KR.metNow()}catch(e){};window.zHC=hhCan;try{HG.last=1e9;hhCan=()=>false}catch(e){};try{KR.metNow();KR.S().fl|=64;KR.start=()=>null;KR.on&&KR.stop('left')}catch(e){};try{TK.open&&talkClose(true)}catch(e){};try{POP.busy=0}catch(e){};F6.on&&f6Close();1

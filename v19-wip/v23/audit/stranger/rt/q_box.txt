@@ -1,0 +1,25 @@
+errs 0 
+open nger/s2/test 2026-12-28T10:30:00 2.9s
+[0,null,"idle","",null,[["wp","fl","it"]]]
+NO BUTTON Decorate 
+ui: 🚶 [60,740,44,44] | 🚪 [219,783,20,20] | Go in [245,780,36,24] | 🪧 [57,432,22,21]
+    3.3 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    3.6 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    3.9 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    4.1 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    4.4 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    4.7 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    4.9 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    5.2 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    5.4 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    5.7 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    6.4 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    6.8 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    7.3 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    10.4 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    11.5 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    17.1 | ~thought | boo-doo-doo ♪
+    29.6 | ~thought | all still here
+    29.6 | MOCHA | hi! i'm mocha. i just moved in, across from you
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v23/audit/stranger/rt/p/bx_sheet7.jpg 3
+(52.1s)

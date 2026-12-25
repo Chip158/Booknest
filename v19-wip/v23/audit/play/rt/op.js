@@ -1,0 +1,1 @@
+const opn=async(h=13.2,date='2026-12-26',o={})=>{await K.open(Object.assign({dir:'mine',date,hour:h,save:K.load(K.S14),prof:'s',fresh:1,wait:4500},o));await K.free();await ev("krlCoal=()=>0;window.zz=setInterval(()=>{EYE.rest.idle=0;f6Due=()=>false},300);1")};

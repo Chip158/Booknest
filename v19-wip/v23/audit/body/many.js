@@ -1,0 +1,3 @@
+// many people, a few habits, 4 pictures each: does it hold for every build?
+const {film,mk,pic}=require('./ras2.js');const ids=process.argv[2].split(','),L=process.argv[3].split(',');
+film(__dirname+'/f/'+process.argv[4]+'.png',{ids,n:L.length*2,k:30,cw:Math.round(95*ids.length),ch:210,cols:2,w:1.02*ids.length,at:[0,1.22,0],yaw:0,pi:.06,pre:10,fn:(q,t,G)=>{G.forEach((g,i)=>{g.position.x=(i-(ids.length-1)/2)*1.02;g.rotation.y=.3});if(q>=0&&q%60===0)for(const g of G){const a=g.userData.al,h=L[q/60];if(a){a.hb='';a.r=BDY_.do(g,h)}}if(q>=0&&q%60===58)console.log(L[(q/60)|0],G.map(g=>g.userData.al.hb||'-').join(' '))}});

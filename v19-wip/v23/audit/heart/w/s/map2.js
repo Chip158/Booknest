@@ -1,0 +1,11 @@
+await load({hour:19.2,date:'2027-01-07',save:'s14',dsf:2,wait:4000});
+await ev('window.__PX&&window.__PX.rush();1');await sim(2);
+log(await ev(`JSON.stringify(LAMPS.pts.map((l,i)=>[i,+l[0].toFixed(1),+l[1].toFixed(1)]).filter(l=>l[1]>-20&&l[1]<80&&l[2]>44&&l[2]<74))`));
+log(await ev(`JSON.stringify([KR.on,G.mode,WEATHER.kind,S.kr&&Object.keys(S.kr),SEATS.filter(s=>s.z>44&&s.z<72&&s.x>-10&&s.x<70).map(s=>[s.id,s.p,s.tag||'',+s.x.toFixed(1),+s.z.toFixed(1)])])`));
+log(await ev(`JSON.stringify(DOORS.filter(d=>/home|cabin|neighbor/.test(d.pid)).map(d=>[d.pid,d.kind||'',d.back||0,d.wx,d.wz,d.nx,d.nz]))`));
+await go(40.5,66,0);await sim(1.5);await shot('n1');
+await go(45,53.5,3.14);await sim(1.5);await shot('n2');
+await go(26,58,-1.57);await sim(1.5);await shot('n3');
+await go(26,58,1.57);await sim(1.5);await shot('n4');
+await go(-3,60,.8);await sim(1.5);await shot('n5');
+await go(12,58,0);await sim(1.5);await shot('n6');

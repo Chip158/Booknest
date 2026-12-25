@@ -1,0 +1,12 @@
+minute 0.0 script MB 193.1 [131,40,79,0,0]
+minute 2.5 script MB 247.3 [997,143,80,0,0]
+minute 5.0 script MB 248.8 [999,145,80,0,0]
+minute 7.5 script MB 249.4 [999,145,80,0,0]
+minute 10.0 script MB 250.0 [1002,145,80,0,0]
+minute 12.5 script MB 250.7 [1008,145,80,0,0]
+minute 15.0 script MB 250.5 [1010,146,80,0,0]
+minute 17.5 script MB 251.4 [1011,147,80,0,0]
+minute 20.0 script MB 251.7 [1028,147,80,0,0]
+minute 22.5 script MB 251.8 [1048,149,80,0,0]
+minute 25.0 script MB 251.9 [1048,149,80,0,0]
+errs 0 

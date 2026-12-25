@@ -1,0 +1,2 @@
+300|start-final.txt|node start.js /tmp/claude-0/s/506499491324/scratchpad/v23/audit/engine/final/pack '2026-12-24 19 1 eve;2027-01-12 16.2 1 rain;2026-10-20 11 0 new;2026-07-20 15 1 july'
+200|snd-f.log|node snd.js /tmp/claude-0/s/506499491324/scratchpad/v23/audit/engine/final/test /tmp/claude-0/s/506499491324/scratchpad/v23/audit/engine/snd/f 26 night_july,carol

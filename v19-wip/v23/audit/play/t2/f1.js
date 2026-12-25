@@ -1,0 +1,3 @@
+await load({hour:16.4,date:'2027-01-05'});await ev('IN.on?(IN.lock=0,inStart(null,"you",null,"out",{fade:false}),0):1');await sim(1);await ev('S.trip=null;G.mode="idle";krlCoal=()=>0;S.you.gear|=1;1');
+log(await ev(`JSON.stringify(PIERS.map(p=>p.map(v=>+(+v).toFixed(1))))`));log(await ev(`JSON.stringify([TSP.pier2,TSP.pier,TSP.pier1])`));
+const spots=JSON.parse(await ev(`(()=>{const o=[];for(let x=-100;x<-55;x+=1)for(let z=-80;z<60;z+=2){if(!youFree(x,z)||walkable(x-1.5,z)===true&&walkable(x-3,z)===true)continue;if(walkable(x-3,z)||walkable(x-8,z)||walkable(x-6,z+2)||walkable(x-6,z-2))continue;o.push([x,z])}return o})()`));log(spots.length,JSON.stringify(spots.slice(0,40)));

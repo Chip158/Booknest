@@ -1,0 +1,26 @@
+errs 0 
+open pad/v23/test 2026-12-25T18:48:00 5.1s
+ui: 
+{"clk":"18:48:35","you":[41.5,73.9],"mode":"walk","in":"cabin","kr":null,"krd":18.1,"mo":["bringing you a present","travel",40.5,68.9],"tk":false,"f6":false,"vy":"tour","xc":"door","hg":"","hh":0,"cam":"xmc","lv":0}
+ui: Mocha [59,19,138,18] | 💭 waiting by your tree [59,37,138,31] | 🎄 ☁️ 6:48 PM [224,25,99,18] | 🚶 [60,740,44,44] | 2 [360,774,22,22]
+ui: 🚶 [60,740,44,44] | Rain City Records [110,20,169,25] | open till 8pm [154,47,81,16] | 2 [360,774,22,22]
+ui: 🚶 [60,740,44,44] | one for me, one for the snowman [149,316,232,50] | 2 [360,774,22,22]
+ui: 🚶 [60,740,44,44] | 2 [360,774,22,22] | 🪑 [320,710,20,20] | Sit [346,707,19,24]
+ui: 🚶 [60,740,44,44] | 2 [360,774,22,22] | 🎣 [164,733,20,20] | Gus's rod · 8 🪙 [190,729,111,26]
+ui: 🚶 [60,740,44,44] | 2 [360,774,22,22]
+{"clk":"18:50:03","you":[84.1,7],"mode":"walk","in":0,"kr":null,"krd":64,"mo":["trying the claw machine","travel",-38.4,3.9],"tk":false,"f6":false,"vy":0,"xc":"","hg":"","hh":0,"cam":null,"lv":0}
+    14.8 | toast | 🎄 Christmas evening. The fire is going, and nobody opened anything without you
+    17.6 | ~thought | boo-doo-doo ♪
+    18.0 | MOCHA | someone moved into the log cabin across the street ✨ the windows are all warm
+    25.5 | MOCHA | (reads the mailbox) Sam… so THAT'S his name!
+    27.4 | MOCHA | *knock knock*
+    27.4 | toast | 👻 Mocha is at your door!
+    32.3 | MOCHA | hiii! ooh, let me see everything
+    33.5 | MOCHA | merry christmas sam!! can i come in? i have a thing. it's long. don't guess
+    39.4 | MOCHA | open it. open it. i'm not looking. i'm looking
+    50.2 | MOCHA | this is my spot now. I've decided. (the window nook)
+    74.0 | toast | 📌 Mocha pinned a note to your fridge
+    79.7 | basil | one for me, one for the snowman
+    90.6 | tamarack | the step was snowy. now it isn't.
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v23/audit/stranger/rt/p/x25_sheet6.jpg 17
+(124.1s)

@@ -1,0 +1,57 @@
+errs 0 
+open nger/s2/test 2026-12-28T10:30:00 6.3s
+[2,"",0,0,"lmph","saying hi to you","travel",52,62,48,59]
+[2,"",0,0,"lmph","saying hi to you","activity",52,62,49,61]
+[2,"",0,0,"lmph","saying hi to you","activity",52,62,49,61]
+[2,"",0,0,"lmph","saying hi to you","activity",52,62,49,61]
+[2,"",0,0,"lmph","saying hi to you","activity",52,62,49,61]
+[2,"",0,0,"lmph","saying hi to you","idle",52,62,49,61]
+[2,"",0,0,"lmph","saying hi to you","idle",52,62,49,61]
+[2,"",0,0,"lmph","saying hi to you","idle",52,62,49,61]
+[2,"",0,1,null,null,"travel",52,62,50,61]
+tap Take his hand 300,617,167,46
+[2,"",1,0,null,null,"travel",48,63,48,61]
+[2,"",1,0,null,null,"travel",44,62,43,62]
+[2,"",1,0,null,null,"travel",40,64,39,64]
+[2,"",1,0,null,null,"travel",43,65,42,66]
+[2,"",1,0,null,null,"travel",47,65,47,67]
+ui: the bare trees look like they're thinking [66,315,232,50]
+    7.2 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    7.5 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    7.9 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    8.2 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    8.5 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    8.8 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    9.0 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    9.3 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    9.5 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    9.8 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    10.1 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    10.3 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    10.6 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    10.8 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    11.1 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    11.3 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    11.6 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    11.8 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    12.1 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    12.3 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    12.6 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    12.9 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    13.1 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    13.4 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    13.6 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    14.7 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    15.4 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    23.8 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    26.4 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    27.5 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    28.8 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    62.2 | ~thought | i'm back. it's me
+    62.2 | MOCHA | hi! i'm mocha. i just moved in, across from you
+    105.1 | MOCHA | walk with me? the whole town is on
+    110.7 | MOCHA | hold on tight. i drift
+    125.6 | MOCHA | oop!
+    130.7 | MOCHA | the bare trees look like they're thinking
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v23/audit/stranger/rt/p/dd_sheet2.jpg 18
+(142.1s)

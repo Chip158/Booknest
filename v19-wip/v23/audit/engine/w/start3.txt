@@ -1,0 +1,2 @@
+eve 2026-12-24 19 old save shown 16.2 s {"sty":"m.v21 is not a function","mode":"flcalm v22c v22g walk v22t"} faults 0 
+new 2026-10-20 11 new game shown 12.5 s {"sty":"m.v21 is not a function","mode":"flcalm fs16 lf5q v22c v22g lf5busy"} faults 0 

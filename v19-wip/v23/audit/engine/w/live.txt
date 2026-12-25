@@ -1,0 +1,10 @@
+street in the rain {"ctx":"running","on":true,"tier":"MED","err":null,"baked":["walla"],"layers":{},"longestPiece":85.9,"steps":0,"mus":["town full","radio ","shop* "],"live":10,"V":[0,0],"E":2,"musErr":0}
+walked {"ctx":"running","on":true,"tier":"MED","err":null,"baked":["walla"],"layers":{"walla":0.06},"longestPiece":85.9,"steps":10,"mus":["town full"],"live":10,"V":[1,0],"E":0,"musErr":0}
+in the cafe {"ctx":"running","on":true,"tier":"MED","err":null,"baked":["walla","rain","roof"],"layers":{"walla":0.1,"rain":0.04,"roof":0.18},"longestPiece":365.6,"steps":10,"mus":["town full","shop* "],"live":11,"V":[1,0],"E":2,"musErr":0}
+battery saver {"ctx":"running","on":true,"tier":"LOW","err":null,"baked":["walla","rain","roof","wave"],"layers":{"walla":0,"rain":0,"roof":0},"longestPiece":365.6,"steps":10,"mus":["town full","shop* "],"live":5,"V":[1,0],"E":2,"musErr":0}
+saver off {"ctx":"running","on":true,"tier":"MED","err":null,"baked":["walla","rain","roof","wave"],"layers":{"walla":0.08,"rain":0.04,"roof":0.18},"longestPiece":365.6,"steps":10,"mus":["town full","shop* "],"live":19,"V":[0,0],"E":2,"musErr":0}
+muted {"ctx":"suspended","on":false,"tier":"MED","err":null,"baked":["walla","rain","roof","wave"],"layers":{"walla":0.08,"rain":0.04,"roof":0.18},"longestPiece":365.6,"steps":10,"mus":["town full","shop* "],"live":19,"V":[0,0],"E":2,"musErr":0}
+on again {"ctx":"running","on":true,"tier":"MED","err":null,"baked":["walla","rain","roof","wave"],"layers":{"walla":0.08,"rain":0.04,"roof":0.18},"longestPiece":365.6,"steps":10,"mus":["town full","shop* "],"live":13,"V":[0,0],"E":2,"musErr":0}
+away {"ctx":"running","on":true,"tier":"MED","err":null,"baked":["walla","rain","roof","wave"],"layers":{"walla":0.08,"rain":0.04,"roof":0.18},"longestPiece":365.6,"steps":10,"mus":["town full","shop* "],"live":13,"V":[0,0],"E":2,"musErr":0}
+back {"ctx":"running","on":true,"tier":"MED","err":null,"baked":["walla","rain","roof","wave"],"layers":{"walla":0.08,"rain":0.04,"roof":0.18},"longestPiece":365.6,"steps":10,"mus":["town full","shop* "],"live":17,"V":[1,0],"E":2,"musErr":0}
+errs 0 

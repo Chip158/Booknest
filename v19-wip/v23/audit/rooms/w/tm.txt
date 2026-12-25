@@ -1,0 +1,1 @@
+!(()=>{const gl=renderer.getContext(),b=new Uint8Array(4),D=[];window.__draw=1;for(let i=0;i<14;i++){const a=Date.now();window.__step(1,33);gl.finish();gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,b);D.push(Date.now()-a)}window.__draw=0;D.sort((a,b)=>a-b);return 'frame ms '+IN.pid+' '+D[7]+' min '+D[0]})()

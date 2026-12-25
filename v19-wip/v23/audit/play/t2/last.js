@@ -1,0 +1,8 @@
+const M=async n=>{await sim(.6);log(n,await ev(`(()=>{window.__dr=1;const o=[];for(let i=0;i<2;i++){const r=polMeasure();o.push([r.draws,Math.round(r.tris/1000)])}window.__dr=0;return [o[1],renderer.info.programs.length]})()`))};
+const sv=JSON.parse(fs.readFileSync('/tmp/claude-0/s/506499491324/scratchpad/v23/audit/play/rt/saves/z.json','utf8'));log('saved',JSON.stringify(sv.you.snw),sv.you.snw1);
+await load({hour:8.6,date:'2027-01-06',save:sv});await ev('IN.on?(IN.lock=0,inStart(null,"you",null,"out",{fade:false}),0):1');await sim(3);await ev('S.trip=null;krlCoal=()=>0;1');await wt(300);await sim(2);log(await ev('[SNW.err,SNW.men.map(m=>[m.n,m.ag,m.it.length,m.dr.length]),SNW.L.length]'));
+await go(113-2.4,45.2,-1.0);await sim(1.6);await fgrab();await go(-49.5,6.5,.7);await sim(2);await fgrab();
+await go(94.2,44.4,0);await sim(1.5);await fgrab();await walkTo(94.2,41.4,{near:.4,max:4,dt:.3});await walkTo(98,41,{max:5,dt:.3});log(await ev('[SNW.cur&&SNW.cur.r,SNW.err]'));await fgrab();await M('push at the lake');fend('last',4);
+for(const [n,x,z,y] of [['west',10,3.5,1.57],['east',10,3.5,-1.57],['corner',-43.5,3.6,.3],['square',-30,42,.2],['gate',40,56,0]]){await go(x,z,y);await sim(1.6);await M(n)}
+await load({dir:'/tmp/claude-0/s/506499491324/scratchpad/v23/test',hour:8.6,date:'2027-01-06'});await ev('IN.on?(IN.lock=0,inStart(null,"you",null,"out",{fade:false}),0):1');await sim(5);
+for(const [n,x,z,y] of [['lake',98,43,0],['west',10,3.5,1.57],['east',10,3.5,-1.57],['corner',-43.5,3.6,.3],['square',-30,42,.2],['gate',40,56,0]]){await go(x,z,y);await sim(1.6);await M('BASE '+n)}

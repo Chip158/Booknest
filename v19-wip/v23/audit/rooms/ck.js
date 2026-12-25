@@ -1,0 +1,5 @@
+// node ck.js DIR OUT id: writes the cookie picture itself
+const F=require('../../../v22/audit/feel/film.js');const fs=require('fs');
+(async()=>{const [dir,out,id,date='2026-12-28',hour=13,wx='clear']=process.argv.slice(2);const X=await F.start({dir,date,hour:+hour,save:F.save14(),dsf:1});await X.ev("setCamMode('walk')");await X.man(true);await X.step(20);await X.ev(`try{KR.metNow&&KR.metNow()}catch(e){}__mocha.weather('${wx}');1`);
+for(const i of id.split(',')){await X.ev(`(()=>{const d=inDoorOf('${i}');YOU.x=d.wx+d.nx*1.2;YOU.z=d.wz+d.nz*1.2;inStart('${i}','you',d,'in',{fade:false});return 1})()`);await X.step(30);await X.draw();await X.ev("RLT.walk('rabbit',{u:-1});RLT.walk('fox',{u:2});RLT.walk('bear',{u:-3,umb:1});RLT.walk('ghost',{u:3.4});RLT.walk('horns',{u:0});1");await X.step(6);await X.draw();const u=await X.ev("RLT.c.toDataURL()");fs.writeFileSync(out+'-'+i+'.png',Buffer.from(u.split(',')[1],'base64'))}
+console.log(X.errs.slice(0,2));await X.close();process.exit(0)})().catch(e=>{console.log('FAIL',e.stack.slice(0,500));process.exit(1)})

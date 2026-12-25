@@ -1,0 +1,14 @@
+// node touch.js DIR OUT date hour : a flight in real time with real touches
+const {open}=require('/tmp/claude-0/s/506499491324/scratchpad/h/lib');const fs=require('fs');const S='/tmp/claude-0/s/506499491324/scratchpad/';const s14=JSON.parse(fs.readFileSync(S+'wt-feat/harness-bundle-v19/round2/tests/feel3/save14.json','utf8'));
+(async()=>{const [dir,out,date,h]=process.argv.slice(2);const o=await open({dir,hour:+h,date,dsf:1,save:s14.state?JSON.parse(s14.state):s14});const ev=x=>o.p.evaluate(z=>{try{const r=window.__ev(z);return typeof r==='string'?r:JSON.stringify(r)}catch(e){return 'ERR '+e.message}},x);const w=t=>o.p.waitForTimeout(t);
+const cdp=await o.p.context().newCDPSession(o.p),T=(type,pts)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:pts.map(q=>({x:q[0],y:q[1],id:q[2]||1}))});const tap=async(x,y)=>{await T('touchStart',[[x,y]]);await w(60);await T('touchEnd',[])};
+await o.p.waitForFunction(()=>window.__mocha&&window.__mocha.S,null,{timeout:120000});await w(9000);await ev("try{KR.metNow&&KR.metNow()}catch(e){}F6.on&&f6Close();F6.pend=0;f6Due=()=>false;setCamMode('walk');YOU.x=-99;YOU.z=63.4;__mocha.you(-99,63.4);CTL.h=Math.PI/2;1");
+for(let i=0;i<90;i++){if(await ev('LM.built&&OTR.F.g?1:0')==='1')break;await w(1000)}
+let n=0;const pic=async t=>{await o.p.screenshot({path:out+'-'+String(n++).padStart(2,'0')+t+'.jpg',type:'jpeg',quality:85});console.log(t,await ev("[OTR.F.on,OTR.F.ph,+YOU.x.toFixed(1),+YOU.z.toFixed(1),+OTR.F.x.toFixed(0),+OTR.F.y.toFixed(1),+OTR.F.z.toFixed(0),+(OTR.F.jx||0).toFixed(2),+(OTR.F.jy||0).toFixed(2),+OTR.F.h.toFixed(2),STICK.id]"))};
+// walk on with the thumb
+await T('touchStart',[[90,680]]);await w(120);await T('touchMove',[[90,640]]);await T('touchMove',[[90,625]]);await w(450);await pic("walk");await T('touchEnd',[]);await w(1500);await pic('there');
+const q=await o.p.evaluate(()=>{const L=[...document.querySelectorAll('*')].filter(e=>/seaplane/.test(e.textContent)&&!e.children.length).map(e=>{const r=e.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2,r.width]}).filter(r=>r[2]>10);return L});console.log('tag',JSON.stringify(q));if(q[0])await tap(q[0][0],q[0][1]);else await ev('OTR.F.go();1');await w(1500);await pic('go');
+for(let i=0;i<60;i++){if(await ev('OTR.F.ph')==='air')break;await w(1000)}await pic('air');
+await T('touchStart',[[90,680]]);await w(200);await T('touchMove',[[110,670]]);await T('touchMove',[[135,680]]);await w(4000);await pic('right');await T('touchMove',[[90,630]]);await w(4000);await pic('up');await T('touchEnd',[]);await w(500);await pic('free');
+await tap(195,38);await w(1500);await pic('home');for(let i=0;i<100;i++){if(await ev('OTR.F.on')==='0')break;await w(1000)}await w(1500);await pic('end');
+console.log('errs',JSON.stringify(o.errs).slice(0,600),await ev('JSON.stringify([V21R.err,S.fly,document.body.className])'));await o.close();process.exit(0)})().catch(e=>{console.log('FAIL',e.message.slice(0,300));process.exit(1)})

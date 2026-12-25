@@ -1,0 +1,19 @@
+open nger/s2/test 2026-12-26T18:36:00 3.2s
+ui: Mocha [59,19,138,18] | waiting by the first lamp [59,37,138,31] | 🌦 6:36 PM [248,25,75,18] | 🚶 [60,740,44,44] | 2 [360,774,22,22] | 🎁 [35,615,20,20] | Open a present [61,610,109,26] | 🛋 [186,674,18,21]
+{"clk":"18:36:31","you":[41.5,73.9],"mode":"walk","in":"cabin","kr":null,"krd":18.1,"mo":["waiting by the first lamp","activity",42,62.7],"tk":false,"f6":false,"vy":0,"xc":"","hg":"","hh":0,"cam":"room","lv":0}
+ui: 🚶 [60,740,44,44] | 2 [360,774,22,22]
+{"clk":"18:36:49","you":[20.8,62.8],"mode":"walk","in":0,"kr":null,"krd":23.2,"mo":["waiting by the first lamp","activity",42,62.7],"tk":false,"f6":false,"vy":0,"xc":"","hg":"","hh":0,"cam":null,"lv":0}
+    7.3 | toast | 🎁 Mocha opened his present from Mom & Dad: a red holiday hat with a pom-pom, a snow globe with a tiny lighthouse inside and 25 coins
+    9.4 | ~thought | ooh, Rainy Lo-fi 📻
+    11.4 | toast | 🎄 The fire is going, and nobody opened anything without you. Christmas can wait
+    22.5 | MOCHA | someone moved into the log cabin across the street ✨ the windows are all warm
+    27.7 | ~thought | hello, house
+    27.7 | MOCHA | this one is ours. you do it. i'll hold my breath
+    27.8 | MOCHA | (reads the mailbox) Sam… so THAT'S his name!
+    32.0 | MOCHA | the other day, i bought a ticket from Rowan (34 coins) and caught the 9:25am train to Leavenworth! window seat. ✨
+    38.9 | MOCHA | there! there you are!
+    41.7 | MOCHA | mmf. hello
+    42.6 | toast | 📰 Jot left the Rain City Gazette in your mailbox · Neighbor Dividend +21 🪙
+    43.5 | MOCHA | okay. now the day can start
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v23/audit/stranger/rt/p/x26_sheet1.jpg 7
+(50.0s)

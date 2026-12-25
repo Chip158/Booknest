@@ -1,0 +1,11 @@
+// goes on in the page of film1: the face, then the picture for the album, then the same place the next morning
+const mm='SNW.men.find(m=>!m.nb)';log(await ev(`[!!SNW.ed,${mm}.b]`));
+const on=async(b,a,e)=>JSON.parse(await ev(`(()=>{const m=${mm},Y=[m.b[0]*.86];for(let i=1;i<m.b.length;i++)Y.push(Y[i-1]+m.b[i-1]*.74+m.b[i]*.72);const r=m.b[${b}],A=${a}+m.ry,c=Math.cos(${e});const q=project(m.x+Math.sin(A)*c*r,m.g.position.y+Y[${b}]+Math.sin(${e})*r,m.z+Math.cos(A)*c*r);return [q.x,q.y]})()`));
+const pos=async(k)=>JSON.parse(await ev(`(()=>{const t=SNW.ed.I.filter(t=>t.k==='${k}'&&!t.on)[0];if(!t)return 0;const p=t.g.position,q=project(p.x,p.y+.03,p.z);return [q.x,q.y]})()`));
+const T1=async(ty,x,y)=>T(ty,ty==='touchEnd'?[]:[{x,y,id:3}]);
+const drag=async(k,b,a,e,mid)=>{const f=await pos(k);if(!f){log('no',k);return}const t=await on(b,a,e);t[1]+=46;await T1('touchStart',f[0],f[1]);for(let i=1;i<=6;i++){await T1('touchMove',f[0]+(t[0]-f[0])*i/6,f[1]+(t[1]-f[1])*i/6);await sim(.07);if(mid&&i===4)await fgrab()}await sim(.2);await T1('touchEnd');await sim(.4)};
+const draw=async(b,P,mid)=>{let q=await on(b,P[0][0],P[0][1]);await T1('touchStart',q[0],q[1]);for(let k=1;k<P.length;k++)for(let i=1;i<=3;i++){const p=P[k-1],r=P[k],u=i/3;q=await on(b,p[0]+(r[0]-p[0])*u,p[1]+(r[1]-p[1])*u);await T1('touchMove',q[0],q[1]);await sim(.035);if(mid&&k===3&&i===1)await fgrab()}await T1('touchEnd');await sim(.2)};
+await sim(.5);await fgrab();await drag('coal',2,-.36,.22,1);await drag('coal',2,.36,.22);await draw(2,[[-.52,-.18],[-.3,-.36],[0,-.44],[.3,-.36],[.52,-.18]],1);await drag('carrot',2,0,.02);await fgrab();
+await drag('scarf',1,0,.7,1);await drag('stick',1,-1.45,.15);await drag('stick',1,1.45,.35);const tops=JSON.parse(await ev(`JSON.stringify(SNW.ed.I.filter(t=>!t.on&&SNW.IT[t.k].top).map(t=>t.k))`)),oth=JSON.parse(await ev(`JSON.stringify(SNW.ed.I.filter(t=>!t.on&&!SNW.IT[t.k].top&&!/coal|stick|carrot|scarf/.test(t.k)).map(t=>t.k))`));log(tops,oth);
+await drag(tops[0],2,.1,1.2,1);await drag(oth[0],0,.35,.35);await fgrab();
+await sim(.3);await wt(500);await tap(330,38);await wt(400);await sim(1.7);await fgrab();for(let i=0;i<8;i++){await ev('window.__dr=1;1');await sim(.2)}await fgrab();await sim(3);await fgrab();fend('film2-face',5);log(await ev('[JSON.stringify(S.you.snw),SNW.err]'));await says();

@@ -1,0 +1,1 @@
+const J=()=>ev(`JSON.stringify([+YOU.x.toFixed(1),+YOU.z.toFixed(1),SNW.cur&&+SNW.cur.r.toFixed(2),+SNW.d.toFixed(1),SNW.err,SNW.men.map(m=>[m.b.map(v=>+v.toFixed(2)),m.d]),SNW.mo&&SNW.mo.ph,!!SNW.ed])`);

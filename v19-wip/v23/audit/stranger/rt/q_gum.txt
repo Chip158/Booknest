@@ -1,0 +1,22 @@
+1
+["s",9.579999999999998,-41.93760148521819,-24.386265924493355,{"x":-40.4,"y":2.35,"z":-22.34}]
+[[2,958,210,0,0,20815,0],[2,943,207,7,1,20815,3]]
+ui: 🧭 Mocha discovered Bubblegum Alley! [48,62,293,33] | Bubblegum Alley [116,20,157,25] | Touch the wall. Hold longer and it gets flatter. 2 left toda [28,614,334,38] | ‹ [27,768,46,46] | › [79,768,46,46] | Find mine [131,768,73,46] | Undo [210,768,73,46] | Done [289,768,73,46]
+NO BUTTON Go in 
+NO BUTTON Go in 
+NO BUTTON Go in 
+NO BUTTON Go in 
+NO BUTTON Go in 
+tap Decorate 209,761,123,43
+ui: ↶ [8,668,44,44] | ↷ [60,668,44,44] | ✨ [112,668,44,44] | ⟲ Put it all back [164,668,86,44] | 📷 [258,668,44,44] | ✓ Done [310,668,75,44] | 🏠 Yard ▸ [8,718,81,44] | All [97,718,44,44] | Furniture [149,718,83,44] | Small [240,718,59,44] | Wall [308,718,52,44] | Rugs [368,718,56,44] | Nothing here yet. Evergreen Home & Hearth and Second Story T [12,772,300,60]
+["",null]
+    152.4 | reed | one sockeye! going north!
+    154.4 | MOCHA | that white one is mine. now it says we were here
+    157.5 | ~thought | i wonder what's past those trees
+    157.7 | toast | 🧭 Mocha discovered Bubblegum Alley!
+    157.7 | MOCHA | whoa… what is this place?!
+    158.2 | ~thought | ooh
+    166.5 | ~thought | it's the soft kind of rain. the kind that asks first
+    187.9 | toast | 📬 A package from Mom & Dad just came for Mocha!
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v23/audit/stranger/rt/p/gum_sheet3.jpg 7
+(78.9s)

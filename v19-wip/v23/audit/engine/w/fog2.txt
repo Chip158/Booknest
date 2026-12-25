@@ -1,0 +1,8 @@
+fog [{"n":31,"t0":6245,"t1":6245,"ac":"running"},444]
+town {"gone":40240,"longest":1360,"over200":35}
+{"ac":"running","on":true,"n":{"bab:silent":1,"tinkEv":28,"tink":28,"door:open":4,"creak":4,"far":9,"limited":6,"bell":1},"err":0,"s2":null,"b":18242,"s":31407}
+errs 0 
+fog [{"n":31,"t0":3444,"t1":3444,"ac":"running"},196]
+town {"gone":23107,"longest":1594,"over200":14}
+{"ac":"running","on":true,"n":{"tinkEv":24,"tink":24,"far":5,"limited":18,"door:open":3,"creak":3,"bell":1,"played":2,"p:tink":2,"babOk":1},"err":0,"s2":null,"b":8340,"s":18234}
+errs 0 

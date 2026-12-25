@@ -1,0 +1,4 @@
+await load({hour:13.6,date:'2027-01-05'});await ev('IN.on?(IN.lock=0,inStart(null,"you",null,"out",{fade:false}),0):1');await sim(3);await ev('S.trip=null;krlCoal=()=>0;1');
+await go(94.2,44.4,0);await sim(1.5);await fgrab();await walkTo(94.2,41.4,{near:.4,max:4});for(const [x,z] of [[98,41],[102,41.5],[106,43],[105,47],[100,49]]){await walkTo(x,z,{max:6});await fgrab()}log(await ev('[SNW.cur&&SNW.cur.r,SNW.err,CAM.cur&&CAM.cur.dist]'));fend('last2',6);
+await go(-62,-12,1.57);await ev('S.you.gear|=1;1');await sim(.6);log(await ev('(()=>{const t=performance.now(),r=fishCast({});return [r.ok,r.why,+(performance.now()-t).toFixed(1)]})()'));await ev('FSH.end();1');await go(-73,-40,1.57);await sim(.6);log(await ev('JSON.stringify(fishCast({}))'));await sim(1.4);await fgrab();fend('last2-pier',1);
+await shut_();

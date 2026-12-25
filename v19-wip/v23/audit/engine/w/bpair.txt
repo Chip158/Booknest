@@ -1,0 +1,9 @@
+round 0 [{"built":76351,"shown":89098,"shaders":7155,"code":12533,"err":0,"prog":66},{"built":76860,"shown":87172,"shaders":3876,"code":11430,"err":0,"prog":66}]
+round 1 [{"built":39903,"shown":44480,"shaders":801,"code":5192,"err":0,"prog":66},{"built":38889,"shown":43976,"shaders":262,"code":6048,"err":0,"prog":66}]
+round 2 [{"built":38145,"shown":48975,"shaders":1521,"code":4147,"err":0,"prog":66},{"built":32777,"shown":42207,"shaders":950,"code":4221,"err":0,"prog":67}]
+thr 4 mean built 51466 -> 49509 shown 60851 -> 57785 shader step 3159 -> 1696
+round 0 [{"built":16120,"shown":20770,"shaders":1891,"code":1562,"err":0,"prog":68},{"built":18695,"shown":22250,"shaders":659,"code":1491,"err":0,"prog":67}]
+round 1 [{"built":10062,"shown":12654,"shaders":257,"code":1647,"err":0,"prog":61},{"built":9997,"shown":12315,"shaders":270,"code":1508,"err":0,"prog":66}]
+round 2 [{"built":10811,"shown":13010,"shaders":169,"code":1343,"err":0,"prog":60},{"built":12075,"shown":15053,"shaders":109,"code":1389,"err":0,"prog":67}]
+round 3 [{"built":12271,"shown":14664,"shaders":189,"code":2202,"err":0,"prog":66},{"built":13706,"shown":16177,"shaders":390,"code":2209,"err":0,"prog":67}]
+thr 1 mean built 12316 -> 13618 shown 15275 -> 16449 shader step 627 -> 357

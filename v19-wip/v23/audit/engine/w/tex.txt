@@ -1,0 +1,4 @@
+v23/test {"room":0,"worst pictures [uploads, thousand points, ms]":[[11,476,421],[2,0,151],[2,0,135],[2,0,128],[3,262,128]],"textures":75} errs 0 
+b11/test {"room":"home","ahead":{"n":23,"mx":67.8,"ms":84,"end":"outside","err":null},"worst pictures [uploads, thousand points, ms]":[[36,3249,531],[3,0,329],[3,262,163],[2,0,102],[2,0,99]],"textures":91} errs 0 
+v23/test {"room":"home","worst pictures [uploads, thousand points, ms]":[[7,1096,355],[39,6656,272],[4,0,133],[3,0,105],[3,0,71]],"textures":79} errs 0 
+b11/test {"room":"home","ahead":{"n":15,"mx":17.9,"ms":43,"end":"outside","err":null},"worst pictures [uploads, thousand points, ms]":[[39,7149,1206],[3,0,524],[3,131,299],[2,0,255],[5,2367,214]],"textures":85} errs 0 

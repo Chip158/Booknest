@@ -1,0 +1,36 @@
+open nger/s2/test 2027-01-05T17:24:00 2.8s
+tap Light the first lamp 195,681,196,50
+[1,0,0,"activity","waiting by the first lamp",true,1.5,false,false]
+[1,0,0,"activity","waiting by the first lamp",true,1.5,false,false]
+[1,0,0,"activity","waiting by the first lamp",true,1.5,false,false]
+[1,0,0,"activity","waiting by the first lamp",true,1.5,false,false]
+[1,0,0,"idle","waiting by the first lamp",true,1.5,false,false]
+[1,1,0,"travel","eating cold snacks on the moving box",true,1.5,false,false]
+NO BUTTON Take his hand covered
+[1,1,0,"travel","eating cold snacks on the moving box",true,1.5,false,false]
+[1,1,0,"travel","eating cold snacks on the moving box",true,1.5,false,false]
+[1,1,0,"travel","eating cold snacks on the moving box",true,1.5,false,false]
+    3.5 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    3.7 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    4.0 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    4.2 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    4.5 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    4.7 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    5.0 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    5.3 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    5.5 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    5.8 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    6.5 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    9.4 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    10.4 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    11.2 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    11.8 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    35.1 | ~thought | Drizzle FM 88.5, my favorite
+    35.3 | MOCHA | i left the light on at home. i think. bye!
+    48.0 | MOCHA | hi! i'm mocha. i just moved in. this lamp is ours. you do it. i'll hold my breath
+    82.1 | ~thought | the bells went ding. i went ding back
+    114.6 | MOCHA | they're up late over there too
+    143.5 | MOCHA | home time. come with me?
+0
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v23/audit/stranger/rt/p/hd_sheet1.jpg 2
+(155.3s)

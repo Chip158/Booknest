@@ -1,0 +1,11 @@
+// node lab.js : one browser slot; reads jobs from q/*.json in order: {dir,out,conds,views,settle,pre,m}; ends by itself after 100 s without a job
+const R=require('./rig'),{boot,V}=R,fs=require('fs');const Q=__dirname+'/q';fs.mkdirSync(Q,{recursive:true});
+(async()=>{let last=Date.now(),o=null;for(;;){const f=fs.readdirSync(Q).filter(f=>f.endsWith('.json')).sort()[0];if(!f){if(Date.now()-last>100e3){if(o)await o.close();console.log('bye');process.exit(0)}await new Promise(r=>setTimeout(r,700));continue}
+ const j=JSON.parse(fs.readFileSync(Q+'/'+f,'utf8')),L=s=>{fs.appendFileSync(Q+'/'+f+'.log',s+'\n')};fs.renameSync(Q+'/'+f,Q+'/'+f+'.run');
+ try{const C=j.conds.split(',').map(s=>s.split(':'));if(j.dir){if(o){await o.close();o=null}o=await boot({dir:j.dir,date:C[0][1],hour:+C[0][2],dsf:j.dsf||2,hold:1,bare:!j.ui,wait:5000,save:j.save});L('ready '+o.ready);await o.ev('LM.ms2=()=>250;1');for(let i=0;i<60;i++){if(await o.ev("LM.built&&!LM.Q.length&&(!window.LKX||LKV.done&&(SEASON.snowy||LKX.ok||LKX.err))?'y':'n'")==='y')break;await o.p.waitForTimeout(1000)}L('built');L(await o.ev("window.LKX?JSON.stringify([LKX.err,LUM.err,LKX.n,LKX.ms,LKV.ms,LKV.mx,LKV.n,LKV.o.length]):''"))}
+  if(j.pre)L('pre '+await o.ev(j.pre));if(j.out)fs.mkdirSync(j.out,{recursive:true});
+  for(const [n,d,h,w] of C){await o.now(d,+h);if(w)await o.wx(w);await o.p.waitForTimeout(2000);for(const v of j.views){const a=V[v]||v.split('_').map(Number);await o.at(...a);await o.p.waitForTimeout(j.settle||2500);if(j.op)L('op '+await o.ev(j.op));await o.p.screenshot({path:`${j.out}/${n}-${v}.png`,timeout:120000});
+   L(n+' '+v+' '+await o.ev("(()=>{const r=polMeasure();return r.draws+' '+Math.round(r.tris/1000)+'k prog '+renderer.info.programs.length+' pr '+renderer.getPixelRatio()+' wx '+WEATHER.kind})()"))}}
+  if(j.strip){const [v,n,ms,name]=j.strip,a=V[v]||v.split('_').map(Number);await o.at(...a);await o.p.waitForTimeout(3500);if(j.sop)L('sop '+await o.ev(j.sop));for(let i=0;i<n;i++){await o.p.screenshot({path:`${j.out}/${name}-${i}.png`,timeout:120000});await o.p.waitForTimeout(ms);L('T '+await o.ev('T.toFixed(2)'))}}
+  L('err '+await o.ev("String(FL.err)+' '+(window.LKX?LKX.err+' '+LUM.err:'')")+' '+o.errs.length+' '+o.errs.slice(0,3).join(' | '))}catch(e){L('FAIL '+e.message.slice(0,500))}
+ L('END');last=Date.now()}})();

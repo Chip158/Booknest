@@ -1,0 +1,30 @@
+errs 0 
+open pad/v23/test 2026-12-26T18:36:00 5.5s
+ui: good morning sam!! can i come in? i have a thing. it's long. [149,343,232,68]
+{"clk":"18:36:37","you":[41.5,73.9],"mode":"walk","in":"cabin","kr":null,"krd":18.1,"mo":["bringing you a present","travel",40.9,70.1],"tk":false,"f6":false,"vy":"tour","xc":"door","hg":"","hh":0,"cam":"xmc","lv":0}
+ui: Mocha [59,19,138,18] | 💭 on his way to Your Cabin [59,37,138,31] | 🌦 6:36 PM [248,25,75,18] | 🚶 [60,740,44,44] | 2 [360,774,22,22]
+ui: 🚶 [60,740,44,44] | it has a bite out of it [86,286,154,32] | 2 [360,774,22,22] | 💬 [169,692,20,20] | Pearl [195,689,37,24]
+ui: 🚶 [60,740,44,44] | 2 [360,774,22,22]
+ui: 🚶 [60,740,44,44] | 2 [360,774,22,22]
+ui: 🚶 [60,740,44,44] | 2 [360,774,22,22] | 🎣 [165,732,20,20] | Gus's rod · 8 🪙 [191,727,111,26]
+ui: 🚶 [60,740,44,44] | 2 [360,774,22,22] | 🚋 [222,702,20,20] | Wait for the tram [248,697,119,26]
+{"clk":"18:38:20","you":[87,7.1],"mode":"walk","in":0,"kr":null,"krd":65.8,"mo":["taking a bubble bath","activity",52,37.6],"tk":false,"f6":false,"vy":0,"xc":"","hg":"","hh":0,"cam":null,"lv":0}
+    16.2 | toast | 🎄 The fire is going, and nobody opened anything without you. Christmas can wait
+    19.1 | ~thought | boo-doo-doo ♪
+    19.7 | MOCHA | someone moved into the log cabin across the street ✨ the windows are all warm
+    26.0 | MOCHA | (reads the mailbox) Sam… so THAT'S his name!
+    27.7 | MOCHA | knock knock! 👻
+    27.7 | toast | 👻 Mocha is at your door!
+    32.6 | MOCHA | hiii! ooh, let me see everything
+    33.6 | MOCHA | good morning sam!! can i come in? i have a thing. it's long. don't guess
+    41.0 | MOCHA | open it. open it. i'm not looking. i'm looking
+    58.5 | MOCHA | this is my spot now. I've decided. (the window nook)
+    73.1 | gus | is that my sandwich?
+    76.7 | bea | it has a bite out of it
+    80.5 | gus | so it is yours
+    84.2 | bea | it is now
+    102.0 | toast | 📌 Mocha pinned a note to your fridge
+    121.7 | ~thought | ooh, Rainy Lo-fi 📻
+    130.9 | ~thought | all still here
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v23/audit/stranger/rt/p/d26_sheet5.jpg 17
+(141.6s)

@@ -1,0 +1,28 @@
+!'err '+__rdx.err+' '+(window.__rl||{}).err
+g-pho|cafe|clear|12
+!try{youPhotoQ()}catch(e){'E '+e.message}
+g-chair|cabin|snow|18|(()=>{const w=toWorld(byId.cabin,.2,-1.75);YOU.x=w.x;YOU.z=w.z;__mocha.you(w.x,w.z);return 1})()|80
+!JSON.stringify([youFree(...(w=>[w.x,w.z])(toWorld(byId.cabin,.78,-2.35))),youFree(...(w=>[w.x,w.z])(toWorld(byId.cabin,.2,-1.75))),SEATS.length,COLX.filter(q=>/rdx/.test(q.k||'')).length])
+!youSit&&__rdx.seatC?1:0
+g-home|home|clear|10.5
+!JSON.stringify([youFree(...(w=>[w.x,w.z])(toWorld(byId.home,-2.7,-6))),youFree(...(w=>[w.x,w.z])(toWorld(byId.home,-2.7,-4.6)))])
+g-homeN|home|snow|18
+g-town|townhall|clear|11.5
+g-townN|townhall|snow|18
+g-stu|studio|clear|14
+g-stuN|studio|snow|17.6
+g-thr|thrift|clear|15.5
+g-thrN|thrift|snow|17.6
+g-pet|petstore|clear|12
+g-cab|cabin|clear|12
+g-stat|station|clear|12||200
+g-eve|evergreen|clear|15.6
+g-eveN|evergreen|snow|17.6
+g-wen|neighbor|clear|13
+g-wenN|neighbor|rain|18
+g-bak|bakery|clear|9
+!JSON.stringify([renderer.info.programs.length,FL.err||0,LUM.err,__rdx.err])
+!inStart(null,'you',null,'out',{fade:false});1
+g-street||snow|19|YOU.x=-22;YOU.z=5;__mocha.you(-22,5);CTL.h=ctlN(1.2);camS.yaw=CTL.h;FL.snap=1;1|90
+g-gate||snow|19|YOU.x=40;YOU.z=56;__mocha.you(40,56);CTL.h=ctlN(0);camS.yaw=CTL.h;FL.snap=1;1|90
+quit

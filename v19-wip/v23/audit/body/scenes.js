@@ -1,0 +1,20 @@
+// the same scenes for before (no LAYER) and after (LAYER=src/body.js): node scenes.js TAG scene...
+const {film}=require('./ras2.js');const T=process.argv[2],W=process.argv.slice(3),F=n=>__dirname+'/f/'+T+'-'+n+'.png';const want=n=>!W.length||W.includes(n);
+let RS=1;Math.random=()=>{RS=(RS*16807)%2147483647;return RS/2147483647};
+const ease=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
+const env=o=>Object.assign(globalThis.BENV||(globalThis.BENV={}),o);
+if(want('idle')){env({});film(F('idle'),{ids:['mabel','gus','basil','clem'],n:12,k:60,cw:300,ch:190,cols:4,w:4.4,at:[0,1.05,0],fn:(q,t,G)=>G.forEach((g,i)=>{g.position.x=(i-1.5)*1.05;g.rotation.y=.15*(i-1.5)*-1})})}
+// walk: starts at .4 s, stops at 2.3 s; pace 2.6 (townsperson: the game switches mv from 0 to 1)
+if(want('walk'))film(F('walk'),{ids:['gus','basil'],n:20,k:9,cw:170,ch:210,cols:10,w:2.6,pi:.06,yaw:0,fn:(q,t,G)=>{const v=t>.4&&t<2.3?2.6:0;G.forEach((g,i)=>{g.userData.st.mv=v?1:0;g.userData.st.pace=2.6;g.rotation.y=1.35;g.position.x+=v/60;g.position.z=i?-.55:.55});if(q<1)G.forEach((g,i)=>g.position.x=i*.1)},cam:(t,G)=>({at:[G[0].position.x,1.1,0]})});
+// the guy: soft start, run, stop
+if(want('run'))film(F('run'),{ids:['guy'],n:20,k:9,cw:170,ch:230,cols:10,w:1.9,fn:(q,t,G)=>{const g=G[0],s=g.userData.st;const v=t<.3?0:t<1?5*ease(.3,.5,t):t<2.2?5+4*ease(1,1.4,t):9*Math.exp(-(t-2.2)*18);const run=v>6.2?1:0;s.mv=v<.35?0:Math.min(1,run?.95:v*.16);s.run=run;s.pace=v;g.rotation.y=1.2;g.position.x+=v/60*Math.sin(1.2);g.position.z+=v/60*Math.cos(1.2)},cam:(t,G)=>({at:[G[0].position.x,1.1,G[0].position.z]})});
+if(want('turn'))film(F('turn'),{ids:['guy'],n:12,k:5,cw:170,ch:230,w:1.9,pi:.35,fn:(q,t,G)=>{const g=G[0],s=g.userData.st;s.mv=.8;s.pace=5;const a=1.57-3.14*ease(.25,.62,t);g.rotation.y=a;g.position.x+=5/60*Math.sin(a);g.position.z+=5/60*Math.cos(a)},cam:(t,G)=>({at:[G[0].position.x,1.05,G[0].position.z]})});
+// talk: as the crowd does it: o / smile five times a second, the other one listens; the third second changes over
+if(want('talk'))film(F('talk'),{ids:['mabel','wendell'],n:12,k:14,cw:300,ch:230,cols:6,w:2.9,at:[0,1.15,0],fn:(q,t,G)=>G.forEach((g,i)=>{const T=t+3,s=g.userData.st,me=t<1.6?i===0:i===1;s.mouth=me&&Math.floor(T*5)%2?'o':'smile';s.look=Math.sin(T*.6)*.25;g.position.x=i?.62:-.62;g.rotation.y=i?-.95:.95;env({talk:G,who:t<1.6?0:1})})});
+if(want('sit'))film(F('sit'),{ids:['guy'],n:20,k:5,cw:170,ch:230,cols:10,w:1.9,yaw:.0,boxes:[[0,0,-.18,1.3,.42,.62,.55,.36,.24]],fn:(q,t,G)=>{const g=G[0],s=g.userData.st;const on=t>.35&&t<2.6;s.pose=on?'seat':null;s.seat=.42;s.sd=.13;s.fl=0;g.rotation.y=.75;const k=on?ease(.35,.69,t):t<1?0:1-ease(2.6,2.94,t);g.position.z=.45-.5*k;g.position.y=0}});
+if(want('face'))film(F('face'),{ids:['guy','rosalind'],n:12,k:60,cw:290,ch:170,cols:4,w:2.0,at:[0,1.55,0],fn:(q,t,G)=>G.forEach((g,i)=>{g.position.x=i?.5:-.5;g.rotation.y=i?-.25:.25})});
+
+const {K,GA,mk,pic}=require('./ras2.js');
+if(W.includes('habits')){const L=(process.env.H||'rock,hum,stretch,yawn,cheek,nape,watch,rub,shiver,stomp,kick,palm,sky,pant,laugh,hello,notice,sigh').split(',');for(const h of L){const D=BDY_.HB[h].d;film(F('h-'+h),{ids:(process.env.ID||'guy').split(','),n:10,k:Math.round(D*60/10),cw:150,ch:220,w:1.75,at:[0,1.12,0],yaw:.25,pre:20,fn:(q,t,G)=>{if(q===1)for(const g of G){const a=g.userData.al;a.hb='';BDY_.do(g,h)}}})}}
+if(want('chat'))film(F('chat'),{ids:(process.env.ID||'guy,basil').split(','),n:18,k:11,cw:280,ch:250,cols:6,w:2.5,at:[0,1.1,0],pi:.06,fn:(q,t,G)=>G.forEach((g,i)=>{const T=t+3,s=g.userData.st,me=t<1.9?i===0:i===1;s.mouth=me&&Math.floor(T*5)%2?'o':'smile';s.look=Math.sin(T*.6)*.25;g.position.x=i?.58:-.58;g.rotation.y=i?-.6:.6})});
+if(W.includes('cold')){const B=typeof BDY_!=='undefined'&&BDY_;film(F('cold'),{ids:['guy','crowd0','rosalind','crowd3','gus'],n:12,k:40,cw:400,ch:230,cols:4,w:5,at:[0,1.12,0],fn:(q,t,G)=>{if(B){B.W.cold=1;B.W.wet=0;B.W.out=1}G.forEach((g,i)=>{g.position.x=(i-2)*1.0;g.position.z=(i%2)*-.3;g.rotation.y=-.18*(i-2)})}})}

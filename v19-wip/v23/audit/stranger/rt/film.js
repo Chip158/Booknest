@@ -1,0 +1,9 @@
+K.tag=T.tag;K.keep=1;
+await K.open(Object.assign({dir:T.dir||'s1',prof:'lmp'+T.tag,fresh:1,dsf:T.dsf||1},T.o,{save:T.save}));
+await K.until(`BOOT.shown?1:0`,40);if(T.kr)await ev(`KR.busy=()=>true;1`);if(T.n!=null)await ev(`S.lmp=[${T.n},1];1`);
+if(T.arr)for(const x of T.arr){await K.until(`__LMP.at>=${x}||__LMP.arr>1?1:0`,30,60);await K.shot()}
+if(T.cost)log('cost postcard',await ev(`(()=>{const r=polMeasure();return r.draws+'/'+Math.round(r.tris/1000)+' prog '+renderer.info.programs.length})()`));await K.until(`__LMP.arr>1?1:0`,40);log(await ev(`JSON.stringify([__LMP.err,__LMP.un,__LMP.arr,G.act&&G.act.fx,+G.x.toFixed(1),+G.z.toFixed(1)])`));
+await K.until(`G.act&&G.act.fx==='lmpw'&&G.mode==='activity'?1:0`,T.wait||40);await K.shot();
+await K.walk(46.6,61.9,.7,12);await K.W(2500);await K.shot();await K.ui();log('tap',await K.tap('Light the first lamp',12));
+const E0=Date.now()+(T.max||140)*1000;let nx=0;while(Date.now()<E0){const r=JSON.parse(await ev(`JSON.stringify([__LMP.on,__LMP.t,__LMP.err,+__LMP.front.toFixed(0),__LMP.show])`));if(!r[0]){log(JSON.stringify(r));break}if(r[1]>=nx){nx=r[1]+(T.every||1);await K.shot();if(T.cost)log('cost t'+r[1].toFixed(1),await ev(`(()=>{const r=polMeasure();return r.draws+'/'+Math.round(r.tris/1000)+' prog '+renderer.info.programs.length})()`));T.v&&log(JSON.stringify(r))}else await K.W(60)}
+await K.W(1500);await K.shot();await K.W(2500);await K.shot();await K.ui();await K.said();log(await ev(`JSON.stringify([S.lmp,S.diary[0]&&S.diary[0].text,__LMP.err,FL.err,CAM.cur&&CAM.cur.owner])`));if(T.after){for(let i=0;i<T.after;i++){await K.shot();if(i%3==0)log(await ev(`JSON.stringify([HH.on,HH.inv?1:0,G.act&&G.act.doing,G.mode,+YOU.x.toFixed(0),+YOU.z.toFixed(0),TAG.L.filter(t=>t.on).map(t=>t.c&&t.c[1])])`));if(!T.th){const q=await K.find('Take his hand');if(Array.isArray(q)){T.th=1;await K.tap('Take his hand',1)}}await K.W(3500)}await K.said()}K.sheet(T.cols||6);

@@ -1,0 +1,2 @@
+// node one.js script.js args : one browser, one job, then gone (the scripts export run(L,args,log))
+const L=require('./plib');(async()=>{await L.share();const [s,...a]=process.argv.slice(2);const log=(...q)=>console.log(q.map(x=>typeof x==='string'?x:JSON.stringify(x)).join(' '));try{await require(require('path').resolve(s)).run(L,a,log)}catch(e){log('FAIL',e.message.slice(0,500))}try{await (await L.sharedB()).close()}catch(e){}process.exit(0)})();

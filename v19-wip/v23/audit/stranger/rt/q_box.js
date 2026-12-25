@@ -1,0 +1,2 @@
+K.tag='bx';K.keep=1;await K.open({dir:'s2',prof:'bx',fresh:1,date:'2026-12-28',hour:10.5});await K.until(`BOOT.shown?1:0`,40);await ev(`KR.busy=()=>true;1`);await K.until(`__LMP.arr>1?1:0`,40);
+await ev(`inStart('cabin','you',DOORS.find(d=>d.pid==='cabin'),'in');1`);await K.W(6000);await K.shot();await K.W(3000);await K.shot();log(await ev(`JSON.stringify([IN.on,IN.pid,IN.ph,S.you.store,S.you.bx1,Object.values(S.you.home.rooms||{}).map(r=>Object.keys(r))])`));await K.tap('Decorate',5);await K.W(4000);await K.shot();await K.ui();await K.said();K.sheet(3);

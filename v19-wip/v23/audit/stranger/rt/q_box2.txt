@@ -1,0 +1,28 @@
+errs 0 
+open nger/s2/test 2026-12-28T10:30:00 2.8s
+tap Go in 70,662,98,43
+[1,"cabin","idle","ch1.0.1;dlp.0.1;rgc.0.1",1,["Cabin Log Chair","Banker's Lamp","Rose Gingham Rug"]]
+tap Decorate 209,703,123,43
+ui: ↶ [8,668,44,44] | ↷ [60,668,44,44] | ✨ [112,668,44,44] | ⟲ Put it all back [164,668,86,44] | 📷 [258,668,44,44] | ✓ Done [310,668,75,44] | 🏠 Great room ▸ [8,718,123,44] | All [139,718,44,44] | Furniture [191,718,83,44] | Small [282,718,59,44] | Wall [350,718,52,44] | 1 [49,809,20,20] | 1 [121,809,20,20] | 1 [193,809,20,20]
+    3.5 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    3.8 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    4.0 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    4.3 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    4.6 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    4.8 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    5.1 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    5.3 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    5.6 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    6.3 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    6.7 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    7.2 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    10.3 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    11.4 | MOCHA | hi! i'm mocha 👻 i just moved in!
+    17.1 | ~thought | boo-doo-doo ♪
+    30.7 | ~thought | hello, house
+    30.7 | MOCHA | hi! i'm mocha. i just moved in, across from you
+    54.2 | toast | 🔥 Somebody lit the fire for you. There are small wet paw prints, and one bottle cap
+    54.7 | toast | 📦 Three boxes by your door. "They were in my way. Wendell"
+    60.6 | ~thought | i'm the same weight as a good idea
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v23/audit/stranger/rt/p/by_sheet3.jpg 2
+(64.3s)
