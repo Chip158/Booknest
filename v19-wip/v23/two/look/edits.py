@@ -87,4 +87,11 @@ if 'C' in PARTS:
 if 'D' in PARTS:
     a="{float v=(e-.052)/.27;if(v>0.&&v<1.&&cK<.85){t=texture2D(cT,vec2(u*3.+sT*.0006,v));c=cloud(c,t,.5-.10*cK,.05+.16*cK,.96*(1.-smoothstep(.35,.85,cK)*.94),sg);}}"
     one(a,"${LKOLD?'':`{float v=(e-.175)/.41;if(v>0.&&v<1.&&cK<.6){t=texture2D(cT,vec2(u*2.+.13+sT*.0010,v));c=cloud(c,t,.52,.06,.93*(1.-1.6*cK)*(1.-.75*min(1.,sN)),sg);}}`}\n   "+a)
+# (sixth round) the soft track of his hem in the snow began and ended with a straight cut: a grey rectangle with boot prints in it, like a piece of carpet. It comes out of nothing over a metre and runs out into nothing over a metre now, also when the last steps were a turn on the spot
+# (the shader throws corners weaker than .004 out of the picture; a ribbon would become a slanted flap by that, and it is counted out beforehand by wxAlive anyway)
+one("if(k<.004)gl_Position=vec4(2.,2.,2.,1.);","if(k<.004&&aS.z<7.5)gl_Position=vec4(2.,2.,2.,1.);")
+one("function wxRibs(A,n,ring,q){","function wxTail(A,j,cnt,start,cap){let s=0;for(let i=j;i+1<cnt&&s<1;i++){const a=((start+i)%cap)*10,b=((start+i+1)%cap)*10,d=Math.hypot(A[b]-A[a],A[b+2]-A[a+2]);if(A[b+7]>0||A[b+6]!==A[a+6]||d>3)break;s+=d}return s<1?s:1}\nfunction wxRibs(A,n,ring,q){let f0=0;")
+one("if(fr){lx0=px+nx;lz0=pz+nz;rx0=px-nx;rz0=pz-nz;fr=0}const u1=u+d/K[3];","if(fr){lx0=px+nx;lz0=pz+nz;rx0=px-nx;rz0=pz-nz;fr=0;f0=0}const u1=u+d/K[3],f1=near?Math.min(1,u1*K[3])*wxTail(A,j,cnt,start,cap):1;")
+one("if(near&&q>0){const U=wxT.geo.attributes.uv.array,v=(q-1)*4;","if(near&&q>0){const U=wxT.geo.attributes.uv.array,v=(q-1)*4,Y=wxT.geo.attributes.aS.array;Y[v*3+1]=Y[v*3+10]=K[1]*f0;Y[v*3+4]=Y[v*3+7]=K[1]*f1;")
+one("rx0=x-mx;rz0=z-mz;px=x;py=y;pz=z;u=u1}return q}","rx0=x-mx;rz0=z-mz;px=x;py=y;pz=z;u=u1;f0=f1}return q}")
 open(sys.argv[2],'w',encoding='utf8').write(s);print('v23 look ok')

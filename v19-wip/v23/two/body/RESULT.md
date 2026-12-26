@@ -63,3 +63,7 @@ Old file: `V/five/second/old/body-src-walk4.js`; replacements: `V/five/second/fi
 1. The string of lights on the iron fence goes with its side of the fence (the bulbs hung in the air).
 2. Asking at the fire in front of the cabin: the fir between the lens and the two goes as a whole (only for owner `hhi`), and the stones of the fire stay whole.
 3. That fire gives 38 % less light: on snow his sheet and the ground were one flat white. It is better, not gone.
+
+---
+# Sixth round (Dec 26, key town)
+`edits.py`: the knitted piece ("sweater") lies ON his sheet now, half as wide outside, ribs, a hem that hangs unevenly.

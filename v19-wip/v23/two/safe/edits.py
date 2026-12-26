@@ -47,7 +47,30 @@ one("if(!t||t.you||t.st!=='stop'||t.out||W.go||W.i<0||!wish()||","if(!t||t.you||
 # OTTER ROW: the W had the width of an O, its legs ran into each other and it read "ROO". It gets half a width more, the word is a finger smaller so that it stays between the two lamps
 one("const w=h*.66,g=h*.3,n=t.length,W=n*w+(n-1)*g;[...t].forEach((k,i)=>{for(const l of F[k]||[])K.tube(c,l.map(q=>[-W/2+i*(w+g)+q[0]*w,","const w0=h*.66,g=h*.3,wd=k=>k==='W'?w0*1.55:w0,W=[...t].reduce((a,k)=>a+wd(k)+g,-g);let x1=-W/2;[...t].forEach(k=>{const w=wd(k),x0=x1;x1+=w+g;for(const l of F[k]||[])K.tube(c,l.map(q=>[x0+q[0]*w,")
 one("R.word('OTTER ROW',.36,","R.word('OTTER ROW',.335,")
+# (sixth round) a house that is folded away for the lens: its inner walls on the far side stayed, bare brown planes without a roof
+one("||(occ&&!peek&&cin))}q.op=","||(occ&&!peek))}q.op=")
+# the map: "Petal &" (and whatever else has an "&" as its second word) lost the rest of its name
+one("return String(p.name||'').replace(/^(The|Mocha's) /,'').split(' ').slice(0,2).join(' ')}","return String(p.name||'').replace(/^(The|Mocha's) /,'').split(' ').slice(0,2).join(' ').replace(/ &$/,'')}")
+# hand in hand through a door: the room opened half a second after Mocha was in; so long the lens looked through the cut open front of the house, boards and stones in splinters. (Out of a room it stays as it was)
+one("if(HH.dt>.5&&!(HH.dT>T)){","if(HH.dt>(g?.1:.5)&&!(HH.dT>T)){")
+# and on such a walk a bench, the rail of the promenade and the names over the stalls go as a whole too, as they do when he walks alone (a bench cut by the lens stood as brown wedges before Mocha's hem)
+one("ok=()=>camS.mode==='walk'&&!IN.on&&(!CAM.cur||CAM.cur.owner==='talk');let t=0;","ok=()=>camS.mode==='walk'&&!IN.on&&(!CAM.cur||CAM.cur.owner==='talk'||BDY.hnd.on);let t=0;")
+one("const T=[[YOU.x,YOU.z]];if(TK.open)tkPos(TK.id,TKW),T.push([TKW.x,TKW.z]);","const T=[[YOU.x,YOU.z]];if(BDY.hnd.on)T.push([G.x,G.z]);if(TK.open)tkPos(TK.id,TKW),T.push([TKW.x,TKW.z]);")
+# only the middle of the gateway was asked: the open leaf of his iron gate stands out into the street, before Mocha's face
+one("BDY.hnd.way(d.wx,d.wz,1.1,m)?1:0","BDY.hnd.way(d.wx,d.wz,1.1,m)||Math.abs(d.ang)>.3&&[-.9,.9].some(n=>[-.5,.5].some(q=>BDY.hnd.way(d.wx+d.nz*q*d.s.w+d.nx*n,d.wz-d.nx*q*d.s.w+d.nz*n,.6,m)))?1:0")
+# every glow of the town is a round picture that faces the lens. Where one went through Mocha's sheet (the letter in his mailbox, a lantern at a rail) it was cut by it: a hard grey arch on his back, a dark patch on the brim of his cap. As long as he stands in it, it fades
+one("vertexShader:'uniform vec4 uYou[2];","vertexShader:'uniform vec4 uMo;uniform vec4 uYou[2];")
+one("uYou:{value:[new THREE.Vector4(0,-99,0,0),new THREE.Vector4(0,-99,0,0)]},uNight","uMo:{value:new THREE.Vector4(0,-99,0,0)},uYou:{value:[new THREE.Vector4(0,-99,0,0),new THREE.Vector4(0,-99,0,0)]},uNight")
+one("vA*=smoothstep(.5,2.1,d);for(int i=0;i<2;i++)","vA*=smoothstep(.5,2.1,d);if(uMo.w>0.){vec4 y=viewMatrix*vec4(uMo.xyz,1.);vA*=1.-(1.-smoothstep(.75,1.3,abs(d+y.z)))*(1.-smoothstep(.5,.9,(length((mvPosition.xy-y.xy)*vec2(1.,.62))-.62)/(.5*gsize)));}for(int i=0;i<2;i++)")
+# the same for the glows that are pictures of their own (the envelope over his mailbox, candles, signs): only while they are drawn, their own numbers stay
+one("function glow(color,s,op=.6,night=true){const sp=","""function glB(r,s,c){const U=glB.u,m=this.material;this.o9=m.opacity;if(!U||U.w<=0||this===glB.g)return;const e=this.matrixWorld.elements,v=c.matrixWorldInverse.elements,x=e[12]-U.x,y=e[13]-U.y,z=e[14]-U.z,d=Math.abs(v[2]*x+v[6]*y+v[10]*z);if(d>1.3)return;const S=(a,b,t)=>(t=clamp((t-a)/(b-a),0,1))*t*(3-2*t),q=(Math.hypot(v[0]*x+v[4]*y+v[8]*z,(v[1]*x+v[5]*y+v[9]*z)*.62)-.62)/(.5*Math.hypot(e[0],e[1],e[2]))+(m.opacity<.35?.25:0);m.opacity*=1-(1-S(.75,1.3,d))*(1-S(.5,.9,q))}function glA(){this.material.opacity=this.o9}
+function glow(color,s,op=.6,night=true){const sp=""")
+one("blending:THREE.AdditiveBlending,depthWrite:false}));sp.scale.set(s,","blending:THREE.AdditiveBlending,depthWrite:false}));sp.onBeforeRender=glB;sp.onAfterRender=glA;sp.scale.set(s,")
+# second look: people between the lens and Mocha leave the picture also when the two only stand beside each other (before: only hand in hand; seven umbrellas stood before him at the bakery for a minute)
+one("two=you&&(hand()||CAM.cur&&CAM.cur.owner==='talk'&&TK.open)","two=you&&(hand()||CAM.cur&&CAM.cur.owner==='talk'&&TK.open||!TK.open&&mocha.visible&&Math.hypot(G.x-YOU.x,G.z-YOU.z)<4.5)")
+one("let x=G.x,z=G.z;if(!hand()&&TK.id!=='mocha'){","let x=G.x,z=G.z;if(!hand()&&TK.open&&TK.id!=='mocha'){")
+one("if(h<V[4]&&dx*V[2]+dz*V[3]>0)V[4]=","if((hand()||TK.open)&&h<V[4]&&dx*V[2]+dz*V[3]>0)V[4]=")
 END="BOOT.done();// V20 speed: all is built, the clock may run"
 if s.count(END)!=1:raise SystemExit('safe: no BOOT.done()')
-one(END,open(os.path.join(H,'block.js'),encoding='utf8').read().strip()+"\n"+END)
+one(END,open(os.path.join(H,'block.js'),encoding='utf8').read().strip()+"\n"+open(os.path.join(H,'six.js'),encoding='utf8').read().strip()+"\n"+END)
 open(sys.argv[2],'w',encoding='utf8').write(s);print('v23 safe ok, left out: %d'%miss)

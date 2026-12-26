@@ -1,0 +1,34 @@
+# nye, sixth round (Dec 26): what became of the points and findings
+Files: V/two/year, V/two/lamp, V/two/corner (each RESULT.md, SIXTH round). Old files: V/six/nye/before. Players: V/six/nye/t. Pictures: V/six/nye/t/p, the best: V/six/nye/best
+seen = I looked at the picture (or the running log of my build) after the cure · not seen = written, no picture after it
+
+## Points of the brief
+1. **Who has said good night stays asleep: CURED at one place, seen.** Cause: after "now i am" he lay in an ordinary activity of five minutes; when it ended he was idle for some seconds, and an idle Mocha drifts a few steps away once in five times. Outside his house the old rule no longer held, and radio, street, midnight and "come with me?" were free again (on Dec 31 the rule was switched off altogether). Now `S.gn.z` (when he said it) is asked by `asleepAt()` itself, so everything that asks whether he sleeps gets the same answer, also the hours the game was closed; a net below it in `startAct`.
+   **A second hole, found late, by my own play of Dec 31 from 23:54 on a build I had thought finished:** the tuck-in broke off before his last words (he was one second too slow, the scene gave up; a thumb does the same), he lay down all the same, nothing was written down, and at 0:09 he was up, at 0:14 he asked for a walk to the lighthouse. Forced again on the old build: up in 128 of 180 looks. CURED: lying in his bed at night is the good night, however the scene ended. The same forced break on the new build: 300 looks in 20 minutes, not once up; a thumb in the middle of the scene (Dec 27, 300 looks): not once up.
+   Proven with plays, every two seconds asked whether he sleeps: Dec 27 (546 looks in 20 minutes, not once up), new game Dec 27 (540, not once), Dec 31 (1192, not once after the two seconds in which he turns over). Closed and opened again the same night: Dec 27 (144), new game (112), Jan 1 0:43 (130): not once up. Next morning in all three he is up and himself: "good morning. i was up first", he comes to the cabin with the long present, "happy first day! my ears are still full of gold".
+   For him who stays up: "The street goes to bed. The string still hums a little.", the tin can one can listen to, passers-by who say good night, and a knock: he leans out with his eyes shut, "hm? is it morning? no. good. good night". All seen.
+   Before 20:00 (and before midnight on Dec 31, before the fireworks of July 4) a good night is only the small one: Dec 31, 20:36 "that was only the small one. i am up again for the big one", seen; the words of an ordinary early evening are written, not seen.
+2. **Paper boat: CURED, seen** (best/2). 20 s without a touch: Mocha takes the other corner, folds, writes a heart on it, both boats go out, the wait goes on. The letter of Jan 1 and the warm coal ("it can wait. it stays warm.") close by themselves: seen. The paper of the day: in the code, not provoked by me (card flow has its own cure for it).
+3. **The lowest sixth: CURED, seen** (best/3): snow on the edge and paper bags with a light in them, also in the ten numbers and under the fire. No draw more. Posts and masts that stood in the picture: the lens goes round until none is there, seen.
+4. **He strolls to the market: CURED, seen** (best/4): Mocha comes after about 45 s, "i looked at the water. it was good, but you were not in it", asks once whether you go back to the rail, hand in hand, the wait goes on. Who stays gets the small things there; both faces are there, seen (best/8). There the picture changes seldom (nearly the same one for minutes, words about once a minute), and a shop board stands before his hem.
+5. **Evening of the broken lamp, standing still: CURED, seen** (best/5): a new picture every 26 s, both faces. One of the three sides has a fence post in front, not before a face.
+6. The picture without Mocha, "bye! don't do anything fun without me": CURED at the cause (the same drifting; and he set out for the place where he stood). In the plays since then he is in every picture of the wait. Jan 1, first seconds: happy new year is his first sentence at 9:00 (seen); his back before Mocha for about a second: as before.
+
+## Findings with [nye] of eyes.md (number = line)
+- 74, 75, 82 (`null>-900`, his "come with me?" gone every day of the year): my fault, CURED as eyes found it, here and in 1-fire.js. Five of six new games invite nine seconds after the hello; in one he went for a catalogue first and asked a minute later. NEW, found by me: one time in four he went exploring instead; cured, six of six since. NEW: at the very first "hi! i'm mocha" he stood exactly behind the newcomer's head; he comes to the place beside him now, face free in three of three (best/7).
+- 17 (fogged window always violet dusk): CURED for a phone without a picture of last time: pale morning light by day, seen. A phone that has played before shows the picture of last time.
+- 20 (nothing of the new year in his first sentences): CURED, seen at 9:00 after a night with him. With the save that was last open on Dec 26 he went to the gum wall first and said it at the next meeting, a minute later.
+- 37 (one full picture of plain orange): it lasts a quarter of a second, only in a new game (it begins behind his own door). CURED, measured: never above 0 in three new games.
+- 98 (Today card), 118 (coal): close by themselves, see point 2.
+- 83 (July 4, tucked in when the first rocket rises): "Tuck him in" is not offered before the fireworks are over (asked in the running game on July 4, 21:33: not offered, he is awake; not played).
+
+## The last joined build (all 12 READY of 08:03, /dev/shm/nye/f8)
+- Page: with24 prints 2.92 (the limit: no room is left). dup.js "done 1", tdz.js the four known lines. Five starts: 0 errors, 77 to 81 programs.
+- Dec 31 from 23:40, boat opened and left open: he folds, both boats go out, midnight, home, good night 0:05:50, 1192 looks after it, 2 not asleep (he turns over in bed, within the first 15 s). Opened again at 0:45: 240 looks, 0. From 23:54: 1202, 4 (the same). New game from 23:45: 1202, 3 (the same). 0 errors in all.
+- NOT played again on this very build: the next morning, Dec 27 as a whole evening, new game Dec 27, market, broken lamp. They were played on builds of the same round before the last changes (the tuck, his book).
+
+## Seen on the way, not cured
+- For [town]: the moment the door of his house opens, walls hang in splinters before the lens (best/open-door-splinters.jpg).
+- In the wait a passer-by with a lantern stood before Mocha's sheet for about half a minute (his face was free).
+- After midnight, inside his house, "Go down to the water" is offered to someone who has not seen the fire, also when Mocha is already asleep. What happens when it is taken then: not tried.
+- After the last boat the ordinary lens stands for about 18 s before the next picture.

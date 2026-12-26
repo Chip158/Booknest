@@ -48,3 +48,10 @@ Not proven: a phone, sound and vibration, real time with these files.
 The face of the snow person has a way out from the first second ("Later"); after seven seconds without a touch the carrot hops and Mocha says "the nose first?". His ball stays snow while he stands beside it (`SNW.gl`). The lens of the rod looks at the middle of him and Mocha (`FSH.qx`, `FSH.qz`, set by card flow). When Mocha has invited him the rod is lent (`lend()`).
 
 Late: rod: the middle of the two is found across the picture, not along the look, and when he fishes alone he is no longer at the very edge (`2-fish.js`); the lens before the snow person never stands in a house (`flReach`, it was a wall of logs from the cabin yard: `1-snow.js`, `open`); "Roll a snowball" waits 75 s where the two came for something else; the rod is lent at Reed's place, too. Pictures: `five/with/t/p/sn2_sheet1.jpg`, `rod_sheet1.jpg`, `chk_sheet1.jpg`.
+
+# Sixth round (Dec 26, key with): `2-fish.js`
+"pull back and let go" stood there for more than a minute when nobody threw. After 17 s without a finger Mocha says how it goes, after 34 s his elbow throws it for you (four times at most, only when he is near).
+
+
+## Second look, sixth round (Dec 26, 10:45 UTC). Old files: V/six/second/old, replacements: V/six/second/fix1.py to fix8.py
+- `src/2-fish.js`: "HOLD ON!" came at every single fish (24 times in one play). Eight calls now, never the same twice running. In the code, not heard in a play.

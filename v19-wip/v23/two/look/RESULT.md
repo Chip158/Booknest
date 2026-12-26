@@ -39,3 +39,7 @@ Still open: a snow drift right before the lens by day is a smooth pale shape wit
 ---
 # Fifth round (Dec 26, key town)
 `shore.js`: willow of Cedar Lake with a little light of its own after dark, snow along the whole trunk. `edits.py`: twigs of bushes under snow are frost grey, not dark green.
+
+---
+# Sixth round (Dec 26, key town)
+`light.js`: under a tree the spots of sun ran down Mocha's sheet as grey folds like satin (they are painted from above). He has an even light shade there, people only a breath of the spots. `edits.py`: the track of his hem in the snow comes out of nothing over a metre and runs out over a metre (it was a grey rectangle with a straight cut): `wxTail`, strength per corner (`aS`), and the shader of the tracks no longer throws weak corners of a ribbon out of the picture (a source line, no new program). Seen, same place and moment as j7.

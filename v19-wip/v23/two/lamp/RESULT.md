@@ -55,3 +55,10 @@ Files as before (`edits.py`, `fog.js/html`, `field.js`, `lamp.js`, `open.js`, `r
 - `white.js`: at the water and on Main Street, where the last step of the picture is yellow, his sheet is lifted more and the yellow is reckoned out more strongly (measured on the same picture: 217 204 188 before, about 222 214 209 now). In his own street, in rooms and by day as before.
 - `open.js`: while the lens is still high Mocha arrives at his place beside the lamp, so the first picture of an evening no longer has him right behind your head.
 - `lamp.js`: the lens that goes round him until both are free now knows the lamp post and the mailbox as things that stand in the way, and works in the first two and a half minutes of every visit, also by day. During the first hug of a visit it goes round the two at once (on Jan 1 his back stood before Mocha's face in the first picture of the year). In the last quarter of an hour of the year the lamp asks for no walk of its own.
+
+---
+# Card lamp, SIXTH round (Dec 26, key nye)
+- `lamp.js` 163: `null>-900` is true. Since Dec 26, 04:28 his "come with me?" after the lamp and after the first hello was gone one picture after it came, every day of the year except Dec 31 (found and tried by eyes). Cured. The same slip in `year/1-fire.js` 45 too.
+- `open.js`: while he has an idea for the two of you he does not go exploring alone (in a new game one time in four he did, six seconds after the first hello). The plain orange light between window and town (a quarter of a second, only in a new game, which begins behind his own door) is gone.
+- `fog.html`: without a picture of last time the fogged window by day is pale morning light, no longer the violet evening. On a phone that has played before, the window shows the picture of last time as always.
+- `open.js` `hat()`: in a new game he comes to the place beside the newcomer from which the lens sees his face. Before, he said "hi! i'm mocha" exactly behind the newcomer's head.

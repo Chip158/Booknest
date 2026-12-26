@@ -77,3 +77,19 @@ Old files: `V/five/second/old/year-*.js`; the exact replacements: `V/five/second
 1. `2-midnight.js` `keysA`: from ten to six the lens looked at the middle of the street. Whoever stood where the walk hand in hand ends (z about -2) had Mocha outside the picture. The lens now moves along with the two of them (not far to the south: there the wheel stands before it). Seen at z -1.8, -1, 1.5 and in two whole plays; for z 4.6 only the version before the limit was seen.
 2. `2-midnight.js` `slow`: whoever strolled off in the middle of the wait stood alone until midnight, Mocha "waiting next to you" 27 steps away. After 20 s of standing still Mocha thinks again and comes (only `G.timer`, no act, no target).
 3. `4-wait.js`: "you go on. i'm in the middle of something" was his answer when you strolled off during the wait. Three lines of his own now. Written, not seen in a picture.
+
+---
+# Card year, SIXTH round (Dec 26, key nye)
+1. **The paper boat never lies over the wait for ever.** 20 s without a touch: "Mocha takes the other corner", he folds with you; 16 s without a wish: "Mocha writes one down. He won't say which." and both boats go out. Without him it closes with "It can wait. Paper is patient." The letter of Jan 1 closes after 40 s, the paper of the day after 45 s without a touch (20 s in the last hours of Dec 31, 24 s when Mocha stands there), the warm coal after 55 s ("it can wait. it stays warm.").
+2. **The edge of the quay** (the lowest sixth of the pictures): snow with a soft uneven border, and fifteen paper bags with a light in them. Same mesh and same points as the boats: no draw, no program more, about 850 triangles. Whoever stands right at the rail has the bags further out, so none covers his shoes. Only the boats are uploaded every picture now (before: everything).
+3. **Posts and masts:** before every picture of the wait the lens looks for lantern posts and masts and goes round a little until none stands in it (`off_`).
+4. **He strolls off during the wait** (market, any street): after some ten seconds of standing still Mocha comes after him, says why, and asks once "shall we go back to the rail? or is it good here?" To the rail = hand in hand back; else the small things and the pictures with both faces come there too (`else_`, frame `a`, the side is looked for with the lamp's `rate`).
+5. In the wait he no longer drifts away for some seconds, says no "bye!" when he sets out for the very piece of rail he stands at, does not walk round his friend to the other side, and posts no pictures. One reason why the pictures fell back to the ordinary lens for ten seconds (his old wish was over) is cured.
+6. **Whoever stands still** where the living postcard finds no picture at all (beside the broken lamp: six minutes his back): the two of them are the picture, he turns to his friend and half to the lens, a new side every 26 s. All year, everywhere.
+7. Jan 1: the words about the new year come at the first meeting within two and a half minutes (before: fifty seconds).
+8. What he carries in his hand (his green book: a flat board beside his sheet) is not in the pictures of the wait and of the fire. The cups are.
+9. On the two steps from his door to his bed he no longer says "home time. bye!", and he takes no selfie after his good night.
+
+
+## Second look, sixth round (Dec 26, 10:45 UTC). Old files: V/six/second/old, replacements: V/six/second/fix1.py to fix8.py
+- `3-boats.js`: the paper bags on the snow edge were closed orange boxes near the lens. They are open at the top now and one looks into the light (54 instead of 30 corners a bag, no draw more). Seen: V/six/second/best/paper-bags-before-after.jpg

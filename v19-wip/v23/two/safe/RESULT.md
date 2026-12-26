@@ -31,3 +31,27 @@ Pictures: pics/ (after-*.jpg). Tests in t/ (own clock, own browser places). See 
 ---
 # Fifth round (Dec 26, key town)
 `block.js`, last block: in a room he is never nearer to the edge than a quarter of the picture, and Mocha near him (`__rml.near`, 6.2 units) is whole too when both fit.
+
+---
+# Sixth round (Dec 26, key town)
+New `six.js`, last block of all (`window.__S6`: `err`, `k` how much his own light is left, `R` the room lens, `n` turns).
+1. **The beard / bib / egg on Mocha's sheet:** `mGlow` (a round picture that always faces the lens) turned with his body and cut through his sheet. After everything that moves him (last wrapper of `fsBend`) it is set behind the farthest part of him one can see. By day, by night, in the plane, on every turn.
+2. Beside a fire the small light inside him steps back (`S6.k` 1 to .2) and what is bright is not lifted again: soft shade, not flat white.
+3. Rooms, while no thumb steers: a turn of the lens when one of the two stands before the other; when Mocha is cut or outside: a turn that takes both in, else a little further back, else the lens goes to him, only where he is really seen (rays, one place in a picture). Hanging lamps go for his face too.
+4. Hand walk (`CAM` owner `hh`): every house near is asked in every picture; between lens and the two or round the lens = gone in .2 s, else back in .2 s. The beginning of the picture (near plane) never cuts a house that stands, nor him: the lens keeps 3 units from Mocha. His white puffs, a book or a cup in his hand are away as long as hands are held.
+5. "Your look": nobody behind him. The iron arch of his gate goes when the lens is near it.
+`edits.py`: the inner walls of a folded house go on all sides; map label "Petal &".
+
+---
+# Sixth round, second part (Dec 26, 08:20 to 09:50, key town; only `six.js` and `edits.py`)
+6. **Glows never cut Mocha's sheet:** every glow of the town is a round picture that faces the lens. Those that go through him fade while he stands in them (`uMo` in the shader of the shared glow points, `glB/glA` round the drawing of a glow that is a picture of its own). No new program.
+7. The lantern glow of a passer-by who is taken out of the way of the lens goes with him (it stayed as a spot with a blue wedge on Mocha's hem).
+8. Hand in hand through a door: the room opens .1 s after Mocha is in (was .5): no more view through the cut open front of his house.
+9. On hand walks benches, rails and stall names fold as a whole; the open leaves of his gate go when they stand before one of the two.
+10. Gum wall: Mocha stood right before the lens. In the picture he makes room and looks in from the side (only his drawn place, never `G`).
+11. Room lens: never away from him to a Mocha who sleeps or is more than nine units away; in his house it never leaves through a side wall.
+
+
+## Second look, sixth round (Dec 26, 10:45 UTC). Old files: V/six/second/old, replacements: V/six/second/fix1.py to fix8.py
+- `edits.py` (three lines, "second look"): people between the lens and Mocha leave the picture also when the two only stand beside each other. Before, seven umbrellas stood before him at the bakery for a minute (Dec 27, 9:09). Asked in the running game: the same person at the same place 1 before, 0 after. The lens behaves the same with and without it (24 pairs).
+- `six.js`: in his own cabin the lens does not go over to a Mocha who stands right at the side wall (half a picture of log wall, dark, for minutes). Seen, as in j7.

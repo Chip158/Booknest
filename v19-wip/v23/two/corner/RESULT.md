@@ -58,3 +58,16 @@ Save: `S.gn.m` (10 letters) is new. Nothing else.
 - Walked home before 20:30 he has other reasons than being tired.
 - Evening of the broken lamp: a last sentence that says what comes next, the picture afterwards shows both beside each other, and he says why he leaves the post.
 - The paper note of the plane does not lie on talks, good nights and the wait.
+
+---
+# Card corner, SIXTH round (Dec 26, key nye): who has said good night stays asleep
+**Why he was up again:** after "now i am" he lay in an ordinary activity of five minutes. When it was over he was idle for two to four seconds, and in that state the game lets everybody drift a few steps away once in five times (`isNight()` was false for him); outside his house the rule of the last round no longer held, so radio, midnight, the street and "come with me?" were free again. On Dec 31 the rule was switched off altogether.
+**The one place:** `S.gn.z` = when he said it (saved). `gnZz(t)` (new, beside `asleepAt` in the game itself, `edits.py`) = he has said good night and his next morning has not come. `asleepAt()` says true then, before it looks at the holidays: what he chooses, drifting, invitations, visits, shifts, the hours one was away (catch-up) and the holidays all ask there. A net below it in `startAct`: whatever still wants to send him somewhere ends in his bed. He wakes at his own hour (`sched().wake`).
+**A second way, found late in a play of this round (Dec 31 from 23:54):** the tuck-in broke off before "now i am" (he was a second too slow on the way to his bed, the scene gives up after 17 s; a thumb on the glass does the same). He lay down all the same, but nothing was written down: on New Year's night he was up again five minutes later and asked for a walk to the lighthouse. Now lying in his own bed at night IS the good night, two and a half seconds after the scene is gone, however it ended (`gnTuckTick`), the scene waits for him while he is on his way (34 s, the lens goes to the bed when he is near it), and he sets out at once.
+**An early good night** (before 20:00, before midnight on Dec 31, before the fireworks of July 4) is only the small one, and he says so: "that was the early one. i am up a little longer. it counts". `S.gn.e`=1; later the same evening the real one can be said (no second paper for one day). "Tuck him in" exists only when it is late enough, and not before those two midnights.
+**For him who stays up:** the street says once that it goes to bed; at the pole "Listen to the can" (seven small things, on New Year's night first: he says "one", in his sleep); a knock at his door: the round window lights up, he leans out with his eyes shut, says one sentence and is gone again (`gnKnock`).
+Save: `S.gn` has two more small fields: `z`, `e` (hrFix, union of two phones).
+
+
+## Second look, sixth round (Dec 26, 10:45 UTC). Old files: V/six/second/old, replacements: V/six/second/fix1.py to fix8.py
+- `c-line.js`: "Go down to the water" is hidden while he is tucked in and while he says good night at the window (it lay over his bed and over the words). Seen before and after in a scene put together by script (V/six/second/best/good-night-new-game-before-after.jpg). Between the two scenes and afterwards it comes back.

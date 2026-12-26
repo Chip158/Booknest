@@ -36,3 +36,7 @@ Not looked at again: the other rooms' lamps from every corner (only the first pi
 # Fifth round (Dec 26, key town)
 New `5-lens.js`: `__rml` fits distance and angle of the room lens (owners `room`, `floor`, portrait only) so that the wall reaches the upper edge; two fingers keep their factor (`__rml.z`), and it goes back up to 1.6 units when he and Mocha would not both be whole (`two`, only when that is enough) · warm light on the roof boards (own copy of BAKEMI, no program) · "Decorate" lies in a table (`dTable`, one mesh, one draw, only while he decorates).
 `1-light.js`: night pattern on the wall weaker under burning lamps, a tram that stands gives none. `edits.py`: `flVerify` for him from one blocked look of three. The last word on where the lens looks in a room is in `safe/block.js` (after flow).
+
+---
+# Sixth round (Dec 26, key town)
+`edits.py`: `PIECE.wstand`, the thing in every shop window that carries what is for sale, is a small wooden crate (it was the white box in the cafe). Words under a film in two or three short lines. The projector hangs under the ceiling. "Decorate": a true sentence when storage is empty. `1-light.js`: no sun on the wall while it rains, snows or is foggy.
