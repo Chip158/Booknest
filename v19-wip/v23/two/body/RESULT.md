@@ -67,3 +67,6 @@ Old file: `V/five/second/old/body-src-walk4.js`; replacements: `V/five/second/fi
 ---
 # Sixth round (Dec 26, key town)
 `edits.py`: the knitted piece ("sweater") lies ON his sheet now, half as wide outside, ribs, a hem that hangs unevenly.
+
+## Seventh round (Dec 26, town)
+- src/walk4.js: hand in hand a bare tree counts as wide as its boughs are (3.6 instead of 2.5): a white bough lay across Mocha.

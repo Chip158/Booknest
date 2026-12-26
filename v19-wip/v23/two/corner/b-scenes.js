@@ -46,7 +46,7 @@ V21.act.push({id:'hrc',get ic(){const t=HRT.tg;return t?t[0]:'🏮'},near:(x,z)=
 function hrTick(dt){const q=hrS();if(HRT.wq){if(bubbleT>0&&!V2D.on){bubbleT=0;bubble.classList.remove('show')}if((HRT.wq[1]-=dt)<=0)HRT.wq=null;else if(hrFree()){const f=HRT.wq[0];HRT.wq=null;f()}}if(V2D.on&&/^hc/.test(V2D.id)&&TOWN.chat)TOWN.chat=null;if(HRT.qh>0&&(HRT.qh-=dt)<=0&&!HRT.qf)HRT.q.style.display='none';
  if((HRT.ck-=dt)<=0){HRT.ck=.6;if(LAMPS.pts.length){hrDay();if(q.i)hrBuild();if(q.i>0&&!HRT.fk&&!V2D.on&&HRT.fl!==0)hrLamp(0)}
   /* he has seen it: he stood near it for a few seconds, by day or by night */const d=camS.mode==='walk'&&!IN.on?Math.hypot(YOU.x-HRT.x,YOU.z-HRT.z):99;
-  if(HRT.sd!==drDay()){HRT.sd=drDay();HRT.si=-1;HRT.sat=0}if(d<16&&hrOn())HRT.sat=(HRT.sat||0)+.6;
+  if(HRT.sd!==drDay()){HRT.sd=drDay();HRT.si=-1;HRT.sat=0}if((d<16||q.s)&&hrOn())HRT.sat=(HRT.sat||0)+.6;/* (seen is seen: the clock goes on when he walks away) */
   /* the seventh evening waits until he comes. Who stands with them for a while without a word sees it all the same; who saw them and went on finds it done two days later */if(q.i===7&&!V2D.on&&!HRT.qf&&!HRT.wq&&nightAmt>.3&&hrOn()&&hrAll()&&d<9){if(!q.s){q.s=1;q.d=drDay();save()}HRT.st7=d<5.4&&!(YOU.moving>.05)&&drFree()?(HRT.st7||0)+.6:0;if(HRT.st7>8){HRT.st7=0;hrPlay7()}}
   if(q.i>0&&q.i<7&&!q.s){HRT.nr=d<11&&(q.i>1||nightAmt>.3)?(HRT.nr||0)+.6:0;if(HRT.nr>5)hrSeen()}if(q.i===7&&q.s&&drDay()>=q.d+2&&hourAt(Date.now())>4)hrGo(8);
   if(d<9&&hrOn()&&!V2D.on&&!HRT.dq&&bubbleT<=0&&!TK.open&&!HH.on&&T-HRT.sy>26+14*(HRT.si||0)){/* each line once in an evening, with longer and longer pauses */const L=HRSAY[q.i];HRT.sy=T;if((HRT.si=(HRT.si+1||0))<L.length)hrTell(L[HRT.si],3.4)}

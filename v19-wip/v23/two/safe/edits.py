@@ -70,7 +70,36 @@ one("blending:THREE.AdditiveBlending,depthWrite:false}));sp.scale.set(s,","blend
 one("two=you&&(hand()||CAM.cur&&CAM.cur.owner==='talk'&&TK.open)","two=you&&(hand()||CAM.cur&&CAM.cur.owner==='talk'&&TK.open||!TK.open&&mocha.visible&&Math.hypot(G.x-YOU.x,G.z-YOU.z)<4.5)")
 one("let x=G.x,z=G.z;if(!hand()&&TK.id!=='mocha'){","let x=G.x,z=G.z;if(!hand()&&TK.open&&TK.id!=='mocha'){")
 one("if(h<V[4]&&dx*V[2]+dz*V[3]>0)V[4]=","if((hand()||TK.open)&&h<V[4]&&dx*V[2]+dz*V[3]>0)V[4]=")
+# (seventh round) an entry that stood twice in the pool of glass pictures stopped the clock that empties it ("reading parent" of nothing, once in a while on a long walk)
+one("const P=free.shift(),g=P.g;P.g=null;","const P=free.shift(),g=P.g;if(!g)continue;P.g=null;")
+# until you two have met he waits on Maple Row, right behind his head in the first picture of the day: two steps further, beside the mailbox. (And on the night of the smoke at this gate)
+one("krmeet:[42.9,55.9,'Maple Row',-.35]","krmeet:[44.4,55.5,'Maple Row',-.35]")
+one("['home',42.4,55.9,3.14,\"Mocha's gate\"]","['home',44.2,55.4,3.14,\"Mocha's gate\"]")
+one("KR.put(42.9,55.9,-.35);","KR.put(44.4,55.5,-.35);")
+one("krmeet:{you:[40.7,60.2],cam:[39.2,2.9,65],look:[42.9,1.6,55.9]}","krmeet:{you:[40.7,60.2],cam:[39.2,2.9,65],look:[43.9,1.6,55.6]}")
+# the first bench at the lake stood behind the willow of the island: seen from the ice two rabbits sat in the crown of the tree. It stands further along the shore
+one("for(const a of [-.85,-.28,.28,.85]){const x=Math.cos(a)*22.6,z=Math.sin(a)*18.3,","for(const a of [-1.14,-.28,.28,.85]){const x=Math.cos(a)*22.6,z=Math.sin(a)*18.3,")
+one("for(const a of [-.85,-.28,.28,.85]){const x=96+Math.cos(a)*22.6,","for(const a of [-1.14,-.28,.28,.85]){const x=96+Math.cos(a)*22.6,")
+# and on a narrow phone (360, 375) its red button read "Do": the row of tools is a finger shorter
+one('.dT button[data-a="revert"]{padding:0 9px;white-space:normal;line-height:1.08;max-width:86px;font-size:12.5px}','.dT button[data-a="revert"]{padding:0 5px;white-space:normal;line-height:1.08;max-width:68px;font-size:11.5px}.dAct{gap:5px!important}.dT .dAct button.go{padding:0 10px!important}')
+# a slow phone that has fallen to the battery level showed ten pictures a second for good as soon as nobody touched the glass, and never climbed up again (its good seconds do not count below the twenty of that level)
+one("const c=SET.saver?10:T-R.t>300?20:30;","const c=SET.saver||T-R.t>300?20:30;")
+# a tablet in the hand is a big phone: it gets the quiet screen with the one bag, too (the diary lay open over the opening film and over Mocha's hand, beside it an old column of buttons, one of them empty)
+one("function flPhone(){return document.documentElement.classList.contains('touch')&&(innerWidth<=760||innerHeight<=520)}","function flPhone(){return document.documentElement.classList.contains('touch')}")
+one("panelOpen(!(innerWidth<760||innerHeight<520));","panelOpen(!(innerWidth<760||innerHeight<520||document.documentElement.classList.contains('touch')));")
+# "Decorate" on a phone held upright: the room is half as long again as it is wide and lay across the picture, a strip in the upper third. Seen from its right side it stands upright and fills the picture
+one("pit=R.id==='lot'?1.2:R.out?.95:1.02,tw=side","tr=!side&&!R.out&&R.w>R.d*1.12,pit=R.id==='lot'||tr?1.2:R.out?.95:1.02,tw=side")
+one("const d1=R.w/2*(side?1.12:1.02)","const d1=(tr?R.d:R.w)/2*(side?1.12:1.02)")
+one("d2=(R.d*Math.sin(pit)+2.6*Math.cos(pit))/2*1.4/(t*fh)","d2=((tr?R.w:R.d)*Math.sin(pit)+2.6*Math.cos(pit))/2*(tr?1.12:1.4)/(t*fh)")
+one("const w=toWorld(p,(R.x0+R.x1)/2+ox,(R.z0+R.z1)/2+oz);D.cam=CAM.push('deco',{prio:3,tx:w.x,ty:R.y,tz:w.z,dist:fit,pitch:pit,yaw:p.ry,","const w=toWorld(p,(R.x0+R.x1)/2+(tr?oz*.9:ox),(R.z0+R.z1)/2+(tr?0:oz));D.cam=CAM.push('deco',{prio:3,tx:w.x,ty:R.y,tz:w.z,dist:fit,pitch:pit,yaw:p.ry+(tr?Math.PI/2:0),")
+# from inside the gum alley (and three more places) what cannot be seen from there is not drawn. The list was made once, when the lens came in, and asked where everybody stood at THAT moment: Mocha, who followed a few seconds later from the other end of the town, was on it and stayed invisible for as long as you stood in the alley; his bubble hung in the empty street. Whoever can walk is never on the list
+one("scene.updateMatrixWorld();scene.traverse(o=>{if(!o.isMesh&&!o.isInstancedMesh&&!o.isPoints)return;const g=o.geometry;if(!g||o.isSkinnedMesh||o.isInstancedMesh){","const MV=new Map(),mv=o=>{while(o.parent&&o.parent!==scene&&o.parent!==WORLD)o=o.parent;let k=MV.get(o);if(k===undefined){k=o===mocha||o===visitor||o===wObj||o===bikeObj||!!o.userData.castId||petObjs.some(p=>p.obj===o)||!!o.getObjectByProperty('isSkinnedMesh',true);MV.set(o,k)}return k};scene.updateMatrixWorld();scene.traverse(o=>{if(!o.isMesh&&!o.isInstancedMesh&&!o.isPoints)return;const g=o.geometry;if(!g||o.isSkinnedMesh||o.isInstancedMesh||mv(o)){")
+# the book in Mocha's hand was one plain box, grey and blue: a slab stuck to his sheet. Now a cover, pages and a gold band, and a grey or blue one is bound in warm red
+one("case'book':add(new THREE.BoxGeometry(.32,.42,.08),m,.72,.15,.25).rotation.y=-.4;break;","case'book':{let b=null;try{const q=new THREE.Color(color),k=q.b>q.r*.9?'#8A3A30':color;b=add(mergeParts([{g:'b',c:k,p:[0,0,.044],s:[.32,.42,.02]},{g:'b',c:k,p:[0,0,-.044],s:[.32,.42,.02]},{g:'b',c:k,p:[-.155,0,0],s:[.024,.42,.106]},{g:'b',c:'#F6E9CF',p:[.004,0,0],s:[.29,.384,.07]},{g:'b',c:'#E2B04A',p:[-.004,.1,0],s:[.322,.035,.112]},{g:'b',c:'#E2B04A',p:[-.004,-.1,0],s:[.322,.035,.112]}],null),CHIBI_MAT,.72,.15,.25)}catch(e){b=add(new THREE.BoxGeometry(.32,.42,.08),m,.72,.15,.25)}b.rotation.y=-.4;break}")
+# and whatever else on that list has moved since then (an animal, a cart, a friend far away who is one single piece) comes off it
+one("o.userData.vh=r<70&&q.cut(v.x,v.y,v.z,r)?id:0})}","const k=o.userData;k.vh=r<70&&q.cut(v.x,v.y,v.z,r)?id:0;if(k.vh){k.vx=o.matrixWorld.elements[12];k.vz=o.matrixWorld.elements[14]}})}")
+one("if(V21R.h&&u.vh===V21R.h)return false;if(u.batch==='gd'","if(V21R.h&&u.vh===V21R.h){const e=o.matrixWorld.elements;if(Math.abs(e[12]-u.vx)+Math.abs(e[14]-u.vz)<.4)return false;u.vh=0}if(u.batch==='gd'")
 END="BOOT.done();// V20 speed: all is built, the clock may run"
 if s.count(END)!=1:raise SystemExit('safe: no BOOT.done()')
-one(END,open(os.path.join(H,'block.js'),encoding='utf8').read().strip()+"\n"+open(os.path.join(H,'six.js'),encoding='utf8').read().strip()+"\n"+END)
+one(END,open(os.path.join(H,'block.js'),encoding='utf8').read().strip()+"\n"+open(os.path.join(H,'six.js'),encoding='utf8').read().strip()+"\n"+open(os.path.join(H,'seven.js'),encoding='utf8').read().strip()+"\n"+END)
 open(sys.argv[2],'w',encoding='utf8').write(s);print('v23 safe ok, left out: %d'%miss)

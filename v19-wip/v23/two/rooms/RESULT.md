@@ -40,3 +40,7 @@ New `5-lens.js`: `__rml` fits distance and angle of the room lens (owners `room`
 ---
 # Sixth round (Dec 26, key town)
 `edits.py`: `PIECE.wstand`, the thing in every shop window that carries what is for sale, is a small wooden crate (it was the white box in the cafe). Words under a film in two or three short lines. The projector hangs under the ceiling. "Decorate": a true sentence when storage is empty. `1-light.js`: no sun on the wall while it rains, snows or is foggy.
+
+## Seventh round (Dec 26, town)
+- 6-cine.js (new, joined inside inCine): cinema: pleated curtain with a red border from the screen to the ceiling; a wall with the double door, lamps and "MIND THE STEP", its faces look inwards only (from the usual lens it does not exist).
+- edits.py: the light of the projector comes from the projector, 40 sides, and fades away when one looks along it. "Decorate": the empty line says what one can do.

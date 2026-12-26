@@ -94,4 +94,6 @@ one("function wxRibs(A,n,ring,q){","function wxTail(A,j,cnt,start,cap){let s=0;f
 one("if(fr){lx0=px+nx;lz0=pz+nz;rx0=px-nx;rz0=pz-nz;fr=0}const u1=u+d/K[3];","if(fr){lx0=px+nx;lz0=pz+nz;rx0=px-nx;rz0=pz-nz;fr=0;f0=0}const u1=u+d/K[3],f1=near?Math.min(1,u1*K[3])*wxTail(A,j,cnt,start,cap):1;")
 one("if(near&&q>0){const U=wxT.geo.attributes.uv.array,v=(q-1)*4;","if(near&&q>0){const U=wxT.geo.attributes.uv.array,v=(q-1)*4,Y=wxT.geo.attributes.aS.array;Y[v*3+1]=Y[v*3+10]=K[1]*f0;Y[v*3+4]=Y[v*3+7]=K[1]*f1;")
 one("rx0=x-mx;rz0=z-mz;px=x;py=y;pz=z;u=u1}return q}","rx0=x-mx;rz0=z-mz;px=x;py=y;pz=z;u=u1;f0=f1}return q}")
+# (seventh round) the nine firs of the little wood write down where they stand (late.js puts them on the list of trees)
+one("LM.fir(x,z,K.rr(.9,1.25));V21.circ.push([x,z,.4,'lmfir'])","const s=K.rr(.9,1.25);(LM.firs||(LM.firs=[])).push([x,z,s]);LM.fir(x,z,s);V21.circ.push([x,z,.4,'lmfir'])")
 open(sys.argv[2],'w',encoding='utf8').write(s);print('v23 look ok')

@@ -25,6 +25,22 @@ one("glpTick(now);quietTick(now)}catch(e)","glpTick(now)}catch(e)")
 one("t.st=now+1400;let ok=0;","t.st=now+(t.sq?5200:1400);let ok=0;")
 # "What should we paint on your mailbox?" opened over the very first lamp of a new game (no test ever saw it: it stays away from robots). It waits until he stands in his own cabin and nobody else asks
 one("&&!MD.next&&!popBusy()&&fsMay('md')&&","&&!MD.next&&!popBusy()&&fsMay('md')&&(!window.__FLW||__FLW.md())&&")
+# another film every day: the old choice showed the same one three evenings running (six of them take turns; card "with", seventh round)
+one("FRO.film=()=>{try{const L=FILMS;","FRO.film=()=>{try{const L=[3,7,0,5,2,1],d=new Date(),n=Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)%6;return FILMS[L[(n+5)%6]].title}catch(e){}try{const L=FILMS;")
+# whoever sits down in the cinema: seven.js has the film, the lens and the light now
+one("const seat=YOU.seat&&YOU.seat.s&&YOU.seat.s.p==='cinema'?YOU.seat.s:null;","if(window.__FLW&&__FLW.cin)return;const seat=YOU.seat&&YOU.seat.s&&YOU.seat.s.p==='cinema'?YOU.seat.s:null;")
+# a shift with him (seven.js): he is the fourth guest, with his own body and his own words; the coins are remembered
+one("function guest(id){const L0=mnLook(id);","function guest(id){const L0=id==='mocha'?0:mnLook(id);")
+one("const s=fav?`<em>","const s=q.say?q.say(k,nm):fav?`<em>")
+# on a tablet the saucer covered the mouth of the guest
+one("R=LTE.R=tall?Math.min(W*.355,H*.21)","R=LTE.R=tall?Math.min(W*.355,H*(W>600?.168:.21))")
+one("if(r&&r.ok&&r.pay)s=`three cups, three smiles~ <em>","if(r&&r.ok&&r.pay)LTE.pay=r.pay,s=`${LTE.Q.length>3?'four cups, and nearly four smiles':'three cups, three smiles'}~ <em>")
+# on a tablet there is only one old button, and it liked "Talk to Mocha" better than the hand he holds out: nobody could take it
+one("POP.pk==='v21'||A.id.startsWith('salmon'))","POP.pk==='v21'||A.id==='hh'&&HH.inv||A.id.startsWith('salmon'))")
+# hand in hand: Mocha is nearly twice as wide as you, so the middle between the two is not the middle of the picture (his face was cut by the edge whenever he walked on the right)
+one("return HH.cv.set((YOU.x+G.x)/2,f+1.12,(YOU.z+G.z)/2)},dist:hhDist()","return HH.cv.set(YOU.x*.37+G.x*.63+(HH.oX||0),f+1.12,YOU.z*.37+G.z*.63+(HH.oZ||0))},dist:hhDist()")
+# (the six who sit in the cinema on Friday: seven.js asks who has which seat)
+one("const C=WD_.C={on:0,q:[],K:[],","const C=window.__fn=WD_.C={on:0,q:[],K:[],")
 # he sings: the lens looks for the side from which no head stands before him, and a little from above
 one("dist:4.9,pitch:.27,yaw:Math.PI+.16,range:[3,9],ease:3,lock:true})};","dist:5.3,pitch:.3,yaw:(()=>{let b=.16,m=1e9;for(const a of [.16,-.3,.5,-.62,.85]){const s=Math.sin(Math.PI+a),c=Math.cos(Math.PI+a);let v=Math.abs(a)*.25;for(const p of [...e.R,{x:G.x,z:G.z}]){const x=(p.gx!=null?p.gx:p.x)-M.x,z=(p.gz!=null?p.gz:p.z)-M.z,l=x*s+z*c,q=Math.abs(x*c-z*s);if(l>.5&&l<6.3&&q<.8)v+=1.1-q}if(v<m){m=v;b=a}}/* and who stands in between with his umbrella makes room, a step to the side */const s=Math.sin(Math.PI+b),c=Math.cos(Math.PI+b);for(const p of e.R)if(p.gx!=null){const x=p.gx-M.x,z=p.gz-M.z,l=x*s+z*c,u=x*c-z*s,q=1.5-Math.abs(u);if(l>.5&&l<6.6&&q>0){const k=u<0?-q:q;p.gx+=c*k;p.gz-=s*k;p.arrv=0;p.gn=false;p.gt=0}}return Math.PI+b})(),range:[3,9],ease:3,lock:true})};")
 # the paper of the day: at most three short lines (the old one had five blocks)
@@ -107,5 +123,5 @@ one("l.set(-28+Math.sin(R.t*.05)*14,1+top*2,","l.set(-28+Math.sin(R.t*.05)*14,-7
 # hand in hand, seen from the side: side by side means one before the other. Then one of them walks a step ahead (whoever is ahead already), as two do who pull each other along
 one("P=q=>[G.x+c*q*HH.off+s*.05,G.z-s*q*HH.off+c*.05]","P=q=>{const w=HH.w6||0,o=HH.off*(1-.4*Math.abs(w)),f=.05+w*1.05;return[G.x+c*q*o+s*f,G.z-s*q*o+c*f]}")
 END="BOOT.done();// V20 speed: all is built, the clock may run"
-one(END,"\n".join(rd(f) for f in ['flow.js','evening.js','more.js','four.js','five.js','six.js'] if os.path.exists(os.path.join(H,f)))+"\n"+END)
+one(END,"\n".join(rd(f) for f in ['flow.js','evening.js','more.js','four.js','five.js','six.js','seven.js'] if os.path.exists(os.path.join(H,f)))+"\n"+END)
 open(sys.argv[2],'w',encoding='utf8').write(s);print('v23 flow ok')

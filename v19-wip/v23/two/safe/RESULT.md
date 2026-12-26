@@ -55,3 +55,16 @@ New `six.js`, last block of all (`window.__S6`: `err`, `k` how much his own ligh
 ## Second look, sixth round (Dec 26, 10:45 UTC). Old files: V/six/second/old, replacements: V/six/second/fix1.py to fix8.py
 - `edits.py` (three lines, "second look"): people between the lens and Mocha leave the picture also when the two only stand beside each other. Before, seven umbrellas stood before him at the bakery for a minute (Dec 27, 9:09). Asked in the running game: the same person at the same place 1 before, 0 after. The lens behaves the same with and without it (24 pairs).
 - `six.js`: in his own cabin the lens does not go over to a Mocha who stands right at the side wall (half a picture of log wall, dark, for minutes). Seen, as in j7.
+
+## Seventh round (Dec 26, town)
+seven.js (new) and edits.py; six.js one place.
+- Krampus waits beside the mailbox (44.4, 55.5) instead of behind the player's head; and as long as nobody steers the lens goes round until his horns stand beside the head (`__S7.k`).
+- "Decorate" upright: the room stands upright and fills the picture (`dCam`, `tr`); "Done" keeps the piece in the hand; afterwards the lens looks at the new piece (`decosee`, 4 s) and he walks over to it; the row of tools fits 360.
+- Gum wall: Mocha comes half into the picture for 4.5 s of 26 and with his hand when he presses, else the wall is free (six.js, `S6.gq`).
+- Folding: big flat paving stones are never folded away (`flPeelFind`, `__S7.gr`); the front of the market goes as a whole when the lens of a hand walk stands under its roof (`lens:mfront`); box office, ferry hut, map roof on the promenade, one bench, lamp posts of the cemetery (`lens:walk`); on such walks no half second of glass, and the trees are asked in every picture.
+- Who stands right under the lens (2.5) is not drawn. The big tree on Lantern Square goes when it is between the lens and one of the two.
+- Every touch screen counts as a phone (`flPhone`): tablets have the quiet screen. The resting picture on the battery level runs at 20, not 10. The pool of glass pictures no longer stops with "reading parent". The lake bench behind the willow stands further along.
+
+### Seventh round, 13:48: Mocha invisible in the gum alley (finding [1] of eyes)
+Cause: `v21Hide` (base file, in j8 too): when the lens comes into the alley, a list is made of all things that cannot be seen from in there, once, with the place they have at THAT moment. Mocha, a few steps behind or at the other end of the town, was on it and stayed on it until the lens left the alley: visible = true, bubble, star and button in their places, no Mocha. Not only after "Done". Measured on the same place: before 3 of 4 tries invisible, afterwards 0 of 6. Now whoever can walk is never on the list, and whatever on it has moved half a unit comes off. The same list exists for the lantern square, the slope at the troll and the gate on Maple Row.
+Also: the step aside at the gum wall is taken back after each picture (`gp`), and the book in Mocha's hand has a cover, pages and a gold band (was one grey-blue box; seen).

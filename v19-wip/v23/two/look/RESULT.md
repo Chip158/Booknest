@@ -43,3 +43,7 @@ Still open: a snow drift right before the lens by day is a smooth pale shape wit
 ---
 # Sixth round (Dec 26, key town)
 `light.js`: under a tree the spots of sun ran down Mocha's sheet as grey folds like satin (they are painted from above). He has an even light shade there, people only a breath of the spots. `edits.py`: the track of his hem in the snow comes out of nothing over a metre and runs out over a metre (it was a grey rectangle with a straight cut): `wxTail`, strength per corner (`aS`), and the shader of the tracks no longer throws weak corners of a ribbon out of the picture (a source line, no new program). Seen, same place and moment as j7.
+
+## Seventh round (Dec 26, town)
+- late.js: the nine firs of the little wood in the south-west ((-30, 96), built by LM.fir in the hill job) now stand on the list `trees` (with their own triangles, found storey by storey): the lens keeps off, what is in the way goes as a whole. Before: a bough as big as the picture with a blurred hole round him. `LKX.wood` says how many pieces each tree has.
+- edits.py: one line, LM.fir's place and size are written down (`LM.firs`).

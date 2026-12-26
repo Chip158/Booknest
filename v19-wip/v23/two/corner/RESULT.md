@@ -71,3 +71,13 @@ Save: `S.gn` has two more small fields: `z`, `e` (hrFix, union of two phones).
 
 ## Second look, sixth round (Dec 26, 10:45 UTC). Old files: V/six/second/old, replacements: V/six/second/fix1.py to fix8.py
 - `c-line.js`: "Go down to the water" is hidden while he is tucked in and while he says good night at the window (it lay over his bed and over the words). Seen before and after in a scene put together by script (V/six/second/best/good-night-new-game-before-after.jpg). Between the two scenes and afterwards it comes back.
+
+---
+# Card corner, SEVENTH round (Dec 26, key days)
+Files before: `V/seven/days/before/corner`; replacements `V/seven/days/fix15.py`.
+- **The lamp breaks on January 7 at the earliest** (before: from Jan 2). Played with one save from Dec 31 it broke on the evening of Jan 6, on top of the last evening of the strings, the goat's train and somebody who misses it. On the seventh the strings are down, the street is darker than for weeks: that is the evening for it. One condition in `ready()` (`!(md<107)`); take it out and it is as before.
+- **He is the lamp for two and a half minutes, then he comes after you**, also when you have walked away (before, his clock counted only while you stood beside him: nine minutes without him in that play). Evenings 1 to 6; the seventh waits as before.
+- The lens of the evening it breaks: on the way round the post (24.6 s and 38 s) it is wider and looks more to his side, at the end it stays 8 m away. He was cut off by the left edge from "you can be the post" to the last word.
+
+## Second look (Dec 26, 15:15 UTC; V/seven/second/fix1.py)
+- `c-line.js`: "Light the first lamp" lay over his good night when he is tucked in before the lamp is lit (scripted scene, in j8 too). Hidden while the scene runs.

@@ -55,3 +55,6 @@ Late: rod: the middle of the two is found across the picture, not along the look
 
 ## Second look, sixth round (Dec 26, 10:45 UTC). Old files: V/six/second/old, replacements: V/six/second/fix1.py to fix8.py
 - `src/2-fish.js`: "HOLD ON!" came at every single fish (24 times in one play). Eight calls now, never the same twice running. In the code, not heard in a play.
+
+## Second look (Dec 26, 15:15 UTC; V/seven/second/fix2.py)
+- `src/2-fish.js` `rodL_`: on the walk away from the fishing place the rod that leans there lay across the whole picture, right before the lens (seen in two plays). A rod within 2.1 of the lens is not drawn until the lens is 2.7 away. Only the existing `take()`, no new shape.
