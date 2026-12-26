@@ -115,7 +115,7 @@ one("  HG.t+=dt;if(T-HG.T0>9||","  if(!HG.ph)return;HG.t+=dt;if(T-HG.T0>9||")
 one("const mn=HH.bad<1.2?3.3:4.7;","const mn=HH.bad<1.2?4.4:4.9;")
 one("HH.vn!=null&&HH.vn<.05||HH.bad>.05?2.8:1)","HH.vn!=null&&HH.vn<.35||HH.bad>.05?3:1)")
 # his outstretched hand floated a whole step away from his sheet
-one("q=1.16+.05*Math.sin(T*4.4)","q=.93+.04*Math.sin(T*4.4)")
+one("q=1.16+.05*Math.sin(T*4.4)","q=.82+.04*Math.sin(T*4.4)")
 # the paper of the day at eleven in the morning: "Fresh snow tonight"
 one("'Fresh snow tonight, and nobody has touched it.","'Fresh snow, and nobody has touched it.")
 # from the wheel one saw half a picture of grey sky: the lens looks a little further down, at the town
@@ -123,5 +123,5 @@ one("l.set(-28+Math.sin(R.t*.05)*14,1+top*2,","l.set(-28+Math.sin(R.t*.05)*14,-7
 # hand in hand, seen from the side: side by side means one before the other. Then one of them walks a step ahead (whoever is ahead already), as two do who pull each other along
 one("P=q=>[G.x+c*q*HH.off+s*.05,G.z-s*q*HH.off+c*.05]","P=q=>{const w=HH.w6||0,o=HH.off*(1-.4*Math.abs(w)),f=.05+w*1.05;return[G.x+c*q*o+s*f,G.z-s*q*o+c*f]}")
 END="BOOT.done();// V20 speed: all is built, the clock may run"
-one(END,"\n".join(rd(f) for f in ['flow.js','evening.js','more.js','four.js','five.js','six.js','seven.js'] if os.path.exists(os.path.join(H,f)))+"\n"+END)
+one(END,"\n".join(rd(f) for f in ['flow.js','evening.js','more.js','four.js','five.js','six.js','seven.js','eight.js','nine.js','ten.js'] if os.path.exists(os.path.join(H,f)))+"\n"+END)
 open(sys.argv[2],'w',encoding='utf8').write(s);print('v23 flow ok')

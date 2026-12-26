@@ -81,3 +81,55 @@ Files before: `V/seven/days/before/corner`; replacements `V/seven/days/fix15.py`
 
 ## Second look (Dec 26, 15:15 UTC; V/seven/second/fix1.py)
 - `c-line.js`: "Light the first lamp" lay over his good night when he is tucked in before the lamp is lit (scripted scene, in j8 too). Hidden while the scene runs.
+
+---
+# Card corner, EIGHTH round (Dec 26, key shore): SOMEBODY ANSWERS
+New: `e-shore.js` (the chapter), `e-kit.js` (his head and clothes, made by `mkkit.py` from `V/eight/shore/kit/ex`), three small old lines in `edits.py` (the puddle of 1951: his coat, his fur, his tail, the boat out of his hand; `puWet` true while the scene wants it), one condition in `d-break.js` (`SHR.gl`: on the fourth evening he shines on). In card lamp two words more: `M.tx` (an evening with its own seconds) and `M.wx` (its own words over the water). The page: `V/eight/shore/STORY.md`.
+**It sleeps until January 9 and two evenings after the lamp chapter is finished.** Until then only a look at the calendar every four seconds; no save field, no shape, no body.
+**What one sees.** 1 it blinks, three times, slowly, and one can blink back · 2 a warm puddle beside the lamp: 1951, a boy with yellow boots, his boat, and then the boat is in OUR puddle: half a page in Mocha's old handwriting · 3 one of the lights has got up and stands on the water; one waves, and the whole lamp waves back; the chair stays free · 4 nothing, the shore is dark, ours is lit twice, he stays on · 5 he comes: Emil, an old elephant seal, by boat, to the dock at the end of the street, then under the lamp: three cups, the two halves fit, "did you get home?" "Just now.", a print of the three, "light a lamp when you are home!", and the water with one light.
+**Rhythm.** An evening counts only when it was seen. 1, 2, 3 at least three days apart; on the evenings between 1 and 3 the light over there says good evening (three times, slowly, no words). 3, 4 and 5 are three evenings in a row: they wait until no special light (14, 21, 22, 26, 29, 30) lies between them. Fog on the last one: "Still nothing.", it stays dark, he stays on, two evenings at most.
+**It waits.** Stick at any moment, page closed, Mocha away: "Stand with him" at the lamp the same evening, else it comes again the next evening. Whoever leaves Emil under the lamp finds him there again. While it runs he does not go visiting and does not invite; afterwards he is quiet for ten seconds, messages for twenty. On the fourth evening he stays under the post and shines as long as somebody is with him; from then until Emil is here he is at the lamp every evening from half past four to eleven, wherever he was, and takes no train.
+**Afterwards** ("Emil is home."): his window over the water answers every evening, three times, slower. The page hangs on the post under glass. About every fourth or fifth day he stands at the corner at dusk (not in fog or storm), his boat lies at the dock: "Have a cup" (eight talks, Mocha holds his cup until it is cold), "Say hello" (eleven sentences).
+**Switch for tests:** `__SHR.go(k)` = evening k comes at the next lighting; `__SHR.vis(1)` = after the chapter he stands at the corner tonight; `__SHR.st()` = the state.
+Save: `S.shr={i,d,v,n,p}`, about 40 bytes, union of two phones.
+
+### January day by day (one save, one evening each day, by touch; `V/eight/shore/t/jan.js`)
+Somebody who has lit the lamp 12 times by January 6. "Own" = what only this day has.
+
+| day | light | at the lamp | his invitation of the evening | own |
+|---|---|---|---|---|
+| 7 | 13 | the lamp breaks, "i'm the lamp now" | (he stays on) | lights and tree are gone |
+| 8 | 14 | the chair, "lamps may sit" | (shines) | first evening on the chair |
+| 9 | 15 | cocoa for a lamp, "i can read by myself now" | (shines) | the page about soup |
+| 10 | 16 | the hoop, three lanterns, "Rosalind's is higher" | (shines, rain) | the street begins to hang lanterns |
+| 11 | 17 | "look up. no, higher": the red one | (shines) | the ferry bell, back from Tacoma |
+| 12 | 18 | "it's very bright here. it's a lot of kind people" | (shines, drizzle) | the ghost lantern |
+| 13 | 19 | "i call her Edith. i don't know why" | (shines) | Otis and the ladder |
+| 14 | 20 | the lamp burns again, "home time" | home, with Wendell | the plate |
+| 15 | 21 | "It opened an eye." · his small ghost, "Hang your lantern" | the snow | his own lantern |
+| 16 | 22 | "It is looking at us." | the yellow plane | eyes over the water |
+| 17 | 23 | **1 · it blinks** | Basil's microphone | "Blink back" |
+| 18 | 24 | it says good evening, three times | The Kid at eight | cinema |
+| 19 | 25 | the same | a hand at Juniper's | trivia at the cafe |
+| 20 | 26 | "Twenty-six. It has hands." | the yellow plane | hands over the water |
+| 21 | 27 | **2 · the warm puddle** | Sol has painted in the dark | half a page |
+| 22 | 28 | one more, snow | the good snow | fresh snow |
+| 23 | 29 | "It is waving." | the plane, no clouds | the ghost over there waves |
+| 24 | 30 | the thirtieth light, "All of it" | The Kid, "i hold the popcorn" | the whole ghost over the water |
+| 25 | 31 | **3 · one of them got up** | a hand at Juniper's | "Wave" |
+| 26 | 32 | **4 · nothing** | none: he stays under the post | the dark shore |
+| 27 | 33 | **5 · he comes** | none | Emil |
+| 28 | 34 | "Emil is home." | a hat for somebody who does not exist yet | his window answers |
+| 29 | 35 | "Emil's window is dark. He is here." | first the cup | the first visit |
+
+Every day from the 9th to the 25th has besides one sentence of Mocha about this date (card year). Nothing collides: the special lights (21, 22, 26, 29, 30) keep their evenings, and 3, 4, 5 wait until three evenings in a row are free. Who starts the lamp later or comes less often gets the same order with other dates; nothing is lost, an evening counts only when it was seen.
+
+Also in this round, in card corner: the quiet lens takes no picture any more in which a mailbox or a post stands before Mocha (`edits.py`, one line in `eyClear`; before it only asked for the guy); who lights the lamp alone stands a step before his mailbox (`d-break.js`, `solo`); while the page is open nobody asks anything.
+
+On a lying glass (844x390) the lens of the puddle picture stands higher and nearer: his purple mailbox filled the right half before. Fog on the evening after the dark one was played with a fixed weather: "Still nothing.", "i look again tomorrow. fog is only shy water".
+
+**Checked on Dec 26 (joined build of all READY files, 18:43 UTC, town-cc93e1fda2):** dup "done 1", tdz the known four; five starts without errors, programs 80 or 81 / 81 or 82 / 81 / 78 / 61 (limit 84), no `S.shr` and no body before January 9; Dec 31 23:42 to 0:20 with the old save; the fifth evening whole. On builds of 17:46 to 18:31 with the same chapter: January 16 to 31 with one save (before that 7 to 28), Dec 31 as a new game, January 1 9:00 beside j9, 360x640 and 844x390, fog. Pictures: `V/eight/shore/best`.
+
+## Second look (Dec 26, 21:03 UTC): two small cures by the reviewer in `e-shore.js`. Old file: V/eight/second/old/e-shore.before.js
+- An evening that was cut off waits with the label "Stand with him" on the lamp post; when the post stood behind the lens there was nothing to touch after "come to the lamp". Then the label is on Mocha.
+- Whoever pushes the stick on the dock on the fifth evening stood there with Mocha and Emil and nothing to do (the rest waited 140 steps away). Now "Stand with them" is there, and it goes on from the boots on the planks (`start[5](1)`).

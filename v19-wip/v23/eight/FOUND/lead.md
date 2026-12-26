@@ -1,0 +1,7 @@
+# From the lead (Dec 26, 15:50 UTC): two more plays of j9, seen in the pictures (V/lead/j9/t/p). To weigh with the findings of eyes.md
+- [1] [with/town] Dec 30 19:06, fire at his cabin, invitation "the lake is hard. i knocked on it. come with me?": a snowed fir as big as the screen lies right before the lens, across Mocha's face, until the hand is taken · b30_sheet4 10, 11. The lens of an invitation never stands in a tree.
+- [2] [with] Same fire, a whole minute: the guy stands half behind Mocha, half his face is covered · b30_sheet4 1 to 9. Beside each other.
+- [2] [with] Dec 30 19:03, library, "monty just did the voice of a door": inside one sees Rosalind and an empty carpet, no Monty and nobody who listens, and Mocha says "he cries at the end sometimes. monty, i mean" · b30_sheet2 13 to 17. Either Monty reads there and the lens shows him, or this invitation only comes when he does.
+- [3] [town] On the ice, standing still: a dark blue post with a ball on it (no snow, no light) near the lens, a black bench cut off at the right edge, the two small in the middle for two minutes · b30_sheet6.
+- [3] [town] The picture of the catch: rail across Mocha, a black post with a garland grows out of the guy's hood · n26_sheet6 3, 12.
+- [2] [with] In the invitations at the guy's own cabin and in rooms "Take his hand" and other round dots lie side by side; while he asks, only his label is there.

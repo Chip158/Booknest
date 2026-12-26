@@ -111,3 +111,9 @@ New files: `5-first.js` (the first of January), `6-days.js` (wishes that belong 
 11. By day on Jan 1 the paper bags are gone (they lay there as brown boxes). The boats on the edge stay, they belong to the morning.
 12. He was half a second too early at his gate: then card flow gave him another idea at once (a shift in the cafe) and the rocket stayed in the snow. The wish is given a second time when nobody has heard the other one yet, and the hello no longer silences itself.
 13. In the pictures of the wait nobody is drawn who stands nearer to the lens than the two (somebody with a lantern hid Mocha for more than a minute). In the picture from behind the sign folds: half of its letters hung along the upper edge in the last minute.
+
+---
+# Card year, EIGHTH round (Dec 26, key shore)
+- **New Year's Eve without Mocha** (eyes8): he had waited "next to you" behind the shut door of the arcade, not to be seen, and stayed there when the guy was put to the rail. `beside()` never takes a place inside a house or with a wall between the two; `toWater()` and the last fourteen seconds take him along when he waits for midnight, wherever he stands (not when he sleeps or has said good night). Played: before the shut arcade from 23:42, hand not taken: he comes to the door at 23:57, both at the rail at 23:59:57.
+- `6-days.js`: one sentence a day from January 9 to 25.
+- `4-wait.js`: on January 6 from three o'clock until the goat's train three passers say what tonight is, each once.

@@ -71,3 +71,7 @@ Files before: `V/seven/days/before/lamp`; replacements `V/seven/days/fix3.py`, `
 - `open.js`, last block: **the page was only put away, for more than 45 minutes** (the phone on the table, the game open): hand, wish, question are over and the town opens with the flight as on a fresh start, he comes to his gate and says hello. Before, both still walked in the same sentence of last night in the morning sun. No flight when the friend is in the middle of something with its own picture (presents, panel open, cinema, plane, trip).
 - `lamp.js`: the film of the lamp counts seconds, no longer pictures (at five pictures a second it took more than a minute). In the long flight the sign WATERFRONT folds (`year/5-first.js`): its back stood as a turquoise board in the first light over the water.
 - The very first evening of a new town he is always at the lamp when the lens comes down (one start in five he had drifted away first).
+
+---
+# Card lamp, EIGHTH round (Dec 26, key shore)
+Two words more in `lamp.js`: `M.tx` (seconds of this evening instead of TL/TS) and `M.wx` (the words over the water, '' = none). Both are empty before January 9. Used by `corner/e-shore.js`.

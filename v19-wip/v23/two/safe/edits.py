@@ -99,7 +99,44 @@ one("case'book':add(new THREE.BoxGeometry(.32,.42,.08),m,.72,.15,.25).rotation.y
 # and whatever else on that list has moved since then (an animal, a cart, a friend far away who is one single piece) comes off it
 one("o.userData.vh=r<70&&q.cut(v.x,v.y,v.z,r)?id:0})}","const k=o.userData;k.vh=r<70&&q.cut(v.x,v.y,v.z,r)?id:0;if(k.vh){k.vx=o.matrixWorld.elements[12];k.vz=o.matrixWorld.elements[14]}})}")
 one("if(V21R.h&&u.vh===V21R.h)return false;if(u.batch==='gd'","if(V21R.h&&u.vh===V21R.h){const e=o.matrixWorld.elements;if(Math.abs(e[12]-u.vx)+Math.abs(e[14]-u.vz)<.4)return false;u.vh=0}if(u.batch==='gd'")
+# eighth round: in a room, too, whoever stands between the lens and one of the two leaves the picture for as long as he is in the way (Krampus filled the middle of the cafe for a minute); near.js says who
+one("function tick(dt){const a=Z.on=act(),you=a===1,","function tick(dt){const o9=Z.on=act(),a=o9||(Z.room?Z.room():0),you=a===1;if(o9)Z.rh=null;const ")
+one("const hidden=(x,z,m,nb)=>{","const hidden=(x,z,m,nb)=>{if(Z.rh)return Z.rh(x,z,m,V,W);")
+# the floor in shadow before the front edge lay above the boards of the cabin and of his house like a sill, across the legs of whoever stood near the door
+one("y=fw?FWY[1]-.012:P.id==='home'?.63:.27,","y=fw?FWY[1]-.012:P.id==='home'?.36:P.id==='cabin'?.05:.27,")
+# the first meeting with Krampus ("BOO."): the guy's own head stood before his face through the whole joke, under an open umbrella as wide as the picture. While he is terrible one sees only him; afterwards the lens stands so far to the side that both have their place
+one("const sd=m.l>0?1:-1;\n const go=R=>{while(R.n<KRMEET.length","const sd=Math.abs(m.a)>.1?Math.sign(m.a):m.l>0?1:-1;\n const go=R=>{while(R.n<KRMEET.length")
+one("h:.9,rt:.19,top:3.75,s:.5,cut:c,shake:R.sh}","h:.9,rt:.19,top:3.75,s:.5,cut:c,shake:R.sh,solo:1}")
+one("/Math.max(1.2,Y),.3,2.2)}","/Math.max(1.2,Y),.3,2.2);/* (the wider of the two on one side, he on the other: never one before the other) */{const nd=Math.min(3.4,(.62*d/D+1.05*d/D)*D/Math.max(1.2,Y)*.92);if(o.back&&!o.solo&&Math.abs(lat)<nd)lat=sd*nd}}")
+# Wendell's extra lights hung where his old house had its eaves: brown and olive pentagons in the air by day, in heaps on his porch by night, on no wire. He keeps the one row under the roof that belongs to this house
+a=s.index("{const fs0=frontString;frontString=function(K,f,cols,dy,sp){fs0.apply(this,arguments);if(!f||f.id!=='neighbor'||dy)return;");b=s.index("holString(K,P,wc,.3,0)}}}",a)+len("holString(K,P,wc,.3,0)}}}")
+if b-a>2600:raise SystemExit('safe: lights')
+s=s[:a]+s[b:]
+# whoever stepped onto the rails beside the tram was driven through: it looked only at what stands before its nose. As long as one of the two is at its side on the rails it stands
+one("const ahead=(x,z,r)=>{const e=(x-TR.x-TR.dir*3.2)*TR.dir;return Math.abs(z)<r&&e>-1&&e<3.8}","const ahead=(x,z,r,b)=>{const e=(x-TR.x-TR.dir*3.2)*TR.dir;return Math.abs(z)<r&&e>(b||-1)&&e<3.8}")
+one("ahead(YOU.x,YOU.z,1.75)||mocha.visible&&G_.ride!=='tram'&&ahead(G_.x,G_.z,1.5))return 2;","(ahead(YOU.x,YOU.z,1.75)||ahead(YOU.x,YOU.z,1.45,-7.2))||mocha.visible&&G_.ride!=='tram'&&(ahead(G_.x,G_.z,1.5)||ahead(G_.x,G_.z,1.35,-7.2)))return 2;")
+# the back door of a shop said "Closed, opens at 6am" at eleven in the morning, while the front stood open
+one("else toast(d.s.soon?`🚧 ${p.name} · opening soon`:hr?`🔒 Closed,","else toast(d.s.soon?`🚧 ${p.name} · opening soon`:hr&&d.back&&isOpen(p)?`🚪 This is the back door. The front one is open`:hr?`🔒 Closed,")
+# "Play Fish Ladder" only came within a step before the machine: from two steps beside it as well
+one("return dx<1.25&&dz>0&&dz<2.6?.3+dx*.2:0}","return dx<2.2&&dz>0&&dz<3.2?.25+dx*.2:0}")
+# hand in hand before Mocha's house: its porch roof thinned out over a second and hung as violet glass with sharp edges over the two. On such a walk it is there or it is gone
+one("inBuilding(H0,cp.x,cp.z)?1:Math.min(1,dt*3);","inBuilding(H0,cp.x,cp.z)?1:Math.min(1,dt*(HH.on?18:3));")
+# the garland over Lantern Square fell apart into single leaves near the lens: a second, darker row fills the gaps
+one("w1P('vc',G.ico,'#2F6B45',p[0],y,p[2],.15,.105,.11,R()*6,R()*.6,R()*6);","w1P('vc',G.ico,'#2F6B45',p[0],y,p[2],.15,.105,.11,R()*6,R()*.6,R()*6);if(j<n){const q=dSpan(a,b,(j+.5)/n,sag);w1P('vc',G.ico,'#23523A',q[0],q[1]+W3GY,q[2],.13,.10,.10,R()*6,R()*.6,R()*6)}")
+# New Year's Eve, the wait at the rail: somebody who had stopped with his box stood before Mocha for fifty seconds. The crowd is one body, so "not drawn" of card year did not reach it: the lens asks the block that does it on the street (never in the midnight pictures themselves, never whoever brings the cups)
+one("||/^(skate|snw[pmf]?)$/.test(o)?1:0;return !o?2:0};","||/^(skate|snw[pmf]?)$/.test(o)||o==='yr'&&YR.ny&&!YR.ny.cam?1:0;return !o?2:0};")
+one("&&hidden(p.x,p.z,w<1&&p.ft===0?.3:p.umb?.25:0,p.fix?2:0)?0:1;","&&!p.nw&&hidden(p.x,p.z,w<1&&p.ft===0?.3:p.umb?.25:0,p.fix?2:0)?0:1;")
+# January, "Hm.": the letter that floats over Mocha's mailbox hung beside Emil's face in the quietest picture of the evening
+one("let k=KR.on||TK.open?0:clamp((d-3.6)/2.4,0,1)","let k=KR.on||TK.open||V2D.on&&/^hcs/.test(V2D.id||'')?0:clamp((d-3.6)/2.4,0,1)")
+# in Mocha's kitchen and bath the near lens stands beyond the side wall: that wall steps aside as in every room, but its boards on the outside stayed, and one saw a dark house wall for as long as the two stood there
+one("if(!see)bk.visible=false;else if(!(hw&&hw[3]))bk.visible=true}","if(!see||IN.on&&IN.pid==='home')bk.visible=false;else if(!(hw&&hw[3]))bk.visible=true}")
+# whoever stepped out of a house while one was inside another one was drawn all the same (he had been put on the list of the unseen while he was not there, and nobody took his body away again): Dale stood as a wall of wool before the lens in the clothes shop
+one("if(r.lvl!==-1&&g.visible)this.set(r,-1);else r.lvl=-1;continue","if(g.visible&&(r.lvl!==-1||r.all.some(o=>o.visible))){r.lvl=-2;this.set(r,-1)}else r.lvl=-1;continue")
+# Krampus on his round never faded, not even when he stood with his basket right before the guy: 25 seconds of dark fur. Only in his scenes, and while one talks to him, he stays; and he is as wide as two, so he has a rule of his own
+one("return KR.on||KR.held()}catch(e){return false}})();","return KR.on||KR.held()&&!!CAM.cur}catch(e){return false}})();")
+one("hidden(e[12],e[14],f&&f.t===0?.3:0,Z.nb.length&&with_(e[12],e[14]))","hidden(e[12],e[14],f&&f.t===0?.3:0,r.id==='krampus'?3:Z.nb.length&&with_(e[12],e[14]))")
+one("if(a<-1.2-m)return false;if(V[6]>h+.1","if(a<-1.2-m)return false;if(nb===3){/* (only when he covers one of the two, or fills the glass) */const b=W[3]>0?dx*W[0]+dz*W[1]:0,q=W[3]>0?Math.abs(dx*W[1]-dz*W[0]):9;return a>0&&a<h-.35+m*.5&&l<1.15+m||b>0&&b<W[3]-.35+m*.5&&q<1.25+m||a<2.6+m&&l<Math.max(0,a)*V[5]+1+m}if(V[6]>h+.1")
 END="BOOT.done();// V20 speed: all is built, the clock may run"
 if s.count(END)!=1:raise SystemExit('safe: no BOOT.done()')
-one(END,open(os.path.join(H,'block.js'),encoding='utf8').read().strip()+"\n"+open(os.path.join(H,'six.js'),encoding='utf8').read().strip()+"\n"+open(os.path.join(H,'seven.js'),encoding='utf8').read().strip()+"\n"+END)
+one(END,open(os.path.join(H,'block.js'),encoding='utf8').read().strip()+"\n"+open(os.path.join(H,'six.js'),encoding='utf8').read().strip()+"\n"+open(os.path.join(H,'seven.js'),encoding='utf8').read().strip()+"\n"+open(os.path.join(H,'near.js'),encoding='utf8').read().strip()+"\n"+open(os.path.join(H,'shift.js'),encoding='utf8').read().strip()+"\n"+open(os.path.join(H,'eight.js'),encoding='utf8').read().strip()+"\n"+END)
 open(sys.argv[2],'w',encoding='utf8').write(s);print('v23 safe ok, left out: %d'%miss)

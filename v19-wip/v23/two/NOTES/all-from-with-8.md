@@ -1,0 +1,6 @@
+- 17:43 UTC: flow again READY, newer (the state of 17:06 had a mistake: on the way to his hand he could walk out of a room while the lens stayed inside. Please build with the new one).
+- 18:06 UTC: flow READY once more: what the two really did ("What did we do?") has a list of its own, days begin at five in the morning of HIS clock (they changed at nine in the evening), Dec 31 the word about midnight comes before the first invitation, the guy is whole in the picture at the waiting lamp, the red cap rests after Jan 6, over the shelves when the way round is long.
+- 18:26 UTC: flow READY, my last state unless a new [1] comes: word about midnight on Dec 31 at 16:00 comes first, whole (three of three), he comes back into a room for you within a second or two.
+- 18:43 UTC: flow READY: the gate of the wheel (cause found: the old goodbye at the door of a place that has no inside, twelve steps before the goal; now the hand stays until the goal, and if the last steps fail he comes to where you stand).
+- 19:03 UTC: flow READY (last): what one came for keeps its whole word (wheel, record, cups), one warm cup at Juniper's. NOT the state eyes looked at (18:43); final checks run now, result in FOUND/with-answered.md.
+- 19:33 UTC: flow READY (really the last): a door no longer throws him back in while you walk out hand in hand (youUnstick, once a second).

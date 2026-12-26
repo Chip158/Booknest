@@ -44,3 +44,6 @@ New `5-lens.js`: `__rml` fits distance and angle of the room lens (owners `room`
 ## Seventh round (Dec 26, town)
 - 6-cine.js (new, joined inside inCine): cinema: pleated curtain with a red border from the screen to the ceiling; a wall with the double door, lamps and "MIND THE STEP", its faces look inwards only (from the usual lens it does not exist).
 - edits.py: the light of the projector comes from the projector, 40 sides, and fades away when one looks along it. "Decorate": the empty line says what one can do.
+
+## Eighth round (Dec 26, town), only edits.py
+The sofa of the bookshop (channel back, three cushions, rolled arms, pillow, blanket, feet), every counter (frame and panels, posts, brass rail, round top), record bins as crates, the claw machine (posts, roof, panel), the window seat of the cabin (chest with a frame, three cushions). Two windows side by side share one picture: one moon.

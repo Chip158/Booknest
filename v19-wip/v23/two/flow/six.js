@@ -13,7 +13,7 @@ const N={any:['you have a very good quiet','if i had pockets, this minute would 
  gum:['mine is dry already. that was quick','there is a free spot up there on the left. it waits for a green one','shall we go on? the wall stays. it always stays'],
  boom:['that one was for you. i ordered it','ooooh. sorry. it came out by itself','purple! i can feel purple in my hem','the water has all of them twice','one more. please, one more. thank you','that one looked like soup','the ducks pretend they are not looking','i clap on the inside. it is softer','that was a big one. i held on to your sleeve'],
  roll:['it squeaks. that means it agrees','careful, that is his stomach','bigger. he will have a lot to think about']};
-const live=()=>camS.mode==='walk'&&!isQuiet,by_=r=>live()&&mocha.visible&&!G.sleep&&G.mode!=='trip'&&!S.trip&&hhD()<r&&hhIn(G.x,G.z)===hhMe(),word=()=>bubbleT>0&&bubble.classList.contains('show')&&!bubble.classList.contains('think'),wait_=()=>!!tr(()=>YR.ny.w.on),
+F.N6=N;const live=()=>camS.mode==='walk'&&!isQuiet,by_=r=>live()&&mocha.visible&&!G.sleep&&G.mode!=='trip'&&!S.trip&&hhD()<r&&hhIn(G.x,G.z)===hhMe(),word=()=>bubbleT>0&&bubble.classList.contains('show')&&!bubble.classList.contains('think'),wait_=()=>!!tr(()=>YR.ny.w.on),
  one=L=>{for(let i=0;i<5;i++){const s=pick(L);F.tell(s);if(word()&&bubble.textContent.slice(0,9)===s.slice(0,9))return 1}return 0},
  gum_=()=>!!(GUM.U&&GUM.U.on),at_=()=>gum_()?'gum':F.boom&&F.boom()&&fwShow()>0?'boom':W.k==='ice'||SK.on?'ice':W.k==='fish'?'fish':SNW.cur?'roll':'';
 // things he has to say once: where he has been, whose window that is, that there is a lamp when it gets dark
