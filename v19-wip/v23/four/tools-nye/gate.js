@@ -1,0 +1,5 @@
+const D0=K.fs.readFileSync('/tmp/claude-0/s/506499491324/scratchpad/v23/four/nye/dir.txt','utf8').trim();
+K.tag='gt';K.n=0;K.files=[];K.sn=0;await K.open({dir:D0,date:'2026-12-30',hour:12,save:K.s14(),dsf:1});await K.adv(2);await K.drag(90,300,300,420,.6);await K.start();await K.until('__LMP.arr>1&&!BOOT.el?1:0',90);
+await K.ev(`(()=>{const D=FLW.D;for(const k in D)if(k!=='home'){const w=k;D[k].ok=()=>w==='arcade'}YR.tonight=()=>null;KR.busy=()=>true;fmTele(-62.5,62);YOU.x=-62.5;YOU.z=62;G.x=-60;G.z=60.5;G.vx=G.vz=0;G.navFor=null;G.mode='idle';G.timer=6;return 1})()`);await K.adv(6);await K.ev(`(()=>{const q=FLW.what();FLW.want(q);G.timer=1;return 1})()`);for(let i=0;i<20;i++){await K.adv(1);if(await K.ev('HH.inv?1:0')==='1')break}
+for(let i=0;i<2;i++){await K.adv(2);await K.shot();log(await K.ev(`JSON.stringify(FLX.L.filter(P=>P.on&&Math.hypot(P.x-YOU.x,P.z-YOU.z)<14).map(P=>[P.id,+P.x.toFixed(1),+P.z.toFixed(1),P.op,+P.k.toFixed(2),!!P.g&&P.g.visible,P.want&&!!P.want()]))`))}
+K.sheet(2,390);

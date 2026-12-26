@@ -41,3 +41,5 @@ Not proven: a phone, sound and vibration, real time with these files.
 8. **Rod:** the umbrella is shut while he holds a rod or a ball, his hood goes up. **A new rod right beside Reed** on the wheel pier (-63.8, 18.15).
 9. The dabs of grass on a ball are a hint, no bruises.
 10. Out: `lkOwn`, `lkOf`, `foot`, `twigs`, `lkAdd` (now `tree.js` in card look).
+
+# Fourth round (Dec 26, by town): the ball in his hands never opens for the lens; he cannot walk into a ball from the side; the hands of the fisherman and of the roller go away when he changed his clothes meanwhile (umbrella slantwise for ever after fishing in rain); the lens goes higher and to the free side when Mocha stands behind him while he fishes.

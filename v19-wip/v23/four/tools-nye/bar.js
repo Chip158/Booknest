@@ -1,0 +1,7 @@
+const D0='/tmp/claude-0/s/506499491324/scratchpad/v23/j5/test';
+K.tag='bar';K.n=0;K.files=[];K.sn=0;await K.open({dir:D0,date:'2026-12-31',hour:23.84,save:K.s14(),dsf:1});await K.adv(2);await K.drag(90,300,300,420,.6);await K.start();await K.until('__LMP.arr>1&&!BOOT.el?1:0',90);
+let inv=0;for(let i=0;i<110;i++){await K.adv(2);const q=JSON.parse(await K.ev('JSON.stringify([!!HH.inv,!!__LMP.bo])'));if(q[1]){await K.adv(2);await K.tap('Light',2);continue}if(q[0]&&!inv){inv=1;await K.adv(3);await K.tap('Take his hand',2)}if(!q[0])inv=0}
+log((await K.st()).clk);
+for(let k=0;k<6;k++){await K.adv(12);await K.shot('b'+k);
+log(await K.ev(`(()=>{const r=new THREE.Raycaster();r.near=.1;r.far=90;const out={};scene.updateMatrixWorld();for(let y=20;y<430;y+=6)for(const x of [30,110,195,280,360]){r.setFromCamera(new THREE.Vector2(x/390*2-1,1-y/844*2),camera);let H=[];try{H=r.intersectObjects(scene.children,true)}catch(e){}for(const h of H){if(!h.object.visible)continue;let v=1,o=h.object;while(o){if(!o.visible)v=0;o=o.parent}if(!v)continue;const k=(h.object.name||h.object.type)+'/'+(h.object.material&&h.object.material.name||'');const a=out[k]||(out[k]=[]);if(a.length<4)a.push([x,y,+h.distance.toFixed(1),+h.point.x.toFixed(1),+h.point.y.toFixed(1),+h.point.z.toFixed(1),h.faceIndex])}}return JSON.stringify({cam:camera.position.toArray().map(v=>+v.toFixed(1)),near:camera.near,you:[YOU.x,YOU.z],out})})()`))}
+K.sheet(6,300);

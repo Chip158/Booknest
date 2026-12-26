@@ -60,5 +60,46 @@ one("V21.treeNo.push([132.5,25.3,1.5]);","V21.treeNo.push([132.5,25.3,1.5],[-38.
 one("box(.9,1.1,.06,'#2F3F3A',-41.6,1.1,8.2,g,false);box(.06,1.3,.4,'#6E412E',-41.6,.65,8.4,g,false)","box(.9,1.1,.06,'#2F3F3A',-36.7,1.1,8.1,g,false);box(.06,1.3,.4,'#6E412E',-36.7,.65,8.3,g,false)")
 # (old town) the new street trees carry a mark `st` of their own: the preparing of folds took them for finished folds, threw an error in every picture and never came to the next tree
 one("if(eyPr.st===undefined)eyPr=eyTree1(eyPr)}","if(!eyPr.parts)eyPr=eyTree1(eyPr)}")
-one(END,"// ==== V23 CARD BODY ====\n"+"\n".join(rd(*f.split('/')) for f in ['src/body.js', 'src/game.js', 'src/hands.js', 'src/say.js', 'src/seen.js', 'src/town.js'])+"\n// ==== V23 CARD BODY END ====\n"+END)
+# (fourth round, old town) hand in hand a post, a sign or a bin before Mocha counts like one before him
+one("const inWay=(x,z,r,m)=>{const dx=x-V[0]","const inWay=(x,z,r,m)=>inWay1(x,z,r,m)||!!window.__hnd&&__hnd.way(x,z,r+.1,m),inWay1=(x,z,r,m)=>{const dx=x-V[0]")
+# under the front roof of the market one looks up through the edge that thins out near the lens: the flower boxes above it were cleared away only from their middle up, their dark sides and undersides stood in the sky like cut blades
+one("hw:10.4,hd:.46,y0:3.98,y1:4.95,op:0,","hw:10.4,hd:.46,y0:3.83,y1:4.95,op:0,")
+# the chalk board of a shop right before the lens hid half of him: it steps aside like a bench
+one("for(const i of d.chalk)diShow(i,n40);","for(const i of d.chalk)diShow(i,n40&&!(window.__cbN&&__cbN(d)));")
+# hand in hand the leaf of a gate between the lens and the two is not drawn either
+one("show=d.kind==='gate'||!!d.s.glass||op>.35;","show=d.kind==='gate'?!(window.__gtN&&__gtN(d)):!!d.s.glass||op>.35;")
+# Krampus on the road stood before the two of them with fence and all: hand in hand he gives way like everybody else
+one("id==='mocha'||id==='krampus'&&(()=>","id==='mocha'||id==='krampus'&&!(hand()&&CAM.cur&&/^hhi?$/.test(CAM.cur.owner))&&(()=>")
+# the sign before the cabin has letters of its own: a thing like the others
+one("thing(-23.65,-29.1,.95,","if(SEASON.snowy)for(const q of LKV.B){const r=Math.max(q.sx,q.sz);if(r>.4&&!TH.some(t=>Math.hypot(t.x-q.x,t.z-q.z)<.5))thing(q.x,q.z,r*.8,{hw:r*1.25,hd:r*1.25,f:0,y0:q.y-q.sy-.1,y1:q.y+q.sy*1.35,low:1})}thing(57.2,13.2,1.1,{hw:1.45,hd:1,y0:.1,y1:2.95});for(const x of [13.4,17.6])thing(x,31.4,1.1,{hw:1.6,hd:1.6,y0:.05,y1:7});thing(41,29.3,1.1,{hw:1.75,hd:1.5,y0:.1,y1:3.7});if(LKV.W&&SEASON.snowy)thing(LKV.W.cr[0],LKV.W.cr[2],1.1,{hw:3.6,hd:3.6,y0:.2,y1:8});thing(24.75,10.7,.3,{hw:5.95,hd:.4,y0:.08,y1:2.6,seg:5.6});thing(36.5,66.43,.9,{hw:1.6,hd:.3,y0:.05,y1:2.6});thing(-23.65,-29.1,.95,")
+# in Mocha's own room (and in every other) the umbrella is closed
+one("return(k==='rain'||k==='drizzle')&&!placeOf(YOU.x,YOU.z)","return(k==='rain'||k==='drizzle')&&!IN.on&&!placeOf(YOU.x,YOU.z)")
+# the ends of four logs stuck through the snow on the roof of his cabin, four brown triangles
+one("len=2*5*(CBR-y)/(CBR-CBH)-.2;if(len>.4)add(sx,y,0,len,","len=2*5*(CBR-y)/(CBR-CBH)-.72;if(len>.4)add(sx,y,0,len,")
+# (what he carries himself never opens: the snowball in his hands was half smeared, half solid)
+one("smoothstep(v2N+.05,v2N+.5,pd))',null,m)}},{id:'W'","smoothstep(v2N+.05,v2N+.5,pd))',m&&m.userData.v2s||null,m)}},{id:'W'")
+# hand in hand: what is thin and stands between melts now, so the lens need not run from it. More weight on the two standing free of each other (he was gone behind Mocha for seconds)
+one("-hhBlk(X,Z)*.42-cr*.5;if(G.mode==='travel'","-hhBlk(X,Z)*.15-cr*.3;if(G.mode==='travel'")
+one("if(e<1)s-=(1-e)*(lb<la-.1?.95:.5);","if(e<1.2)s-=(1.2-e)*(lb<la-.1?1.15:.6);")
+# a street lamp before Mocha is put away like one before him (hand in hand)
+one("if(own==='talk'&&typeof TKW==='object'&&TKW)S.push([TKW.x,TKW.z,1.2]);","if(own==='talk'&&typeof TKW==='object'&&TKW)S.push([TKW.x,TKW.z,1.2]);if(own==='walk'&&window.__hnd&&__hnd.on)S.push([G.x,G.z,1.2]);")
+# (bushes under snow lay as dark boulders between the lens and the two, for minutes: near the lens they go as a whole)
+one("q.on=inWay(x,q.z,q.r,q.on?.3:0)?1:0;","q.on=inWay(x,q.z,q.r,q.on?.3:0)&&(!q.low||(x-V[0])*V[2]+(q.z-V[1])*V[3]<V[4]*.62+(q.on?.4:0)||Math.abs((x-V[0])*V[3]-(q.z-V[1])*V[2])<q.r*.95+.2+(q.on?.3:0))?1:0;")
+# the big tree on Main Street filled half the picture while he passed behind it, he looked out of a round hole: it goes already when its branches hang before him
+one("a>0&&a<L.h-1.2+m&&l<1.5+m}});eyThin.push(TT.P)","a>0&&a<L.h-1.2+m&&l<2.25+m}});eyThin.push(TT.P)")
+# in the cafe he leaned against the wall and the door of the bakery behind it said that it is closed, again and again
+one("if(a.kind==='you'){if(!walk)continue;if(doorLocked(d))","if(a.kind==='you'){if(!walk||IN.on&&d.pid!==IN.pid)continue;if(doorLocked(d))")
+# two neighbours chat and he joins them: the second one stood right before him in the picture of the talk, because only what is nearer than the one he talks with counted
+one("V[4]=h;V[5]=Math.tan","V[4]=V[6]=h;V[5]=Math.tan")
+one("h=V[4];if(a<-1.2-m)return false;","h=V[4];if(a<-1.2-m)return false;if(V[6]>h+.1&&a>0&&a<V[6]-.55+m&&l<.42+.3*a/V[6]+m)return true;")
+# (a long wall counts where the line from the lens to him goes through it, not halfway: he stood behind the garden wall of the library and one saw only the wall)
+one("if(q.seg)x=clamp((V[0]+YOU.x)/2,q.x-q.seg,q.x+q.seg);","if(q.seg){const u=(q.z-V[1])/(YOU.z-V[1]||1e-3);x=clamp(V[0]+(YOU.x-V[0])*(u>0&&u<1?u:.5),q.x-q.seg,q.x+q.seg)}")
+# whenever Mocha was away on a journey nothing at all stepped aside for him who walks alone: street lamps, posts, walls, neighbours stood before him (the lens asked for Mocha's journey also on foot)
+one("P21R.on||G.mode==='trip'||eyScene())return 0;const o=CAM.cur&&CAM.cur.owner;","P21R.on||G.mode==='trip'&&camS.mode!=='walk'||eyScene())return 0;const o=CAM.cur&&CAM.cur.owner;")
+one("function flLamp(){return FL.off||CAM.cur||IN.on||G.mode==='trip'?null:","function flLamp(){return FL.off||CAM.cur||IN.on||G.mode==='trip'&&camS.mode!=='walk'?null:")
+# one could walk into the round tower at the back of Mocha's house, and the lens saw only its inside; and through the two firs in Wendell's garden
+one("V21.treeNo.push([132.5,25.3,1.5],[-38.8,7.8,.8]);","V21.treeNo.push([132.5,25.3,1.5],[-38.8,7.8,.8]);V21.circ.push([56.6,36.5,3,'mk'],[13.4,31.4,.32,'mk'],[17.6,31.4,.32,'mk']);")
+# snow in the light of a lamp was orange, at the lake one believed in a sand beach: what is white keeps its white, only a little of the lamp's gold
+one("// (what is lit stays a little under the lamps themselves: a soft ceiling","${SEASON.snowy&&!m.userData.wk&&!m.userData.ppl&&!m.userData.ghost?'{float sw=smoothstep(.60,.80,min(diffuseColor.r,min(diffuseColor.g,diffuseColor.b)));tl=mix(tl,dot(tl,vec3(.38,.44,.18))*vec3(1.14,1.,.82),sw*.75);}':''}// (what is lit stays a little under the lamps themselves: a soft ceiling")
+one(END,"// ==== V23 CARD BODY ====\n"+"\n".join(rd(*f.split('/')) for f in ['src/body.js', 'src/game.js', 'src/hands.js', 'src/say.js', 'src/seen.js', 'src/walk4.js', 'src/town.js'])+"\n// ==== V23 CARD BODY END ====\n"+END)
 open(sys.argv[2],'w',encoding='utf8').write(s);print('v23 body ok')

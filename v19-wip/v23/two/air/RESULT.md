@@ -67,3 +67,5 @@ As in the first wave, and one more: in the wall list of the walker `for(const [a
 - Start picture: the lens stands .06 further round, no strut across his face.
 - Main Street from the bay: whoever comes down beside the street (up to 16 to the side) is taken into it, past the wheel. `V/three/eve/airt/sim.js`: from z 6 lowest 9.0 (was 13.4), 2.6 off the middle (was 24); 600 ways home and 60 minutes wild as before.
 - Open: two orange pools of light on the snow by the station platform show without their lamps from high up (133, 4 and 133, -4).
+
+# Fourth round (Dec 26): at the start of the flight the lens climbs over the wing halfway round; the two lines for the very first flight are said once only.

@@ -43,3 +43,9 @@ Files as before (`edits.py`, `fog.js/html`, `field.js`, `lamp.js`, `open.js`, `r
 9. The paper of the hours he missed never opens into a scene (it did: his finger had just touched the lamp, so a whole page lay over the match). Small notices wait until 21 s after the ritual. Nobody chats into it.
 10. Small: "New Year's Eve" over the town on Dec 31; `M.skip` reset; "they're up late" only after 20:36; "looking at the lamp you lit" after it burns; the folded card with the bell is hidden while a talk or a card is open; the button lies low on a phone on its side; the wedges of the fir rope at (49.2, 64.3); black flaps while he holds out his hand (what is nearer than two steps is not drawn); paper bags come when it is dark enough and none stands before a door.
 **Old lines changed (edits.py):** two in the sheet's shade, `ghostMat.opacity` in fog, `pst` (foot of a folded post), two for the paper bags.
+
+---
+# FOURTH round (Dec 26, key nye)
+- **While the lamp waits lamp, his head and Mocha's whole face stand side by side.** `wait_` looks for Mocha's place from where he stands (or from where the game puts him down): not behind the post, not in the middle of the pavement where the neighbours walk, his face clear of the head and of the edge. `rate` got a side step of the lens (`M.sx`, read in flow/edits.py) and margins. Mocha floats the last half step to the very place (he used to stop "near enough", which was behind the head).
+- When he runs up for a hug first he stands close for a moment: then the lens needs about eight seconds until his face is free.
+- White: the tone at night a touch less cream (`c` in white.js).

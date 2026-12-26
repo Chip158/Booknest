@@ -1,0 +1,5 @@
+const D0=K.fs.readFileSync('/tmp/claude-0/s/506499491324/scratchpad/v23/four/nye/dir.txt','utf8').trim();
+K.tag='bu';K.n=0;K.files=[];K.sn=0;await K.open({dir:D0,date:'2026-12-28',hour:18,save:K.s14(),dsf:1});await K.adv(2);await K.drag(90,300,300,420,.6);await K.start();await K.until('__LMP.arr>1&&!BOOT.el?1:0',90);
+log(await K.ev(`(()=>{const D=FLW.D;for(const k in D)if(k!=='home'){const w=k;D[k].ok=()=>w==='wheel'}YR.tonight=()=>null;KR.busy=()=>true;__LMP.pause=1;fmTele(-78,15);YOU.x=-78;YOU.z=15;G.x=-79.4;G.z=15;G.vx=G.vz=0;G.navFor=null;mocha.visible=true;G.sleep=0;const q=FLW.what();G.act=Object.assign({},q.q?0:0,q.c());G.mode='activity';G.timer=100;p21RideStart('wheel');return JSON.stringify([!!P21R.on,G.act.flw])})()`));
+for(let i=0;i<4;i++){await K.adv(i?4:1.2);log(await K.ev(`JSON.stringify([bubble.className,bubble.textContent,bubble.style.left,bubble.style.top,bubble.style.visibility,getComputedStyle(bubble).opacity,getComputedStyle(bubble).display,bubbleT,document.body.className,FLW.err])`));await K.shot()}
+K.sheet(4,300);

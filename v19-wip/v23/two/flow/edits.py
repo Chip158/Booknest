@@ -71,7 +71,7 @@ one("if(!ok){TAGR[0]=innerWidth/2;TAGR[1]=TAG.fy||innerHeight*.76;TAGR[2]=''}","
 # one place for the choice of a sentence: flow (more.js) puts a memory in front of it
 one("const pick=a=>a[Math.floor(Math.random()*a.length)];","let pickM=null;const pick=a=>pickM&&pickM(a)||a[Math.floor(Math.random()*a.length)];")
 # while he walks with you, or to the place he has just named, a secret place he passes does not turn him round ("whoa... what is this place?!" sixty metres away, and he was gone)
-one("for(const p of PLACES)if(p.secret&&!known(p)&&Math.hypot(G.x-p.x","for(const p of PLACES)if(p.secret&&!known(p)&&!(window.__FLW&&(HH.on||G.act&&G.act.flw))&&Math.hypot(G.x-p.x")
+one("for(const p of PLACES)if(p.secret&&!known(p)&&Math.hypot(G.x-p.x","for(const p of PLACES)if(p.secret&&!known(p)&&!(window.__FLW&&(HH.on||G.act&&G.act.flw||__FLW.eve&&__FLW.eve()))&&Math.hypot(G.x-p.x")
 one("const FMOUT=/^(park|","const FMOUT=/^(plane|park|")
 # in a shop the price tag over a chair was "in the way" of his speech bubble, so Mocha was never heard there. Now the tag makes room (more.js), not the words
 one("for(const e of [SHOP.tagEl,$('#toast')])if(e&&","for(const e of [$('#toast')])if(e&&")
@@ -89,9 +89,14 @@ one("I.t<.25)return;\n  HH.cv=HH.cv||new THREE.Vector3();HH.cv.set((YOU.x+G.x)/2
 # the picture that wanders while nobody touches the screen took places where Mocha, who is wide, stood right before him (seen for minutes in the last hour before midnight)
 one("||t>0&&t<l-.4&&Math.abs(a*uz-b*ux)<(t>l-2.4?.8:1.4)/* who stands beside him may stay */)return true}","||t>0&&(L[i+2]>1?Math.hypot(L[i]-YOU.x,L[i+1]-YOU.z)<4.5&&Math.abs(a*uz-b*ux)>2/* and not outside of a narrow picture */||t<l+4&&Math.abs(a*uz-b*ux)<Math.hypot(L[i]-YOU.x,L[i+1]-YOU.z)*(t>l-.4?.66:.93)&&Math.abs(a*uz-b*ux)<(t>l-.4?.9:1.3):t<l-.4&&Math.abs(a*uz-b*ux)<(t>l-2.4?.8:1.4))/* who stands beside him may stay; Mocha neither before nor behind him */)return true}")
 # and Mocha was never in that list at all (the list of figures does not hold him), so the rule for him had no effect
+# the wandering picture: with him beside you the middle between the two of you is the middle of the picture (one part of him was cut off by the edge)
+one("const sx=(side>=0?-1:1)*(i&1?.8:1.05);if(eyLane(","let sx=(side>=0?-1:1)*(i&1?.8:1.05);{const mx=G.x-x,mz=G.z-z;if(mocha.visible&&mx*mx+mz*mz<20)sx=clamp((mx*Math.cos(a)-mz*Math.sin(a))*.55,-1.3,1.3)}if(eyLane(")
+one("const R=E.rest;if(R.k>.001){tx+=c*R.sx*R.k;tz+=-s*R.sx*R.k}","const R=E.rest;if(R.k>.001){tx+=c*R.sx*R.k;tz+=-s*R.sx*R.k}const q=(window.__FLW&&__FLW.pr||0)*(1-R.k);if(q>.001){const v=clamp(((G.x-YOU.x)*c-(G.z-YOU.z)*s)*.5,-1,1)*q;tx+=c*v;tz-=s*v}const w=window.__LMP&&__LMP.sx||0;if(w){/* (while the lamp waits: card lamp) */tx+=c*w;tz-=s*w}")
 one("L.push(e[12],e[14],r.id==='mocha'?2:1)}\n","L.push(e[12],e[14],r.id==='mocha'?2:1)}if(mocha.visible&&!IN.on&&Math.abs(G.x-YOU.x)<40&&Math.abs(G.z-YOU.z)<40)L.push(G.x,G.z,2);\n")
 # an old fault of the hug: he sees you within 13 units, something stands between you, no hug begins, and yet the rest of the hug ran on with no start time (HG.T0 undefined): he was put back to his place every frame until you moved
 one("  HG.t+=dt;if(T-HG.T0>9||","  if(!HG.ph)return;HG.t+=dt;if(T-HG.T0>9||")
+# his outstretched hand floated a whole step away from his sheet
+one("q=1.16+.05*Math.sin(T*4.4)","q=.93+.04*Math.sin(T*4.4)")
 END="BOOT.done();// V20 speed: all is built, the clock may run"
-one(END,"\n".join(rd(f) for f in ['flow.js','evening.js','more.js'] if os.path.exists(os.path.join(H,f)))+"\n"+END)
+one(END,"\n".join(rd(f) for f in ['flow.js','evening.js','more.js','four.js'] if os.path.exists(os.path.join(H,f)))+"\n"+END)
 open(sys.argv[2],'w',encoding='utf8').write(s);print('v23 flow ok')

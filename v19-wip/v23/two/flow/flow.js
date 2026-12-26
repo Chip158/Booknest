@@ -4,7 +4,7 @@ const FLW=window.__FLW={n:0,err:'',q:{},w:'',we:-1e9,still:0,cam:0,st:'',log:[]}
 (()=>{const F=FLW,M=LMP,hy=Math.hypot,pn=()=>performance.now(),B=document.body.classList,er=(w,e)=>{if(!F.err){F.err=w+': '+(e&&e.message||e);console.warn('V23 flow',w,e)}},tr=(f,d)=>{try{return f()}catch(e){return d}},day=()=>dkey(Date.now()-5*36e5),hr=()=>hourAt(Date.now());
 const note=k=>{F.log.push([Date.now(),k]);if(F.log.length>60)F.log.shift()};
 // ---------- 1. his hands are full
-const full=F.full=()=>!!(BOOT.el||F2U.fan>0||M.on||M.arr===1||M.arr===0||KR.on||TK.open||HH.on||HG.ph||V2D.on||PU.on||DOR.on||P21R.on||V21P.arv||V21P.cd||IN.ph!=='idle'||wdL.on||wdL.arm||B.contains('krcine')||B.contains('drcine')||popBusy()||p21Busy()||SK.on||LAD.on||LTE.on||tr(()=>FSH.on)||tr(()=>SNW.busy()||SNW.sc||SNW.ph||SNW.fin)||tr(()=>GN.Q||HRT.qf)||tr(()=>YR.ny.s!=null&&YR.ny.s>-150&&YR.ny.s<140)||CAM.cur&&CAM.cur.prio>=3&&!/^(hhi|hh|room)$/.test(CAM.cur.owner));
+const full=F.full=()=>!!(BOOT.el||F2U.fan>0||M.on||M.arr===1||M.arr===0||KR.on||TK.open||HH.on||HG.ph||V2D.on||PU.on||DOR.on||P21R.on||V21P.arv||V21P.cd||IN.ph!=='idle'||wdL.on||wdL.arm||B.contains('krcine')||B.contains('drcine')||popBusy()||p21Busy()||SK.on||LAD.on||LTE.on||tr(()=>FSH.on)||tr(()=>SNW.busy()||SNW.sc||SNW.ph||SNW.fin)||tr(()=>GN.Q||HRT.qf)||tr(()=>YR.ny.bt.fold||YR.ny.bt.cam)||tr(()=>YR.ny.s!=null&&YR.ny.s>-150&&YR.ny.s<140)||CAM.cur&&CAM.cur.prio>=3&&!/^(hhi|hh|room)$/.test(CAM.cur.owner));
 // ---------- 2. who is asking at this moment? '' = nobody
 const card=()=>{const a=V21P.ask,e=a&&a.el;return e&&e.isConnected&&e.id!=='p21help'&&e.classList.contains('on')&&!e.classList.contains('sm')};
 const who=F.who=()=>M.bo?'lamp':HH.inv?'hand':card()?'card':F6.on?'today':HQ.on?'q':'';
@@ -19,7 +19,7 @@ const may=F.may=k=>{const w=who();if(w&&w!==k||full())return false;const s=story
  return n-F.we>REST[k]&&n-(M.s0||0)>6e4&&F.still>3&&bubbleT<=0&&n-(F.tk||-1e9)>2e4&&STICK.id===null};
 F.md=()=>IN.on&&IN.pid==='cabin'&&may('card');
 // his own "i'm off to the bakery, come with me?": never into something else, and never for the walk that has its own words
-{const f=hhAsk;hhAsk=function(){if(mine(G.act)||!may('hand')||F.wish&&!F.wish.done&&pn()-F.wish.t0<6e4)return false;return f.apply(this,arguments)}}
+{const f=hhAsk;hhAsk=function(){if(mine(G.act)||YR.ny.s!=null&&YR.ny.s>-9e3&&YR.ny.s<300/* (tonight there is only one place) */||!may('hand')||F.wish&&!F.wish.done&&pn()-F.wish.t0<6e4)return false;return f.apply(this,arguments)}}
 // ---------- 3. the questions on paper wait here, the most important first: somebody with horns, then the coal
 {const f=p21AskCard,RX=/horns is standing|is ringing|gone warm/;p21AskCard=function(t,...r){if(!RX.test(String(t))||F.go)return f.apply(this,arguments);const A={el:document.createElement('div')},k=/horns/.test(t)?'kr':'coal';F.q[k]={a:[t,...r],A,t:pn()};return A};
  F.next=()=>{if(V21P.ask)return;/* one at a time, also when it lies there folded */for(const k of ['kr','coal']){const w=F.q[k];if(!w)continue;if(pn()-w.t>18e5||(k==='kr'?KR.met():KL.ask!==w.A)){delete F.q[k];continue}/* the horns only when the thing of tonight has had its time */if(k==='kr'&&F.wish&&!F.wish.done||!may('card'))return;delete F.q[k];F.go=1;try{const A=f(...w.a);if(k==='coal')KL.ask=A}catch(e){er('card',e)}F.go=0;F.we=pn();note(k);return}}}

@@ -1,0 +1,7 @@
+const L=[['d1','2026-12-31',23.84,11,{}]];
+const D0=K.fs.readFileSync('/tmp/claude-0/s/506499491324/scratchpad/v23/four/nye/dir.txt','utf8').trim();
+K.go=async(date,hour,o={})=>{K.tag=o.tag||'q';K.n=0;K.files=[];K.sn=0;await K.open(Object.assign({dir:D0,date,hour,save:K.s14(),dsf:1.5},o));await K.adv(2);await K.drag(90,300,300,420,.6);await K.start();await K.until('__LMP.arr>1&&!BOOT.el?1:0',90)};
+const run=async(TAG,DATE,HOUR,MIN,OPT)=>{await K.go(DATE,HOUR,Object.assign({tag:TAG,dsf:1.5},OPT));const f=async()=>log((await K.st()).clk,await K.ev('JSON.stringify([__mocha.flow().wish,FLW.story(),FLW.err,YR.err,G.act&&[G.act.fx,G.act.flw,G.act.hx,G.act.doing],G.mode,+(G.timer||0).toFixed(1),+hhD().toFixed(1),!!HH.inv,HH.on,F6.on,WEATHER.kind,FL.err||0])'));
+await K.shot();let inv=0,card=0;for(let i=0;i<MIN*30;i++){await K.adv(2);const q=JSON.parse(await K.ev('JSON.stringify([!!HH.inv,F6.on,!!__LMP.bo,HH.on,!!(V21P.ask&&V21P.ask.el.classList.contains("on")&&!V21P.ask.el.classList.contains("sm"))])'));if(q[2]&&!OPT.nolamp){await K.adv(2);await K.tap('Light',2);continue}if(q[0]&&!inv){inv=1;await K.adv(3);await K.shot();await f();if(!OPT.nohand)await K.tap('Take his hand',2)}if(!q[0])inv=0;if(q[1]&&!card){card=1;await K.adv(1);await K.shot('card');await f();await K.adv(5);await K.tapAt(200,120)}if(!q[1])card=0;if(i%9===8)await K.shot();if(i%15===0)await f()}
+await f();await K.asks();K.sheet(12,170);await K.close();log('=====');
+};for(const c of L)await run(...c);

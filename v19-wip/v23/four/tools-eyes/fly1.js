@@ -1,0 +1,4 @@
+const D0='/tmp/claude-0/s/506499491324/scratchpad/v23/j5/test';
+for(const [T,SV,H] of [['fo',0,16.17],['fn',1,16.3]]){K.tag=T;K.n=0;K.files=[];K.sn=0;K.dn=0;await K.open({dir:D0,date:'2026-12-25',hour:H,save:SV?null:K.s14(),dsf:1.5});await K.adv(2);await K.drag(90,300,300,420,.6);await K.start();await K.until('__LMP.arr>1&&!BOOT.el?1:0',90);
+let inv=0,ok=0;for(let i=0;i<200;i++){await K.adv(1);const q=JSON.parse(await K.ev('JSON.stringify([!!HH.inv,!!__LMP.bo])'));if(q[1]){await K.adv(2);await K.tap('Light',2);continue}if(q[0]&&!inv){inv=1;await K.adv(2);await K.tap('Take his hand',2)}if(!q[0])inv=0;const r=await K.find('Climb into');const r2=Array.isArray(r)?r:await K.find('Fly the sea');if(Array.isArray(r2)){log('at',i);await K.shot();await K.tapAt(r2[0],r2[1]);ok=1;break}}
+if(ok)await K.film(16,1);await K.look();K.sheet(9,280);await K.close()}
