@@ -24,5 +24,7 @@ s=s[:a]+s[b:]
 a=s.index("for(let k=0;k<20;k++){const i=66+k;if(F.beam<.02||!bp)");b=s.index("Z[i]=.06;pany=true}",a)+len("Z[i]=.06;pany=true}")
 if b-a>700:raise SystemExit('rooms: beam dust')
 s=s[:a]+"for(let i=66;i<86;i++)C[i*4+3]=0;"+s[b:]
-one(END,"// ==== V23 CARD ROOMS ====\n"+"\n".join(rd(*f.split('/')) for f in ['1-light.js', '2-rooms.js', '3-more.js', '4-home.js'])+"\n// ==== V23 CARD ROOMS END ====\n"+END)
+# behind the shelf of the cafe one saw a tuft of his hair for a minute: when he has settled and one of the three looks at him is blocked, the room is seen from the other side (before: two of three)
+one("if(flRays(P,s,y,yo+F.a,F.p0+F.p)<2){R.i=-1;return null}","if(flRays(P,s,y,yo+F.a,F.p0+F.p)<(IN.who==='mocha'?2:1)){R.i=-1;return null}")
+one(END,"// ==== V23 CARD ROOMS ====\n"+"\n".join(rd(*f.split('/')) for f in ['1-light.js', '2-rooms.js', '3-more.js', '4-home.js', '5-lens.js'])+"\n// ==== V23 CARD ROOMS END ====\n"+END)
 open(sys.argv[2],'w',encoding='utf8').write(s);print('v23 rooms ok')

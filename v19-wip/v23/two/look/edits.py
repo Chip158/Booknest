@@ -19,6 +19,8 @@ if 'A' in PARTS:
     one("add('leaf',firTierG(9),k===4?c.clone().offsetHSL(0,0,.04):c,0,y,0,R,H,R,t.q=RT()*3);","{const w=LKOLD?null:lkFir(k,lk.v),g=k===4?c.clone().offsetHSL(0,0,.04):c;t.q=RT()*3;if(w)add('leaf',w[1],g,0,y,0,R,H,R,t.q);add('leaf',w?w[0]:firTierG(9),g,0,y,0,R,H,R,t.q)}lk.T.push([y,R,H,t.q]);")
     one("add('snow',pxCapG(k%3),'#E4EBFA'","add('snow',lkFir(k,lk.v)[2],'#E4EBFA'")
     one("const G=pxBushG(),q=x*7.3+z*3.1,","LKV.B.push({v:2,x,y,z,sx,sy,sz});const G=pxBushG(),q=x*7.3+z*3.1,")
+    # under its snow a bush was a black boulder after dark: its twigs are white with frost like those of the trees
+    one("g=['#5C7660','#667C5C','#587064']","g=['#9FB0C8','#A8B5C8','#9AABC6']")
     # the lens stood just above the point of a small fir: big grey blades right before it. It turns to air there as well
     one("a>-1&&a*a+l*l<(R+on)*(R+on)&&L.y<8*s)","a>-1&&a*a+l*l<(R+on)*(R+on)&&L.y<8*s+2.6)")
     one("R=(t.maple?2.5:2.9)*s,on=","R=(t.maple?SEASON.bare?2.5:3.3:3.35)*s,on=")

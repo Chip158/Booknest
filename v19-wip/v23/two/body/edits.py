@@ -88,7 +88,7 @@ one("q.on=inWay(x,q.z,q.r,q.on?.3:0)?1:0;","q.on=inWay(x,q.z,q.r,q.on?.3:0)&&(!q
 # the big tree on Main Street filled half the picture while he passed behind it, he looked out of a round hole: it goes already when its branches hang before him
 one("a>0&&a<L.h-1.2+m&&l<1.5+m}});eyThin.push(TT.P)","a>0&&a<L.h-1.2+m&&l<2.25+m}});eyThin.push(TT.P)")
 # in the cafe he leaned against the wall and the door of the bakery behind it said that it is closed, again and again
-one("if(a.kind==='you'){if(!walk)continue;if(doorLocked(d))","if(a.kind==='you'){if(!walk||IN.on&&d.pid!==IN.pid)continue;if(doorLocked(d))")
+one("if(a.kind==='you'){if(!walk)continue;if(doorLocked(d))","if(a.kind==='you'){if(!walk||IN.on&&(d.pid!==IN.pid||doorLocked(d)))continue;if(doorLocked(d))")
 # two neighbours chat and he joins them: the second one stood right before him in the picture of the talk, because only what is nearer than the one he talks with counted
 one("V[4]=h;V[5]=Math.tan","V[4]=V[6]=h;V[5]=Math.tan")
 one("h=V[4];if(a<-1.2-m)return false;","h=V[4];if(a<-1.2-m)return false;if(V[6]>h+.1&&a>0&&a<V[6]-.55+m&&l<.42+.3*a/V[6]+m)return true;")
@@ -101,5 +101,23 @@ one("function flLamp(){return FL.off||CAM.cur||IN.on||G.mode==='trip'?null:","fu
 one("V21.treeNo.push([132.5,25.3,1.5],[-38.8,7.8,.8]);","V21.treeNo.push([132.5,25.3,1.5],[-38.8,7.8,.8]);V21.circ.push([56.6,36.5,3,'mk'],[13.4,31.4,.32,'mk'],[17.6,31.4,.32,'mk']);")
 # snow in the light of a lamp was orange, at the lake one believed in a sand beach: what is white keeps its white, only a little of the lamp's gold
 one("// (what is lit stays a little under the lamps themselves: a soft ceiling","${SEASON.snowy&&!m.userData.wk&&!m.userData.ppl&&!m.userData.ghost?'{float sw=smoothstep(.60,.80,min(diffuseColor.r,min(diffuseColor.g,diffuseColor.b)));tl=mix(tl,dot(tl,vec3(.38,.44,.18))*vec3(1.14,1.,.82),sw*.75);}':''}// (what is lit stays a little under the lamps themselves: a soft ceiling")
-one(END,"// ==== V23 CARD BODY ====\n"+"\n".join(rd(*f.split('/')) for f in ['src/body.js', 'src/game.js', 'src/hands.js', 'src/say.js', 'src/seen.js', 'src/walk4.js', 'src/town.js'])+"\n// ==== V23 CARD BODY END ====\n"+END)
+# where a lamp stood at his left and one at his right, a hard grey stripe ran down over his face: the steps of his own light ramp are wide and soft now, and its shade is lighter
+one("A=new THREE.Color('#B796B2'),B=new THREE.Color('#E6CCD2')","A=new THREE.Color('#C6ABC2'),B=new THREE.Color('#EEDFE3')")
+one("C.copy(A).lerp(B,e(.26,.42,u)).lerp(D,e(.44,.62,u))","C.copy(A).lerp(B,e(.08,.52,u)).lerp(D,e(.40,.92,u))")
+# his knitted pullover was a barrel from chin to hem, his hands stuck out above it: a short knitted cape now, his hands come through it and half of the sheet is free
+one("if(item==='sweater'){add(new THREE.LatheGeometry([V(.69,-.27),V(.68,-.1),V(.645,.12),V(.615,.34)],28),m,0,0,0);add(new THREE.TorusGeometry(.6,.055,8,28),m2,0,.34,0).rotation.x=Math.PI/2;add(new THREE.TorusGeometry(.68,.04,8,28),m2,0,-.27,0).rotation.x=Math.PI/2}","if(item==='sweater'){add(new THREE.LatheGeometry([V(.742,.045),V(.735,.09),V(.70,.19),V(.655,.29),V(.612,.37)],30),m,0,0,0);add(new THREE.TorusGeometry(.6,.052,8,30),m2,0,.375,0,1,1,1.25).rotation.x=Math.PI/2;add(new THREE.TorusGeometry(.735,.026,6,34),m2,0,.05,0).rotation.x=Math.PI/2}")
+# things step aside also on the ice and while a snow person is built, and a bush under snow (a black boulder with a cap) and the paper lanterns round the lake also when they stand before Mocha only; bushes that touch each other go together, else half of one stays with cut edges
+one("return !o||FLLAY[o]||SEATO.test(o)?1:0;","return !o||FLLAY[o]||SEATO.test(o)||/^(skate|snw[pmf]?)$/.test(o)?1:0;")
+one("q.r*.95+.2+(q.on?.3:0))?1:0;","q.r*.95+.2+(q.on?.3:0))||window.__moW&&__moW(x,q.z,q.r,q.on?.35:0,q.low||q.gl!=null&&q.r===.3)?1:0;")
+one("else if((!q.P||q.P.st<2)&&d<bd){bd=d;b=q}}if(!pr","else if((!q.P||q.P.st<2)&&d<bd){bd=d;b=q}}for(const q of TH)if(q.low&&q.on)for(const n of TH)if(n.low&&!n.on&&Math.hypot(n.x-q.x,n.z-q.z)<q.r+n.r+.7){n.on=1;if(!n.P)peel(n);THT.add(n)}if(!pr")
+# smoke of a chimney right before the lens stood there as round grey discs
+one("float d=max(.5,-mvPosition.z);vC=fcol;gl_PointSize=fcol.a<.003?0.:min(uMax,fsize*uScale/d);","float d=max(.5,-mvPosition.z);vC=fcol;if(fsize>.4)vC.a*=smoothstep(7.,17.,d);gl_PointSize=vC.a<.003?0.:min(uMax,fsize*uScale/d);")
+# in the plane his hood went on and off in the rain: over every roof he counted as standing under it. Up there only the weather counts, and an umbrella would stick through the wing
+one("const rn=youRainy(),ub=rn&&typeof youUmb==='function'&&!!youUmb();","let fl=0;try{fl=OTR.F.on?1:0}catch(e){}const rn=fl?/^(rain|drizzle)$/.test(WEATHER.kind):youRainy(),ub=!fl&&rn&&typeof youUmb==='function'&&!!youUmb();")
+# the apron: a flat board stood off his belly like a blackboard. Now a cloth that lies round him, with round corners, a hem, a pocket and a loop round the neck
+one("   case'apron':add(new THREE.BoxGeometry(.7,.72,.03),m,0,.02,.63).rotation.x=-.08;add(new THREE.TorusGeometry(.6,.025,6,28),m,0,.3,0).rotation.x=Math.PI/2;break;",
+"""   case'apron':{const c=ds(color),c2=ds('#'+new THREE.Color(color).lerp(new THREE.Color('#fff4e0'),.34).getHexString()),cloth=(L,mt,n=12)=>{const P=[],I=[];L.forEach(([y,r,w],j)=>{for(let i=0;i<=n;i++){const a=(i/n*2-1)*w;P.push(Math.sin(a)*r,y,Math.cos(a)*r)}if(j)for(let i=0;i<n;i++){const o=(j-1)*(n+1)+i,q=o+n+1;I.push(o,o+1,q,o+1,q+1,q)}});const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(new Float32Array(P.length/3*2),2));g.setIndex(I);g.computeVertexNormals();return add(g,mt,0,0,0)};
+    cloth([[-.37,.735,.40],[-.355,.735,.55],[-.31,.73,.65],[-.22,.718,.70],[-.02,.692,.70],[.07,.676,.66],[.13,.667,.52],[.17,.661,.42],[.34,.634,.37],[.37,.63,.33]],c);cloth([[-.385,.733,.38],[-.372,.741,.41],[-.355,.741,.56],[-.31,.736,.665],[-.27,.73,.69]],c2);cloth([[-.17,.722,.24],[-.15,.722,.28],[-.03,.706,.28],[-.015,.704,.28]],c2,5);
+    {const t=add(new THREE.TorusGeometry(.612,.013,5,30),c,0,.355,0);t.rotation.x=Math.PI/2}break}""")
+one(END,"// ==== V23 CARD BODY ====\n"+"\n".join(rd(*f.split('/')) for f in ['src/body.js', 'src/game.js', 'src/hands.js', 'src/say.js', 'src/seen.js', 'src/walk4.js', 'src/town5.js', 'src/town.js'])+"\n// ==== V23 CARD BODY END ====\n"+END)
 open(sys.argv[2],'w',encoding='utf8').write(s);print('v23 body ok')

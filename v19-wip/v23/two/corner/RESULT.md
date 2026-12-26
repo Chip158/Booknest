@@ -48,3 +48,13 @@ Save: `S.gn.m` (10 letters) is new. Nothing else.
 2. Evening seven: Wendell looks at the plate and Mocha's face is free beside him; Mocha sits on his chair instead of standing in it; in the look at the lamp his face is no longer cut at the lower edge; in the last picture nobody's head is before a face.
 3. From evening eight on he lights his lantern a step before the mailbox.
 4. In every scene of the chapter his drawing stands exactly on its mark: what he did just before (stepping aside, leaning) stayed on him as up to half a step, and in one of three evenings the post went through his face (`d-break.js`, right before the picture).
+
+---
+# Card corner, FIFTH round (Dec 26, key nye)
+- **Good night, late:** opened after 20:30 with Mocha at home (asleep or not), five seconds after the lamp "A round window lights up. He heard you.", the lens turns to it once, "Blink back" / "Say good night" stands over you wherever you are in the street, as long as the window is in the picture. He leans out of the window itself now (smaller, eyes shut when he was asleep), no longer beside it on the boards. Passers-by say good night, one in about a minute.
+- **Tucked in:** walked home after 19:00 the tag "Tuck him in" stands on him. He floats to his bed, blanket, "good night. i am not asleep yet", the light goes, "now i am", and you stand at your own fence and he says it once more from the window. After 20:30 he goes to bed by himself when nothing happens for 45 s. The bed is a wish of his like any other (`localChoose`), nothing writes `G.act`. On New Year's night his sentence is "good night, old year. good night, you. good morning, new one".
+- In the first days of a new game there is no bed: then it is his blanket under the lean-to, with its own picture. Who has said good night stays in bed until morning (`abed`, a choice of his in `localChoose`; before, he stood in the street again three minutes later).
+- The square hole in the wall behind the round frame is closed, the warm light of the window lies before him (his cap was half warm, half navy).
+- Walked home before 20:30 he has other reasons than being tired.
+- Evening of the broken lamp: a last sentence that says what comes next, the picture afterwards shows both beside each other, and he says why he leaves the post.
+- The paper note of the plane does not lie on talks, good nights and the wait.

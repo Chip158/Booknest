@@ -43,3 +43,8 @@ Not proven: a phone, sound and vibration, real time with these files.
 10. Out: `lkOwn`, `lkOf`, `foot`, `twigs`, `lkAdd` (now `tree.js` in card look).
 
 # Fourth round (Dec 26, by town): the ball in his hands never opens for the lens; he cannot walk into a ball from the side; the hands of the fisherman and of the roller go away when he changed his clothes meanwhile (umbrella slantwise for ever after fishing in rain); the lens goes higher and to the free side when Mocha stands behind him while he fishes.
+
+# Fifth round (Dec 26, key with)
+The face of the snow person has a way out from the first second ("Later"); after seven seconds without a touch the carrot hops and Mocha says "the nose first?". His ball stays snow while he stands beside it (`SNW.gl`). The lens of the rod looks at the middle of him and Mocha (`FSH.qx`, `FSH.qz`, set by card flow). When Mocha has invited him the rod is lent (`lend()`).
+
+Late: rod: the middle of the two is found across the picture, not along the look, and when he fishes alone he is no longer at the very edge (`2-fish.js`); the lens before the snow person never stands in a house (`flReach`, it was a wall of logs from the cabin yard: `1-snow.js`, `open`); "Roll a snowball" waits 75 s where the two came for something else; the rod is lent at Reed's place, too. Pictures: `five/with/t/p/sn2_sheet1.jpg`, `rod_sheet1.jpg`, `chk_sheet1.jpg`.

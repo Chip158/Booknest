@@ -49,3 +49,9 @@ Files as before (`edits.py`, `fog.js/html`, `field.js`, `lamp.js`, `open.js`, `r
 - **While the lamp waits lamp, his head and Mocha's whole face stand side by side.** `wait_` looks for Mocha's place from where he stands (or from where the game puts him down): not behind the post, not in the middle of the pavement where the neighbours walk, his face clear of the head and of the edge. `rate` got a side step of the lens (`M.sx`, read in flow/edits.py) and margins. Mocha floats the last half step to the very place (he used to stop "near enough", which was behind the head).
 - When he runs up for a hug first he stands close for a moment: then the lens needs about eight seconds until his face is free.
 - White: the tone at night a touch less cream (`c` in white.js).
+
+---
+# Card lamp, FIFTH round (Dec 26, key nye)
+- `white.js`: at the water and on Main Street, where the last step of the picture is yellow, his sheet is lifted more and the yellow is reckoned out more strongly (measured on the same picture: 217 204 188 before, about 222 214 209 now). In his own street, in rooms and by day as before.
+- `open.js`: while the lens is still high Mocha arrives at his place beside the lamp, so the first picture of an evening no longer has him right behind your head.
+- `lamp.js`: the lens that goes round him until both are free now knows the lamp post and the mailbox as things that stand in the way, and works in the first two and a half minutes of every visit, also by day. During the first hug of a visit it goes round the two at once (on Jan 1 his back stood before Mocha's face in the first picture of the year). In the last quarter of an hour of the year the lamp asks for no walk of its own.

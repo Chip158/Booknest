@@ -95,8 +95,11 @@ one("const R=E.rest;if(R.k>.001){tx+=c*R.sx*R.k;tz+=-s*R.sx*R.k}","const R=E.res
 one("L.push(e[12],e[14],r.id==='mocha'?2:1)}\n","L.push(e[12],e[14],r.id==='mocha'?2:1)}if(mocha.visible&&!IN.on&&Math.abs(G.x-YOU.x)<40&&Math.abs(G.z-YOU.z)<40)L.push(G.x,G.z,2);\n")
 # an old fault of the hug: he sees you within 13 units, something stands between you, no hug begins, and yet the rest of the hug ran on with no start time (HG.T0 undefined): he was put back to his place every frame until you moved
 one("  HG.t+=dt;if(T-HG.T0>9||","  if(!HG.ph)return;HG.t+=dt;if(T-HG.T0>9||")
+# hand in hand: the lens flew so near for a second that only Mocha or a wall was in the picture (what stands there is cut away anyway), and it goes round quicker when one of them covers the other
+one("const mn=HH.bad<1.2?3.3:4.7;","const mn=HH.bad<1.2?4.4:4.9;")
+one("HH.vn!=null&&HH.vn<.05||HH.bad>.05?2.8:1)","HH.vn!=null&&HH.vn<.35||HH.bad>.05?3:1)")
 # his outstretched hand floated a whole step away from his sheet
 one("q=1.16+.05*Math.sin(T*4.4)","q=.93+.04*Math.sin(T*4.4)")
 END="BOOT.done();// V20 speed: all is built, the clock may run"
-one(END,"\n".join(rd(f) for f in ['flow.js','evening.js','more.js','four.js'] if os.path.exists(os.path.join(H,f)))+"\n"+END)
+one(END,"\n".join(rd(f) for f in ['flow.js','evening.js','more.js','four.js','five.js'] if os.path.exists(os.path.join(H,f)))+"\n"+END)
 open(sys.argv[2],'w',encoding='utf8').write(s);print('v23 flow ok')

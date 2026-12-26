@@ -50,3 +50,16 @@ Files changed: `edits.py`, `src/seen.js`, `src/body.js` (one word). Pictures `f/
 New `src/walk4.js`: hand in hand nothing painted between the lens and the two (V2N raised, the ground stays), street signs, trees, gate leaves, iron fence of his yard, cabin porch and sign give way for both; chalk boards and gates fold for him alone, too; the outer wall of Bubblegum Alley; weaker rim in the plane.
 Old lines changed in `edits.py` (reason above each): `inWay` and `polOccTick` also for Mocha · Krampus gives way hand in hand · `act()` and `flLamp()` work on foot also while Mocha is on a journey · market roof boxes from y 3.83 · chalk boards `diShow` · gate leaves · umbrella never in a room · gable logs of the cabin shorter · what he carries never opens (`userData.v2s`) · lens hand in hand: less fear of thin things, more room between the two · bushes, library wall, dumpling cart, mushroom stand, two firs, cabin sign are "things" · long walls count where the line goes through them · tall tree folds earlier · closed door of a neighbour house is silent from inside · second neighbour in a talk · snow keeps its white in lamp light · tower and two firs are solid.
 Checks and what is not proven: V/four/FOUND/town-answered.md. The files before this round: V/build/town4-before.
+
+---
+# Fifth round (Dec 26, key town)
+New `src/town5.js`: apron only at work · posts and lamp strings of Otter Row go as a whole (`lens:pile`, `lens:lamps`) · `__moW` (what stands before Mocha, or before a snow person) · cabins of the wheel right before the lens · notice board read from its front · willow of Cedar Lake (`lens:willow`) · gate posts and sign of the shared gardens (`lens:gate`).
+`edits.py`, new old-line edits (reason above each): light ramp of his sheet softer · sweater = short cape · apron = cloth · things step aside on the ice and in the snow person scenes, bushes in clusters, paper lanterns round the lake also for Mocha · smoke fades within 17 units of the lens · hood in the plane · no locked door speaks inside. `walk4.js`: iron fence also in `snw*` scenes; round sheet in the plane by day.
+Not proven: V/five/FOUND/town-answered.md. Files before: V/build/town5-before.
+
+---
+# Second look (Dec 26, 05:50 UTC): `src/walk4.js`
+Old file: `V/five/second/old/body-src-walk4.js`; replacements: `V/five/second/fix1.py`, `fix3.py`, `fix4.py` (the margin of the fire was then set from 1.3 to 1.75 by hand).
+1. The string of lights on the iron fence goes with its side of the fence (the bulbs hung in the air).
+2. Asking at the fire in front of the cabin: the fir between the lens and the two goes as a whole (only for owner `hhi`), and the stones of the fire stay whole.
+3. That fire gives 38 % less light: on snow his sheet and the ground were one flat white. It is better, not gone.

@@ -35,3 +35,7 @@ Numbers (meas5, this machine, build of 22:38): Dec 22 13:00 west 127/193, east 1
 Test over all trees: `V/two/winter/r3/alltrees.js`.
 7. The feet of café chairs whose table had turned to air stood on the pavement as black stalks: small upright pieces just below the box of a `lens:th` go along (`tree.js`).
 Still open: a snow drift right before the lens by day is a smooth pale shape without any detail; the leaning trees at the lighthouse are folded by two boxes, not by their own list (they are kit work of LM.madrona); October trees keep their big leaves (the owner approved them); the owner's phone was never seen: every mesh of trees sends its list of triangles to the chip again when a tree in it turns to air (as before, but once instead of three times).
+
+---
+# Fifth round (Dec 26, key town)
+`shore.js`: willow of Cedar Lake with a little light of its own after dark, snow along the whole trunk. `edits.py`: twigs of bushes under snow are frost grey, not dark green.

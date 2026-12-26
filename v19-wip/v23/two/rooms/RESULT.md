@@ -31,3 +31,8 @@ File changed: `3-more.js`.
 1. **Lamps before letters:** a table `LH` moves twelve hanging lamps of eight rooms aside, up or down, once, when the room is entered (with their halo). Bakery, nursery, station, town hall, tailor, phones, Evergreen, arcade. Pictures `V/two/body/f/r3-before-after.jpg` (6, 7).
 2. **Price tags** go after seven seconds of standing; a step or a finger brings them back.
 Not looked at again: the other rooms' lamps from every corner (only the first picture after coming in, by day in all nine, at 20:00 in three).
+
+---
+# Fifth round (Dec 26, key town)
+New `5-lens.js`: `__rml` fits distance and angle of the room lens (owners `room`, `floor`, portrait only) so that the wall reaches the upper edge; two fingers keep their factor (`__rml.z`), and it goes back up to 1.6 units when he and Mocha would not both be whole (`two`, only when that is enough) · warm light on the roof boards (own copy of BAKEMI, no program) · "Decorate" lies in a table (`dTable`, one mesh, one draw, only while he decorates).
+`1-light.js`: night pattern on the wall weaker under burning lamps, a tram that stands gives none. `edits.py`: `flVerify` for him from one blocked look of three. The last word on where the lens looks in a room is in `safe/block.js` (after flow).

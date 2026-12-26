@@ -27,3 +27,7 @@
 Pictures: pics/ (after-*.jpg). Tests in t/ (own clock, own browser places). See the answer of the round for the numbers.
 
 # Fourth round (Dec 26): four slim posts of the market fold like the five thick ones; the tram is not drawn while it stands between the lens and him.
+
+---
+# Fifth round (Dec 26, key town)
+`block.js`, last block: in a room he is never nearer to the edge than a quarter of the picture, and Mocha near him (`__rml.near`, 6.2 units) is whole too when both fit.

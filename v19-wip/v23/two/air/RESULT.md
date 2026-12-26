@@ -69,3 +69,7 @@ As in the first wave, and one more: in the wall list of the walker `for(const [a
 - Open: two orange pools of light on the snow by the station platform show without their lamps from high up (133, 4 and 133, -4).
 
 # Fourth round (Dec 26): at the start of the flight the lens climbs over the wing halfway round; the two lines for the very first flight are said once only.
+
+---
+# Fifth round (Dec 26, key town)
+`far.js`: the joined piece of Mocha's and Wendell's house counts as a house (138, in the opening 154) and not as a small thing (75): the yellow house was missing in the first 2.9 s of every start.

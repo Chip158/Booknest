@@ -79,3 +79,38 @@ Checked with build l23 (everybody's files of 23:50): dup "done 1", tdz the same 
 - He who led by the hand stays about two minutes. On Dec 31 from 21:30 on: no other walk, no secret place (in a new town the gum alley lies 26 steps from the rail, he left at 23:48), no other idea at the water; and he does not leave him alone at the dark lamp.
 - What the two did in the last five days waits (`localStorage 'mocha-flh'`), so evenings differ. "oop!" once in 75 seconds. No plane in drizzle.
 - The wandering picture knows the posts before Mocha too (a black post stood over him for eight minutes) and does not leave him at its edge.
+
+---
+# FIFTH round (Dec 26, key with): new file `five.js` (block FLOW 5), and lines in evening.js, more.js, four.js, edits.py
+**1. He takes part (`F.W5`).** Only his place and his bearing, never G.act, G.target, G.mode (as in the snow and in the hug: G.x, G.z after `updateMocha`). He keeps his timer as long as you are at it (ten minutes at most).
+- Ice: he slides beside you with your sleeve in his hand, changes sides at the bank, slips once (75 s later perhaps again), gets up, says something; while you spin he stands aside; afterwards he comes ashore next to you.
+- Rod: at the rail beside you, on the side away from the pail; the lens looks at the middle of the two (`FSH.qx`, `qz` in card hands); he looks at the water and at you. When he has invited, the rod is lent. The rail is not in the picture in which the fish is held up.
+- Gum wall: after your first piece his hand comes in from the edge and sticks a small white heart beside it (you only look: after nine seconds he begins). Kept in `S.you.gumm` (at most ten, optional, fixed on load, merged in `svUnion`), drawn with yours, never counted with yours.
+- Microphone: he stands beside you, claps now and then and for four seconds at the end. The walk ends near enough to the microphone to sing.
+- Machine: he stands at the corner of it, small, looks up at the fish, jumps with it, covers his eyes when it falls. In the room he stands to the right of the machine, no table before him.
+- Snow: he comes along beside the ball while you roll. "bye! i'll finish this first" is not said there any more.
+- Cafe: "Sit down with him": he takes the free side of the table, both faces to be seen.
+**2. What next (`F.nx`).** Eleven things have an end (wheel, snow, song, fish, game, cup, plane, gum, ice, quiz, boat; also a line read, a record, a coin, the otters, and standing somewhere for 65 s). 6 to 15 s later one sentence about it and a question with two answers, at most once in 170 s; in between a sentence only, and he chooses himself. What you tap: `X.go`, 3.4 s later he starts with his hand held out. No answer: one of the two he has named. Never over words, cards, a talk; not on Dec 31 from 21:24 on (that is the evening of card year). Its button of just now waits a minute. He turns the lens so that both faces are free (`F.two`, now with real rays, snow people and balls).
+**More places:** gum wall, bookshop ("Read him a line"), records ("Put a record on", twelve soft tones), Luma's lamps, your own fire ("Light the fire"). What was done in the last two days does not come again as long as there is anything else. Three to five invitations for each place, picked by what he has said in the last nine days.
+**3. Lens.** What stands between the lens and one of the two goes away whole: street lamps, posts of the light strings, masts, bins, sides of fences, the arch and the ropes of the wheel, the tall tree (`F.W5.N`, looked up before it is needed). Hand in hand the lens takes the side where he does not cover Mocha, never comes nearer than 4.4, turns quicker when one covers the other.
+**4. Small:** one tag at the place, none on his words; no tag while he asks; his hello knows the weather; an invitation that is no longer true (snow in the rain) is dropped; a note at his gate when he is on a journey; "our lamp" blinks twice when he shows it from the wheel; he no longer sinks into the pier at the end of the ride.
+**Late (03:00 to 03:20 UTC).** Standing still on the ice he comes round to your side as the lens sees it, both faces in the picture, and after nine seconds he says something about the lake (before: his back before you for as long as you stood). The place where he holds out his hand is free ground: he drifts a step or two out of a cafe table or away from a post (`nudge`). The pale ghost of a peeled tree or roof goes away too while the two are in the picture (`flPeelTick`: it was half glass on his sheet). The snow person belongs to the picture of the two (`N.sn`, `__hnd`): bird box, fence, spears go. In Story Hour the lens looks towards the one who reads. The hand you hold holds no cup. No card of anybody else between the end of a thing and his question. At the ice, the otters, the market no "Roll a snowball" for the first 75 s.
+His slip on the ice is in the pictures now: `five/with/t/p/ice_*` (first run of 03:10, "oh! oh no", he lies on his side, "i meant to do that. it is called the tablecloth").
+Not proven: a real phone. Open: a black cat may still stand before him at an invitation (no list knows it).
+
+**Last (03:25 to 04:00 UTC).**
+- `five.js`, S.trip: a journey begun while the game was closed is moved back in time, he comes home with the next train (3 to 5 minutes). Before, a whole evening could be without him (once in five evenings of mine). `evening.js` BUSY: no journey while you are near, an interview waits.
+- `come`: he said "take his hand" from behind an armchair, a desk, a counter, and nobody could get to anybody (2 minutes, seen by eyes): he comes through it.
+- Fishing: the middle of the two is measured from where the lens really stands (three of the twelve rods showed half a guy).
+- `four.js` hits: never through the big tree on the square. `evening.js` inTarget: up to 2 steps towards him in a room. `more.js`: at the trivia nobody is drawn between the lens and the two as long as it lasts.
+- Fire: sparks are spoken of when it burns; he lights it himself after 34 s; on foot the old fireside lens is off (`fpCamWant`).
+- `evening.js` tick (`F.lo`, `F.lc`): you walk on and he stays, or he has gone to something of his own (30 steps away, or inside while you are outside): after 32 s he comes after you with the next idea, three times a visit at most (before: three to five minutes alone; in v1, 04:31, still three and a half, the first version counted only his places). Not on Dec 31, not when he is on a journey, at home for the night or asleep.
+Evenings by touch on joined builds with everybody's READY, twelve minutes each, 0 errors: z1 (Dec 28 18:06, carried on from Dec 27: lamp, rod beside Reed, your fire, ice), z2 (Jan 2 15:06, snow: snow, arcade, wheel), z3 (new game, Dec 27 19:00: lamp, singing, bookshop), before that x1, x2, y1, y2, y3. Sheets `five/with/t/p/<name>_sheetN.jpg`. (`F.lo` came after them; v1 and u1, Dec 27 18:12, are with it.)
+Last joined build (04:37, plain with24.sh, everybody READY): dup "done 1", tdz the same four, five starts 0 errors, programs 77 to 81, 2.90 MB (gzip) of 2.92.
+
+---
+# Second look (Dec 26, 05:50 UTC): `five.js`
+Old file: `V/five/second/old/flow-five.js`; replacements: `V/five/second/fix1.py`, `fix3.py`, `fix5.py`.
+1. "and now?" waits until 40 s after his last question (two questions with two answers came within 13 s).
+2. Taking his hand drops an open "and now?" (he asked it four seconds after arriving at the rod, and the fishing was forgotten).
+3. His words no longer jump down to his feet and back while the lens swings round for an invitation: only what lasts half a second moves them.

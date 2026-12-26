@@ -44,3 +44,7 @@ All `setTimeout` tails of the late builders, `FRO` and `LM` loops, `Batcher.buil
 - Nothing in the way down looks at things in his hand by itself; I read the seven steps, none touches rod, ball or stick. Plane and lamp at 18 pictures a second: not watched, only the opening's clock.
 - The place of the people in the way down (`at=5`) is repaired in town's folder; my long run used the first wave, there they came last.
 - The sun's next square is not drawn ahead.
+
+---
+# Fifth round (Dec 26, key town)
+`start.js`, `first`: in the opening the fronts of the first picture are built to the end, and the wheel, 2.6 s at most (before: after .42 s of work it stopped).
