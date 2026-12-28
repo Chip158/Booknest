@@ -1,0 +1,43 @@
+// ==== V24 CARD GHOST ==== the guest sheet: for a minute he is a ghost too
+const SHT=window.SHT={on:0,ph:'',err:''};
+{const F=SHT,V3=THREE.Vector3,cl=clamp,PI=Math.PI,nm=a=>Math.atan2(Math.sin(a),Math.cos(a)),sm=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x)},mix=(a,b,k)=>a+(b-a)*k,hy=(a,b)=>Math.hypot(a,b),TR=(f,w)=>{try{return f()}catch(e){if(!F.err){F.err=(w||'')+' '+(e&&e.message||e);console.error('ghost '+(w||''),e)}}},pk=L=>L[Math.random()*L.length|0];
+ // ---- the cloth: one skin of 32 x 18, the same in every state: folded, flying through the air as a flat piece, over his head, slipping off. Its own small physics: every ring hangs a little later than the one above it
+ const NU=32,NV=18,NN=(NU+1)*(NV+1),C=F.C={m:null,L:[],fl:0,ar:0,pc:0,bo:0,flat:0,dr:1,sz:1,T:0,tilt:[0,0,0],hop:0};
+ const FOLD=new Float32Array(NU+1),FOLD2=new Float32Array(NU+1);for(let i=0;i<=NU;i++){const u=i/NU*2*PI;FOLD[i]=.5*Math.sin(5*u+1)+.36*Math.sin(8*u+2.1)+.3*Math.sin(3*u+.4);FOLD2[i]=.6*Math.sin(7*u+.3)+.4*Math.sin(4*u+2)}
+ const ID=(i,j)=>j*(NU+1)+i,inkM=new THREE.MeshBasicMaterial({color:'#26324a'}),glM=new THREE.MeshBasicMaterial({color:'#ffffff'});
+ const make=()=>{if(C.m)return C.m;const g=new THREE.BufferGeometry(),p=new Float32Array(NN*3),n=new Float32Array(NN*3),c=new Float32Array(NN*3),ix=[];
+  for(let j=0;j<=NV;j++)for(let i=0;i<=NU;i++){const k=ID(i,j)*3,v=j/NV;let w=1-.16*Math.pow(v,2.2)-.58*cl(.22-FOLD[i],0,1)*Math.pow(cl((v-.30)/.70,0,1),.75)-.10*cl(FOLD2[i]-.35,0,1)*cl((v-.2)/.3,0,1);/* ironed in quarters: the folds of the cupboard are still in it */const cr=i%8===0&&j>1||j===9||j===14;if(cr)w*=.80;{const hb=Math.pow(v,5);c[k]=w*(.985-.05*v-.34*hb);c[k+1]=w*(.985-.04*v-.24*hb)}c[k+2]=Math.min(1,w*1.0+.01);if(i<NU&&j<NV){const a=ID(i,j),b=ID(i+1,j),d=ID(i,j+1),e=ID(i+1,j+1);if(j)ix.push(a,d,b);ix.push(b,d,e)}}
+  g.setAttribute('position',new THREE.BufferAttribute(p,3).setUsage(THREE.DynamicDrawUsage));g.setAttribute('normal',new THREE.BufferAttribute(n,3).setUsage(THREE.DynamicDrawUsage));g.setAttribute('color',new THREE.BufferAttribute(c,3));g.setIndex(ix);g.boundingSphere=new THREE.Sphere(new V3(0,1.2,0),4);
+  const m=C.m=new THREE.Mesh(g,ghostMat);m.name='guest';m.castShadow=true;m.userData.inKeep=1;m.frustumCulled=false;scene.add(m);
+  // two holes, cut with the kitchen scissors: one is a little bigger. Behind each something shines: he is in there
+  C.e=[-1,1].map(s=>{const q=new THREE.Group(),a=new THREE.Mesh(new THREE.SphereGeometry(.1,14,10),inkM),b=new THREE.Mesh(new THREE.SphereGeometry(.03,8,6),glM);a.scale.set(s<0?1.12:1.02,s<0?1.62:1.46,.26);a.rotation.z=s*-.09;b.position.set(.03,.06,.028);b.scale.z=.4;q.add(a,b);m.add(q);q.s=s;return q});
+  C.mo=new THREE.Mesh(new THREE.SphereGeometry(.1,14,10),inkM);C.mo.scale.set(.8,1.1,.2);C.mo.visible=false;m.add(C.mo);
+  // the name in the hem, as in a hotel
+  {const t=canvasTex(128,48,g=>{g.clearRect(0,0,128,48);g.fillStyle='#5d6aa8';g.font='italic 700 34px Georgia,serif';g.textAlign='center';g.textBaseline='middle';g.fillText('guest',64,22);g.strokeStyle='#5d6aa8';g.lineWidth=2.4;g.setLineDash([6,5]);g.beginPath();g.moveTo(16,42);g.lineTo(112,42);g.stroke()}),q=new THREE.PlaneGeometry(1,1,6,2),M=new THREE.MeshBasicMaterial({map:t,transparent:true,alphaTest:.4,depthWrite:false});C.lb=new THREE.Mesh(q,M);C.lb.frustumCulled=false;C.lb.renderOrder=1;m.add(C.lb)}
+  for(let j=0;j<=NV;j++)C.L.push({x:0,y:0,z:0,vx:0,vy:0,vz:0});m.visible=false;return m};
+ // where point (u angle, v 0 top .. 1 hem) of the cloth lies when it hangs over him. h = where he looks
+ const O=[0,0,0],hang=(i,v,h,t)=>{const u=i/NU*2*PI,fl=C.fl,pc=C.pc,q=cl((v-.3)/.7,0,1);let r,y;if(v<.3){const a=v/.3*PI/2;r=.665*Math.sin(a);y=1.80+.74*Math.cos(a)}else{r=mix(mix(.665,.73,Math.min(1,q*2.4)),mix(.97,.60,fl),Math.pow(q,1.2));y=mix(1.80,mix(.60,.02,fl),q)}
+  const s=nm(u);/* his hair lifts it on one side, the bag on his back behind */if(v<.24){const e=Math.exp(-Math.pow(nm(u-.7)/.8,2))*Math.sin(v/.24*PI);r+=.07*e;y+=.05*e}if(v<.05)y+=.045;{const b=Math.exp(-Math.pow(nm(u-PI)/.75,2)-Math.pow((v-.5)/.17,2));r+=.17*b}
+  const w=Math.pow(q,1.35);r+=(FOLD[i]*.15+FOLD2[i]*.05*Math.sin(t*1.7+3*u))*w*(1+fl*.25);const sn=Math.min(1.25,C.sp/7);r+=Math.sin(5*u-t*3.1+v*6)*.030*w*(1+sn*1.6)+Math.sin(3*u+t*(5+3*sn)-v*9)*.085*w*sn;y+=Math.sin(4*u+t*2.3)*.03*w*(1+fl*1.6);
+  r+=pc*.62*w;y+=pc*.34*w*q;/* when he falls it opens like an umbrella */
+  for(const e of [-1,1]){const g=Math.exp(-Math.pow(nm(u-e*1.42)/.42,2)-Math.pow((v-.52)/.115,2)),k=e<0?C.a0:C.a1;r+=g*(.10+.52*k);y+=g*(.02+.62*k)}
+  {/* a wave runs down through it and out at the hem, like a flag */const fw=Math.sin(t*6.2-v*6.5)*.15*Math.pow(q,1.2)*sn,bk=sn*.42*Math.pow(q,1.5)*Math.max(0,-Math.cos(u+(C.tw||0)));y+=bk*.55;r+=bk;O[0]=r*Math.sin(h+u)+Math.cos(h)*fw;O[1]=y;O[2]=r*Math.cos(h+u)-Math.sin(h)*fw}{const k=(C.a0+C.a1)*.5,g=Math.exp(-Math.pow((v-.52)/.16,2))*k*.26*Math.cos(nm(u)*.5);/* nm: the same on both sides of the seam, or it tears open in front */O[0]+=Math.sin(h)*g;O[2]+=Math.cos(h)*g}return O};C.a0=C.a1=0;C.sp=0;
+ // one frame. P = where he stands (feet), h = heading, vel = how he moves; dr 0..1 = how far it hangs over him, 0 = a flat cloth in the air round (ax,ay,az)
+ const E=new THREE.Euler(),MA=new THREE.Matrix4(),W=new V3(),A=new V3(),B=new V3(),N1=new V3(),Z=new V3(0,0,1),QN=new THREE.Quaternion(),QH=new THREE.Quaternion(),UP=new V3(0,1,0);
+ const cloth=(dt,P,h,vx,vy,vz,o)=>{const m=make(),t=C.T+=dt,g=m.geometry,p=g.attributes.position.array;o=o||{};C.sp+=(Math.hypot(vx,vz)-C.sp)*Math.min(1,dt*4);const dr=o.dr==null?1:o.dr,f=o.f;m.position.set(P[0],P[1],P[2]);
+  C.pc+=((cl(-vy*.16,0,1))-C.pc)*Math.min(1,dt*5);
+  // the rings: each one runs after the one above it
+  for(let j=0;j<=NV;j++){const q=C.L[j],v=j/NV,w=cl((v-.22)/.78,0,1),k=mix(150,34,w),d=2*Math.sqrt(k)*.62,tx=-vx*.135*Math.pow(w,1.3)*1.15,ty=-cl(vy,-3,4)*.075*w,tz=-vz*.135*Math.pow(w,1.3)*1.15;let n=dt>.034?2:1;for(let z=dt/n;n--;){q.vx+=((tx-q.x)*k-q.vx*d)*z;q.vy+=((ty-q.y)*k-q.vy*d)*z;q.vz+=((tz-q.z)*k-q.vz*d)*z;q.x+=q.vx*z;q.y+=q.vy*z;q.z+=q.vz*z}}
+  if(f)MA.makeRotationFromEuler(E.set(f.rx||0,f.ry||0,f.rz||0,'YXZ'));
+  for(let j=0;j<=NV;j++){const v=j/NV,L=C.L[j],late=dr>=1?1:sm(v*.55,v*.55+.45,dr);for(let i=0;i<=NU;i++){const k=ID(i,j)*3;let x,y,z;if(late>0||!f){hang(i,v,h,t);const lw=Math.sin(i/NU*2*PI*3+j*.5)*.0;x=O[0]+L.x+lw;y=O[1]+L.y;z=O[2]+L.z}
+    if(late<1&&f){const u=i/NU*2*PI,R=f.r*(1+.05*Math.sin(3*u)),wv=f.w==null?.16:f.w;/* flat in the air: waves run through it, the edge hangs */W.set(R*v*Math.sin(u),Math.sin(v*7-t*7+u*2)*wv*v+Math.sin(u*3+t*4)*wv*.7*v-(f.dp||0)*v*v,R*v*Math.cos(u));W.applyMatrix4(MA);const fx=f.x-P[0]+W.x,fy=f.y-P[1]+W.y,fz=f.z-P[2]+W.z;if(late>0){x=mix(fx,x,late);y=mix(fy,y,late)+Math.sin(late*PI)*.12;z=mix(fz,z,late)}else{x=fx;y=fy;z=fz}}
+    p[k]=x;p[k+1]=y;p[k+2]=z}const a=ID(0,j)*3,b=ID(NU,j)*3;p[b]=p[a];p[b+1]=p[a+1];p[b+2]=p[a+2]}
+  g.attributes.position.needsUpdate=true;g.computeVertexNormals();{const n=g.attributes.normal.array;for(let j=0;j<=NV;j++){const a=ID(0,j)*3,b=ID(NU,j)*3;for(let k=0;k<3;k++){const q=(n[a+k]+n[b+k])*.5;n[a+k]=n[b+k]=q}}{let x=0,y=0,z=0;for(let i=0;i<NU;i++){const q=ID(i,1)*3;x+=n[q];y+=n[q+1];z+=n[q+2]}const l=Math.hypot(x,y,z)||1;for(let i=0;i<=NU;i++){n[i*3]=x/l;n[i*3+1]=y/l;n[i*3+2]=z/l}}}
+  // the holes lie on the cloth
+  const at=(u,v,out,no)=>{u=((u/(2*PI))%1+1)%1*NU;const i=Math.min(NU-1,u|0),a=u-i,y=cl(v,0,.9999)*NV,j=y|0,b=y-j,n=g.attributes.normal.array,s=(A,o)=>{const k=[ID(i,j)*3,ID(i+1,j)*3,ID(i,j+1)*3,ID(i+1,j+1)*3];o.set(0,0,0);k.forEach((q,x)=>{const w=(x&1?a:1-a)*(x&2?b:1-b);o.x+=A[q]*w;o.y+=A[q+1]*w;o.z+=A[q+2]*w})};s(p,out);if(no){s(n,no);no.normalize()}return out};C.at=at;
+  for(const e of C.e){at(e.s*-.31*-1,.335,e.position,N1);e.position.addScaledVector(N1,.012);A.set(N1.x,N1.y*.6,N1.z).normalize();if(Math.abs(A.y)>.9){QN.setFromUnitVectors(Z,N1)}else{MA.lookAt(A,W.set(0,0,0),UP);QN.setFromRotationMatrix(MA)}e.quaternion.copy(QN);const bl=C.blink>0?.12:1;e.scale.set(1,bl*(1+.18*C.bo),1)}
+  C.bk=(C.bk==null?3:C.bk)-dt;if(C.bk<0){C.bk=2+Math.random()*3.4;C.blink=.13}if(C.blink>0)C.blink-=dt;
+  C.mo.visible=C.bo>.05;if(C.mo.visible){at(0,.44,C.mo.position,N1);C.mo.position.addScaledVector(N1,.006);MA.lookAt(N1,W.set(0,0,0),UP);C.mo.quaternion.setFromRotationMatrix(MA);C.mo.scale.set(.95*C.bo,1.35*C.bo,.2)}
+  {const q=C.lb.geometry.attributes.position;for(let j=0;j<3;j++)for(let i=0;i<7;i++){at(PI-.30+(i/6)*.60,.80+j*.045,A,N1);q.setXYZ(j*7+i,A.x+N1.x*.014,A.y+N1.y*.014,A.z+N1.z*.014)}q.needsUpdate=true}
+  return m};
+ F.cloth=cloth;F.make=make;TR(()=>{if(!SFXR.puff)SFXR.puff=()=>[ANZ(620,.34,.20,{ft:'lowpass',a:.015}),ANZ(1800,.12,.05,{a:.01})]});
