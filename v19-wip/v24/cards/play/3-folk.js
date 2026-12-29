@@ -5,7 +5,7 @@ const BY=new Map(),F=PLY.F={on:0,by:BY,A:[],t:0,fT:0,fin:0,st:'',err:0,str:[],ba
 const free=PLY.free=(x,z,r=.36)=>walkable(x,z)&&!COL.hit(x,z,r)&&!inFoot(x,z,r);
 const fl=PLY.fl=(x,z)=>{try{return navFloor(x,z)}catch(e){return 0}};
 const face=PLY.face=(A,eye,mouth,d)=>{try{setFaceB18(A.o,{eye,mouth},d||1)}catch(e){}};
-const say=PLY.say=(A,t,d)=>{try{PLY.sayT=T+(d||2.4);if(window.HAP&&window.HAP.say){if(A.k!=='px')A.o.wh=(A.u.top||1.9)+.25;window.HAP.say(A.k==='px'?A.ref:A.o,t,d||2.4);return}if(A.k==='px')X_().tell(A.ref,t,d||2.4);else npcSay(A.id,t,d||2.6)}catch(e){}};
+const say=PLY.say=(A,t,d)=>{try{PLY.sayT=T+(d||2.4);PLY.sayA=A;if(window.HAP&&window.HAP.say){if(A.k!=='px')A.o.wh=(A.u.top||1.9)+.25;window.HAP.say(A.k==='px'?A.ref:A.o,t,d||2.4);return}if(A.k==='px')X_().tell(A.ref,t,d||2.4);else npcSay(A.id,t,d||2.6)}catch(e){}};
 PLY.bub=()=>!!(kBub&&kBub.t>.3)||T<(PLY.sayT||0)+.3;
 const bones=(A)=>{const u=A.u,t=T,R=u.wk.R,y=A.ry,c=Math.cos(y),n=Math.sin(y),e=A.rc*Math.abs(A.rc)*.46;armP(u,{w:A.w,k:A.kk,sc:A.sc,dk:A.dk,rx:(A.lx*n+A.lz*c)*e,rz:-(A.lx*c-A.lz*n)*e});const H=u.head,a=u.arms;
  if(A.sh>0){const s=Math.min(1,A.sh*2.4);H.rotation.y+=Math.sin(t*41)*.5*s;R.ch.rotation.y+=Math.sin(t*41+.6)*.12*s}

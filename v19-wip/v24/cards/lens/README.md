@@ -1,0 +1,4 @@
+# card lens: how it is built
+`edits.py` = exact replacements in the two old see-through patches of the town ('p' foliage, 'Q' the big painted mesh) + `paint.js` (the same for everything else, put into the list of patches before the first shader is made) + `main.js` (one block before the clock may run). Good state besides: `last-good/`.
+`main.js`: LNS.see/off/keep, which faces count (`gather`), the four windows (`frame`), the map (`mapGen`), `cost`, `HAP.side` with the map, the swing round his back.
+Tests in `t/`: `mom.js` (words: K.op, K.at, K.small, K.mo = one moment, rays to nine points of each face, with and without windows), `mc.js` (random places), `agg.py` (adds up), `m2.js` (posts, signs, firs set before Mocha on purpose), `hb.js` (things in his hand), `ny.js` (Dec 31: nothing may run), `sw.js` (one swing). `q.py OUT` puts main.js anew into a built page.

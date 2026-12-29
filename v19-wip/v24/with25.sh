@@ -9,7 +9,7 @@ L=("$SP/edits.py");for k in look rooms body air hands lamp corner sound year;do 
 [ -f $SP/layer.py ]&&L+=("$SP/layer.py")
 for k in flow safe;do d=${F[$k]:-};[ "$d" = - ]&&continue;[ -z "$d" ]&&[ -f $N/two/$k/READY ]&&d=$N/two/$k;[ -n "$d" ]&&L+=("$d/edits.py");done
 # v24: every card in N/cards with a file READY, in this order; key=folder takes yours without READY; ONLY="a b" takes only those
-for k in ${ORDER:-door mind ghost play happen grow inside across}; do d=${F[$k]:-};[ "$d" = - ]&&continue;[ -z "$d" ]&&[ -f $N/cards/$k/READY ]&&d=$N/cards/$k;[ -n "$d" ]&&L+=("$d/edits.py");[ "$k" = door ]&&DOOR=$d;done
+for k in ${ORDER:-door mind ghost play happen grow inside across next side keep lens ears phone}; do d=${F[$k]:-};[ "$d" = - ]&&continue;[ -z "$d" ]&&[ -f $N/cards/$k/READY ]&&d=$N/cards/$k;[ -n "$d" ]&&L+=("$d/edits.py");[ "$k" = door ]&&DOOR=$d;done
 # the second half of card door (calendar, clock, order of tags) comes after all cards
 [ -n "${DOOR:-}" ]&&[ -f $DOOR/late.py ]&&L+=("$DOOR/late.py")
 echo "from: ${L[*]}"|sed "s#$V/##g;s#/edits.py##g"

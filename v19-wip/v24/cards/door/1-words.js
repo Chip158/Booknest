@@ -36,6 +36,6 @@ window.PLY={stub:1,on:0,F:{on:0},S:{on:0},throw:()=>null,hit:()=>0,hill:()=>null
 /* the boat, out of the save until it is here itself */const stp=()=>bi(S.x24&&S.x24.g);window.GRW={stub:1,on:0,step:stp,due:()=>-1,X:null};
 /* after each second file: what a card has not named itself yet gets its name here, and what was told to Mocha before he was there is told now */cur.fill=()=>{const g=window.GRW;if(g&&!g.stub){if(!g.step)g.step=stp;if(!g.due)g.due=()=>tr(()=>g.dbg.due(),-1);if(!g.X&&g.dbg)g.X=g.dbg.X}const m=window.MND;if(m&&m!==M0&&M0.q.length&&m.mem)for(const a of M0.q.splice(0))tr(()=>m.mem(...a));const p=window.PLY;if(p&&!p.stub){for(const k of ['F','S'])if(!p[k])p[k]={on:0};if(!p.hit)p.hit=()=>0;if(!p.hill)p.hill=()=>null;if(!p.throw)p.throw=()=>null}const s=window.SHT;if(s&&!s.ask)s.ask={on:0};tr(()=>fixX(S))};
 // the first minutes need these: they come while the window is still fogged, one after the other
-setTimeout(async()=>{for(const n of ['happen','grow','ghost','play'])if(n!=='play'||SEASON.snowy)if(ACR.F[n]&&!ACR.ready(n)){await (ACR.plan||ACR.load)(n).catch(e=>console.warn(n+' later',e&&e.message));await new Promise(r=>setTimeout(r,60))}},2200);
+setTimeout(async()=>{for(const n of ['happen','side','grow','ghost','play'])if(n!=='play'||SEASON.snowy)if(ACR.F[n]&&!ACR.ready(n)){await (ACR.plan||ACR.load)(n).catch(e=>console.warn(n+' later',e&&e.message));await new Promise(r=>setTimeout(r,60))}},2200);
 })();
 // ==== V24 DOOR 1 END ====
