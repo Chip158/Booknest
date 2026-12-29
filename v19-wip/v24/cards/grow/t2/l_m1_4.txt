@@ -1,0 +1,19 @@
+open 2027-01-02T17:24:00 12.3s
+open at 22.6
+1
+[true,"",2]
+PHASES [["paint it with your thumb",3.6],["tap That’s it",20.1],["pick",52.2],["end",65]]
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v24/cards/grow/t2/p/m1_2_sheet1.jpg 28
+{"err":"","t":66.4,"on":0,"F":0,"prog":81,"g":{"i":3,"v":5,"d":20820,"s":0,"b":25,"l":20820,"c":6,"k":1,"p":"UOGpEnACEKEwACD_EwACBdAgB4GKAyA5A7EwACBLCwEwDRAyEwDRAyEnEQI-","t":0},"fl":0,"hap":""}
+1
+[true,"",3]
+PHASES [["throw them up: swipe",8],["all of them",32.2],["write its name",44.3],["tap That is its name",47.1],["end",55.8]]
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v24/cards/grow/t2/p/m1_3_sheet1.jpg 22
+{"err":"","t":57.1,"on":0,"F":0,"prog":81,"g":{"i":4,"v":5,"d":20820,"s":0,"b":25,"l":20820,"c":6,"k":1,"p":"UOGpEnACEKEwACD_EwACBdAgB4GKAyA5A7EwACBLCwEwDRAyEwDRAyEnEQI-","t":0,"n":"EIDp.DZQO.QAPe.YJdAkAoJkYdYYJ.uMyA5F8Z5kyeuM"},"fl":0,"hap":""}
+1
+[true,"",4]
+PHASES [["draw its eyes",14.4],["tap Those are eyes",15.8],["and a mouth",18.1],["tap That’s it",19.5],["fly",60.2]]
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v24/cards/grow/t2/p/m1_4_sheet1.jpg 29
+{"err":"","t":63.6,"on":1,"F":1,"prog":81,"g":{"i":5,"v":5,"d":20820,"s":0,"b":25,"l":20820,"c":6,"k":1,"p":"UOGpEnACEKEwACD_EwACBdAgB4GKAyA5A7EwACBLCwEwDRAyEwDRAyEnEQI-","t":0,"n":"EIDp.DZQO.QAPe.YJdAkAoJkYdYYJ.uMyA5F8Z5kyeuM","e":"XtXy.ltlx","m":"a8c8j8l7","o":20820,"r":1},"fl":0,"hap":""}
+errs 0 
+(293.3s)

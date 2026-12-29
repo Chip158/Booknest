@@ -1,0 +1,7 @@
+exec(open('/tmp/claude-0/s/506499491324/scratchpad/v24/cards/judge2/rep2.py').read().split('G=[')[0])
+G=[("SC.clean=()=>r1();let px=0,py=0,dn=0;","/* (judge2) what he draws here hangs over the town every evening: one slip of the thumb must not stay for good */const AG=document.createElement('button');AG.type='button';AG.textContent='Wipe it';AG.style.cssText='position:fixed;right:calc(14px + env(safe-area-inset-right));top:calc(74px + env(safe-area-inset-top));z-index:44;border:0;border-radius:22px;min-height:44px;padding:0 18px;background:#FFF8EC;color:#3A2420;font:800 16px/1 ui-rounded,system-ui,sans-serif;box-shadow:0 2px 0 rgba(58,36,32,.2),0 5px 14px rgba(40,24,16,.24);display:none';document.body.appendChild(AG);SC.clean=()=>{r1();AG.remove()};let px=0,py=0,dn=0;"),
+ ("L===C_.E?'Those are eyes':'That\\u2019s it',()=>{go=1},1)}};touch(TT);","L===C_.E?'Those are eyes':'That\\u2019s it',()=>{go=1},1);AG.style.display='block'}};touch(TT);press(AG,()=>{if(!L.length)return;cur=null;L.length=0;C_.dr++;w0=SC.t;AG.style.display='none';exit('');snd('gwBrush',mocha,.7);buzz(8);tip(L===C_.E?'draw its eyes':'and a mouth')});"),
+ ("exit('');go=0;touch(null);cur=null;SC.bx=null;q.e=","exit('');go=0;touch(null);cur=null;SC.bx=null;AG.style.display='none';q.e="),
+ ("yield .4}touch(null);exit('');q.m=","yield .4}touch(null);exit('');AG.remove();q.m="),
+]
+rep('grow/live-015316/5-open.js',G);rep('grow/w/5-open.js',G)

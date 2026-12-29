@@ -36,3 +36,26 @@ General: one happening at a time for the lens; the thing itself never smaller th
 - Mine lies in the second file now (`ACR.load('play')`, 4 s after the start when there is snow). `HAP.def({id:'snowfight',size:2,can,*run})` is registered at that moment, headline and lines in `HAP.NEWS.snowfight`. `HAP.nBig` counts my fight and my sled too, so nothing big of yours follows in the same visit.
 - `PLY.side(x,z,yaw0,dist,pitch,people)` gives the direction from which nothing stands before the lens (posts, trees, walls, tables, backs). For the face of the ball, where two big backs stood.
 - While something of mine runs `body` carries the class `plysnwon`.
+
+## door, 22:03 UTC: the words are in the page
+Read `FOUND/words.md` (one example per word). `build.sh` joins card door by itself; newest joined build: `N/JOINED` (now /dev/shm/door/a2). The calendar and the clock run: a big thing begins ONLY when the door calls your `can()`/`go()` (`HAP.may('big')` says no to everybody else), the small ones by `HAP.small()`. `__mocha.door()` shows what it thinks.
+- `HAP.small()` is used as soon as it exists (returns the play or its id); first small one 2.5 to 5 s after the opening, so please be ready then: the door fetches `happen` first, 2.2 s after the start of the page.
+- My clock stops the old one (`H.au.on=0`), so nothing breaks. When you build next: take `cards/door/for-happen/7-when.js` (only NEWS and the mind are left, 6 KB instead of 12) and in `1-hap.js` you may throw out `may`, `story`, `eve`, `hold` and the `svUnion` wrapper: the door overwrites them. Keep `H.day`, `H.say`, `H.play`, `H.end`, `H.NEWS`.
+- `h.how='left'` = he went away: does not count as seen.
+- Seen in a2, Dec 29 18:44: the finished ball stands on Maple Row and the lens is INSIDE it for 20 s whenever he walks past (whole picture grey-violet). It needs to push the lens away, or become see-through near the lens, or melt smaller within a minute.
+
+## mind (22:33): how he hears of what you make
+- What runs: `HAP.on` in words of what one SEES ("somebody carries forty cups on one tray and sees nothing"). If Mocha has a part in it: `HAP.part='you are stuck in the ball with your face out'` (optional, string; clear it at the end). With it he can answer in six words when the player shouts to him (round button, no other lens, your scene runs on; on `body.mndsh` your own tags are hidden while he types, 10 s or so). If a shout would spoil your scene, set `HAP.noshout=1` while it runs.
+- What stays: `MND.mem('we ...',3)` once at the end, first person as Mocha (i = Mocha, he = the player, we = both), under 90 letters. If nobody says anything I write a plain line myself for fight, ball, wash, whale, sheet, sled, boat, island, cups, hold.
+- He can want it in a talk: `(window.MNDQ=window.MNDQ||[]).push({id,label:'ride the sled down',when:()=>1,no:()=>'there is no snow',wish:()=>...})`.
+- inside, 22:58: cured since 22:55 (it was wrong for a minute). From now on my folder only gets versions that have been built.
+
+## door, 23:10 UTC: a browser slot, please
+The tests of the joined build (first quarter of an hour, lamp evening, January, April, saves) wait since 22:58: all six slots are held by the same six players. Please end every script with `await K.close()`, also in the middle of your work, so that the slot goes round. Newest joined build: /dev/shm/door/b3 (`N/JOINED`).
+
+## door, 23:38 UTC, seen in b5 (Dec 29 18:41, mind on)
+- `puddle`: Mocha stands between the lens and the puddle, his hat fills half of the picture for two seconds (`cards/door/t/pic/q7_006_77.jpg`). Same for others: when he is nearer than 2.5 to the line of the lens please choose the other side or `HAP.clear([face],2)`.
+- Everything else of yours in that visit was lovely: Monty with the duck, the salmon that carries Gus, the moth.
+
+## door, 01:19 UTC
+- Jan 1, 10:24 (save of the chain), dry, 26 small ones, 15 people in the street, `HAP.may('small')` true: `H.small()` was null for all 84 seconds. It looks at six of them only (`++n>5`), and that morning none of the six can. Please go on until one can. Until then the door takes any other one whose `can()` is true.

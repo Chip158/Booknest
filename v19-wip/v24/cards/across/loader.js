@@ -1,11 +1,23 @@
-// the second file: parts of the game that nobody needs in the first minute. ACR.F[name]={u: file, W: the words of the game it uses}. Fetched quietly a minute after the start, or at once when it is wanted. It is a plain script of the same page: no eval, and the browser keeps it for the next time
-const ACR=window.ACR={F:{},on:0,at:'',err:'',
- // only bring it here: the script puts one function on the table, nothing of it runs yet
- get(n){const L=ACR.F[n];if(!L)return Promise.reject(new Error('no part '+n));if(L.f)return Promise.resolve(L);return L.p||(L.p=new Promise((ok,no)=>{let k=0;const D=document,bad=()=>{if(++k<3)setTimeout(go,[0,1200,4000][k]);else{L.p=null;L.bad=Date.now();no(new Error('net'))}},
-  go=()=>{const s=D.createElement('script'),t=D.getElementById('far-'+n);let d=0;const end=g=>{if(d)return;d=1;clearTimeout(w);s.remove();const f=window.__far&&window.__far[n];if(g&&f){L.f=f;delete window.__far[n];ok(L)}else bad()},w=setTimeout(()=>end(0),40000);
-   if(t){/* the one-file edition carries it inside */s.textContent=t.textContent;D.head.appendChild(s);end(1);return}s.async=true;s.onload=()=>end(1);s.onerror=()=>end(0);s.src=L.u+(k?'?again='+k:'');D.head.appendChild(s)};go()}))},
- // and start it: once
- load(n){return ACR.get(n).then(L=>{if(!L.m)try{L.m=L.f(L.W)||{}}catch(e){ACR.err=n+': '+e.message;console.error('far '+n,e);throw e}return L.m})},
- ready:n=>!!(ACR.F[n]&&ACR.F[n].m)};
-// quietly, one after the other, when the town has been running for a minute and nobody needs the line
-{let i=0;const next=()=>{const L=Object.keys(ACR.F);if(document.hidden||navigator.connection&&navigator.connection.saveData||SET.saver){setTimeout(next,6e4);return}if(i<L.length)ACR.get(L[i++]).then(next,next)};setTimeout(next,ACR.wait||6e4)}
+// the second file: parts of the game that nobody needs in the first minute. ACR.F[name]={u: file, W: the words of the game it uses}. A plain script of the same page: no eval, and the browser keeps it for the next time
+// get = only bring it here · load = bring it and start it (once) · plan = the same, quietly, in its turn and at a moment nobody sees · here / ready = is it there. What does not come (no net, or a page that is older than the files) is not spoken about: it is tried again later and the game goes on without it
+const ACR=window.ACR={T:()=>window.__vt?window.__vt.real():performance.now(),F:{},on:0,at:'',err:'',ms:{},hush:0,first:['ghost','grow','happen','play','inside','mind','across'],
+ get(n){const L=ACR.F[n];if(!L)return Promise.reject(new Error('no part '+n));if(L.f)return Promise.resolve(L);/* who asks every second does not get a new try every second */if(!L.p&&L.bad&&Date.now()-L.at<(L.gone?6e5:5e3))return Promise.reject(new Error('not now'));if(!L.p){const t0=ACR.T();L.p=(async()=>{for(let k=0;k<3;k++){if(k)await ACR.nap([0,1200,4000][k]);if(await ACR.bring(n,L,k)){L.bad=0;ACR.ms[n]=[Math.round(ACR.T()-t0),0];return L}if(L.gone)break}L.p=null;L.bad=(L.bad|0)+1;L.at=Date.now();throw new Error('net')})();L.p.catch(()=>{})}return L.p},
+ nap:ms=>new Promise(r=>setTimeout(r,ms)),
+ // one try. First look whether it is our file at all: after an update there may be a kind page of the house in its place, and that is no script
+ async bring(n,L,k){const D=document,t=D.getElementById('far-'+n),take=()=>{const f=window.__far&&window.__far[n];if(!f)return 0;L.f=f;delete window.__far[n];return 1};
+  if(t){/* the one-file edition carries it inside */const s=D.createElement('script');s.textContent=t.textContent;D.head.appendChild(s);s.remove();return take()}const u=L.u+(k?'?again='+k:'');
+  try{const r=await fetch(u);if(!r.ok){L.gone=r.status===404||r.status===410?1:0;return 0}if(!/^\(window\.__far/.test(await r.text())){L.gone=1;return 0}L.gone=0}catch(e){if(navigator.onLine===false)return 0}
+  return new Promise(ok=>{const s=D.createElement('script'),mine=e=>{if(e.filename&&e.filename.includes(L.u)){e.preventDefault();e.stopImmediatePropagation()}};let d=0;const end=()=>{if(d)return;d=1;clearTimeout(w);removeEventListener('error',mine,true);s.remove();ok(take())},w=setTimeout(end,40000);addEventListener('error',mine,true);s.async=true;s.onload=s.onerror=end;s.src=u;D.head.appendChild(s)})},
+ // and start it, once. A part may give steps:[f,f..] in what it returns: one a picture, so that no picture has to wait for all of it
+ load(n){return ACR.get(n).then(L=>{if(L.m)return L.m;if(L.dead)throw new Error('part '+n);if(!L.q){L.q=(async()=>{const t=ACR.T();let m;try{m=L.f(L.W)||{};if(ACR.ms[n])ACR.ms[n][1]=+(ACR.T()-t).toFixed(1);for(const f of m.steps||[]){await ACR.pic();f()}}catch(e){L.dead=1;ACR.err=n+': '+e.message;console.error('far '+n,e);throw e}return L.m=m})();L.q.catch(()=>{})}return L.q})},
+ pic:()=>new Promise(r=>{let d=0;const f=()=>{if(!d){d=1;r()}};requestAnimationFrame(f);setTimeout(f,120)}),
+ ready:n=>!!(ACR.F[n]&&ACR.F[n].m),here:n=>!!(ACR.F[n]&&ACR.F[n].f&&!ACR.F[n].dead),
+ plan(n){const L=ACR.F[n];if(!L)return Promise.reject(new Error('no part '+n));if(!L.pl){L.pl=new Promise((ok,no)=>{ACR.Q.push({n,ok,no,t:0})});L.pl.catch(()=>{})}return L.pl},Q:[],
+ // a moment in which nobody sees a picture wait: the window is still fogged, or he stands and nothing speaks
+ unseen(q){try{return!!BOOT.el||q.t>25||!(YOU.moving>.05)&&!TK.open&&!(window.HAP&&window.HAP.on)&&!ACR.on&&q.t>.6}catch(e){return true}}};
+{let busy=0,late=ACR.wait||6e4,t0=0;const rank=n=>{const i=ACR.first.indexOf(n);return i<0?99:i},poor=()=>document.hidden||navigator.connection&&navigator.connection.saveData||SET.saver,rest=L=>L.bad&&Date.now()-L.at<(L.gone?6e5:[0,2e4,6e4,18e4,6e5][Math.min(4,L.bad)]),done=()=>{busy=0};
+ addEventListener('online',()=>{for(const n in ACR.F)if(!ACR.F[n].gone)ACR.F[n].bad=ACR.F[n].at=0});
+ setInterval(()=>{const n0=performance.now();if(!t0)t0=n0;if(ACR.hush>0)ACR.hush=Math.max(0,ACR.hush-.25);const q=ACR.Q.filter(q=>q.n!=='mind'||MIND.api).sort((a,b)=>rank(a.n)-rank(b.n))[0];if(busy||document.hidden)return;
+  if(q){const L=ACR.F[q.n];if(L.dead){ACR.Q.splice(ACR.Q.indexOf(q),1);q.no(new Error(q.n));return}if(!L.f){if(!rest(L)){busy=1;ACR.get(q.n).then(done,done)}else if(ACR.Q.length>1){/* the next one need not wait for it */const i=ACR.Q.indexOf(q);ACR.Q.splice(i,1);ACR.Q.push(q);if(!q.lt){q.lt=1;ACR.first=ACR.first.filter(x=>x!==q.n).concat(q.n)}}return}q.t+=.25;if(!ACR.unseen(q))return;ACR.Q.splice(ACR.Q.indexOf(q),1);busy=1;ACR.load(q.n).then(m=>{done();q.ok(m)},e=>{done();q.no(e)});return}
+  // the others only come here, when the town has been running for a minute and nobody needs the line
+  if(n0-t0>late&&!poor())for(const n in ACR.F){const L=ACR.F[n];if(!L.f&&!L.p&&!rest(L)&&(n!=='mind'||MIND.api)){busy=1;ACR.get(n).then(done,done);return}}},250)}

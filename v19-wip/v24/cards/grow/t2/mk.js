@@ -1,0 +1,3 @@
+// mk.js : a save for January. mk(from, 'YYYY-MM-DD', {i,n,c,shr}) : the lamp chapter finished two days before (or i as given), n lamps lit, last one yesterday
+const fs=require('fs');module.exports=(f,date,o={})=>{const s=JSON.parse(fs.readFileSync(f,'utf8')),S=s.state?JSON.parse(s.state):s,D=new Date(date+'T12:00:00-08:00'),day=Math.floor((+D-8*36e5)/864e5),dk=d=>+(new Date(+D-d*864e5).toISOString().slice(0,10).replace(/-/g,''));
+ S.hc={i:o.i==null?8:o.i,d:day-(o.hd==null?2:o.hd),s:1,c:o.c==null?2:o.c,a:1};S.lmp=[o.n||21,dk(1)];if(S.gn)S.gn.z=0;S.xm={y:2026,o:65535,u:1};if(o.shr)S.shr=o.shr;else delete S.shr;{const t=+D+3.5*36e5;S.lastSeen=t;S.lastThought=t-9e5;S.tripLast=t-36e5*20;S.trip=null}if(o.more)o.more(S);return JSON.stringify(S)};

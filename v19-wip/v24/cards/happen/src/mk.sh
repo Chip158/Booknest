@@ -1,5 +1,4 @@
 #!/bin/bash
-# puts the pieces together: happen.js = into the page (engine, small things, when) · far/ = second file (the three big ones) · all.js = everything in one piece, for a running page (tests)
-cd $(dirname $0);H=..;cat 1-hap.js 5-small.js 7-when.js 9-end.js > $H/happen.js;cat 2-ball.js 3-wash.js 4-whale.js > /tmp/hap-far.$$
-{ echo "const H=window.HAP,PX_=()=>window.__PX;";cat /tmp/hap-far.$$;echo "return {ok:1};"; } > $H/far/big.js;rm /tmp/hap-far.$$
-cat 1-hap.js 2-ball.js 3-wash.js 4-whale.js 5-small.js 7-when.js 9-end.js > $H/all.js;node --check $H/happen.js&&node --check $H/all.js
+# mk.sh [OUT]: puts the pieces together: happen.js = into the page (engine, when) · far/big.js = second file (stage and small things, the three big ones) · small.js = only the small part, to be put into a running page (tests)
+cd $(dirname $0);H=${1:-.};mkdir -p $H/far;cat 1-hap.js 7-when.js 9-end.js > $H/happen.js;{ echo "const H=window.HAP,PX_=()=>window.__PX;";cat 2-ball.js 3-wash.js 4-whale.js 4b-stage.js 5-small.js 5b-small.js 5c-small.js 2>/dev/null;echo "return {ok:1};"; } > $H/far/big.js
+{ echo "(()=>{const H=window.HAP,PX_=()=>window.__PX;";cat 4b-stage.js 5-small.js 5b-small.js 5c-small.js 2>/dev/null;echo "})();"; } > $H/small.js;node --check $H/happen.js&&node --check $H/small.js&&echo "mk ok $(wc -c < $H/happen.js) $(wc -c < $H/far/big.js)"

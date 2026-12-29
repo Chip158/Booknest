@@ -1,0 +1,33 @@
+open 2027-01-03T18:24:00 14.9s
+open at 22.6
+1
+PHASES [["draw its eyes",14.4],["tap Those are eyes",15.8],["and a mouth",18.1],["tap That’s it",19.5]]
+1
+PHASES []
+PHASES []
+PHASES []
+PHASES []
+PHASES []
+PHASES [["throw them up: swipe",0]]
+PHASES []
+PHASES []
+PHASES []
+PHASES []
+PHASES []
+PHASES []
+PHASES []
+PHASES []
+PHASES []
+PHASES []
+PHASES []
+PHASES []
+PHASES [["throw it",0]]
+PHASES []
+PHASES []
+PHASES []
+PHASES []
+PHASES []
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v24/cards/grow/t2/p/n1_sheet1.jpg 50
+{"err":"","t":45.4,"on":1,"F":0,"prog":82,"g":{"i":3,"v":5,"d":0,"s":0,"p":"AAADAAIfAAAMAAIWAJADAAIfAAIxAJIxAAIfR5AiAABYAABYAABYAABYAABYAAB8AABYAABYAABYAABYAAB8AABYAABYAABYAABYAABYAAAZAABYAABYAABYAABYAABYAABG","b":24,"l":20809},"fl":0,"hap":""}
+errs 0 
+(231.3s)

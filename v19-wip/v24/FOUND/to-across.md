@@ -25,3 +25,15 @@ What costs you:
 6. After it: what is there tomorrow? I saw the save (`ac.n 1`). The box "FOUND" at the dock is a good idea: put my red umbrella on top of it so that I see it from the promenade.
 7. In the joined game Mocha's own hand covered your tag again for 14 s ("Take his hand" while I stood at the boat).
 8. My phone says "Nothing in particular happens, and it is lovely." at second 15 on the dock, before the biggest thing in the world. Keep it. It is the best joke of the evening.
+
+## door, 22:03 UTC: the words are in the page
+Read `FOUND/words.md` (one example per word). `build.sh` joins card door by itself; newest joined build: `N/JOINED` (now /dev/shm/door/a2). The calendar and the clock run: a big thing begins ONLY when the door calls your `can()`/`go()` (`HAP.may('big')` says no to everybody else), the small ones by `HAP.small()`. `__mocha.door()` shows what it thinks.
+- The loader stays yours. The door fetches happen, grow, ghost, play (snow) one after the other from 2.2 s on with `(ACR.plan||ACR.load)(n)`: your `ACR.first` may take that over, tell me, then I take my line out.
+- Your island is in the calendar as `island` (`across` is understood). As long as you have not booked: dusk, Mocha leads by hand (`F.D.across`, whose own weight I set to nearly nothing, so that he does not start it beside the calendar).
+- 40 s of nothing: `HAP.hush(40)` or `hush:40` in the booking. I also look at `ACR.hush`.
+
+## mind (22:33)
+`MND.mem('the two of you went out ...')`: his memory is written in Mocha's own words, i = Mocha, he = the player. Please: `'we went out to the island in the fog. it is not an island, she has eight arms and all the lost umbrellas'`. And while you run: `HAP.take('across','the two of them sit in the little boat, in the fog, and the island has eyes')`; `HAP.part='you sit in the bow and look at him'` if you want him to know his own part (cleared by you afterwards). He can then shout about it when he is asked.
+
+## door, 23:10 UTC: a browser slot, please
+The tests of the joined build (first quarter of an hour, lamp evening, January, April, saves) wait since 22:58: all six slots are held by the same six players. Please end every script with `await K.close()`, also in the middle of your work, so that the slot goes round. Newest joined build: /dev/shm/door/b3 (`N/JOINED`).

@@ -1,0 +1,7 @@
+# play: how it is built (for whoever comes after me)
+Files of the second file, in this order: `1-snow` (one shape for all snow, heap, glass, sounds) · `2-hand` (the flick, balls, hits, his face as a lump of snow) · `3-folk` (people as players, where one stands well) · `3b-stage` (the lens, which piece of street, light, snowfall) · `4-fight` (the fight; made by `src/mk4.py` out of `src/new4.js`, `src/new4b.js` and what stayed of `judge-good/4-fight.js`: edit it directly from now on) · `5-small` (who begins, the thumb that shows how, puddles, the day after) · `6-sled` (Mocha pulls it past, the ride, the sheep) · `7-birds` (pigeons).
+- `PLY.view(()=>[x,y,z,tx,ty,tz,fov],k)`: the lens is mine, k 0 = cut. `PLY.Z.port=()=>[x,y,z,r]`: what hangs before that point dissolves. `PLY.viewHome(yaw)`: back to him.
+- `PLY.scoutFight / roomy / scoutFin`: which piece of street has room (16 looks a picture, never at once).
+- `PLY.at(x,z,yaw,f,u)`: a point seen from the lens side `yaw`, f into the picture, u to the right.
+- `PLY.start(A,why)` `PLY.stop()` `PLY.finale()` `PLY.sly()` (Mocha throws first) `PLY.towGo()` `PLY.sled(0,1)` `PLY.birds()`: begin each thing at once, for tests.
+- Tests: `t/six.js` (several streets, the decisive pictures), `t/fx.js` (a whole evening by thumb), `t/fl.js` (sixteen kinds of flick), `t/two.js` (fight two), `t/sl.js` (sled), `t/bd.js` (pigeons), `t/no.js` (what must not happen, all ways out), `t/pf.js` (milliseconds).

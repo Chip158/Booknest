@@ -1,0 +1,4 @@
+await GO('n2',{date:'2027-01-03',hour:18.4,dir:'/dev/shm/grow/a2/test'});await K.ev("if(HAP.au)HAP.au.on=0;WEATHER.kind='snow';WEATHER.t=1e7;WEATHER.over=.8;1");await AT(7,6,64);await K.ev("GRW.play(4);1");await TH({every:9,max:42});
+log('nw',await K.ev("JSON.stringify([GRW.SC.nw,GRW.SC.nk,rain.visible,rain.material.opacity])"));
+log('pts',await K.ev("(()=>{const o=[];scene.traverse(q=>{if((q.isPoints||q.isInstancedMesh||q.isSprite)&&q.visible){let v=1,p=q;while(p){if(!p.visible)v=0;p=p.parent}if(v)o.push([q.type,q.name,q.count||(q.geometry.attributes.position&&q.geometry.attributes.position.count),q.material.type,+(q.material.opacity||0).toFixed(2),q.material.transparent?1:0,q.renderOrder,q.material.uniforms?Object.keys(q.material.uniforms).slice(0,6).join('.'):''])}});camera.traverse(q=>{if(q!==camera)o.push(['cam',q.type,q.name])});return JSON.stringify(o)})()"));
+await K.shot();await K.adv(6);await K.shot();K.sheet(3,420);await END();await K.close();

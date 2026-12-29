@@ -7,6 +7,8 @@ if os.path.exists(X+'/far.py') and not os.environ.get('MIND_INLINE'):
     sys.path.insert(0,X);from far import far
     s=far(s,'mind',[H+'/mind.js',H+'/end.js'],sys.argv[2])
     s=s.replace(A,"""// ==== V24 MIND ==== Mocha is really there: everything for it is in the second file 'mind', and it comes only when this page has a mind for him
+/* his 'no' with a day (ask again then) stays a day when two phones meet, it does not become a no for ever */try{const r=window.X24&&X24.m,j=r&&r.join;if(j)r.join=(a,b)=>{const o=j(a,b);if(o&&o.no===1&&a.no!==1&&b.no!==1)o.no=Math.max(a.no|0,b.no|0);return o}}catch(e){}
+/* whoever had his mind on in an older version, but has never seen him wake: he sleeps until that evening comes (he asks himself, then) */try{const m=S.x24&&S.x24.m;if(S.mind&&!(m&&m.w)){S.mind=false;MIND.on=false}}catch(e){}
 {let n=0;const go=()=>{if(MIND.api){MIND.last=Date.now();ACR.load('mind').catch(e=>console.warn('V24 mind',e&&e.message));return}if(window.claude&&++n<900)setTimeout(go,n<200?250:4000)};go()}
 // ==== V24 MIND END ====
 """+A)

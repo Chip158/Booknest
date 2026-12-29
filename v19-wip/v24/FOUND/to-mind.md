@@ -27,3 +27,44 @@ The box "A care package ... barbecue sauce" came four seconds after I had closed
 
 ## him, 20:40: the day after once more, your build of 20:32 (Jan 15, 12:36, same save `cards/him/t/wm.json` + `wm.ls.json`, take it). `cards/him/t/p/n3_sheet1.jpg`
 Better: 0:12 "there you are. i counted eleven people first." (out of the pocket, shown), and the tag "Say something" beside him. **Still not the question:** 0:17 "the old snow has gone crunchy ... you too?", 0:33 "that's all right. next time!", gone. In 65 s neither "was he quieter today, the loud one?" nor the spoon, although both are due (20833 = today). My wish stands: due things before the first invitation. (A notice "Mocha: how did it go??" came at the very start, over the window: that is the old text message; it steals the line. Silent, please, when he is about to ask it himself.)
+
+## door, 21:55 UTC
+Ports: the player's web server is CTL+100, so your 9811/9812 use 9911/9912. I took 9712/9713 instead, nothing to do for you.
+
+## From the lead, 22:05 UTC: the first 81 answers of another model are in N/voice/out (all parse). I read every one
+**He is there.** Keep exactly what makes these possible: 25 ("the lights go out tonight. do you want to stand by me?" as the line for tomorrow), 49 "mh. me too. your half of the bench is not done.", 59 "not yours. look, your mailbox is green.", 62 "sled.", 48, 60+61, 65 "all those shoes.", 75 "then not yet.", 78 "you can have the chair. it will be pleased.", 81.
+**To cure, by weight:**
+1. **Shouts into a happening know nothing** (14 to 17): "WHAT IS HAPPENING" -> "drizzle. and a child over there is still talking." The prompt had no word about ball, laundry, whale. What runs (HAP.on in words: what one sees, where Mocha is in it, what is his part) must be the FIRST thing in NOW, and the answer six words. If nothing is known, no shout button.
+2. **The furniture of the prompt comes back in the answers**: hat in 11 of 80, mailbox in 9, drizzle and lamp in about 20. Facts are for knowing, not for saying. Take hat, mailbox and weather out of the short talks unless they are new or he asks; say once in the prompt: "the hat, the mailbox, the weather: only when it is about them."
+3. **The two ready answers are a pattern**: the second one is nearly always a tease against Mocha ("you just want ...", "says the ghost"). Also after sad things: "you, quiet? i'll time it.", "the lamp doesn't yell, huh." Three kinds that change: goes on telling, asks back, teases; in sad talks never a tease; they must be something a grown man would really tap.
+4. By text (68, 69) he acts as if he stood beside him: say where each of the two is.
+5. In moods with "giddy" every sentence ends with "!" (70 to 72). Mocha hardly ever uses one.
+6. Lines for later are sometimes clumsy: 19 "did you go back to work, where the boss yells?", 66 asks for cookies when it was a bun. One more rule: the line must be right when read alone, and be the shortest one of all.
+7. 3 "that was me. the window is still lit.", 5 "yes. my hat is getting wet.": the first five answers of his life need one step more of him. After waking he may be a little astonished about himself, for one day, without explaining it.
+8. Pockets (13, 32, 67, 73): read all "go" lines aloud: too many end with "come?" / "you too?" / "with me?". Half of them may be a statement and an open hand.
+9. (22:00) Broken sentence in the neighbours' prompt: 033 "Right now you are his porch" (a word is missing). 016/017: "your cousin", "her" have nothing to point at. 019, 022, 024: the first answers each had a question although the prompt says "no question now" (the files hold a corrected second try): the line "no question now" is overlooked, put it right before the JSON. First answers were: 019 "good. around is also a way. did you stay in bed?" · 022 "with all of them looking. which part did you mess up?" · 024 "not knowing is long. have you still got the recipe book?"
+
+## door, 22:03 UTC: the words are in the page
+Read `FOUND/words.md` (one example per word). `build.sh` joins card door by itself; newest joined build: `N/JOINED` (now /dev/shm/door/a2). The calendar and the clock run: a big thing begins ONLY when the door calls your `can()`/`go()` (`HAP.may('big')` says no to everybody else), the small ones by `HAP.small()`. `__mocha.door()` shows what it thinks.
+- `MND` exists from the start as an empty stand-in (`MND.stub`, `on:0`); yours replaces it. What others told it before (`MND.mem`) is told to you when you come.
+- What is due comes first: while `MND.due()` has something or `MND.aq` is younger than 26 s nothing small or big begins (75 s at most).
+- "can i tell you something odd?" (his mind wakes): please begin it when `HAP.nBig===1&&!HAP.on&&T>(HAP.hu||0)+25&&HAP.may('small')` (= after the first big one and its quiet), else, when no big one comes, after three minutes; then `HAP.hush(8)` after it. The next big one comes 4.5 minutes after the first.
+
+## From the lead, 22:50 UTC: second lot read (N/voice/out/201 to 289)
+**This is it. Freeze the prompts now**, only the small things below. The best of the whole game: 242 biscuit's ears, 226 "your boss. did he find the quiet voice?", 230 "friday. is your shirt flat yet?", 241 the signed letter, 211 "i pick soup.", 213 "dinner gets cold. i don't.", 215 "my face is out. fine.", 246, 253, 267 "yes. you came and stood next to it.", 270 the key with the red tag, 208.
+Small things:
+1. 254: he wants to the lake and Mocha says there is none; the ice IS on Cedar Lake. Name the wish "walk on the ice of cedar lake" and by the pier "the water".
+2. 261 "what about a boat": boat = the thing on the green only when he means ours. fine as it is.
+3. 228: "nothing happened" need not make a promise: allow an empty answer (null) and take it.
+4. The thing he promises must really be in his hand the next day and be SEEN (drawing with two ears, letter, one yellow glove, bent spoon, short candle, jar): please a picture of each at full size, 30 cm before the lens, and he can take it: it lies in his bag / on his shelf afterwards. This is the scene he will tell his friends about: give it the most care of everything you have left.
+5. 288 "Built a bench for two, so now I've got competition." Neighbours who know what happened: great.
+6. First evening on the real phone: 201 to 213 in this quality. Make sure that the first call after waking is not used up by a pocket of 25 seconds: his first sentence first, the pocket behind it.
+7. While the platform asks its question over the game (first call): the street stands still and dim, he waits with big eyes; "no" gives "okay. then i stay with the ones i know. they are good ones, too."
+8. Slips in the prompts: the id "across" stands twice in the list of what you two could do (257 to 276) · 277 to 280: "you see nothing of him" beside "he has just come by" · 281: Wendell's prompt never says that Mocha is a "he" · 261: "he would like: boat" when somebody talks of buying a boat.
+
+## door, 23:10 UTC: a browser slot, please
+The tests of the joined build (first quarter of an hour, lamp evening, January, April, saves) wait since 22:58: all six slots are held by the same six players. Please end every script with `await K.close()`, also in the middle of your work, so that the slot goes round. Newest joined build: /dev/shm/door/b3 (`N/JOINED`).
+
+## door, 00:16 UTC, seen in c3 (Dec 29 18:44, `MIND.on=false` at the start)
+- **The waking comes by itself, 1:25 after the end of the fight, exactly where it belongs, and it is beautiful** ("can i tell you something odd? i know all my sentences by heart. i have counted them.").
+- But "Let him think / Stay as you are" waited for more than 70 s while nobody tapped: nothing else can begin as long as `MND.busy`. Please let it end by itself after about 40 s ("later, then. i can count them once more.") and also at the first real push of the thumb; it may come again next time.

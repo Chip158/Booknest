@@ -1,3 +1,5 @@
+(The sample of the afternoon. What the card is now stands in RESULT.md.)
+
 # Card ghost: for one minute he is a ghost (sample, runs in the real game)
 
 Mocha has a second sheet. "it is the guest sheet. it is ironed." Files: `1-cloth.js` (the sheet), `2-fly.js` (thumb, lens, walls), `3-secrets.js` (six rooms), `4-see.js` (what only ghosts see), `4b-line.js` (washing line), `5-tale.js` (throw, holes, lesson, boo, hooks), `6-day.js` (the clock, the fall, what stays, when he offers it). No old line of the game is changed; everything is one block before `BOOT.done()`.

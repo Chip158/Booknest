@@ -1,0 +1,18 @@
+// init script: date and clock in my hand. Everything (frames, performance.now, Date, setTimeout, setInterval) runs on __vt when it is on
+module.exports=({iso,save})=>{const R=Date,off=new R(iso).getTime()-R.now(),P=performance,pn=P.now.bind(P),raf=window.requestAnimationFrame.bind(window),caf=window.cancelAnimationFrame.bind(window),st=window.setTimeout.bind(window),ct=window.clearTimeout.bind(window);
+ const V=window.__vt={on:0,t:0,w:0,sh:0,q:new Map(),T:new Map(),id:1e8,real:pn,go(){if(V.on)return;V.t=pn();V.w=R.now()+off+V.sh;V.on=1;for(const [i,x] of V.T){ct(x.h);x.h=0}},
+  fire(x,i){if(x.iv){x.at+=x.ms;if(x.at<V.t-2000)x.at=V.t+x.ms}else V.T.delete(i);try{typeof x.f==='function'?x.f(...x.a):0}catch(e){console.error('timer',e&&e.message,(e&&e.stack||'').slice(0,300))}},
+  step(ms){V.t+=ms;V.w+=ms;for(let k=0;k<200;k++){let b=null,bi=0;for(const [i,x] of V.T)if(x.at<=V.t&&(!b||x.at<b.at)){b=x;bi=i}if(!b)break;V.fire(b,bi)}const q=[...V.q.values()];V.q.clear();for(const f of q)try{f(V.t)}catch(e){console.error('step',e&&e.message)}},
+  jump(ms){V.sh+=ms;if(V.on)V.w+=ms}};
+ const now=()=>V.on?V.t:pn();P.now=now;const arm=(i,x)=>{x.h=st(()=>{if(V.on)return;if(!V.T.has(i))return;V.fire(x,i);if(V.T.has(i))arm(i,x)},Math.max(0,x.at-pn()))};
+ window.setTimeout=(f,ms,...a)=>{const i=++V.id,x={f,ms:+ms||0,a,at:now()+(+ms||0)};V.T.set(i,x);if(!V.on)arm(i,x);return i};window.setInterval=(f,ms,...a)=>{const i=++V.id,x={f,ms:Math.max(4,+ms||0),a,at:now()+Math.max(4,+ms||0),iv:1};V.T.set(i,x);if(!V.on)arm(i,x);return i};
+ window.clearTimeout=window.clearInterval=i=>{const x=V.T.get(i);if(x){if(x.h)ct(x.h);V.T.delete(i)}};
+ window.requestAnimationFrame=f=>{if(V.on){V.q.set(++V.id,f);return V.id}return raf(()=>{if(V.on)V.q.set(++V.id,f);else f(pn())})};window.cancelAnimationFrame=i=>{if(!V.q.delete(i))caf(i)};
+ window.Date=class extends R{constructor(...a){if(a.length)super(...a);else super(V.on?V.w:R.now()+off+V.sh)}static now(){return V.on?V.w:R.now()+off+V.sh}};
+ Object.defineProperty(navigator,'webdriver',{get:()=>false});
+ if(save&&!sessionStorage.__sv){localStorage.setItem('mocha-seattle-v1',save);sessionStorage.__sv=1}
+ // ---- what stands on the screen: every piece of writing that is not the fixed frame of the game, with the time it came and went
+ const A=window.__A={L:[],on:new Map(),n:0,t0:0},vis=e=>{let op=1;for(let q=e;q&&q!==document.documentElement;q=q.parentElement){const c=getComputedStyle(q);if(c.display==='none'||c.visibility==='hidden')return 0;op*=+c.opacity;if(op<.25)return 0}return op};
+ A.scan=()=>{const now=V.t,seen=new Set(),B=[];for(const el of document.querySelectorAll(A.sel)){if(el.classList.contains('hidden')||!el.isConnected)continue;const r=el.getBoundingClientRect();if(r.width<14||r.height<12||r.right<4||r.left>innerWidth-4||r.bottom<4||r.top>innerHeight-4)continue;if(!vis(el))continue;const tx=(el.innerText||el.textContent||el.dataset.i||'').replace(/\s+/g,' ').trim();if(!tx)continue;const id=(el.id?'#'+el.id:'.'+String(el.className).split(' ')[0]),k=id+'|'+tx.slice(0,60);seen.add(k);B.push([id,r.left|0,r.top|0,r.width|0,r.height|0]);let o=A.on.get(k);if(!o){o={id,tx:tx.slice(0,170),a:now,w:V.w,r:[r.left|0,r.top|0,r.width|0,r.height|0],n:0,cl:String(el.className).slice(0,60)};A.on.set(k,o);A.L.push(o)}o.b=now;o.n++;o.r2=[r.left|0,r.top|0,r.width|0,r.height|0]}
+  for(const [k,o] of A.on)if(!seen.has(k)&&now-o.b>700){o.end=1;A.on.delete(k)}A.B=B;return B};
+ A.sel='#bubble.show,#bubble2.show,#bubble3.show,.nbP.show,#toast.show,#near,.p21ask,#f6card,#b29dsp,.b9ban,.v22tag,#krout,#p21print,#p21say,.cabChip,#flsay,#hhb,[role=dialog],[role=alertdialog]'};

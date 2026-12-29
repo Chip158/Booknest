@@ -1,0 +1,2 @@
+await K.ev("window.__cu=null;{const b0=fsBend;fsBend=function(){const r=b0.apply(this,arguments);if(window.__cu){const c=window.__cu,C=camera;C.position.set(c[0],c[1],c[2]);C.up.set(0,1,0);C.lookAt(c[3],c[4],c[5]);C.fov=c[6]||50;C.updateProjectionMatrix();C.updateMatrixWorld();skyDome.position.copy(C.position)}return r}}1");
+await K.ev("{const s=document.createElement('style');s.textContent='body>*:not(canvas):not(#cv):not(#stage){opacity:0!important}';document.head.appendChild(s)}1");

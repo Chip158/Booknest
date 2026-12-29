@@ -1,0 +1,9 @@
+open 2027-01-02T12:18:00 6.3s
+open at 22.6
+1
+[true,""]
+PHASES [["paint it with your thumb",3.6],["tap That’s it",45.1],["pick",76],["end",88.4]]
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v24/cards/grow/t2/p/s2_sheet1.jpg 52
+{"err":"","t":91.6,"on":0,"F":0,"prog":81,"g":{"i":3,"v":5,"d":20820,"s":0,"b":20,"l":20820,"c":0,"k":3,"p":"AAB2DTDhBkDlDhBbAHDlDhBbAZCLACAEAyDhCaBwACADACAeA2AVAAAVAAAMBIEGAEACADACAeA2AXAAAMAJAMBIEPACABApAkAgAJAMAJAMAAAOAtEGANADAmAkAOBRAXAtEGAEACAwCiAOAkEGANADAmCiAOAkEGAEACAEAmDhFODY","t":0},"fl":0,"hap":""}
+errs 0 
+(229.1s)

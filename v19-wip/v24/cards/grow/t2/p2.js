@@ -1,0 +1,5 @@
+const D_=typeof WHEN!=='undefined'?WHEN:['2027-01-02',12.3];await GO('p2',{date:D_[0],hour:D_[1]});await K.ev("if(HAP.au)HAP.au.on=0;1");await AT(1,40,60);
+await K.ev("window.__cu=null;{const b0=fsBend;fsBend=function(){const r=b0.apply(this,arguments);if(window.__cu){const c=window.__cu,C=camera;C.position.set(c[0],c[1],c[2]);C.up.set(0,1,0);C.lookAt(c[3],c[4],c[5]);C.fov=c[6]||50;C.updateProjectionMatrix();C.updateMatrixWorld();skyDome.position.copy(C.position)}return r}}1");
+await K.ev("{const s=document.createElement('style');s.textContent='body>*:not(canvas):not(#cv):not(#stage){opacity:0!important}';document.head.appendChild(s)}1");
+for(const n of [1,2,3,5,7,8]){await K.ev(`GRW.set(${n});1`);for(const c of [[7.2,2.1,60.2,4.4,2.0+(n>5?1.6:0),72.6,58],[-4.5,2.0,63.5,3.4,1.5+(n>5?1.6:0),72.6,58]]){await K.ev('window.__cu='+JSON.stringify(c)+';1');await K.adv(1.9);await K.shot()}}
+log(await K.ev("JSON.stringify([GRW.X.st,GRW.X.ok,GRW.bms,GRW.oms,GRW.err])"));K.sheet(6,330);await K.close();

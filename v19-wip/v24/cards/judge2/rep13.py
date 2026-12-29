@@ -1,0 +1,6 @@
+exec(open('/tmp/claude-0/s/506499491324/scratchpad/v24/cards/judge2/rep2.py').read().split('G=[')[0])
+rep('happen/src/1-hap.js',[
+ ("b.mo=mo;b.h=hh;b.n=1;b.e.textContent=t;","b.mo=mo;b.h=hh;b.n=1;b.sl=0;b.e.style.maxWidth='';b.e.textContent=t;"),
+ ("const wordTick=dt=>{const used=[],kk=H.tagK;","const FV=new V();/* (judge2) where Mocha's face is in the picture: what somebody else says does not lie on it, it gets narrow instead (the sentence of the neighbour in the snow heap covered it in three of five fights) */const faceR=()=>{if(!mocha.visible)return null;const k=mocha.scale.y,d=FV.set(mocha.position.x,mocha.position.y+.62*k,mocha.position.z).distanceTo(camera.position);FV.project(camera);if(FV.z>1||d>14)return null;const u=innerHeight/(2*Math.tan(camera.fov*Math.PI/360)*d)*k;return[(FV.x*.5+.5)*innerWidth,(.5-FV.y*.5)*innerHeight,.95*u,.62*u]};\nconst wordTick=dt=>{const used=[],kk=H.tagK,fr=WB.some(b=>b.t>0&&!b.mo)?tr(faceR,null):null;"),
+ ("let x=cl((WV.x*.5+.5)*W,b.w/2+8,W-b.w/2-8),y=","if(fr&&!b.mo&&!b.sl){const x=cl((WV.x*.5+.5)*W,b.w/2+8,W-b.w/2-8),y=(.5-WV.y*.5)*Hh-10-b.ht/2;if(b.w>128&&Math.abs(fr[0]-x)<(fr[2]+b.w)/2&&Math.abs(fr[1]-y)<(fr[3]+b.ht)/2){b.sl=1;b.e.style.maxWidth='122px';b.w=b.e.offsetWidth;b.ht=b.e.offsetHeight}}let x=cl((WV.x*.5+.5)*W,b.w/2+8,W-b.w/2-8),y="),
+])

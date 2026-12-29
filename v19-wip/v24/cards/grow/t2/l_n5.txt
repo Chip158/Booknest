@@ -1,0 +1,7 @@
+open 2027-01-08T12:24:00 13.9s
+open at 22.6
+1
+PHASES [["paint it with your thumb",3.6]]
+search [["n",1054,"full",45.6],["no sun shadow",38.1],[6.2,"pfblob<Scene","MeshBasicMaterial","343654",[4.67,0.07,72.01],26,false,0,false,false]]
+errs 0 
+(663.6s)

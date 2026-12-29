@@ -1,0 +1,5 @@
+await GO('ms',{date:'2027-01-23',hour:18.2});await K.ev("if(HAP.au)HAP.au.on=0;WEATHER.kind='clear';WEATHER.t=1e7;1");await AT(8,8,60);await K.adv(8);
+const tm=async(nm,code,n=60)=>log(nm,await K.ev(`(()=>{const R=()=>__vt.real(),a=[];for(let i=0;i<${n};i++){const t=R();${code};a.push(R()-t)}a.sort((x,y)=>x-y);return JSON.stringify({avg:+(a.reduce((x,y)=>x+y)/a.length).toFixed(2),med:+a[a.length>>1].toFixed(2),max:+a[a.length-1].toFixed(2)})})()`));
+await tm('cloth','GRW.tickCloth(.033)');
+log('build pieces',await K.ev("(()=>{const R=()=>__vt.real(),a=[];const g=GRW.dbg.buildG();for(;;){const t=R(),r=g.next();a.push(+(R()-t).toFixed(1));if(r.done)break}const t=R();GRW.X.ok='';GRW.dbg.oneMake();a.push('one '+(R()-t).toFixed(1));return JSON.stringify(a)})()"));
+await K.adv(1);await K.ev("GRW.fly();1");await K.adv(9);await tm('flight step','GRW.F.step(.033)');await tm('flight cloth','GRW.tickCloth(.033)');log(await K.ev("JSON.stringify([GRW.err,renderer.info.programs.length,GFX.calls])"));await K.close();

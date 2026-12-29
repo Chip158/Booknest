@@ -1,0 +1,1 @@
+return{mnd:window.MND};

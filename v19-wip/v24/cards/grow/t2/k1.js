@@ -1,0 +1,4 @@
+await GO('k1',{date:'2027-01-02',hour:12.3});await AT(8,6,64);
+log(await K.ev("(()=>{const o=[];const X=GRW.X;for(const k of ['k','s','w','tr','nb','gh','fc','ro','gl','m','b'])if(X[k])X[k].traverse(m=>{if(m.isMesh||m.isPoints)o.push([k,m.type,m.visible,m.castShadow,m.material.type,m.material.name,m.material.vertexColors,Object.keys(m.geometry.attributes).map(a=>a+m.geometry.attributes[a].itemSize+(m.geometry.attributes[a].normalized?'n':'')+m.geometry.attributes[a].array.constructor.name[0]),m.geometry.index?m.geometry.index.count:0,m.geometry.attributes.position.count,m.name,Object.keys(m.userData).join()])});return JSON.stringify(o)})()"));
+log(await K.ev("(()=>{const c=X=>X;const g=GRW.X.k;let m=null;g.traverse(o=>{if(o.isMesh&&!m)m=o});const a=m.geometry.attributes.color,S=new Set();for(let i=0;i<a.count;i++)S.add([a.getX(i),a.getY(i),a.getZ(i)].map(v=>Math.round(v*15)).join());return JSON.stringify([S.size,[...S].slice(0,12)])})()"));
+await K.close();

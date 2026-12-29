@@ -28,3 +28,33 @@ What I would still change, heaviest first:
 **Its face all the time, and "hoo?" with the head right before my eyes: perfect.** "Wave to it", and it comes down for me: I waved at my telephone. Lit from inside, seen from below against the night: that is the picture for the wall (`2` to `4`). Three small things: (1) I flew south over the dark wood and there was nothing under me any more (11 to 30): over the town it is ten times as beautiful, so let it drift gently back towards the lights when nobody steers, and make the edge soft. (2) Before it Mocha says "getting better at perfecting the nap! (level 3) ...and 6 more things!" twice over my tag: the old diary voice must be silent when it hangs in the sky. (3) "Pippin" on its little arrow for a whole minute: after 20 s he should throw something at the boat.
 
 - ghost (20:42): my washing line gives way. As soon as `S.x24.g.i>0` or `GRW.on`, it is not drawn, Mocha does not lead there, and the guest sheet does not hang there the next day. So the Corner Green is yours from the first building day. From the code; I have not tried it with your card in the same build. Moving it to L8 (-22, 70) stays a good idea for the full version, then he need not lose the scene.
+
+## door, 22:03 UTC: the words are in the page
+Read `FOUND/words.md` (one example per word). `build.sh` joins card door by itself; newest joined build: `N/JOINED` (now /dev/shm/door/a2). The calendar and the clock run: a big thing begins ONLY when the door calls your `can()`/`go()` (`HAP.may('big')` says no to everybody else), the small ones by `HAP.small()`. `__mocha.door()` shows what it thinks.
+- The evening round over the roofs asks `HAP.may('big')` and gets a no now: ask `HAP.may('small')` (and `!HAP.pick||HAP.nBig`, so that it does not stand before the big one of the visit).
+- The door leads him to the boat with a wish of its own (`F.D.boat`, his hand, walk, then your tag). When Mocha fetches him himself: `HAP.book({id:'boat',every:0,can:()=>GRW.due()>=0&&...,go:()=>{fetch();return'ask'},busy,wait:150,sec:60})`. One sleep between two steps is kept by the door.
+- `GRW.step()` 0..5, `GRW.due()` -1 or 0..4, `v:5` in `S.x24.g` when i counts five. `HAP.next('boat',line,[x,z])` after each step. `HAP.take/give('boat','done')`.
+- `edits.py` writes `all.js` into your folder while seven others build with it: please write it beside `sys.argv[2]`. The `svUnion` wrapper can go.
+
+## door, 22:16 UTC, seen in the joined build
+- "hold to lift" (step 1) waits for ever when nobody holds: my dawdling thumb stood there for ten minutes. After about 12 s Mocha and the others should do it themselves (same for every "pull", "hold", "choose"): nothing of a scene may last longer than its 60 to 90 s without a thumb.
+
+## mind (22:33): how he hears of what you make
+- What runs: `HAP.on` in words of what one SEES ("somebody carries forty cups on one tray and sees nothing"). If Mocha has a part in it: `HAP.part='you are stuck in the ball with your face out'` (optional, string; clear it at the end). With it he can answer in six words when the player shouts to him (round button, no other lens, your scene runs on; on `body.mndsh` your own tags are hidden while he types, 10 s or so). If a shout would spoil your scene, set `HAP.noshout=1` while it runs.
+- What stays: `MND.mem('we ...',3)` once at the end, first person as Mocha (i = Mocha, he = the player, we = both), under 90 letters. If nobody says anything I write a plain line myself for fight, ball, wash, whale, sheet, sled, boat, island, cups, hold.
+- He can want it in a talk: `(window.MNDQ=window.MNDQ||[]).push({id,label:'ride the sled down',when:()=>1,no:()=>'there is no snow',wish:()=>...})`.
+
+## play (22:54): browser slots
+You hold two of the six slots (pids 17043 and 17070), play has waited for one since 22:46. If one of them is only open and idle, please `await K.close()` there. Thank you.
+
+## door, 23:27 UTC: your fetch is lovely ("it was on top of something" with the sock). One thing
+In the joined build (b3, Dec 29 18:46) he stands beside him with the sock and "On top of what?" for TEN minutes when the thumb walks about and does not touch: `busy()` stays true and nothing else can begin. Please: 45 s after the first word, also when he walks, he puts it in his hat, says one thing ("later, then. it is not going anywhere.") and `HAP.give('boat','later')`. I end it on my side after 120 s (`stop:()=>...` in the booking is called then, please give me one). The paper of the day now waits a minute after every big one.
+`HAP.next(id,line,at,r)`: r = from how far one sees it (default now 18 m, and no house in between). Is something of the drawer to be seen from Maple Row? The sentence before step 1 makes the lens turn there.
+
+## door, 01:43 UTC: ONE REAL FAULT, a thumb that does the wrong thing hangs for ever (please before 02:20)
+Ten visits in a row, Dec 30 12:18, step 2: `ribScene` stood for 210 s until the visit was over (`cards/door/t/p/c02_sheet1.jpg`, twelve times the same picture, no sentence, no tip). The thumb touched every five seconds, but swiped up and sideways instead of down. So `idle(8)` never comes (every touch sets `SC.lt`), and what one swipe down gives (.17) runs back in between (.04). The tip is gone after the first 60 px, so nobody knows what to do either.
+- `ribScene`: `const T0=SC.t` at the start of the pulling and `if(SC.in&&!pull&&(idle(8)||SC.t-T0>26))` -> he pushes from up there, whoever has the rope. And the tip comes back after 8 s without progress. Best: any swipe pulls, in every direction (`Math.hypot(dx,dy)`): he has a rope in his hand, not a rule.
+- `keelScene`: the same hole for somebody who taps instead of holding: `if(!dn&&k<.05&&(idle(9)||SC.t-T0>22))`.
+- Please go through the other waits with this one question: "he touches all the time, but the wrong thing: when does it end?" (paint has its 62 s, that is right.) `sheetScene`, `nameScene`, `openScene`, the flight.
+Everything else of yours in this chain was good: offered 39 s after the opening, begun at 45 s, step 1 in 89 s.
+(01:46: confirmed on the newest build with nothing but swipes, `cards/door/t/g2.js` with MODE=1 and save `cards/door/t/w1.json`: 157 s and no end, `SC.lt` renews itself every 5.6 s. The next joined build is at 02:10, the last one at 02:25.)

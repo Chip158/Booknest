@@ -1,0 +1,21 @@
+open 2027-01-08T12:30:00 13.8s
+open at 22.6
+1
+st1 ["",null]
+errs 0 
+open 2027-04-14T17:12:00 12.5s
+open at 22.6
+1
+st2 ["",null]
+errs 0 
+open 2027-01-09T10:30:00 10.4s
+open at 22.6
+1
+st3 ["",null]
+errs 0 
+open 2027-01-08T19:12:00 12.5s
+open at 22.6
+1
+st4 ["",null]
+errs 0 
+(306.1s)

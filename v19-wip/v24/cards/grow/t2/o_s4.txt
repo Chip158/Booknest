@@ -1,0 +1,9 @@
+open 2027-01-02T17:36:00 4.6s
+open at 22.6
+1
+[true,""]
+PHASES [["draw its eyes",14.4],["tap Those are eyes",15.8],["tap Those are eyes",17.5],["fly",58.2]]
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v24/cards/grow/t2/p/s4_sheet1.jpg 38
+{"err":"","t":61.6,"on":1,"F":1,"prog":81,"g":{"i":5,"v":5,"d":20820,"s":0,"p":"AAADAAIfAAAMAAIWAJADAAIfAAIxAJIxAAIfR5AiAABYAABYAABYAABYAABYAAB8AABYAABYAABYAABYAAB8AABYAABYAABYAABYAABYAAAZAABYAABYAABYAABYAABYAABG","b":24,"l":20808,"n":"ILIgI1.IgTe.UKTgU2.hLlQocnqjzezaqaccQhL.yL2Q5c4q0zvzrqrctQyL","e":"ZuZy.nuny","m":"","o":20820,"r":1},"fl":0,"hap":""}
+errs 0 
+(254.2s)

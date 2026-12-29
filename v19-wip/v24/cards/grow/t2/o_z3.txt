@@ -1,0 +1,44 @@
+open 2027-04-14T17:12:00 19.5s
+open at 22.6
+0 true
+nobody touches: step 1 90 ends by itself [1,""]
+nobody touches: step 2 138 ends by itself [2,""]
+nobody touches: step 3 126 ends by itself [3,""]
+nobody touches: step 4 150 STILL RUNNING [3,""]
+DRAWS april day {"front":[75,70,"7%"],"row":[120,116,"3%"],"gate":[65,61,"7%"],"square":[96,92,"4%"],"main":[99,94,"5%"]} [78,""]
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v24/cards/grow/t2/p/z3a_sheet1.jpg 87
+{"err":"","t":151.6,"on":0,"F":0,"prog":78,"g":{"i":5,"v":5,"s":0,"d":0,"b":22,"l":20922,"c":0,"p":"-4s4","t":0,"n":"ILIgI1.IgTe.UKTgU2.hLlQocnqjzezaqaccQhL.yL2Q5c4q0zvzrqrctQyL","e":"XTXXXa.oToXoa","m":"bjdmgnimkj"},"fl":0,"hap":""}
+errs 0 
+open 2027-01-08T19:00:00 24.2s
+open at 22.6
+1
+DRAWS january night {"front":[57,52,"10%"],"row":[97,92,"5%"],"gate":[67,62,"8%"],"square":[99,94,"5%"],"main":[99,96,"3%"]} [82,""]
+1
+undefined:-1  0 [9,59] [0,0]
+0:0 otis 0 [9,59] [-9.5,41]
+0:1 otis 3.1 [9,59] [-9.5,41]
+0:2 otis 8.2 [-15,39] [-9.5,41]
+0:3 otis 10.3 [-22,32] [2,8]
+0:4 otis 16.5 [9,10] [-9.5,41]
+0:5 otis 20.7 [13,5] [-9.5,41]
+1:0 hank 25.8 [13,4] [-57.4,-6]
+tap Take it home 195,36,139,44
+["otis",20826,"","",["otis"],82]
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v24/cards/grow/t2/p/z3b_sheet1.jpg 20
+{"err":"","t":55.2,"on":0,"F":0,"prog":82,"g":{"i":5,"v":5,"d":0,"s":0,"p":"AAADAAIfAAAMAAIWAJADAAIfAAIxAJIxAAIfR5AiAABYAABYAABYAABYAABYAAB8AABYAABYAABYAABYAAB8AABYAABYAABYAABYAABYAAAZAABYAABYAABYAABYAABYAABG","b":24,"l":20810,"n":"ILIgI1.IgTe.UKTgU2.hLlQocnqjzezaqaccQhL.yL2Q5c4q0zvzrqrctQyL","e":"XTXXXa.oToXoa","m":"bjdmgnimkj","r":1,"q":"otis","w":20826},"fl":0,"hap":""}
+errs 0 
+open 2027-01-08T12:24:00 20.3s
+open at 22.6
+1 true
+1
+1
+1
+1
+1
+1
+1
+1
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v24/cards/grow/t2/p/z3c_sheet1.jpg 11
+{"err":"","t":12.1,"on":0,"F":0,"prog":82,"g":{"i":4,"v":5,"d":0,"s":0,"p":"AAADAAIfAAAMAAIWAJADAAIfAAIxAJIxAAIfR5AiAABYAABYAABYAABYAABYAAB8AABYAABYAABYAABYAAB8AABYAABYAABYAABYAABYAAAZAABYAABYAABYAABYAABYAABG","b":24,"l":20822,"n":"ILIgI1.IgTe.UKTgU2.hLlQocnqjzezaqaccQhL.yL2Q5c4q0zvzrqrctQyL"},"fl":0,"hap":""}
+errs 0 
+(1013.8s)

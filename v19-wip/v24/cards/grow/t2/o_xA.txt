@@ -1,0 +1,16 @@
+open 2027-01-08T12:24:00 13.6s
+open at 22.6
+1
+WRONG THUMB A step 2 106s ends [["pull the rope: swipe down",6],["",13],["now you: tap the same",42],["",48],["OUT",106]] [2,""]
+1
+WRONG THUMB A step 1 102s ends [["pull things out",10],["",13],["open it",26],["",29],["it is a boat. i drew it before you came",35],["that one is somebody. i did not know who yet",38],["here i spilled tea",42],["here i spilled tea. what did it look like?",45],["yes. that is it. you remembered it better than me",61],["",64],["hold to lift",67],["",83],["OUT",102]] [1,""]
+1
+WRONG THUMB A step 3 102s ends [["paint it with your thumb",6],["",10],["OUT",102]] [3,""]
+1
+WRONG THUMB A step 4 134s ends [["throw them up: swipe",10],["",13],["throw it",29],["",32],["all of them",42],["",45],["write its name",54],["",58],["OUT",134]] [4,""]
+1
+WRONG THUMB A step 5 230s STILL RUNNING [["draw its eyes",16],["",29],["and a mouth",74],["",77],["fly",160]] [5,""]
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v24/cards/grow/t2/p/xA_sheet1.jpg 34
+{"err":"","t":231.2,"on":0,"F":0,"prog":82,"g":{"i":5,"v":5,"d":20826,"s":0,"b":19,"l":20826,"c":0,"k":2,"p":"qWCcGWCcGECuGECuICAwICAwR4","t":0,"n":"8kyAqMlBgAGA.I_IKKA.FGRWdri3o_5_.4A.GAQAVFaPiAoLta5_.4A.4A.G_l_.FALARHdco1t_5_.8f3NyAqIlAGA.F_v_.5_o_i6XjRZFJ","e":"v8Q8.P2x4.wqQp.Olfnxm.xnOl.Q8v8.xigjOh.Pjgkyk.wfffOe","m":"w8O8.Qejgxg.w4O3.Q8j8.v3P2.O8p8.vieiNg.P3v6.wmbmNm","o":20826,"r":1},"fl":0,"hap":""}
+errs 0 
+(390.3s)

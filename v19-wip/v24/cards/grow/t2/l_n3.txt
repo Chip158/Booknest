@@ -1,0 +1,12 @@
+open 2027-01-08T12:24:00 16.6s
+open at 22.6
+1
+PHASES [["paint it with your thumb",3.6],["tap That’s it",20.1]]
+blob [2.152655267633245,0.135,true]
+1
+PHASES [["pull the rope: swipe down",4.8]]
+blob [-0.39863814479269943,0.035,true]
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v24/cards/grow/t2/p/n3_sheet1.jpg 14
+{"err":"","t":12.5,"on":1,"F":0,"prog":82,"g":{"i":1,"v":5,"d":0,"s":0},"fl":0,"hap":""}
+errs 0 
+(99.0s)

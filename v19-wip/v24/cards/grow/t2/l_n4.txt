@@ -1,0 +1,9 @@
+open 2027-01-08T12:24:00 19.2s
+open at 22.6
+1
+PHASES [["paint it with your thumb",3.6]]
+blobs near [[],34,35,35,[4.569676593840459,72.8],[5.837578485659121,1.12,72.3],0.1047905163193398]
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v24/cards/grow/t2/p/n4_sheet1.jpg 4
+{"err":"","t":9.5,"on":1,"F":0,"prog":82,"g":{"i":2,"v":5,"d":0,"s":0},"fl":0,"hap":""}
+errs 0 
+(105.0s)

@@ -1,0 +1,25 @@
+open 2027-01-08T12:30:00 9.6s
+open at 22.6
+1
+DRAWS 2027-01-08 12.5 {"front":[53,48,"10%"],"row":[110,106,"4%"],"gate":[67,57,"18%"],"square":[106,102,"4%"],"main":[95,91,"4%"]} [82,"",0]
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v24/cards/grow/t2/p/p3_01-08_12.5_sheet1.jpg 6
+errs 0 
+open 2027-01-08T19:12:00 11.7s
+open at 22.6
+1
+DRAWS 2027-01-08 19.2 {"front":[57,50,"14%"],"row":[101,95,"6%"],"gate":[66,60,"10%"],"square":[97,92,"5%"],"main":[97,92,"5%"]} [82,"",0]
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v24/cards/grow/t2/p/p3_01-08_19.2_sheet1.jpg 6
+errs 0 
+open 2027-01-09T10:30:00 7.8s
+open at 22.6
+1
+DRAWS 2027-01-09 10.5 {"front":[51,46,"11%"],"row":[96,90,"7%"],"gate":[61,56,"9%"],"square":[88,85,"4%"],"main":[94,91,"3%"]} [82,"",0]
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v24/cards/grow/t2/p/p3_01-09_10.5_sheet1.jpg 6
+errs 0 
+open 2027-04-14T17:12:00 8.2s
+open at 22.6
+1
+DRAWS 2027-04-14 17.2 {"front":[61,56,"9%"],"row":[104,99,"5%"],"gate":[69,64,"8%"],"square":[101,97,"4%"],"main":[103,99,"4%"]} [78,"",0]
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v24/cards/grow/t2/p/p3_04-14_17.2_sheet1.jpg 6
+errs 0 
+(396.6s)

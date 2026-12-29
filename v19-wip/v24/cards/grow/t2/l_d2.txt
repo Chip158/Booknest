@@ -1,0 +1,23 @@
+open 2026-12-29T18:36:00 9.3s
+open at 22.6
+BEGIN d1 2026-12-29 18.6 [{"b":{},"f":20816,"vd":20816,"v":1},{},0,0]
+2s turn of nobody offer - running -
+3s turn of fight offer - running -
+99s turn of fight offer boat running -
+MINE CAME after 104 s ["",[[2,"pick","fight boat sheet ball island"],[99.4,"offers","boat"]],"",""]
+PHASES [["pull things out",7.2],["open it",18.7],["it is a boat. i drew it before you came",22.7],["that one is me",25.7],["that one is somebody. i did not know who yet",26.7],["here i spilled tea",30.7],["here i spilled tea. what did it look like?",32.7],["pick",33.7],["yes. that is it. you remembered it better than me",35.1],["hold to lift",41.5],["end",60.7]]
+END d1 [1,-1,{"i":1,"v":5,"s":0,"d":20816},{"boat":[20816,"step1",4.6,68.6]},{"b":{"boat":[20816,1]},"f":20816,"vd":20816,"v":1},"","",81]
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v24/cards/grow/t2/p/d1_sheet1.jpg 23
+errs 0 
+open 2027-01-04T18:18:00 19.0s
+open at 22.6
+BEGIN d2 2027-01-04 18.3 [{"b":{"boat":[20821,4],"ball":[20820,1]},"f":20816,"vd":20822,"v":6,"n":"list"},{"boat":[20821,"step4",4.6,68.6],"ball":[20820,"on",23.7,59.4,-1]},4,4]
+2s turn of fight offer - running -
+110s turn of fight offer boat running -
+MINE CAME after 114 s ["",[[2,"pick","fight sheet boat island wash cups"],[109.5,"offers","boat"]],"",""]
+PHASES [["draw its eyes",14],["tap Those are eyes",15.4],["and a mouth",17.7],["tap That’s it",19.1],["fly",60.2]]
+tap Take it home 195,36,139,44
+END d2 [5,-1,{"i":5,"v":5,"d":20822,"c":6,"k":1,"b":25,"l":20819,"p":"UOGpEnACEKEwACD_EwACBdAgB4GKAyA5A7EwBTCwEwDRAyEwDRAyEnEQI-","n":"EIDp.DZQO.QAPe.YJdAkAoJkYdYYJ.uMyA5F8Z5kyeuM","e":"YvYz.luly","m":"a8j8l8","o":20822,"r":1},{"boat":[20822,"step5",4.6,68.6],"ball":[20820,"on",23.7,59.4,-1]},{"b":{"boat":[20822,5],"ball":[20820,1]},"f":20816,"vd":20822,"v":6,"n":"list"},"","",81]
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v24/cards/grow/t2/p/d2_sheet1.jpg 35
+errs 0 
+(312.0s)

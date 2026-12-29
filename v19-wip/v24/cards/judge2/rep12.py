@@ -1,0 +1,2 @@
+exec(open('/tmp/claude-0/s/506499491324/scratchpad/v24/cards/judge2/rep2.py').read().split('G=[')[0])
+rep('across/far/g-rise.js',[("if(t>9&&!X.ho){X.ho=1}tag('home',","if(t>9&&!X.ho){X.ho=1}/* (judge2) he only sits there and looks: after two thirds of a minute she brings them home by herself (before: never) */if(X.drew&&p.d0==null&&p.g0==null&&t>62&&p.idle>40&&!X.hx){X.hx=1;tag('home','');ride();return}tag('home',")])

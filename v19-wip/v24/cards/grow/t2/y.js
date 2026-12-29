@@ -1,0 +1,3 @@
+await GO('y',{date:'2027-01-08',hour:18.2,dir:'/dev/shm/grow/rel/test'});await K.ev("if(HAP.au)HAP.au.on=0;WEATHER.kind='clear';WEATHER.t=1e7;WEATHER.over=0;1");
+for(const [n,lv] of [[0,0],[1,1],[2,3],[3,5],[4,7]]){if(lv)await AT(lv,6,64);else await AT(null,6,64);await K.ev(`GRW.play(${n})`);const L=await TH({every:9});log('RIGHT THUMB step',n+1,L[L.length-1],await K.ev("JSON.stringify([GRW.step(),GRW.err])"));if(n===4&&await K.ev('GRW.F.on?1:0')==='1'){await K.stick(.3,1,4);await K.up();await K.tap('Take it home',3);for(let i=0;i<30;i++){await K.adv(1.4);if(await K.ev('GRW.on?0:1')==='1')break}log('landed',await K.ev("JSON.stringify([GRW.on,GRW.err])"))}await K.adv(1.5)}
+K.sheet(12,165);await END();await K.close();

@@ -1,0 +1,23 @@
+open 2027-01-08T18:12:00 11.1s
+open at 22.6
+1
+PHASES [["pull things out",8],["open it",19.5],["it is a boat. i drew it before you came",23.5],["that one is me",26.5],["that one is somebody. i did not know who yet",27.5],["here i spilled tea",31.5],["here i spilled tea. what did it look like?",33.5],["pick",34.5],["yes. that is it. you remembered it better than me",35.9],["hold to lift",42.3],["end",61.9]]
+RIGHT THUMB step 1 ["end",61.9] [1,""]
+1
+PHASES [["pull the rope: swipe down",5.2],["now you: tap the same",23.4],["end",65.2]]
+RIGHT THUMB step 2 ["end",65.2] [2,""]
+1
+PHASES [["paint it with your thumb",3.6],["tap That’s it",20.1],["pick",52.6],["end",65.4]]
+RIGHT THUMB step 3 ["end",65.4] [3,""]
+1
+PHASES [["throw them up: swipe",8],["all of them",32.2],["write its name",44.7],["tap That is its name",47.5],["end",56.6]]
+RIGHT THUMB step 4 ["end",56.6] [4,""]
+1
+PHASES [["draw its eyes",14.8],["tap Those are eyes",16.2],["and a mouth",18.5],["tap That’s it",19.9],["fly",61.4]]
+RIGHT THUMB step 5 ["fly",61.4] [5,""]
+tap Take it home 195,36,139,44
+landed [0,""]
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v24/cards/grow/t2/p/y_sheet1.jpg 46
+{"err":"","t":88.1,"on":0,"F":0,"prog":82,"g":{"i":5,"v":5,"s":0,"d":20826,"b":25,"l":20826,"c":6,"k":1,"p":"UOGpEeACETEwACD_EwACBdAgB4EwBTAyA5A7EwBTCwEwDRAyEwDRAyEnEQI-","t":0,"n":"EIDp.DZQO.QAPe.YJdAkAoJkYdYYJ.uMyA5F8Z5kyeuM","e":"YtYx.ntmy","m":"a7c8j8l7","o":20826,"r":1},"fl":0,"hap":""}
+errs 0 
+(211.8s)

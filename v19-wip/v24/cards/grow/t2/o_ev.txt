@@ -1,0 +1,15 @@
+open 2027-01-23T18:06:00 15.1s
+open at 22.6
+1
+[5.371595423122397,0,0.925878569489097,""]
+1
+1
+1
+1
+NO BUTTON Wave to it 
+false
+[null,null,"","",null,82]
+SHEET /tmp/claude-0/s/506499491324/scratchpad/v24/cards/grow/t2/p/ev_sheet1.jpg 6
+{"err":"","t":0,"on":0,"F":0,"prog":82,"g":{"i":5,"v":5,"d":0,"s":0,"p":"AAADAAIfAAAMAAIWAJADAAIfAAIxAJIxAAIfR5AiAABYAABYAABYAABYAABYAAB8AABYAABYAABYAABYAAB8AABYAABYAABYAABYAABYAAAZAABYAABYAABYAABYAABYAABG","b":24,"l":20825,"n":"ILIgI1.IgTe.UKTgU2.hLlQocnqjzezaqaccQhL.yL2Q5c4q0zvzrqrctQyL","e":"XTXXXa.oToXoa","m":"bjdmgnimkj"},"fl":0,"hap":""}
+errs 0 
+(629.6s)

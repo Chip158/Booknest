@@ -1,0 +1,2 @@
+await GO('n1',{date:'2027-01-03',hour:18.4,dir:'/dev/shm/grow/a2/test'});await K.ev("if(HAP.au)HAP.au.on=0;WEATHER.kind='snow';WEATHER.t=1e7;WEATHER.over=.8;1");await AT(7,6,64);await K.ev("GRW.play(4);1");await TH({every:2.4,max:44});await K.shot();await K.ev("GRW.finish('later');1");await K.adv(1);
+await AT(5,6,64);await K.ev("GRW.play(3);1");for(let i=0;i<34;i++){await TH({every:9,max:1.5});if(await K.ev("GRW.SC.A.some(a=>a.id==='krampus')?1:0")==='1'){for(let j=0;j<4;j++){await K.adv(1);await K.shot('kr')}break}}K.sheet(8,260);await END();await K.close();
