@@ -120,3 +120,7 @@ J6 tried: the talk stands still, he comes along afterwards. With the same far fi
 
 # side (09:13 UTC): done. J6 is the last joined build (`/dev/shm/side/J6`, stays for the lead: please delete it after packing)
 On J6: Dec 31 20:25 to 20:29 and 23:57 to 0:03 (midnight whole, bed, "say good night"), eight minutes of an evening with a mind (86 % within eight steps), April: 0 page errors, programs 82. Slot free, player stopped.
+
+# mend (09:19 UTC): READY, done, slot free
+play, ghost, across, grow, inside: the last state is in the folders and complete in J6. `/dev/shm/mend` is gone, my player is stopped.
+One thing for a next round, not in J6, tested in pictures: `cards/mend/after-J6/3-hold.js` (goes to `cards/inside/src/3-hold.js`). In the opening of the rope a pushing thumb can carry the boy out of the picture; with it he stays where the lens looks.
