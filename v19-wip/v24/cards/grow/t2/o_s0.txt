@@ -1,9 +1,0 @@
-open 2026-12-29T18:36:00 7.1s
-open at 22.6
-1
-[true,""]
-PHASES [["pull things out",7.6],["open it",19.1],["it is a boat. i drew it before you came",23.1],["that one is me",26.1],["that one is somebody. i did not know who yet",27.1],["here i spilled tea",31.1],["here i spilled tea. what did it look like?",32.1],["pick",33.1],["yes. that is it. you remembered it better than me",34.5],["hold to lift",40.7],["end",60.7]]
-SHEET /tmp/claude-0/s/506499491324/scratchpad/v24/cards/grow/t2/p/s0_sheet1.jpg 36
-{"err":"","t":62.6,"on":0,"F":0,"prog":81,"g":{"i":1,"v":5,"s":0,"d":20816},"fl":0,"hap":""}
-errs 0 
-(108.5s)

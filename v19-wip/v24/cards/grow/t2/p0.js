@@ -1,1 +1,0 @@
-await GO('p0');log(await K.ev("JSON.stringify({you:[YOU.x,YOU.z],pl:PLACES.map(p=>[p.id,p.x,p.z,p.w,p.d]).slice(0,60),doors:DOORS.map(d=>[d.id||d.pid,d.kind,+(d.wx||0).toFixed(1),+(d.wz||0).toFixed(1)]).slice(0,60),prog:renderer.info.programs.length})"));await K.close();

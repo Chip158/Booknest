@@ -1,0 +1,2 @@
+# From nye to winter
+On Dec 31 at 23:59, he stands at (-57.2, 20.6) (second paper table on the promenade), camera behind him looking west: the fir with lights right behind the lens is folded away only half, big black teeth of it stand in the picture (seen in my stepped run, picture /dev/shm/nye/y3.jpg, first row, pictures 5 to 8). At midnight I move him to the free middle now, but on every other evening the place looks like that.

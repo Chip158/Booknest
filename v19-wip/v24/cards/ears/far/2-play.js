@@ -48,9 +48,11 @@ Object.assign(E.H,{
  /* the boat opens its eyes: after 'It is a sheet.' nobody says anything, and then it is no pop but two notes and a light on top */gwPop:o=>E.Q.eyes?Object.assign({},o,{eyes:1,g:.8}):o,
  plsg:o=>{const M=window.MND;return M&&M.wk?Object.assign({},o,{g:(o.g||.34)*2.7}):o},
  /* he hangs on the hand of the clock: ten times the same creak was a machine */creakG:o=>SFLY()?Object.assign({},o,{k:(o.k||1)*rr(.84,1.18),g:(o.g||1)*rr(.55,1.05)}):o,
- snroll:o=>S_on()?B.snow?null:o:o
+ snroll:o=>S_on()?B.snow?null:o:o,
+ /* a heart as big as a room, fifty times in two minutes: it is loud when it is new or when something changes, then it sinks under the water, and only every second one is heard (one still sees all of them). Her three knocks stay as they are */acheart:o=>{const t=pn(),g=o.g||0;if(g>=.28)return o;if(t-hT>3e4||Math.abs(g-hG)>.03){hN=0;hG=g}hT=t;const k=++hN<5?1:hN<11?.66:.42;return hN>7&&hN%2?null:Object.assign({},o,{g:g*k})},
+ /* and the little motor: first one hears it, then one hears the sea */acput:o=>{const t=pn();if(t-mT>5e3)mN=0;mT=t;mN++;return Object.assign({},o,{g:(o.g||.7)*(mN<12?1:mN<30?.72:.5)})}
 });
-const boo=(n)=>{const f=(n>1?rr(196,222):rr(262,290)),l=n>1?.62:.34;return[[AO(f*.86,l,.055,{w:'triangle',f2:f*(n>1?.80:1.02),a:.045,v:[5.6,.012]}),AO(f*1.72,l*.95,.034,{f2:f*(n>1?1.6:2.04),a:.05,v:[5.6,.012]}),AO(f*3.44,l*.6,.007,{f2:f*3.2,a:.05}),ANZ(620,l*.8,.05,{f2:380,a:.03,q:.8})],1.5]};
+let hT=-1e9,hG=0,hN=0,mT=-1e9,mN=0;const boo=(n)=>{const f=(n>1?rr(196,222):rr(262,290)),l=n>1?.62:.34;return[[AO(f*.86,l,.055,{w:'triangle',f2:f*(n>1?.80:1.02),a:.045,v:[5.6,.012]}),AO(f*1.72,l*.95,.034,{f2:f*(n>1?1.6:2.04),a:.05,v:[5.6,.012]}),AO(f*3.44,l*.6,.007,{f2:f*3.2,a:.05}),ANZ(620,l*.8,.05,{f2:380,a:.03,q:.8})],1.5]};
 E.R.pop=o=>o.boo?boo(1):null;E.R.whoosh=o=>o.boo?boo(2):P(.05,v('gust',1,{r:2.1,off:rr(.24,.40),d:rr(.52,.70),a:.2,lp:1900}));/* (when he hurries by: the same soft air as before, without the hiss) */
 E.R.gwPop=o=>o.eyes?[[AO(262,1.2,.05,{w:'triangle',a:.03}),AO(393,1.2,.036,{w:'triangle',a:.05,at:.07}),AO(660,1.0,.018,{a:.06,at:.15}),AO(1320,.6,.005,{a:.06,at:.18})],1.3]:null;
 E.R.inroll=o=>(o.k||1)>1.3?null:P(.16,v('cup',1,{r:.74,lp:1700}));
@@ -64,7 +66,7 @@ let fs0='',gu=0,gs=false,sh=0;E.W.push(()=>{const Y=window.PLY,F=Y&&Y.F,H=HI();
  // the end of the fight. Two eyes, nobody breathes; then the snow of the whole street comes to him, louder and louder; it falls, and for half a second there is nothing at all; then the big soft door; then the ears are full of snow, and somebody begins to laugh
  if(F&&F.on&&F.fin){const s=F.st;if(s==='poof')E.hush('heap',{m:0,a:.04,i:.35,s:1,o:4});else if(s==='rise'){const r=cl((F.ball&&F.ball.r||0)/2.1,0,1);E.hush('heap',{m:0,a:.04,s:1,o:4});E.loop('up',{b:'snow',g:.015+.16*r*r,r:.8+.35*r,lp:900+2300*r,s:.3,o:.12,k:.15});E.loop('up2',{b:'deep',g:.01+.24*r*r,r:.62+.5*r,lp:900,s:.3,o:.12,k:.15})}else if(s!=='out')E.hush('heap',{m:0,a:.04,s:1.2,o:5});
   if(s==='white'&&fs0!=='white')E.muffle(520,.9,2.2);fs0=s}else fs0='';
- if(H==='cups'){}else if(E.Q.cups)E.hush('cups',0);
+ if(H==='cups'){/* she carries forty cups through the room: the tune draws back with every step, until there is only china to be heard. It had played on under it as if nothing were going to happen */const c=window.HAP.cur,t=c&&c.t||0;if(t>5)E.hush('cupsT',{m:cl(.36-(t-5)*.022,.05,.36),a:cl(.9-(t-5)*.03,.35,.9),i:2.5,o:6,s:.7})}else if(E.Q.cups)E.hush('cups',0);
  // while something big goes on the tune steps back by half, for a small one a little. The sounds of the street are the tune then
  {const c=window.HAP&&window.HAP.cur,z=c&&c.d?c.d.size||1:0;if(z>1||F&&F.on||window.GRW&&window.GRW.on)E.hush('big',{m:.36,a:.8,i:1.5,o:4,s:.8});else if(z)E.hush('small',{m:.6,a:.9,i:1.5,o:3,s:.8})}
  // she swims over the roofs: the street holds its breath

@@ -1,0 +1,31 @@
+// ==== V23 THREE ROOFS ==== from the street nobody sees them, from the plane everybody does: brown lids got something to say. Gravel, a hatch, and one odd thing each. The record turns while the shop is open
+{const PI=Math.PI,win=SEASON.snowy,RF=OTR.RF={};
+ // small stones in two tones, swept towards the edge, and a hatch with its lamp
+ const ground=(w,d,y,n)=>{for(let i=0;i<n;i++){const x=K.rr(-w/2+.5,w/2-.5),z=K.rr(-d/2+.5,d/2-.5),s=K.rr(.5,1.3),a=K.rr(0,PI),q=[];for(let k=0;k<5;k++){const b=a-k/5*PI*2;q.push([x+Math.cos(b)*s*K.rr(.7,1.2),y+.012+i*.0006,z+Math.sin(b)*s*K.rr(.6,1)])}q.reverse();K.face('vc',K.pk(win?['#DCE2EC','#E8ECF3','#CFD7E4']:['#8C857B','#77716A','#9A938A','#6B655F']),q)}},
+  hatch=(x,z,y,c)=>K.sub(x,y,z,.06,0,0,()=>{K.box('#7A6A58',0,.3,0,1.3,.6,1.3,{no:'d',e:.03});K.sub(0,.62,-.62,0,.5,0,()=>K.box(c,0,.05,.66,1.4,.1,1.4,{e:.03}));K.glow('night',1.3,()=>K.box('#FFD890',0,.61,.0,1.05,.03,1.05,{no:'d',e:0}))}),
+  pipe=(x,z,y,h)=>{K.cyl('#8E979C',x,y+h/2,z,.13,h,{n:7,e:0});K.lathe('#A9B1B5',x,y+h,z,[[.26,-.05],[.22,.08],[0,.16]],7)};
+ const coat=(x,y,z,c,o={})=>K.sub(x,y,z,o.r||0,0,o.t||0,()=>{K.tube('#5E5650',[[0,.2,0],[.05,.12,0],[0,.06,0]],.018,3);K.lathe(c,0,-1.18,0,[[.44,0],[.40,.3],[.33,.75],[.24,1.08],[.1,1.2]],8,{});K.tube(K.dim(K.col(c),.9),[[.18,-.1,0],[.44,-.42,.04],[.5,-.86,.06]],[.13,.12,.11],5);K.tube(K.dim(K.col(c),.9),[[-.18,-.1,0],[-.44,-.42,.04],[-.5,-.86,.06]],[.13,.12,.11],5);for(let i=0;i<3;i++)K.sph('#F4E4C0',.0,-.34-i*.24,.33+i*.035,.045,{n:5,m:3});if(o.h)K.sph(K.dim(K.col(c),.85),0,.02,-.06,.2,{sy:.8,n:7,m:5})});
+ LM.later('otter-roofs',function*(){
+  {const p=byId.threads,y=7.35+.14+2.7+.05;K.at(p).seed(41);ground(8.0,7.0,y,win?10:18);yield;hatch(-2.9,-2.3,y,'#5E4A78');
+   // the drying rack: five coats that got caught in it
+   for(const z of [-1.5,1.7]){for(const x of [-2.4,2.9])K.tube('#7A5E44',[[x,y,z],[x,y+2.35,z]],.07,5);K.tube('#7A5E44',[[-2.6,y+2.3,z],[3.1,y+2.3,z]],.06,5);for(const x of [-2.4,2.9])K.tube('#7A5E44',[[x-.6,y,z],[x,y+1.1,z]],.05,4)}yield;
+   const C=['#E8B02E','#C8483A','#3F7F84','#7A5A94','#5E8A56','#E07A3A','#3E5F8A'];for(let i=0;i<4;i++)coat(-1.7+i*1.35,y+2.1,1.7,C[i],{h:i%2,t:K.rr(-.06,.06),r:K.rr(-.3,.3)});yield;for(let i=0;i<3;i++)coat(-1.2+i*1.5,y+2.1,-1.5,C[4+i],{h:!(i%2),t:K.rr(-.06,.06),r:K.rr(-.3,.3)});K.sub(3.3,y,.2,.3,0,0,()=>{K.lathe('#A9794E',0,0,0,[[.34,0],[.42,.42]],9);K.sph('#E6D6BC',0,.4,0,.3,{sy:.5,n:7,m:4})});
+   if(win)for(const z of [-1.5,1.7])K.beam('#F2F5FA',-2.5,3.0,y+2.39,z,.10,.16,{e:.03})}yield;
+  {const p=byId.phones,y=7.02;K.at(p).seed(43);ground(8.6,9.0,y,win?11:20);yield;hatch(2.9,-3.0,y,'#34406A');pipe(-3.3,-3.4,y,1.0);pipe(-2.5,-3.5,y,.7);
+   // the dish: it has not worked since the gull moved in. Nobody minds
+   K.sub(-.9,y,.5,.5,0,0,()=>{K.box('#8E979C',0,.12,0,1.5,.24,1.5,{no:'d',e:.03});K.tube('#8E979C',[[0,.2,0],[0,1.3,0]],.12,6);for(const a of [0,2.1,4.2])K.tube('#7A848A',[[Math.cos(a)*.65,.2,Math.sin(a)*.65],[0,1.0,0]],.05,4)});yield;
+   K.sub(-.9,y+1.45,.5,.5,-.42,0,()=>{K.lathe('#EEF1F4',0,0,0,[[0,0],[.7,.07],[1.35,.3],[1.8,.62],[1.86,.66]],16,{});K.lathe('#C9D0D6',0,-.05,0,[[1.88,.70],[1.8,.55],[1.35,.22],[.7,0],[0,-.06]],16,{});for(let i=0;i<8;i++){const a=i/8*PI*2;K.tube('#D3D9DE',[[Math.cos(a)*.2,.05,Math.sin(a)*.2],[Math.cos(a)*1.3,.31,Math.sin(a)*1.3],[Math.cos(a)*1.82,.66,Math.sin(a)*1.82]],.018,3)}});yield;
+   K.sub(-.9,y+1.62,.5,.5,-.3,0,()=>{for(let i=0;i<20;i++){const a=i/20*PI*2+K.rr(-.1,.1),b=a+K.rr(.5,.9),r=K.rr(.42,.62);K.tube(K.pk(['#8A6A44','#A98560','#6E5236']),[[Math.cos(a)*r,K.rr(.08,.26),Math.sin(a)*r],[Math.cos(b)*r*1.08,K.rr(.1,.32),Math.sin(b)*r*1.08]],.035,3)}
+     // the gull on her eggs
+     K.push(0,.42,0);K.M.scale(new THREE.Vector3(1,.8,1.35));K.sph('#F6F6F2',0,0,0,.36,{n:10,m:7});K.pop();for(const s of [-1,1]){K.push(s*.27,.47,-.1);K.M.scale(new THREE.Vector3(.5,.75,1.5));K.sph('#9AA6B2',0,0,0,.28,{n:7,m:5});K.pop()}K.tube('#F6F6F2',[[0,.5,.3],[0,.78,.42]],[.15,.12],6);K.sph('#F6F6F2',0,.88,.45,.17,{n:8,m:6});K.lathe('#F2B63E',0,.86,.6,[[.055,0],[.03,.14],[0,.2]],6,{rx:PI/2});for(const s of [-1,1])K.sph('#2A2422',s*.13,.92,.53,.03,{n:5,m:3});for(const [a,b] of [[.44,.2],[-.42,.28]])K.sph('#D9E2D2',a,.36,b,.12,{sy:1.25,n:7,m:5})})}yield;
+  {const p=byId.records,y=8.0;K.at(p).seed(47);ground(9.0,9.0,y,win?11:20);yield;hatch(3.2,3.0,y,'#40596F');pipe(-3.9,3.6,y,.9);
+   // the arm that would play it, on a crate
+   K.sub(3.3,y,-2.2,0,0,0,()=>{K.box('#8A5F3C',0,.35,0,1.1,.7,1.1,{no:'d',e:.03});K.cyl('#D8DCDF',0,.85,0,.3,.3,{n:10});K.tube('#D8DCDF',[[0,1.02,0],[-.9,1.12,.4],[-1.9,1.02,1.15],[-2.25,.86,1.5]],[.09,.08,.07,.06],6);K.box('#2A2A30',-2.35,.80,1.62,.3,.16,.46,{ry:-.8,e:.03})});K.cyl('#6E5440',-.6,y+.25,0,.5,.5,{n:9})}K.at(null)},null,()=>{K.job='landmarks';
+  const p=byId.records,g=K.part(()=>{K.seed(9);const R=3.05,B='#1C1B22';K.lathe(B,0,0,0,[[R-.05,-.07],[R,0],[R-.05,.07]],40);
+    const ring=(a,b,c,y)=>{const n=40;for(let i=0;i<n;i++){const u=i/n*PI*2,v=(i+1)/n*PI*2;K.face('vc',typeof c==='function'?c(i/n):c,[[Math.cos(u)*b,y,Math.sin(u)*b],[Math.cos(u)*a,y,Math.sin(u)*a],[Math.cos(v)*a,y,Math.sin(v)*a],[Math.cos(v)*b,y,Math.sin(v)*b]])}};
+    // the shine of the grooves: two bright fans, drawn in, so that one sees it turn
+    const sh=(k,o)=>t=>{const c=Math.pow(Math.abs(Math.cos((t+o)*PI*2)),14);return K.mix(K.col(B),K.col('#8F93A8'),c*k)};
+    ring(2.3,R-.05,sh(.75,0),.072);ring(1.62,2.26,sh(.95,.015),.076);ring(1.12,1.58,sh(.7,.03),.074);ring(2.26,2.3,'#33323C',.073);ring(1.58,1.62,'#33323C',.073);
+    ring(.1,1.12,t=>t<.5?'#E8743E':'#E9B949',.08);ring(.62,.70,'#7A2F2A',.084);K.cyl('#D8DCDF',0,.12,0,.07,.16,{n:8});for(let i=0;i<3;i++)K.box('#7A2F2A',.0,.086,.32+i*.11,.5-i*.12,.004,.05,{no:'d',e:0,j:0})},false);
+  g.name='roofrecord';OTR.fin(g);const w=toWorld(p,-.6,0);g.position.set(w.x,8.55,w.z);g.rotation.set(-.12,0,.025);scene.add(g);RF.g=g;RF.a=0;
+  V21.tick.push(dt=>{const c=camera.position,q=LM.parts['otter-roofs'];if(q&&q.visible!==(c.y>7.5))q.visible=c.y>7.5;/* from the street nobody can see up there */const v=c.y>9&&!IN.on&&Math.hypot(c.x-w.x,c.z-w.z)<110;g.visible=v;if(v){let o=0;try{o=isOpen(p)}catch(e){}RF.v=(RF.v||0)+((o?1.15:0)-(RF.v||0))*Math.min(1,dt);RF.a-=RF.v*dt;g.rotation.y=RF.a}})})}

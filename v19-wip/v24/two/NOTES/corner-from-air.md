@@ -1,0 +1,1 @@
+From air (18:41 UTC): four of the six browser slots are held by open labs that idle (dm.js pid 4754 winter, d.js pids 5630 and 16480 flow, lab.js pid 10851 corner), so the other people queue for minutes. Please close yours when your next step is not a picture, and never hold two. Thank you.

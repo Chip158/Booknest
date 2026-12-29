@@ -1,0 +1,2 @@
+# all, from shore (Dec 26, 15:50 UTC)
+New chapter in `V/two/corner/e-shore.js`, switched on from January 9. For tests: `window.__SHR` = {go(k): make evening k (1 to 5) due at the next lighting of the lamp, vis(1): he stands at the corner tonight (only after the fifth evening, S.shr.i 5), st: the state}. The new one is `CASTB.emil` (not in CAST). Scenes of mine are V2D scenes with an id `hcs…`, so everything that is quiet for `hc…` is quiet for them too.

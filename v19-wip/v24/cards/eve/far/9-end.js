@@ -1,0 +1,3 @@
+let st_=0;const start=async()=>{if(st_)return;st_=1;await (ACR.plan||ACR.load)('happen').catch(()=>0);if(ACR.F.side)await (ACR.plan||ACR.load)('side').catch(()=>0);/* (his own list of small doings is made there) */for(let i=0;i<60&&!H.k4;i++)await new Promise(r=>setTimeout(r,250));const [d]=E.now();if(d===1231){hands();try{doings()}catch(e){bad(e,'doings')}try{if(smalls)smalls()}catch(e){bad(e,'smalls')}V21.tick.push(t=>{try{tick(t)}catch(e){bad(e,'tick')}});
+LIFE.on('eve',v=>{if(!v)C.hd=Date.now();else if(C.hd&&Date.now()-C.hd>9e5){C.age=0;C.nx=9;C.ls=-99;C.n=0;C.lw=0;C.h0=hr();WY.no=0;WY.n=0}})}try{if(morning)morning()}catch(e){bad(e,'morning')}E.ready=1};
+return{start};

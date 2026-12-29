@@ -1,0 +1,62 @@
+// node names.js PACK_DIR [TEST_DIR OUT_DIR] : the last step after pack.js. Every name inside the game script becomes a short one (terser, names only, nothing is computed, moved or left out), and every sign outside ASCII
+// becomes \uXXXX, so that the browser can hold the source with one byte a sign instead of two. About 150 KB less to fetch and 8 MB less to hold.
+// PROOF, by another parser (acorn): both programs are walked side by side. Same tree, same numbers, strings, keys and patterns; each name stands for the same thing in both (one to one), and names that belong to the browser stay as they are. If anything differs: stop, nothing is written.
+// With TEST_DIR and OUT_DIR: the same for the test page (window.__ev goes on working with the long names), so that every script of ours can play the shipped names.
+const fs=require('fs'),path=require('path'),zlib=require('zlib'),T='/tmp/claude-0/s/506499491324/scratchpad/v22/audit/speed/tools/node_modules/',{minify}=require(T+'terser'),acorn=require(T+'acorn');
+const OPT={compress:false,mangle:{},format:{ascii_only:true,comments:false},ecma:2020};
+const parse=s=>acorn.parse(s,{ecmaVersion:'latest',sourceType:'script'});
+// ---- who is meant by a name: scopes, built twice, once for each program
+class Sc{constructor(up,fn){this.up=up;this.fn=fn||up&&up.fn;if(fn===1)this.fn=this;this.m=new Map()}add(n){if(!this.m.has(n))this.m.set(n,{n})}get(n){for(let s=this;s;s=s.up)if(s.m.has(n))return s.m.get(n);return null}}
+const names=(p,o)=>{if(!p)return o;const t=p.type;if(t==='Identifier')o.push(p.name);else if(t==='ObjectPattern')p.properties.forEach(q=>names(q.type==='RestElement'?q.argument:q.value,o));else if(t==='ArrayPattern')p.elements.forEach(q=>names(q,o));else if(t==='AssignmentPattern')names(p.left,o);else if(t==='RestElement')names(p.argument,o);return o};
+const isFn=n=>n.type==='FunctionDeclaration'||n.type==='FunctionExpression'||n.type==='ArrowFunctionExpression';
+const vars=(n,S)=>{if(!n||typeof n!=='object')return;if(Array.isArray(n)){for(const q of n)vars(q,S);return}if(n.type&&(isFn(n)||/^Class/.test(n.type)))return;if(n.type==='VariableDeclaration'&&n.kind==='var')n.declarations.forEach(d=>names(d.id,[]).forEach(x=>S.add(x)));for(const k in n)if(k!=='type'&&n[k]&&typeof n[k]==='object')vars(n[k],S)};
+const lex=(L,S)=>{for(const n of L){if(n.type==='VariableDeclaration'&&n.kind!=='var')n.declarations.forEach(d=>names(d.id,[]).forEach(x=>S.add(x)));else if((n.type==='FunctionDeclaration'||n.type==='ClassDeclaration')&&n.id)S.add(n.id.name)}};
+const AB=new Map(),BA=new Map();let cnt=0,ids=0;const bad=(w,a,b)=>{throw new Error('names.js: the two programs differ: '+w+' at '+(a&&a.start)+' / '+(b&&b.start))};
+const same=(x,y,a,b)=>{ids++;const p=a.get(x.name),q=b.get(y.name);if(!p||!q){if(p||q||x.name!==y.name)bad('free name '+x.name+' / '+y.name,x,y);return}if(!AB.has(p)&&!BA.has(q)){AB.set(p,q);BA.set(q,p)}else if(AB.get(p)!==q||BA.get(q)!==p)bad('name '+x.name+' / '+y.name,x,y)};
+const noE=L=>L.filter(s=>s.type!=='EmptyStatement');
+const one=n=>{/* {a} and a are the same, unless something is declared in it */while(n&&n.type==='BlockStatement'){const L=noE(n.body);if(L.length===0)return{type:'EmptyStatement',start:n.start};if(L.length===1&&!(L[0].type==='VariableDeclaration'&&L[0].kind!=='var')&&L[0].type!=='FunctionDeclaration'&&L[0].type!=='ClassDeclaration')n=L[0];else break}return n};
+const key=n=>n.type==='Identifier'?n.name:String(n.value);const SK=new Set(['type','start','end','raw','loc','range','parenthesizedExpression','optional2']);
+const list=(A,B,a,b)=>{A=noE(A).map(one).filter(s=>s.type!=='EmptyStatement');B=noE(B).map(one).filter(s=>s.type!=='EmptyStatement');if(A.length!==B.length)bad('length '+A.length+' / '+B.length,A[0],B[0]);for(let i=0;i<A.length;i++)walk(A[i],B[i],a,b)};
+const fun=(x,y,a,b)=>{const p=new Sc(a,1),q=new Sc(b,1);if(x.async!==y.async||x.generator!==y.generator||x.params.length!==y.params.length)bad('function',x,y);if(x.type==='FunctionExpression'){/* a name nobody uses may go */if(x.id){p.up=new Sc(a);p.up.add(x.id.name)}if(y.id){q.up=new Sc(b);q.up.add(y.id.name)}if(x.id&&y.id)same(x.id,y.id,p.up,q.up)}
+ if(x.type!=='ArrowFunctionExpression'){p.add('arguments');q.add('arguments')}
+ for(const [f,s] of [[x,p],[y,q]]){f.params.forEach(r=>names(r,[]).forEach(n=>s.add(n)));if(f.body.type==='BlockStatement'){vars(f.body.body,s);lex(f.body.body,s)}}
+ for(let i=0;i<x.params.length;i++)walk(x.params[i],y.params[i],p,q);if(x.body.type!==y.body.type)bad('body',x,y);if(x.body.type==='BlockStatement')list(x.body.body,y.body.body,p,q);else walk(x.body,y.body,p,q)};
+function walk(x,y,a,b){cnt++;if(x==null||y==null){if(x!=y)bad('nothing / something',x,y);return}if(Array.isArray(x)){if(x.length!==y.length)bad('list',x[0],y[0]);for(let i=0;i<x.length;i++)walk(x[i],y[i],a,b);return}
+ const t=x.type;if(t!==y.type)bad(t+' / '+y.type,x,y);
+ if(t==='Identifier')return same(x,y,a,b);
+ if(t==='Literal'){if(x.regex||y.regex){if(!x.regex||!y.regex||x.regex.flags!==y.regex.flags||asc(x.regex.pattern)!==asc(y.regex.pattern))bad('pattern '+x.regex.pattern.slice(0,300)+'   /   '+y.regex.pattern.slice(0,300),x,y);return}if(typeof x.value!==typeof y.value||!Object.is(x.value,y.value)&&typeof x.value!=='bigint')bad('value',x,y);return}
+ if(t==='TemplateElement'){if(x.value.cooked!==y.value.cooked||x.tail!==y.tail)bad('text',x,y);return}
+ if(t==='TaggedTemplateExpression'){for(const q of x.quasi.quasis)if(/[^\x00-\x7f]/.test(q.value.raw))bad('tagged text with a sign outside ASCII',x,y)}
+ if(isFn(x)){if(t==='FunctionDeclaration')same(x.id,y.id,a,b);return fun(x,y,a,b)}
+ if(t==='BlockStatement'||t==='StaticBlock'){const p=new Sc(a),q=new Sc(b);lex(x.body,p);lex(y.body,q);return list(x.body,y.body,p,q)}
+ if(t==='Program'){const p=new Sc(null,1),q=new Sc(null,1);/* what the script itself declares would be a word of the window: it must keep its name */return list(x.body,y.body,p,q)}
+ if(t==='SwitchStatement'){walk(x.discriminant,y.discriminant,a,b);const p=new Sc(a),q=new Sc(b);x.cases.forEach(c=>lex(c.consequent,p));y.cases.forEach(c=>lex(c.consequent,q));if(x.cases.length!==y.cases.length)bad('cases',x,y);x.cases.forEach((c,i)=>{walk(c.test,y.cases[i].test,p,q);list(c.consequent,y.cases[i].consequent,p,q)});return}
+ if(/^For/.test(t)){const p=new Sc(a),q=new Sc(b),i=x.init||x.left,j=y.init||y.left;if(i&&i.type==='VariableDeclaration')lex([i],p);if(j&&j.type==='VariableDeclaration')lex([j],q);if(x.await!==y.await)bad('await',x,y);for(const k of ['init','left','right','test','update'])if(x[k]||y[k])walk(x[k],y[k],p,q);return walk(one(x.body),one(y.body),p,q)}
+ if(t==='CatchClause'){const p=new Sc(a),q=new Sc(b);names(x.param,[]).forEach(n=>p.add(n));names(y.param,[]).forEach(n=>q.add(n));if(x.param||y.param)walk(x.param,y.param,p,q);lex(x.body.body,p);lex(y.body.body,q);return list(x.body.body,y.body.body,p,q)}
+ if(t==='IfStatement'){walk(x.test,y.test,a,b);walk(one(x.consequent),one(y.consequent),a,b);const e=one(x.alternate),f=one(y.alternate);if(e&&e.type==='EmptyStatement'&&!f)return;return walk(e,f,a,b)}
+ if(t==='WhileStatement'||t==='DoWhileStatement'){walk(x.test,y.test,a,b);return walk(one(x.body),one(y.body),a,b)}
+ if(t==='LabeledStatement'){(a.lb=a.lb||[]).push([x.label.name,y.label.name]);LB.push([x.label.name,y.label.name]);walk(one(x.body),one(y.body),a,b);LB.pop();return}
+ if(t==='BreakStatement'||t==='ContinueStatement'){if(!x.label!==!y.label)bad('label',x,y);if(x.label){const l=[...LB].reverse().find(l=>l[0]===x.label.name),m=[...LB].reverse().find(l=>l[1]===y.label.name);if(!l||l!==m)bad('label',x,y)}return}
+ if(t==='MemberExpression'){walk(x.object,y.object,a,b);if(!!x.optional!==!!y.optional)bad('?.',x,y);const s=x.computed?x.property.type==='Literal'&&typeof x.property.value==='string'?x.property.value:null:key(x.property),u=y.computed?y.property.type==='Literal'&&typeof y.property.value==='string'?y.property.value:null:key(y.property);if(s!==null||u!==null){if(s!==u)bad('.'+s+' / .'+u,x,y);return}return walk(x.property,y.property,a,b)}
+ if(t==='Property'||t==='PropertyDefinition'||t==='MethodDefinition'){if(x.kind!==y.kind||!!x.static!==!!y.static||!!x.method!==!!y.method)bad('key',x,y);if(!!x.computed!==!!y.computed)bad('[key]',x,y);if(x.computed)walk(x.key,y.key,a,b);else if(key(x.key)!==key(y.key))bad('key '+key(x.key)+' / '+key(y.key),x,y);return walk(x.value,y.value,a,b)}
+ if(t==='ClassDeclaration'||t==='ClassExpression'){let p=a,q=b;if(t==='ClassDeclaration')same(x.id,y.id,a,b);else{p=new Sc(a);q=new Sc(b);if(x.id)p.add(x.id.name);if(y.id)q.add(y.id.name);if(x.id&&y.id)same(x.id,y.id,p,q)}walk(x.superClass,y.superClass,p,q);return walk(x.body.body,y.body.body,p,q)}
+ for(const k in x){if(SK.has(k))continue;const v=x[k],w=y[k];if(v&&typeof v==='object'||w&&typeof w==='object')walk(v,w,a,b);else if(v!==w)bad(t+'.'+k,x,y)}}
+const LB=[],U4=c=>'\\u'+c.toString(16).padStart(4,'0'),asc=s=>s.replace(/[^\x00-\x7f]/g,c=>U4(c.charCodeAt(0))).replace(/\\(\\|x[0-9a-f]{2}|u\{[0-9a-f]+\}|u[0-9a-f]{4})/gi,(m,k)=>k==='\\'?m:k[0]==='x'?U4(parseInt(k.slice(1),16)):k[1]==='{'?[...String.fromCodePoint(parseInt(k.slice(2),16))].join('').split('').map(c=>U4(c.charCodeAt(0))).join(''):m.toLowerCase());/* a letter and its number are the same pattern */
+const prove=(s,o)=>{AB.clear();BA.clear();cnt=ids=0;walk(parse(s),parse(o),null,null);if(/[^\x00-\x7f]/.test(o))throw new Error('names.js: a sign outside ASCII is left');return cnt+' knots, '+ids+' names, '+AB.size+' things'};
+const gz=s=>zlib.gzipSync(s,{level:9}).length;
+exports.prove=prove;
+if(require.main===module)(async()=>{const [P,TD,TO]=process.argv.slice(2);
+ if(P&&P!=='-'){const f=fs.readdirSync(P).filter(x=>/^town-[0-9a-f]{10}\.js$/.test(x));if(f.length!==1)throw new Error('names.js: '+f.length+' town files in '+P);const v=f[0].slice(5,15),s=fs.readFileSync(P+'/'+f[0],'utf8'),h=fs.readFileSync(P+'/index.html','utf8');if(s.split("'"+v+"'").length!==2||!h.includes("TOWNV='"+v+"'"))throw new Error('names.js: the version of the town was not found once');
+  // everything into one function first: a name that the script itself declared would belong to the window
+  const r=await minify(s,Object.assign({sourceMap:{filename:'town.js'}},OPT)),o=r.code,q=prove(s,o);
+  const w=require('crypto').createHash('sha256').update(o.replace("'"+v+"'","''").replace('"'+v+'"','""')).digest('hex').slice(0,10),O=o.replace(v,w),H=h.split(v).join(w);if(O.includes(v)||H.includes(v))throw new Error('version');
+  fs.writeFileSync(path.join(P,'town-'+w+'.js'),O);fs.writeFileSync(P+'/index.html',H);fs.unlinkSync(P+'/'+f[0]);
+  // where a line of the short program came from: for reading fault notes, never uploaded
+  fs.writeFileSync(path.join(P,'..','town-'+w+'.map'),r.map);
+  console.log('names: proven the same ('+q+'), town-'+v+'.js -> town-'+w+'.js, gzip '+gz(s)+' -> '+gz(O)+', signs '+s.length+' -> '+O.length)}
+ if(TD){fs.mkdirSync(TO,{recursive:true});for(const q of fs.readdirSync(TD))if(q!=='index.html')fs.copyFileSync(TD+'/'+q,TO+'/'+q);const h=fs.readFileSync(TD+'/index.html','utf8'),a=h.lastIndexOf('<script>\n'),b=h.indexOf('</script>',a);let s=h.slice(a+9,b);if(s.split('window.__ev=x=>eval(x);').length!==2)throw new Error('names.js: __ev');
+  // eval would keep all long names: the words of the game go into one table, and the tests read and set them there
+  const A=parse(s);let F=null;const find=n=>{if(!n||typeof n!=='object'||F)return;if(Array.isArray(n)){for(const q of n)find(q);return}if(n.type&&isFn(n)&&n.async&&n.body.type==='BlockStatement'&&n.body.body.length>500){F=n;return}for(const k in n)if(k!=='type'&&n[k]&&typeof n[k]==='object')find(n[k])};find(A.body);const S=new Sc(null,1),C=new Set();vars(F.body.body,S);lex(F.body.body,S);F.body.body.forEach(n=>{if(n.type==='VariableDeclaration'&&n.kind==='const')n.declarations.forEach(d=>names(d.id,[]).forEach(x=>C.add(x)))});
+  const tb='window.__W={'+[...S.m.keys()].map(x=>`get ${x}(){return ${x}},set ${x}(v){${C.has(x)?"throw new TypeError('const "+x+"')":x+'=v'}}`).join(',')+"};window.__ev=q=>(0,Function)('__W','__q','with(__W){return eval(__q)}')(window.__W,q);";
+  s=s.replace('window.__ev=x=>eval(x);',()=>tb);const r=await minify(s,OPT);const q=prove(s,r.code);fs.writeFileSync(TO+'/index.html',h.slice(0,a+9)+r.code+h.slice(b));console.log('names: the test page with short names: '+TO+' ('+q+')')}
+})().catch(e=>{console.error(e.message.slice(0,600));process.exit(1)});

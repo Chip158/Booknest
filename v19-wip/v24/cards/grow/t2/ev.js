@@ -1,8 +1,0 @@
-await GO('ev',{date:'2027-01-23',hour:18.1});await K.ev("if(HAP.au)HAP.au.on=0;WEATHER.kind='clear';WEATHER.t=1e7;WEATHER.over=0;WEATHER.wet=0;1");await AT(8,8,58,Math.PI);
-await K.adv(9);await K.shot('green');log(await K.ev("JSON.stringify([GRW.X.hy,GRW.C.sw,nightAmt,GRW.err])"));
-for(const [x,z,y] of [[24,61,Math.PI/2+.5],[2,40,Math.PI],[-20,20,Math.PI*.8]]){await AT(null,x,z,y);await K.adv(2);await K.shot()}
-await AT(null,8,60,Math.PI);await K.adv(3);await K.shot();log(await K.tap('Wave to it',5));
-let last='';for(let i=0;i<90;i++){const q=JSON.parse(await K.ev("(()=>{const F=GRW.F,w=F.W&&F.W[F.wi];return JSON.stringify({on:GRW.on,f:F.on,x:F.x,z:F.z,y:F.y,cy:F.cy,t:F.t,wi:F.wi,st:w?w.st:-1,tx:w?(w.st===3?w.hx:w.s[1]):0,tz:w?(w.st===3?w.hz:w.s[2]):0,id:w&&w.s[0],n:F.W.length})})()"));if(!q.on)break;const k=q.wi+':'+q.st;if(k!==last||i%4===0){await K.shot()}if(k!==last)log(k,q.id,+(q.t||0).toFixed(1),[+q.x.toFixed(0),+q.z.toFixed(0)],[q.tx,q.tz]);last=k;
- if(q.f&&(q.st===1||q.st===3)){let dx=q.tx-q.x,dz=q.tz-q.z;const l=Math.hypot(dx,dz)||1,s=Math.sin(q.cy),c=Math.cos(q.cy);dx/=l;dz/=l;const jx=c*dx-s*dz,jy=s*dx+c*dz,m=Math.min(1,l/9);await K.stick(jx*m,-jy*m,1)}else{await K.up();await K.adv(1)}
- if(q.f&&q.wi>=(typeof NN!=='undefined'?NN:2)){await K.up();await K.tap('Take it home',2);for(let j=0;j<26;j++){await K.adv(1.3);if(j%3===0)await K.shot();if(await K.ev("GRW.on?0:1")==='1')break}break}}
-await K.up();await K.adv(3);await K.shot('after');log(await K.ev("JSON.stringify([S.x24.g.q,S.x24.g.w,GRW.err,HAP.err,GRW.F.lit,renderer.info.programs.length])"));K.sheet(9,230);await END();await K.close();

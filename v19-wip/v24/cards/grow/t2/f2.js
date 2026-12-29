@@ -1,7 +1,0 @@
-await GO('f2',{date:'2027-01-08',hour:12.4,dsf:1.6});await K.ev("if(HAP.au)HAP.au.on=0;WEATHER.kind='clear';WEATHER.t=1e7;WEATHER.over=0;1");
-const F_=async(n,x,z,y,g)=>{await K.ev(`${n?`GRW.set(${n});`:''}__LMP.un=0;HAP.on='';GRW.fetchOff('x');YOU.x=${x};YOU.z=${z};G.x=${g[0]};G.z=${g[1]};G.vx=G.vz=0;CTL.h=camS.yaw=${y};if(CAM.base)CAM.base.yaw=${y};FL.snap=1;HAP.nBig=0;1`);await K.adv(1.2);log(n,await K.ev("JSON.stringify([GRW.due(),GRW.fetch(),GRW.err,HAP.on.slice(0,20),G.mode,G.sleep,GRW.dbg.free(1)])"));await K.adv(1.2);await K.shot('go');for(let i=0;i<14;i++){await K.adv(.6);if(await K.ev("GRW.FT.ph")==='show')break}await K.adv(1.9);await K.shot('a');await K.adv(3.2);await K.shot('b')};
-await F_(0,20,60,Math.PI/2,[8,62]);await F_(1,-6,4,-Math.PI/2,[8,4]);await F_(3,-20,3,Math.PI/2,[-32,3]);await F_(5,34,60,Math.PI/2,[22,61]);
-await K.ev("HAP.sday&&0;1");K.sheet(4,390);log(await K.ev("JSON.stringify([GRW.err,HAP.err])"));
-// nobody takes it: forty seconds
-await F_(5,34,60,Math.PI/2,[22,61]);let t0=K.t;for(let i=0;i<14;i++){await K.stick([0,1,0,-1][i%4],[1,0,-1,0][i%4],3);const q=await K.ev("JSON.stringify([GRW.FT.on,GRW.FT.ph,+GRW.FT.tt.toFixed(1)])");if(q[1]!=='1'){log('ended',+(K.t-t0).toFixed(1),q);break}}await K.up();await K.adv(.5);await K.shot('later');K.sheet(4,390);await K.close();
-await GO('f2n',{date:'2027-01-08',hour:18.2,dsf:1.6});await K.ev("if(HAP.au)HAP.au.on=0;WEATHER.kind='clear';WEATHER.t=1e7;WEATHER.over=0;1");await F_(7,20,60,Math.PI/2,[8,62]);K.sheet(3,390);await END();await K.close();

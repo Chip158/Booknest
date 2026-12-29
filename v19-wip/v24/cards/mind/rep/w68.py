@@ -1,5 +1,0 @@
-from pl import P
-p=P();r=p.r
-r("""for(const w of [.85,-.85,.65,-.65,1.05,-1.05,.45,-.45]){const e=at(a0+w,1.75);if(!free(e[0],e[1],.45))continue;for(const v of [0,.35,-.35,.7,-.7]){const s=at(a0+w+v,6.4);if(free(s[0],s[1],.5)&&free((s[0]+e[0])/2,(s[1]+e[1])/2,.4)){q=[e,s,a0+w];break}}if(q)break}if(!q)return;""",
-"""/* not where Mocha stands, not behind him and not behind his own back */const C_=camera.position,cov=e=>{let v=0;const lx=e[0]-C_.x,lz=e[1]-C_.z,l=hy(lx,lz)||1;for(const [m,wd,k] of [[G,.95,2.4],[YOU,.5,1.6]]){if(m===G&&(!mocha.visible||hhD()>14))continue;const x=m.x-C_.x,z=m.z-C_.z,a=(x*lx+z*lz)/l,b=Math.abs(x*lz-z*lx)/l;if(a>.4&&a<l+.5&&b<wd)v+=k*(1-b/wd)+.4}const d=hy(e[0]-G.x,e[1]-G.z);if(d<1.5)v+=1.5+1.5-d;return v};let bq=9;for(const w of [.85,-.85,.65,-.65,1.05,-1.05,1.35,-1.35,.45,-.45]){const e=at(a0+w,1.75);if(!free(e[0],e[1],.45))continue;const c9=cov(e)+Math.abs(Math.abs(w)-.85)*.5;if(c9>=bq)continue;for(const v of [0,.35,-.35,.7,-.7]){const s=at(a0+w+v,6.4);if(free(s[0],s[1],.5)&&free((s[0]+e[0])/2,(s[1]+e[1])/2,.4)){q=[e,s,a0+w];bq=c9;break}}}/* no place where one sees him: then not now */if(!q||bq>2.2)return;""")
-p.w()

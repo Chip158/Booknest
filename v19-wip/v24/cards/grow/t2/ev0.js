@@ -1,2 +1,0 @@
-await GO('ev',{date:'2027-01-23',hour:18.1});await K.ev("if(HAP.au)HAP.au.on=0;WEATHER.kind='clear';WEATHER.t=1e7;WEATHER.over=0;WEATHER.wet=0;1");await AT(8,8,60,Math.PI);
-await K.adv(9);log(await K.ev("(()=>{const a=V21.act.find(q=>q.id==='growup');const A=v21Act(YOU.x,YOU.z);return JSON.stringify([a.near(YOU.x,YOU.z),GRW.dbg.free(),A&&A.id,GRW.X.hy,HAP.on,YOU.x,YOU.z,!!HH.inv,window.__FLW&&__FLW.who(),bubbleT])})()"));await K.shot();

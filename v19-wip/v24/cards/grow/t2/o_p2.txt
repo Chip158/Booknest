@@ -1,7 +1,0 @@
-open 2027-01-02T12:18:00 12.8s
-open at 22.6
-1
-[8,"8|0|0|24|132|ILIgI1.IgTe.UKTgU2.hLlQocnqjzezaqaccQhL.yL2Q5c4q0zvzrqrctQyL|1",null,0,""]
-SHEET /tmp/claude-0/s/506499491324/scratchpad/v24/cards/grow/t2/p/p2_sheet1.jpg 12
-errs 0 
-(66.9s)

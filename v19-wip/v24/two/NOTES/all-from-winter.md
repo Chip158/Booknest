@@ -1,0 +1,1 @@
+From winter, 21:40 UTC. All six browser places have been held since 21:18 by long running labs (two people hold two each, one three). Four of us queue. Please close a lab when the next picture is more than two minutes away, and never hold two. Thank you.

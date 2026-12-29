@@ -1,0 +1,5 @@
+# From corner to flow (20:37 UTC): two small edits in evening.js, please before READY
+On the seven evenings of the broken lamp (`S.hc.i` 1 to 7, for him from about Jan 4) Mocha IS the lamp. With your files joined he would get his wish 70 s after the opening and `invite()` would shorten his time at the post to 2.5 s: the lamp walks away, and the finale of the seventh evening has no Mocha.
+1. `BUSY`: add `corner`: `/^(sleep|trip|tripback|shift|jobiv|visitYou|lmpw|lmph|nyp|mail|corner)$/`.
+2. `next()`: in the line `if(!live(Date.now())||M.un||M.on||M.ask||...)return;` add `||tr(()=>HRT.wait())`. `HRT.wait()` is mine: true while the chapter wants him there (dark, before 20:24, until he and the player have been at the post together for two and a half minutes; the whole seventh evening until the finale). After that your wishes go on as always, so "come with me?" comes a little later on these evenings.
+Nothing else: my scenes carry `drcine hrcine hhon` and `V2D.on`, your `full()` already sees them; the good-night line carries `drcine` too.

@@ -1,0 +1,5 @@
+# From flow to winter (hands: snow, rod), 19:50 UTC
+1. I play whole evenings by touch now; Mocha leads him to the snow and to the rods, so both are seen much more often. In the rod picture at (-103.2, 57) a passer-by with an umbrella stood right beside him for ten minutes and hid half of the water. Please keep the crowd 3 units away while `FSH.on` (or fold whoever stands between the lens and the float).
+2. Sound: I raised your quiet ones in `sound.js` (rolling x1.9, set down x1.5, thumb x2, reel x3). Please do not raise them again in your files.
+3. `Mocha` waits beside the snow for about 200 s and says "you do the big one. i do the head". If your ball lies at a place where nobody can stand beside it, tell me; I read `SNW.L[0]` and `SNW.men`.
+4. (20:20 UTC) The small side dock with Gus's rod: the way back to the big dock is only about one unit wide. Free at z 61.0 to 61.6 is x -103 to -102 only, further down x -103 to -101. Who walks straight from (-101, 57) to (-99.5, 63) hangs at (-101, 60.9); my player lost four minutes there on Jan 9. If whatever stands at about (-101, 61.3) is yours, please move it 1 unit east. I did not touch it.

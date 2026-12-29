@@ -1,9 +1,0 @@
-open 2027-01-02T12:18:00 7.1s
-open at 22.6
-1
-[true,""]
-PHASES [["throw them up: swipe",8],["all of them",32.2],["write its name",44.3],["tap That is its name",47.1],["end",55.8]]
-SHEET /tmp/claude-0/s/506499491324/scratchpad/v24/cards/grow/t2/p/s3_sheet1.jpg 31
-{"err":"","t":57.5,"on":0,"F":0,"prog":81,"g":{"i":4,"v":5,"d":20820,"s":0,"p":"AAADAAIfAAAMAAIWAJADAAIfAAIxAJIxAAIfR5AiAABYAABYAABYAABYAABYAAB8AABYAABYAABYAABYAAB8AABYAABYAABYAABYAABYAAAZAABYAABYAABYAABYAABYAABG","b":24,"l":20816,"n":"EIDp.DZQO.QAPe.YJdAkAoJkYdYYJ.uMyA5F8Z5kyeuM"},"fl":0,"hap":""}
-errs 0 
-(252.4s)
