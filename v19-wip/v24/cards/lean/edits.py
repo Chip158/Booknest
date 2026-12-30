@@ -42,5 +42,12 @@ for a,b in ((".geometry.attributes.position||!o.geometry.attributes.position.arr
  ("A=g&&g.attributes.position;if(!A||!A.array||A.isInterleavedBufferAttribute","A=g&&g.attributes.position;if(!A||A.isInterleavedBufferAttribute")):
     if s.count(a)==1:s=s.replace(a,b)
     else:print('lean: WARNING, this question is not there once (%d), it only costs some unfolding: %s'%(s.count(a),a[:90]))
-one(END,open(H+'/2-sleep.js',encoding='utf8').read().strip()+'\n'+END,'end')
+# ---- 3 (w5) shader programs and the sun's shadow. By night the shadow of the whole still town was drawn anew twice a second (110 to 170 things in one picture), by day once a second whenever nobody moved: now the kept picture of the still town (card speed) serves at night, too, and is made anew every two and a half seconds by day, every eight by night (and at once when he has gone five steps, a door moves, a tree is put away); who moves is drawn into it twice a second as before
+one("sun.castShadow&&!sq&&nightAmt<.85&&!IN.on&&","sun.castShadow&&!sq&&(nightAmt<.85||!LEAN.ny())&&!IN.on&&",'night 1')
+one("if(TIER.n===0)hz=hz||C.lc?2:0;","if(TIER.n===0||nightAmt>=.85)hz=hz||C.lc?2:0;",'night 2')
+one("c=SHC.on&&!SHC.off&&mocha.visible&&","c=SHC.on&&nightAmt<.85&&!SHC.off&&mocha.visible&&",'night 3')
+one("if(!why&&T-C.t>=1/C.slow)why='slow'","if(!why&&T-C.t>=(LEAN.ny()?1:nightAmt<.85?2.5:8)/C.slow)why='slow'",'night 4')
+# (the kept picture has a clock of its own, two and a half seconds, in a block that is put in after this card: by night it is told that it is still fresh, until eight seconds are over)
+one("if(why){S.needsUpdate=true;C.cnt[why]++;C.why=why;","if(why&&nightAmt>=.85)try{const n=performance.now();if(SH.t!==C.hm)C.nf=SH.t;if(n-C.nf<8e3)SH.t=C.hm=n}catch(e){}if(why){S.needsUpdate=true;C.cnt[why]++;C.why=why;",'night 5')
+one(END,open(H+'/2-sleep.js',encoding='utf8').read().strip()+'\n'+open(H+'/3-few.js',encoding='utf8').read().strip()+'\n'+END,'end')
 open(sys.argv[2],'w',encoding='utf8').write(s);print('v26 lean ok')
